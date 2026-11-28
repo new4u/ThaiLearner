@@ -64,6 +64,8 @@ async function createAppServer() {
     '2026-11-01': 'lesson_20261101',
     '2026-11-07': 'lesson_20261107',
     '2026-11-08': 'lesson_20261108',
+    '2026-11-21': 'lesson_20261121',
+    '2026-11-22': 'lesson_20261122',
   };
 
   function parseCodeToGregorian(fileCode: string): string | null {

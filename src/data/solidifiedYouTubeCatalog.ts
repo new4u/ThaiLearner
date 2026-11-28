@@ -16,6 +16,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "id": "yt_2026-11-22",
       "date": "2026-11-22",
       "isRerun": true,
+      "matchedLessonId": "lesson_20261122",
       "thaiCaptionStatus": "client_check_needed",
       "thai": {
         "videoId": "039BPpzqYdc",
@@ -78,6 +79,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "id": "yt_2026-11-21",
       "date": "2026-11-21",
       "isRerun": false,
+      "matchedLessonId": "lesson_20261121",
       "thaiCaptionStatus": "manual",
       "thai": {
         "videoId": "4j72ImUi_eY",

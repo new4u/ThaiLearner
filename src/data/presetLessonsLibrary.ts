@@ -39,6 +39,18 @@ import {
   LUANGPOR_NOV_07_KEY_TERMS,
   LUANGPOR_NOV_07_SUBTITLES
 } from './luangporTalk07Nov';
+import {
+  LUANGPOR_NOV_21_TALK_TITLE,
+  LUANGPOR_NOV_21_TALK_ZH_TITLE,
+  LUANGPOR_NOV_21_KEY_TERMS,
+  LUANGPOR_NOV_21_SUBTITLES
+} from './luangporTalk21Nov';
+import {
+  LUANGPOR_NOV_22_TALK_TITLE,
+  LUANGPOR_NOV_22_TALK_ZH_TITLE,
+  LUANGPOR_NOV_22_KEY_TERMS,
+  LUANGPOR_NOV_22_SUBTITLES
+} from './luangporTalk22Nov';
 
 // 2026年10月17日官方开示 6 大核心巴利法词
 export const DAILY_PRACTICE_KEY_TERMS = [
@@ -152,6 +164,44 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     tags: ['10月10日官方开示', '29句精研对照', '纯泰原声', '朱拉隆功五调音标'],
     keyTerms: TALK_10OCT_KEY_TERMS,
     subtitles: LUANGPOR_OCT_10_SUBTITLES
+  },
+  {
+    id: 'lesson_20261122',
+    date: '2026-11-22',
+    title: LUANGPOR_NOV_22_TALK_TITLE,
+    chineseTitle: LUANGPOR_NOV_22_TALK_ZH_TITLE,
+    speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
+    source: 'Wat Suan Santidham 官方原版视频 & 解脱园中文同传 (726句全篇精准对齐)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=039BPpzqYdc',
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=KLurLPg8m1w',
+    thaiVideoId: '039BPpzqYdc',
+    chineseVideoId: 'KLurLPg8m1w',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 726,
+    curationType: 'official',
+    alignedBy: '官方周度精校',
+    tags: ['11月22日官方开示', '726句全篇精准对齐', '双视频实测校准', '逐词泰中释义'],
+    keyTerms: LUANGPOR_NOV_22_KEY_TERMS,
+    subtitles: LUANGPOR_NOV_22_SUBTITLES
+  },
+  {
+    id: 'lesson_20261121',
+    date: '2026-11-21',
+    title: LUANGPOR_NOV_21_TALK_TITLE,
+    chineseTitle: LUANGPOR_NOV_21_TALK_ZH_TITLE,
+    speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
+    source: 'Wat Suan Santidham 官方原版视频 & 解脱园中文同传 (1072句全篇精准对齐)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=4j72ImUi_eY',
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=VDO2XNA8YsM',
+    thaiVideoId: '4j72ImUi_eY',
+    chineseVideoId: 'VDO2XNA8YsM',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 1072,
+    curationType: 'official',
+    alignedBy: '官方周度精校',
+    tags: ['11月21日官方开示', '1072句全篇精准对齐', '双视频实测校准', '逐词泰中释义'],
+    keyTerms: LUANGPOR_NOV_21_KEY_TERMS,
+    subtitles: LUANGPOR_NOV_21_SUBTITLES
   },
   {
     id: 'lesson_20261108',

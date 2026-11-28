@@ -6,6 +6,8 @@ import { TALK_10OCT_TITLE, TALK_10OCT_ZH_TITLE, LUANGPOR_OCT_10_SUBTITLES } from
 import { LUANGPOR_OCT_31_TALK_TITLE, LUANGPOR_OCT_31_TALK_ZH_TITLE, LUANGPOR_OCT_31_SUBTITLES } from './luangporTalk31Oct';
 import { LUANGPOR_NOV_08_TALK_TITLE, LUANGPOR_NOV_08_TALK_ZH_TITLE, LUANGPOR_NOV_08_SUBTITLES } from './luangporTalk08Nov';
 import { LUANGPOR_NOV_01_TALK_TITLE, LUANGPOR_NOV_01_TALK_ZH_TITLE, LUANGPOR_NOV_01_SUBTITLES } from './luangporTalk01Nov';
+import { LUANGPOR_NOV_21_TALK_TITLE, LUANGPOR_NOV_21_TALK_ZH_TITLE, LUANGPOR_NOV_21_SUBTITLES } from './luangporTalk21Nov';
+import { LUANGPOR_NOV_22_TALK_TITLE, LUANGPOR_NOV_22_TALK_ZH_TITLE, LUANGPOR_NOV_22_SUBTITLES } from './luangporTalk22Nov';
 
 // 官方频道直接直达链接（供师兄师姐直接点击，避免复制粘贴繁琐步骤）
 export const OFFICIAL_THAI_STREAMS_URL = 'https://www.youtube.com/@luangpupramote/streams';
@@ -53,6 +55,42 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     offsetSeconds: 0.0,
     subtitles: LUANGPOR_OCT_10_SUBTITLES,
     description: 'Wat Suan Santidham 官方原声精选，全篇 29 句朱拉隆功实用五调音标、佛法拆词与深研释义。'
+  },
+  {
+    id: 'lesson_20261122',
+    date: '2026-11-22',
+    dateDisplay: '2026年11月22日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=039BPpzqYdc',
+    thaiVideoId: '039BPpzqYdc',
+    thaiTitle: LUANGPOR_NOV_22_TALK_TITLE,
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=KLurLPg8m1w',
+    chineseVideoId: 'KLurLPg8m1w',
+    chineseTitle: LUANGPOR_NOV_22_TALK_ZH_TITLE,
+    combinedTitle: `${LUANGPOR_NOV_22_TALK_ZH_TITLE} ｜ ${LUANGPOR_NOV_22_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '官方人工精校字幕 (726句全篇)',
+    sentenceCount: 726,
+    offsetSeconds: 0.0,
+    subtitles: LUANGPOR_NOV_22_SUBTITLES,
+    description: 'Wat Suan Santidham 官方直播 & 解脱园中文同传（2026年11月22日），已完成全篇 726 句精细拆词、朱拉隆功五调音标核校与双轨精准绑定。'
+  },
+  {
+    id: 'lesson_20261121',
+    date: '2026-11-21',
+    dateDisplay: '2026年11月21日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=4j72ImUi_eY',
+    thaiVideoId: '4j72ImUi_eY',
+    thaiTitle: LUANGPOR_NOV_21_TALK_TITLE,
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=VDO2XNA8YsM',
+    chineseVideoId: 'VDO2XNA8YsM',
+    chineseTitle: LUANGPOR_NOV_21_TALK_ZH_TITLE,
+    combinedTitle: `${LUANGPOR_NOV_21_TALK_ZH_TITLE} ｜ ${LUANGPOR_NOV_21_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '官方人工精校字幕 (1,072句全篇)',
+    sentenceCount: 1072,
+    offsetSeconds: 0.0,
+    subtitles: LUANGPOR_NOV_21_SUBTITLES,
+    description: 'Wat Suan Santidham 官方直播 & 解脱园中文同传（2026年11月21日），已完成全篇 1,072 句精细拆词、朱拉隆功五调音标核校与双轨精准绑定。'
   },
   {
     id: 'lesson_20261108',
