@@ -946,6 +946,34 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     inspectThaiPlayerCaptions,
   };
 
+  const fullscreenSyncRef = useRef<{
+    isFullscreen: boolean;
+    hasChineseMedia: boolean;
+    audioFocus: 'thai' | 'chinese' | 'both';
+    offsetSeconds: number;
+    thaiVol: number;
+    chineseVol: number;
+    isChineseOfflineActive: boolean;
+    chineseOfflineOffset: number;
+    playChineseTrack: () => void;
+    pauseChineseTrack: () => void;
+    isChineseTrackPlaying: () => boolean;
+    applyAudioSettings: (focus: 'thai' | 'chinese' | 'both', tVol: number, cVol: number) => void;
+  }>({
+    isFullscreen: false,
+    hasChineseMedia: false,
+    audioFocus: 'both',
+    offsetSeconds: 0,
+    thaiVol: 100,
+    chineseVol: 100,
+    isChineseOfflineActive: false,
+    chineseOfflineOffset: 0,
+    playChineseTrack: () => {},
+    pauseChineseTrack: () => {},
+    isChineseTrackPlaying: () => false,
+    applyAudioSettings: () => {},
+  });
+
   // 初始化与挂载 YouTube IFrame 官方受控播放器 (离线纯音频激活时安全卸载对应 YT 实例)
   useEffect(() => {
     let isMounted = true;
@@ -1015,8 +1043,32 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                 if (event.data === 1) {
                   setIsThaiPlaying(true);
                   latestInitConfigRef.current.inspectThaiPlayerCaptions(event.target);
+                  const fsSync = fullscreenSyncRef.current;
+                  if (fsSync.isFullscreen && fsSync.hasChineseMedia && fsSync.audioFocus !== 'thai') {
+                    try {
+                      const thaiSec = Number(event.target?.getCurrentTime?.() || 0);
+                      const targetChinese = Math.max(0, thaiSec + fsSync.offsetSeconds);
+                      if (chineseHtml5MediaRef.current) {
+                        const targetMediaTime = Math.max(0, targetChinese + (fsSync.isChineseOfflineActive ? fsSync.chineseOfflineOffset : 0));
+                        if (Math.abs((chineseHtml5MediaRef.current.currentTime || 0) - targetMediaTime) > 1.2) {
+                          chineseHtml5MediaRef.current.currentTime = targetMediaTime;
+                        }
+                      } else if (chinesePlayerRef.current) {
+                        const currChinese = Number(chinesePlayerRef.current.getCurrentTime?.() || 0);
+                        if (Math.abs(currChinese - targetChinese) > 1.2) {
+                          chinesePlayerRef.current.seekTo?.(targetChinese, true);
+                        }
+                      }
+                    } catch {}
+                    fsSync.playChineseTrack();
+                    fsSync.applyAudioSettings(fsSync.audioFocus, fsSync.thaiVol, fsSync.chineseVol);
+                  }
                 } else if (event.data === 2) {
                   setIsThaiPlaying(false);
+                  const fsSync = fullscreenSyncRef.current;
+                  if (fsSync.isFullscreen && fsSync.hasChineseMedia && fsSync.isChineseTrackPlaying()) {
+                    fsSync.pauseChineseTrack();
+                  }
                 }
               },
               onError: (event: any) => {
@@ -1252,6 +1304,21 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     }
     try { chinesePlayerRef.current?.pauseVideo?.(); } catch {}
   }, []);
+
+  fullscreenSyncRef.current = {
+    isFullscreen,
+    hasChineseMedia,
+    audioFocus,
+    offsetSeconds,
+    thaiVol,
+    chineseVol,
+    isChineseOfflineActive,
+    chineseOfflineOffset: chineseOfflineAudio?.offsetSeconds || 0,
+    playChineseTrack,
+    pauseChineseTrack,
+    isChineseTrackPlaying,
+    applyAudioSettings,
+  };
 
   // 泰文主控带中文随动：同步跳转到指定时间（尊重当前 offsetSeconds 与离线音频偏置）
   const seekBothToTime = useCallback((thaiSec: number) => {
@@ -2215,71 +2282,37 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           ref={fullscreenStageRef}
           className={
             isFullscreen
-              ? 'fixed inset-0 z-[70] bg-slate-950 text-slate-100 overflow-y-auto p-3 sm:p-5 flex flex-col gap-3 sm:gap-4'
+              ? 'fixed inset-0 z-[70] bg-[#0b0d11] text-slate-100 overflow-x-hidden overflow-y-auto flex flex-col items-center justify-start sm:justify-center p-0 sm:p-4 gap-0 sm:gap-3'
               : 'space-y-4 sm:space-y-5'
           }
         >
           {isFullscreen && (
-            <div className="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
-              <div className="min-w-0 flex items-center gap-2 text-xs">
-                <Video className="w-4 h-4 text-amber-400 shrink-0" />
-                <span className="font-bold text-white truncate max-w-[180px] sm:max-w-md">{displayTitle}</span>
-                <span className="text-slate-400 font-mono tabular-nums shrink-0">
-                  {activeSubtitles.length > 0
-                    ? `· 第 ${safeLineIndex + 1} / ${activeSubtitles.length} 句`
-                    : '· 暂无对应字幕'}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleJumpToSentence(Math.max(0, safeLineIndex - 1))}
-                  disabled={activeSubtitles.length === 0 || safeLineIndex === 0}
-                  className="min-h-[36px] px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-slate-200 border border-slate-700 text-xs cursor-pointer"
-                >
-                  上一句
-                </button>
-                <button
-                  type="button"
-                  onClick={handleMasterPlayToggle}
-                  className="min-h-[36px] px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1 cursor-pointer"
-                >
-                  {isCurrentModePlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
-                  <span>{isCurrentModePlaying ? '暂停' : '播放'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleJumpToSentence(Math.min(activeSubtitles.length - 1, safeLineIndex + 1))}
-                  disabled={activeSubtitles.length === 0 || safeLineIndex >= activeSubtitles.length - 1}
-                  className="min-h-[36px] px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-slate-200 border border-slate-700 text-xs cursor-pointer"
-                >
-                  下一句
-                </button>
-                <button
-                  type="button"
-                  onClick={exitFullscreen}
-                  className="min-h-[36px] px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Minimize2 className="w-3.5 h-3.5" />
-                  <span>退出全屏</span>
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={exitFullscreen}
+              aria-label="退出全屏"
+              title="退出全屏"
+              className="fixed top-2 right-2 z-[80] min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer group"
+            >
+              <span className="w-8 h-8 rounded-full bg-black/55 group-hover:bg-black/80 text-white/75 group-hover:text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition">
+                <Minimize2 className="w-4 h-4" />
+              </span>
+            </button>
           )}
 
-        {/* 1. 视频视窗区域 (始终保持泰中双框左右并列对照，与音频模式视觉完全对称) */}
+        {/* 1. 视频视窗区域 (始终保持泰中双框左右并列对照，与音频模式视觉完全对称；沉浸模式下隐藏中文画面仅保留背景音频同步) */}
         <div
           data-tour-id="tour-video-stage"
           className={
             isFullscreen
-              ? 'max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-2 gap-3'
+              ? 'relative w-full max-w-4xl mx-auto shrink-0'
               : 'grid grid-cols-1 lg:grid-cols-2 gap-4'
           }
         >
           
           {/* 泰文视频视窗 */}
-          <div className="bg-[#2d2a26] rounded-2xl overflow-hidden shadow-lg border border-[#d9c8a9]/30 flex flex-col">
+          <div className={isFullscreen ? 'w-full bg-black sm:rounded-2xl overflow-hidden shadow-2xl flex flex-col' : 'bg-[#2d2a26] rounded-2xl overflow-hidden shadow-lg border border-[#d9c8a9]/30 flex flex-col'}>
+            {!isFullscreen && (
             <div className="bg-[#3d3730] px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between text-xs text-amber-100 gap-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className={`w-2 h-2 rounded-full ${isThaiPlaying ? 'bg-emerald-400' : 'bg-stone-500'}`} />
@@ -2327,6 +2360,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                 <span>{isThaiPlaying ? '暂停泰文' : '播放泰文'}</span>
               </button>
             </div>
+            )}
 
             <div className="relative aspect-video w-full bg-black [&>iframe]:w-full [&>iframe]:h-full [&>iframe]:border-0">
               {isThaiOfflineActive && thaiOfflineAudio ? (
@@ -2389,7 +2423,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               ) : thaiVideoId ? (
                 <>
                   <div id="thai-yt-player" className="w-full h-full" />
-                  {thaiOfflineAudio && (
+                  {!isFullscreen && thaiOfflineAudio && (
                     <button
                       type="button"
                       onClick={() => setUseOfflineThai(true)}
@@ -2409,8 +2443,14 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
             </div>
           </div>
 
-          {/* 中文视频视窗 (始终保留右框位置，未绑定时提供一键关联同日中文译版/目录选片/贴链接) */}
-          <div className="bg-[#2d2a26] rounded-2xl overflow-hidden shadow-lg border border-[#d9c8a9]/30 flex flex-col">
+          {/* 中文视频视窗 (始终保留节点不销毁，沉浸模式下隐身仅保留声音在后台播放) */}
+          <div
+            className={
+              isFullscreen
+                ? 'absolute top-0 left-0 w-[300px] h-[169px] opacity-0 pointer-events-none -z-10 overflow-hidden'
+                : 'bg-[#2d2a26] rounded-2xl overflow-hidden shadow-lg border border-[#d9c8a9]/30 flex flex-col'
+            }
+          >
             <div className="bg-[#3d3730] px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between text-xs text-amber-100 gap-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className={`w-2.5 h-2.5 rounded-full ${isChinesePlaying ? 'bg-amber-400 animate-pulse' : hasChineseMedia ? 'bg-stone-500' : 'bg-stone-600'}`} />
@@ -2540,7 +2580,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                 <>
                   <div 
                     id="chinese-yt-player" 
-                    className={chineseAudioOnlyMode ? 'w-0 h-0 opacity-0 pointer-events-none absolute' : 'w-full h-full'} 
+                    className={chineseAudioOnlyMode && !isFullscreen ? 'w-0 h-0 opacity-0 pointer-events-none absolute' : 'w-full h-full'} 
                   />
                   {chineseOfflineAudio && !chineseAudioOnlyMode && (
                     <button
@@ -2762,8 +2802,8 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           </div>
         </div>
 
-        {/* 🍎 苹果 iOS 设备专属温馨提示 (仅在真机 iOS/iPadOS 且有双播时展示，安卓/PC 绝不出现) */}
-        {isIOS && hasThaiMedia && hasChineseMedia && (
+        {/* 🍎 苹果 iOS 设备专属温馨提示 (仅在真机 iOS/iPadOS 且有双播时展示，安卓/PC 绝不出现；沉浸全屏模式下隐藏) */}
+        {!isFullscreen && isIOS && hasThaiMedia && hasChineseMedia && (
           <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3 sm:p-4 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
             <div className="flex items-start sm:items-center gap-2.5">
               <span className="text-xl shrink-0">🍎</span>
@@ -2815,8 +2855,8 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           </div>
         )}
 
-        {/* 伴弱意蕴飘心提醒条 (当中文音量被减弱时，温润提示) */}
-        {chineseVol < 100 && (
+        {/* 伴弱意蕴飘心提醒条 (当中文音量被减弱时，温润提示；沉浸全屏模式下隐藏) */}
+        {!isFullscreen && chineseVol < 100 && (
           <div className="flex flex-wrap items-center justify-between gap-2.5 bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-transparent border border-amber-500/30 rounded-2xl p-3 text-xs text-amber-950 shadow-sm animate-fadeIn">
             <div className="flex items-center gap-2">
               <span className="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-900 flex items-center justify-center text-sm shrink-0">
@@ -2871,6 +2911,81 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           />
         )}
         {currentLine && (
+          isFullscreen ? (
+            <div
+              data-tour-id="tour-karaoke-stage"
+              className="w-full max-w-4xl mx-auto px-3.5 py-3 sm:px-6 sm:py-4 flex-1 sm:flex-initial flex flex-col justify-start sm:justify-center gap-2.5"
+            >
+              {currentLine.words && currentLine.words.length > 0 ? (
+                <div className="flex flex-wrap items-start justify-center gap-x-2.5 gap-y-2 sm:gap-x-3.5 sm:gap-y-2.5">
+                  {currentLine.words.map((w, wIdx) => {
+                    const pInfo = wordProgressMap[w.id || `word_${wIdx}`] || { progress: 0, status: 'pending' };
+                    const isActive = pInfo.status === 'active';
+                    const isDone = pInfo.status === 'completed';
+                    return (
+                      <button
+                        key={w.id || `w_${wIdx}`}
+                        type="button"
+                        onClick={() => handleSelectKaraokeSlot(wIdx)}
+                        className={`group flex flex-col items-center px-1.5 py-1 rounded-lg transition-all duration-150 cursor-pointer ${
+                          isActive
+                            ? 'bg-amber-500/15 scale-[1.04]'
+                            : 'hover:bg-white/5'
+                        }`}
+                      >
+                        <span
+                          className={`text-lg sm:text-2xl font-bold leading-snug transition-colors ${
+                            isActive
+                              ? 'text-amber-300 font-extrabold'
+                              : isDone
+                              ? 'text-white'
+                              : 'text-slate-300/90'
+                          }`}
+                        >
+                          {w.thai}
+                        </span>
+                        <span className="text-[11px] sm:text-xs font-mono text-amber-400/85 leading-tight">
+                          /{w.romanization}/
+                        </span>
+                        <span className="text-[11px] sm:text-xs text-slate-400 leading-tight mt-0.5">
+                          {w.chinese}
+                        </span>
+                        <div className="w-full h-[3px] bg-white/10 rounded-full overflow-hidden mt-1">
+                          <div
+                            className={`h-full rounded-full transition-all duration-75 ${
+                              isActive
+                                ? 'bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 shadow-[0_0_8px_rgba(251,191,36,0.85)]'
+                                : isDone
+                                ? 'bg-emerald-400/80'
+                                : 'bg-transparent'
+                            }`}
+                            style={{ width: `${pInfo.progress}%` }}
+                          />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="text-center space-y-1">
+                  <div className="text-xl sm:text-2xl font-bold text-white leading-relaxed">
+                    {currentLine.thai}
+                  </div>
+                  {currentLine.romanization && (
+                    <div className="text-xs sm:text-sm font-mono text-amber-400/85">
+                      /{currentLine.romanization}/
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {currentLine.chinese && (
+                <div className="border-t border-white/10 pt-2.5 text-center text-sm sm:text-base text-slate-300/95 leading-relaxed">
+                  {currentLine.chinese}
+                </div>
+              )}
+            </div>
+          ) : (
           <div
             data-tour-id="tour-karaoke-stage"
             className="bg-gradient-to-r from-amber-50/80 via-white to-amber-50/50 rounded-2xl p-5 sm:p-6 shadow-sm border border-amber-200/90 relative"
@@ -3146,6 +3261,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               <span>{currentLine.chinese}</span>
             </div>
           </div>
+          )
         )}
         </div>
 
