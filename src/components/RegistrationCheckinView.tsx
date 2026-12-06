@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { RegisteredStudent, StudyCheckinRecord } from '../types';
+import { RegisteredStudent, StudyCheckinRecord, DhammaLabSolution } from '../types';
 import { studentStudyService } from '../services/studentStudyService';
 import { adminAuthService } from '../services/adminAuthService';
 import { StatementIdentityModal } from './StatementIdentityModal';
@@ -7,7 +7,7 @@ import {
   CheckCircle2, Calendar, Award, Flame, LogOut, 
   Sparkles, Keyboard, BookOpen, Clock, 
   Copy, Check, History, RefreshCw, ArrowRight,
-  Cloud, X, UserCheck
+  Cloud, X, UserCheck, Network, Terminal
 } from 'lucide-react';
 
 interface RegistrationCheckinViewProps {
@@ -16,6 +16,7 @@ interface RegistrationCheckinViewProps {
   onNavigateToKeyboard?: (word?: string) => void;
   onNavigateToPlayer?: () => void;
   onOpenAdmin?: () => void;
+  onOpenTextLab?: (solution?: DhammaLabSolution) => void;
 }
 
 export const RegistrationCheckinView: React.FC<RegistrationCheckinViewProps> = ({
@@ -23,7 +24,8 @@ export const RegistrationCheckinView: React.FC<RegistrationCheckinViewProps> = (
   onStudentChange,
   onNavigateToKeyboard,
   onNavigateToPlayer,
-  onOpenAdmin
+  onOpenAdmin,
+  onOpenTextLab
 }) => {
   // 当前子标签页：每日打卡 / 我的记录
   const [activeTab, setActiveTab] = useState<'checkin' | 'records'>('checkin');
@@ -381,6 +383,56 @@ export const RegistrationCheckinView: React.FC<RegistrationCheckinViewProps> = (
           </div>
         </div>
       </div>
+
+      {/* 个人专属进阶实验室：dhamma.com 官网法谈文本解构（不打扰主页播放器） */}
+      {onOpenTextLab && (
+        <section
+          aria-label="法谈文本解构实验室"
+          className="bg-gradient-to-r from-slate-900 via-[#111726] to-slate-900 border border-amber-500/25 rounded-3xl p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>法谈文本解构实验室</span>
+              </span>
+              <span className="text-[11px] font-mono text-slate-400">
+                dhamma.com 最新 20 篇 · 词频 / 语义网 / 句型
+              </span>
+            </div>
+            <p className="text-xs text-stone-400 leading-relaxed">
+              将官网法谈实录拆解为感官、五蕴、逻辑连词与常用句型金字塔，任选一种视图进入研习。
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenTextLab('apple')}
+              className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-sky-300" />
+              <span>Apple 空间金字塔</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTextLab('google')}
+              className="px-3 py-2 rounded-xl bg-[#1A73E8]/20 hover:bg-[#1A73E8]/35 text-sky-200 border border-[#1A73E8]/40 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <Network className="w-3.5 h-3.5 text-sky-400" />
+              <span>Google 语义网</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTextLab('musk')}
+              className="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Musk 极简矩阵</span>
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* 选项卡切换：今日打卡 / 我的记录 / 联系小助手 */}
       <div className="flex items-center gap-1.5 p-1 bg-slate-900 rounded-2xl border border-slate-800">

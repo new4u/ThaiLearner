@@ -57,6 +57,8 @@ async function createAppServer() {
   const catalogCache = new Map<string, { fetchedAt: number; payload: any }>();
 
   const LESSON_DATE_MAP: Record<string, string> = {
+    '2018-05-07': 'lesson_20180507',
+    '2022-10-05': 'lesson_20221005',
     '2026-10-10': 'lesson_20261010',
     '2026-10-17': 'lesson_20261017',
     '2026-10-18': 'lesson_20261018',
@@ -779,7 +781,7 @@ async function createAppServer() {
     try {
       const [thaiVideosTabSettled, thaiStreamsSettled, cnStreamsSettled, cnVideosTabSettled] = await Promise.allSettled([
         fetchYouTubeChannelStreams(thaiVideosTabUrl, 1, 'videos'),
-        fetchYouTubeChannelStreams(thaiChannelUrl, 1, 'streams'),
+        fetchYouTubeChannelStreams(thaiChannelUrl, 2, 'streams'),
         fetchYouTubeChannelStreams(chineseChannelUrl, 2, 'streams'),
         fetchYouTubeChannelStreams(chineseVideosTabUrl, 1, 'videos'),
       ]);
@@ -802,7 +804,7 @@ async function createAppServer() {
       let rawThaiStreams = thaiStreamsSettled.status === 'fulfilled' ? thaiStreamsSettled.value : [];
       if (rawThaiStreams.length === 0) {
         try {
-          rawThaiStreams = await fetchYouTubeChannelStreams(thaiChannelUrl, 1, 'streams');
+          rawThaiStreams = await fetchYouTubeChannelStreams(thaiChannelUrl, 2, 'streams');
         } catch (retryErr) {
           console.warn('[YouTube Catalog] fallback retry @luangpupramote/streams failed:', retryErr);
         }
@@ -1040,6 +1042,47 @@ async function createAppServer() {
     } catch (err: any) {
       console.error('Failed to solidify catalogs:', err);
       res.status(500).json({ success: false, error: err?.message || '固化目录失败' });
+    }
+  });
+
+  // 抓取 dhamma.com 首页法谈文字实录（分类 723：ถอดความพระธรรมเทศนาหลวงปู่ปราโมทย์ ปาโมชฺโช）并实时解构
+  app.get('/api/dhamma-transcripts', async (req: Request, res: Response) => {
+    const limit = Math.min(30, Math.max(5, Number(req.query.limit || 20) || 20));
+    const forceRefresh = req.query.refresh === '1';
+    const cacheKey = `dhamma_transcripts_${limit}`;
+    const cached = catalogCache.get(cacheKey);
+    if (!forceRefresh && cached && Date.now() - cached.fetchedAt < 30 * 60 * 1000) {
+      res.json(cached.payload);
+      return;
+    }
+
+    try {
+      const wpUrl = `https://www.dhamma.com/wp-json/wp/v2/posts?categories=723&per_page=${limit}&_embed`;
+      const upstream = await fetch(wpUrl, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TaixueTranscriptBot/1.0)' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!upstream.ok) {
+        throw new Error(`读取 dhamma.com 法谈实录接口失败 (${upstream.status})`);
+      }
+      const rawPosts: any[] = await upstream.json();
+      const { decomposeDhammaTranscripts } = await import('./src/utils/dhammaTranscriptDecomposer');
+      const corpus = decomposeDhammaTranscripts(
+        (rawPosts || []).map((p) => ({
+          id: p.id,
+          date: p.date,
+          link: p.link,
+          title: p.title?.rendered || '',
+          contentHtml: p.content?.rendered || '',
+          tags: (p._embedded?.['wp:term']?.[1] || []).map((t: any) => String(t?.name || '')).filter(Boolean),
+        })),
+        'live'
+      );
+      catalogCache.set(cacheKey, { fetchedAt: Date.now(), payload: corpus });
+      res.json(corpus);
+    } catch (err: any) {
+      console.error('Failed to fetch dhamma.com transcripts:', err);
+      res.status(502).json({ error: err?.message || '同步 dhamma.com 法谈实录失败' });
     }
   });
 

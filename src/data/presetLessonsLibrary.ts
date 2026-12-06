@@ -51,6 +51,18 @@ import {
   LUANGPOR_NOV_22_KEY_TERMS,
   LUANGPOR_NOV_22_SUBTITLES
 } from './luangporTalk22Nov';
+import {
+  AJAHN_SOMCHAI_20180507_TALK_TITLE,
+  AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE,
+  AJAHN_SOMCHAI_20180507_KEY_TERMS,
+  AJAHN_SOMCHAI_20180507_SUBTITLES
+} from './ajahnSomchai20180507';
+import {
+  AJAHN_SOMCHAI_20221005_TALK_TITLE,
+  AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE,
+  AJAHN_SOMCHAI_20221005_KEY_TERMS,
+  AJAHN_SOMCHAI_20221005_SUBTITLES
+} from './ajahnSomchai20221005';
 
 // 2026年10月17日官方开示 6 大核心巴利法词
 export const DAILY_PRACTICE_KEY_TERMS = [
@@ -164,6 +176,44 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     tags: ['10月10日官方开示', '29句精研对照', '纯泰原声', '朱拉隆功五调音标'],
     keyTerms: TALK_10OCT_KEY_TERMS,
     subtitles: LUANGPOR_OCT_10_SUBTITLES
+  },
+  {
+    id: 'lesson_20180507',
+    date: '2018-05-07',
+    title: AJAHN_SOMCHAI_20180507_TALK_TITLE,
+    chineseTitle: AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE,
+    speaker: '阿姜宋彩尊者 (พระอาจารย์สมชาย)',
+    source: 'dhamma.cn 公开归档 & 靜慮林 YouTube 泰中交替现场翻译 (339句跨语料库纠偏精校)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=oJElr-oU8R8',
+    chineseVideoUrl: '',
+    thaiVideoId: 'oJElr-oU8R8',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 339,
+    curationType: 'official',
+    alignedBy: '跨语料库自动纠错精校',
+    tags: ['T9.13陷入还是安住', '阿姜宋彩尊者', '339句全篇对齐', '朱拉隆功五调音标'],
+    keyTerms: AJAHN_SOMCHAI_20180507_KEY_TERMS,
+    subtitles: AJAHN_SOMCHAI_20180507_SUBTITLES
+  },
+  {
+    id: 'lesson_20221005',
+    date: '2022-10-05',
+    title: AJAHN_SOMCHAI_20221005_TALK_TITLE,
+    chineseTitle: AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE,
+    speaker: '阿姜宋彩尊者 (พระอาจารย์สมชาย)',
+    source: 'dhamma.cn 公开归档 & 解脱园 YouTube 现场中文同传 (234句跨语料库纠偏对齐)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=BglViFrK8WY',
+    chineseVideoUrl: '',
+    thaiVideoId: 'BglViFrK8WY',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 234,
+    curationType: 'official',
+    alignedBy: '跨语料库自动纠错精校',
+    tags: ['E5.8与业处在一起', '阿姜宋彩尊者', '234句全篇对齐', '朱拉隆功五调音标'],
+    keyTerms: AJAHN_SOMCHAI_20221005_KEY_TERMS,
+    subtitles: AJAHN_SOMCHAI_20221005_SUBTITLES
   },
   {
     id: 'lesson_20261122',

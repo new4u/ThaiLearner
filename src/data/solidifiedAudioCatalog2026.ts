@@ -4,18 +4,45 @@ import { LuangporPairedCatalogResponse } from '../services/offlineAudioStorage';
 export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
   "year": "2026",
   "buddhistYear": "2569",
-  "fetchedAt": 1795483460512,
-  "total": 124,
-  "thaiCount": 119,
+  "fetchedAt": 1796483176130,
+  "total": 131,
+  "thaiCount": 130,
   "chineseCount": 94,
   "thaiCatalogUrl": "https://www.dhamma.com/download/2569/",
   "chineseCatalogUrl": "https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA",
   "items": [
     {
+      "id": "lp_2026-11-16",
+      "date": "2026-11-16",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691116",
+        "fileCode": "691116",
+        "fileName": "691116.mp3",
+        "title": "รู้สึกตัวด้วยใจธรรมดา : หลวงปู่ปราโมทย์ ปาโมชฺโช 16 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-16",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691116.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
       "id": "lp_2026-11-15",
       "date": "2026-11-15",
       "sessionSuffix": "",
-      "thai": null,
+      "thai": {
+        "id": "th_2569_691115",
+        "fileCode": "691115",
+        "fileName": "691115.mp3",
+        "title": "พื้นฐานของการปฏิบัติ : หลวงปู่ปราโมทย์ ปาโมชฺโช 15 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-15",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691115.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
       "chinese": {
         "id": "cn_2026_D26.92_2026-11-15",
         "fileCode": "D26.92",
@@ -30,10 +57,37 @@ export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
       }
     },
     {
-      "id": "lp_2026-11-14",
+      "id": "lp_2026-11-14B",
       "date": "2026-11-14",
-      "sessionSuffix": "",
-      "thai": null,
+      "sessionSuffix": "B",
+      "thai": {
+        "id": "th_2569_691114B",
+        "fileCode": "691114B",
+        "fileName": "691114B.mp3",
+        "title": "สัมมาสติ : หลวงปู่ปราโมทย์ ปาโมชฺโช 14 พฤศจิกายน 2569 (ช่วงบ่าย)",
+        "gregorianDate": "2026-11-14",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691114B.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-14A",
+      "date": "2026-11-14",
+      "sessionSuffix": "A",
+      "thai": {
+        "id": "th_2569_691114A",
+        "fileCode": "691114A",
+        "fileName": "691114A.mp3",
+        "title": "สภาวะหลงและสภาวะเพ่งสำคัญมาก : หลวงปู่ปราโมทย์ ปาโมชฺโช 14 พฤศจิกายน 2569 (ช่วงเช้า)",
+        "gregorianDate": "2026-11-14",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691114A.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
       "chinese": {
         "id": "cn_2026_D26.91_2026-11-14",
         "fileCode": "D26.91",
@@ -48,11 +102,73 @@ export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
       }
     },
     {
+      "id": "lp_2026-11-12",
+      "date": "2026-11-12",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691112",
+        "fileCode": "691112",
+        "fileName": "691112.mp3",
+        "title": "ผูกใจไว้กับตัวเอง : หลวงปู่ปราโมทย์ ปาโมชฺโช 12 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-12",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691112.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-11",
+      "date": "2026-11-11",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691111",
+        "fileCode": "691111",
+        "fileName": "691111.mp3",
+        "title": "ต้องทำทั้งสมถะและวิปัสสนา : หลวงปู่ปราโมทย์ ปาโมชฺโช 11 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-11",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691111.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-09",
+      "date": "2026-11-09",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691109",
+        "fileCode": "691109",
+        "fileName": "691109.mp3",
+        "title": "เราไม่มีหน้าที่รักษาจิต : หลวงปู่ปราโมทย์ ปาโมชฺโช 9 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-09",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691109.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
       "id": "lp_2026-11-08",
       "date": "2026-11-08",
       "sessionSuffix": "",
       "matchedLessonId": "lesson_20261108",
-      "thai": null,
+      "thai": {
+        "id": "th_2569_691108",
+        "fileCode": "691108",
+        "fileName": "691108.mp3",
+        "title": "สมาธิที่เห็นไตรลักษณ์ได้ : หลวงปู่ปราโมทย์ ปาโมชฺโช 8 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-08",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691108.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569",
+        "matchedLessonId": "lesson_20261108"
+      },
       "chinese": {
         "id": "cn_2026_D26.90_2026-11-08",
         "fileCode": "D26.90",
@@ -72,7 +188,18 @@ export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
       "date": "2026-11-07",
       "sessionSuffix": "",
       "matchedLessonId": "lesson_20261107",
-      "thai": null,
+      "thai": {
+        "id": "th_2569_691107",
+        "fileCode": "691107",
+        "fileName": "691107.mp3",
+        "title": "จิตเข้าสู่ความเป็นกลาง : หลวงปู่ปราโมทย์ ปาโมชฺโช 7 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-07",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691107.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569",
+        "matchedLessonId": "lesson_20261107"
+      },
       "chinese": {
         "id": "cn_2026_D26.89_2026-11-07",
         "fileCode": "D26.89",
@@ -86,6 +213,40 @@ export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
         "sourceDomain": "media.dhamma.cn",
         "matchedLessonId": "lesson_20261107"
       }
+    },
+    {
+      "id": "lp_2026-11-06",
+      "date": "2026-11-06",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691106",
+        "fileCode": "691106",
+        "fileName": "691106.mp3",
+        "title": "ใช้จิตธรรมดารู้กายรู้ใจ : หลวงปู่ปราโมทย์ ปาโมชฺโช 6 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-06",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691106.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-05",
+      "date": "2026-11-05",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691105",
+        "fileCode": "691105",
+        "fileName": "691105.mp3",
+        "title": "วิธีดูว่ารู้สึกตัวหรือเปล่า : หลวงปู่ปราโมทย์ ปาโมชฺโช 5 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-05",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691105.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
     },
     {
       "id": "lp_2026-11-04",
@@ -3122,5 +3283,7 @@ export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
         "sourceDomain": "media.dhamma.cn"
       }
     }
-  ]
+  ],
+  "isSolidified": true,
+  "solidifiedAt": "2026-12-05T15:06:17.712Z"
 };

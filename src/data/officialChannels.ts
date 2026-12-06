@@ -8,6 +8,8 @@ import { LUANGPOR_NOV_08_TALK_TITLE, LUANGPOR_NOV_08_TALK_ZH_TITLE, LUANGPOR_NOV
 import { LUANGPOR_NOV_01_TALK_TITLE, LUANGPOR_NOV_01_TALK_ZH_TITLE, LUANGPOR_NOV_01_SUBTITLES } from './luangporTalk01Nov';
 import { LUANGPOR_NOV_21_TALK_TITLE, LUANGPOR_NOV_21_TALK_ZH_TITLE, LUANGPOR_NOV_21_SUBTITLES } from './luangporTalk21Nov';
 import { LUANGPOR_NOV_22_TALK_TITLE, LUANGPOR_NOV_22_TALK_ZH_TITLE, LUANGPOR_NOV_22_SUBTITLES } from './luangporTalk22Nov';
+import { AJAHN_SOMCHAI_20180507_TALK_TITLE, AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE, AJAHN_SOMCHAI_20180507_SUBTITLES } from './ajahnSomchai20180507';
+import { AJAHN_SOMCHAI_20221005_TALK_TITLE, AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE, AJAHN_SOMCHAI_20221005_SUBTITLES } from './ajahnSomchai20221005';
 
 // 官方频道直接直达链接（供师兄师姐直接点击，避免复制粘贴繁琐步骤）
 export const OFFICIAL_THAI_STREAMS_URL = 'https://www.youtube.com/@luangpupramote/streams';
@@ -55,6 +57,42 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     offsetSeconds: 0.0,
     subtitles: LUANGPOR_OCT_10_SUBTITLES,
     description: 'Wat Suan Santidham 官方原声精选，全篇 29 句朱拉隆功实用五调音标、佛法拆词与深研释义。'
+  },
+  {
+    id: 'lesson_20180507',
+    date: '2018-05-07',
+    dateDisplay: '2018年5月7日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=oJElr-oU8R8',
+    thaiVideoId: 'oJElr-oU8R8',
+    thaiTitle: AJAHN_SOMCHAI_20180507_TALK_TITLE,
+    chineseVideoUrl: '',
+    chineseVideoId: '',
+    chineseTitle: AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE,
+    combinedTitle: `${AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE} ｜ ${AJAHN_SOMCHAI_20180507_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '跨语料库纠偏精校字幕 (339句全篇)',
+    sentenceCount: 339,
+    offsetSeconds: 0.0,
+    subtitles: AJAHN_SOMCHAI_20180507_SUBTITLES,
+    description: '阿姜宋彩尊者《T9.13 陷入还是安住》（2018年5月7日），结合 dhamma.cn 归档与 YouTube 泰中交替传译逐句对齐，经既有语料库横向比对修正 ASR 同音错译并标注朱拉隆功五调音标与逐词释义。'
+  },
+  {
+    id: 'lesson_20221005',
+    date: '2022-10-05',
+    dateDisplay: '2022年10月5日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=BglViFrK8WY',
+    thaiVideoId: 'BglViFrK8WY',
+    thaiTitle: AJAHN_SOMCHAI_20221005_TALK_TITLE,
+    chineseVideoUrl: '',
+    chineseVideoId: '',
+    chineseTitle: AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE,
+    combinedTitle: `${AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE} ｜ ${AJAHN_SOMCHAI_20221005_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '跨语料库纠偏精校字幕 (234句全篇)',
+    sentenceCount: 234,
+    offsetSeconds: 0.0,
+    subtitles: AJAHN_SOMCHAI_20221005_SUBTITLES,
+    description: '阿姜宋彩尊者《E5.8 与业处在一起，让心坚定有力》（2022年10月5日），结合 dhamma.cn 归档与解脱园 YouTube 现场中文同传逐句对齐，保留问答泰语原声、完成跨语料库同传纠偏并配备泰语规范文本、朱拉隆功五调音标与逐词释义。'
   },
   {
     id: 'lesson_20261122',

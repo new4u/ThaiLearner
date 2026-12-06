@@ -20,8 +20,8 @@ export async function solidifyCatalogs(existingData?: {
   let ytCatalog: any = existingData?.ytCatalog || null;
   if (!ytCatalog) {
     try {
-      const res = await fetch('http://localhost:3000/api/luangpor-youtube-catalog', {
-        signal: AbortSignal.timeout(12000),
+      const res = await fetch('http://localhost:3000/api/luangpor-youtube-catalog?refresh=1', {
+        signal: AbortSignal.timeout(25000),
       });
       if (res.ok) {
         ytCatalog = await res.json();
@@ -38,8 +38,8 @@ export async function solidifyCatalogs(existingData?: {
   let audio2026: any = existingData?.audio2026 || null;
   if (!audio2026) {
     try {
-      const res = await fetch('http://localhost:3000/api/luangpor-catalog?year=2026', {
-        signal: AbortSignal.timeout(12000),
+      const res = await fetch('http://localhost:3000/api/luangpor-catalog?year=2026&refresh=1', {
+        signal: AbortSignal.timeout(25000),
       });
       if (res.ok) {
         audio2026 = await res.json();
@@ -54,8 +54,8 @@ export async function solidifyCatalogs(existingData?: {
   let audio2025: any = existingData?.audio2025 || null;
   if (!audio2025) {
     try {
-      const res = await fetch('http://localhost:3000/api/luangpor-catalog?year=2025', {
-        signal: AbortSignal.timeout(12000),
+      const res = await fetch('http://localhost:3000/api/luangpor-catalog?year=2025&refresh=1', {
+        signal: AbortSignal.timeout(25000),
       });
       if (res.ok) {
         audio2025 = await res.json();
@@ -75,10 +75,56 @@ export async function solidifyCatalogs(existingData?: {
 
   const nowIso = new Date().toISOString();
 
-  // 写入 YouTube 固化数据
+  // 写入 YouTube 固化数据（与已有固化历史条目温和合并，确保旧期次与已有候选视频不丢失）
   if (ytCatalog && ytCatalog.items && ytCatalog.items.length > 0) {
+    const existingYtJsonPath = path.join(publicDataDir, 'luangpor-youtube-catalog.json');
+    let mergedItems = [...ytCatalog.items];
+    try {
+      if (fs.existsSync(existingYtJsonPath)) {
+        const prevYt = JSON.parse(fs.readFileSync(existingYtJsonPath, 'utf-8'));
+        const byDate = new Map<string, any>();
+        for (const item of ytCatalog.items) {
+          byDate.set(item.date, { ...item });
+        }
+        for (const oldItem of prevYt?.items || []) {
+          const cur = byDate.get(oldItem.date);
+          if (!cur) {
+            byDate.set(oldItem.date, oldItem);
+          } else {
+            const thaiCandidates = [...(cur.thaiCandidates || [])];
+            for (const cand of oldItem.thaiCandidates || []) {
+              if (!thaiCandidates.some((x: any) => x.videoId === cand.videoId)) {
+                thaiCandidates.push(cand);
+              }
+            }
+            const chineseCandidates = [...(cur.chineseCandidates || [])];
+            for (const cand of oldItem.chineseCandidates || []) {
+              if (!chineseCandidates.some((x: any) => x.videoId === cand.videoId)) {
+                chineseCandidates.push(cand);
+              }
+            }
+            cur.thaiCandidates = thaiCandidates;
+            cur.chineseCandidates = chineseCandidates;
+            if (!cur.thai && oldItem.thai) cur.thai = oldItem.thai;
+            if (!cur.chinese && oldItem.chinese) cur.chinese = oldItem.chinese;
+            if (cur.thaiCaptionStatus === 'client_check_needed' && oldItem.thaiCaptionStatus === 'manual') {
+              cur.thaiCaptionStatus = 'manual';
+            }
+          }
+        }
+        mergedItems = [...byDate.values()].sort((a, b) => b.date.localeCompare(a.date));
+      }
+    } catch (mergeErr) {
+      console.warn('[Solidify] 合并历史 YouTube 目录时忽略异常:', mergeErr);
+    }
+
     const ytPayload = {
       ...ytCatalog,
+      total: mergedItems.length,
+      pairedCount: mergedItems.filter((i: any) => i.thai && i.chinese).length,
+      thaiCount: mergedItems.reduce((acc: number, i: any) => acc + (i.thaiCandidates?.length || (i.thai ? 1 : 0)), 0),
+      chineseCount: mergedItems.reduce((acc: number, i: any) => acc + (i.chineseCandidates?.length || (i.chinese ? 1 : 0)), 0),
+      items: mergedItems,
       isSolidified: true,
       solidifiedAt: nowIso,
     };
@@ -91,7 +137,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = ${JSON.s
 `;
     fs.writeFileSync(path.join(srcDataDir, 'solidifiedYouTubeCatalog.ts'), tsContent, 'utf-8');
     fs.writeFileSync(path.join(publicDataDir, 'luangpor-youtube-catalog.json'), JSON.stringify(ytPayload, null, 2), 'utf-8');
-    console.log(`[Solidify] 成功固化 YouTube 目录 -> src/data/solidifiedYouTubeCatalog.ts (${ytCatalog.items.length} 场)`);
+    console.log(`[Solidify] 成功固化 YouTube 目录 -> src/data/solidifiedYouTubeCatalog.ts (${mergedItems.length} 场)`);
   }
 
   // 写入 2026 音频固化数据

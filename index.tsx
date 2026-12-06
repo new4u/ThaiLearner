@@ -10,6 +10,7 @@ import { DailyThreeHourView } from './src/components/DailyThreeHourView';
 import { AdminSanctuaryModal } from './src/components/AdminSanctuaryModal';
 import { StatementIdentityModal } from './src/components/StatementIdentityModal';
 import { FirstVisitOnboardingModal } from './src/components/FirstVisitOnboardingModal';
+import { DhammaTextLabModal } from './src/components/dhamma_lab/DhammaTextLabModal';
 import {
   SpotlightTourOverlay,
   YOUTUBE_TOUR_STEPS,
@@ -17,7 +18,7 @@ import {
 } from './src/components/SpotlightTourOverlay';
 import { AppFooter } from './src/components/AppFooter';
 import { getAllCuratedLessons, subscribeLessonsUpdate } from './src/data/presetLessonsLibrary';
-import { SubtitleLine, WordToken, WordStatus, ActiveTab, RegisteredStudent } from './src/types';
+import { SubtitleLine, WordToken, WordStatus, ActiveTab, RegisteredStudent, DhammaLabSolution } from './src/types';
 import { thaiAudio } from './src/utils/thaiAudioSynthesizer';
 import { getOrCreateDeviceFingerprint } from './src/utils/browserFingerprint';
 import { studentStudyService } from './src/services/studentStudyService';
@@ -84,6 +85,8 @@ const App: React.FC = () => {
     return 'mainland_offline';
   });
   const [showAdminModal, setShowAdminModal] = useState(false);
+  const [showTextLabModal, setShowTextLabModal] = useState(false);
+  const [textLabInitialSolution, setTextLabInitialSolution] = useState<DhammaLabSolution>('apple');
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(() => adminAuthService.getSession().isAuthenticated);
   const [showHiddenAdminGate, setShowHiddenAdminGate] = useState<boolean>(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#/admin') {
@@ -577,6 +580,10 @@ const App: React.FC = () => {
             onNavigateToKeyboard={handlePracticeInKeyboard}
             onNavigateToPlayer={() => navigateToTab(lastMediaTab)}
             onOpenAdmin={() => setShowAdminModal(true)}
+            onOpenTextLab={(sol) => {
+              if (sol) setTextLabInitialSolution(sol);
+              setShowTextLabModal(true);
+            }}
           />
         )}
 
@@ -743,6 +750,14 @@ const App: React.FC = () => {
         steps={activeTourMode === 'youtube' ? YOUTUBE_TOUR_STEPS : MAINLAND_TOUR_STEPS}
         onClose={handleTourComplete}
         onFinish={handleTourComplete}
+      />
+
+      {/* dhamma.com 法谈文本解构实验室（Apple 空间金字塔 + Google 语义网 + Musk 极简矩阵） */}
+      <DhammaTextLabModal
+        isOpen={showTextLabModal}
+        initialSolution={textLabInitialSolution}
+        onClose={() => setShowTextLabModal(false)}
+        onSpeak={handleSpeak}
       />
     </div>
   );

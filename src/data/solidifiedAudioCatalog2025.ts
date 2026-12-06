@@ -4,7 +4,7 @@ import { LuangporPairedCatalogResponse } from '../services/offlineAudioStorage';
 export const SOLIDIFIED_AUDIO_CATALOG_2025: LuangporPairedCatalogResponse = {
   "year": "2025",
   "buddhistYear": "2568",
-  "fetchedAt": 1795483461494,
+  "fetchedAt": 1796483177700,
   "total": 135,
   "thaiCount": 133,
   "chineseCount": 121,
@@ -3595,5 +3595,7 @@ export const SOLIDIFIED_AUDIO_CATALOG_2025: LuangporPairedCatalogResponse = {
         "sourceDomain": "media.dhamma.cn"
       }
     }
-  ]
+  ],
+  "isSolidified": true,
+  "solidifiedAt": "2026-12-05T15:06:17.712Z"
 };

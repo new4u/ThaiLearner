@@ -293,3 +293,111 @@ export interface PublicZenActivity {
   timestamp: number;
   streakDay?: number;
 }
+
+// ==========================================
+// dhamma.com 法谈实录文本解构实验室类型定义
+// ==========================================
+export type DhammaSemanticDomain =
+  | 'sensory_listen'   // 听觉感官（ฟัง / ได้ยิน / เสียง）
+  | 'sensory_see'      // 视觉观照（ดู / เห็น / มอง / เพ่ง）
+  | 'awareness_mind'   // 觉知与正念（รู้ / รู้สึกตัว / สติ / หลง）
+  | 'khandha_sense'    // 五蕴与核心法义（จิต / กาย / ขันธ์ / ไตรลักษณ์ / สมาธิ / ปัญญา）
+  | 'logic_connector'; // 逻辑关系与介词/连词（ถ้า / แต่ / ก็ / แล้ว / จึง / เพราะ / เพื่อ）
+
+export interface DhammaTranscriptSentence {
+  id: string;
+  articleId: number;
+  articleTitle: string;
+  articleDate: string;
+  thai: string;
+}
+
+export interface DhammaTranscriptArticle {
+  id: number;
+  date: string;
+  thaiDateLabel: string;
+  title: string;
+  url: string;
+  tags: string[];
+  excerpt: string;
+  sentences: string[];
+  wordCount: number;
+}
+
+export interface DecomposedWordNode {
+  id: string;
+  thai: string;
+  ipa: string;
+  chinese: string;
+  domain: DhammaSemanticDomain;
+  domainLabel: string;
+  count: number;
+  articleCount: number;
+  clusterIds: string[];
+  sampleSentenceIds: string[];
+}
+
+export interface SemanticClusterNode {
+  id: string;
+  thai: string;
+  ipa: string;
+  chinese: string;
+  count: number;
+  source: 'collocation' | 'tag';
+  wordIds: string[];
+  patternIds: string[];
+  sampleSentenceIds: string[];
+}
+
+export interface SentencePatternSlot {
+  text: string;
+  role: 'logic' | 'sensory' | 'dhamma' | 'phrase';
+}
+
+export interface SentencePatternMatch {
+  sentenceId: string;
+  articleId: number;
+  articleTitle: string;
+  thai: string;
+  slots: SentencePatternSlot[];
+}
+
+export interface SentencePatternNode {
+  id: string;
+  name: string;
+  formula: string;
+  chineseSummary: string;
+  habitTag: string;
+  count: number;
+  wordIds: string[];
+  matches: SentencePatternMatch[];
+}
+
+export interface ParableNode {
+  id: string;
+  keyword: string;
+  title: string;
+  ipa: string;
+  meaning: string;
+  count: number;
+  articleTitles: string[];
+  sampleSentenceIds: string[];
+}
+
+export interface DecomposedCorpus {
+  fetchedAt: string;
+  source: 'snapshot' | 'live';
+  articleCount: number;
+  sentenceCount: number;
+  totalTokens: number;
+  logicRatioPercent: number;
+  articles: DhammaTranscriptArticle[];
+  sentencesById: Record<string, DhammaTranscriptSentence>;
+  words: DecomposedWordNode[];
+  clusters: SemanticClusterNode[];
+  patterns: SentencePatternNode[];
+  parables: ParableNode[];
+}
+
+export type DhammaLabSolution = 'apple' | 'google' | 'musk';
+
