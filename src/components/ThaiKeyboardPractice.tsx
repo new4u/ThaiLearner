@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { ThaiKedmaneeKeyboard, THAI_KEDMANEE_LAYOUT } from './ThaiKedmaneeKeyboard';
+import { CorpusKeyboardTopologyView } from './dhamma_lab/CorpusKeyboardTopologyView';
 import { thaiAudio } from '../utils/thaiAudioSynthesizer';
 import { 
   Keyboard, Volume2, RotateCcw, CheckCircle2, 
-  Sparkles, ArrowLeft, VolumeX, Edit3
+  Sparkles, ArrowLeft, VolumeX, Edit3, GitBranch
 } from 'lucide-react';
 
 interface ThaiKeyboardPracticeProps {
   initialTargetWord?: string;
+  targetNonce?: number;
   onSpeak: (text: string, rate?: number) => void;
   onBackToStudy?: () => void;
   onPracticeCompleted?: (targetWord: string) => void;
@@ -26,10 +28,16 @@ const CORE_DHAMMA_QUICK_PRESETS = [
 
 export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
   initialTargetWord = 'สัมมาสมาธิ',
+  targetNonce = 0,
   onSpeak,
   onBackToStudy,
   onPracticeCompleted
 }) => {
+  // 模式切换：'topology' (Top 10-100 法语键位词句连线训练) | 'classic' (自由词句精练打卡)
+  const [practiceMode, setPracticeMode] = useState<'topology' | 'classic'>(() =>
+    targetNonce > 0 ? 'classic' : 'topology'
+  );
+
   // 当前打字目标文本 (支持从双视频传过来的词句，也支持自定义)
   const [targetText, setTargetText] = useState<string>(() => initialTargetWord.trim() || 'สัมมาสมาธิ');
   // 用户当前已敲击输入的文本
@@ -55,16 +63,17 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
     nameZh: string;
   } | null>(null);
 
-  // 监听双视频传来的外部目标词更新
+  // 监听双视频/音频课传来的外部目标词更新
   useEffect(() => {
-    if (initialTargetWord && initialTargetWord.trim() !== targetText) {
+    if (targetNonce > 0 && initialTargetWord) {
       const trimmed = initialTargetWord.trim();
       setTargetText(trimmed);
       inputValRef.current = '';
       setInputVal('');
       setIsCompleted(false);
+      setPracticeMode('classic');
     }
-  }, [initialTargetWord]);
+  }, [initialTargetWord, targetNonce]);
 
   // 将目标词拆解为单个字符序列，用于字符级精准对齐反馈
   const targetChars = useMemo(() => {
@@ -207,12 +216,12 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
   };
 
   return (
-    <div className="space-y-4 max-w-5xl mx-auto text-slate-100 select-none animate-fadeIn pb-12">
+    <div className="space-y-4 max-w-6xl mx-auto text-slate-100 select-none animate-fadeIn pb-12">
       
-      {/* 顶部轻量控制条 */}
+      {/* 顶部控制条：模式直切（法语连线图谱 vs 自由词句打卡） */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-lg">
-        {/* 左侧：返回与当前状态 */}
-        <div className="flex items-center gap-2">
+        {/* 左侧：返回与模式切换 */}
+        <div className="flex items-center gap-2.5 flex-wrap">
           {onBackToStudy && (
             <button
               onClick={onBackToStudy}
@@ -223,50 +232,75 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
             </button>
           )}
 
-          <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 text-slate-950 font-black flex items-center justify-center text-sm shadow-md shadow-amber-500/20">
-              ⌨️
-            </span>
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
-                <span>泰语打字练习</span>
-                {isCompleted && (
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 animate-bounce">
-                    🎉 打卡成功！
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-stone-400">
-                敲击按键即出泰文字音 · 物理键盘与屏幕按键同步响应
-              </p>
-            </div>
+          <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+            <button
+              type="button"
+              onClick={() => setPracticeMode('topology')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+                practiceMode === 'topology'
+                  ? 'bg-amber-500 text-slate-950 shadow-sm'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <GitBranch className="w-3.5 h-3.5" />
+              <span>法语连线训练 (Top 10–100)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPracticeMode('classic')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+                practiceMode === 'classic'
+                  ? 'bg-amber-500 text-slate-950 shadow-sm'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Keyboard className="w-3.5 h-3.5" />
+              <span>自由词句打卡</span>
+            </button>
           </div>
         </div>
 
-        {/* 右侧：声音开关与自定义词入口 */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setSoundEnabled(!soundEnabled)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border cursor-pointer ${
-              soundEnabled
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
-                : 'bg-slate-800 text-stone-400 border-slate-700 hover:text-white'
-            }`}
-            title="切换按键发音"
-          >
-            {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-            <span>{soundEnabled ? '按键发声开' : '静音'}</span>
-          </button>
+        {/* 右侧：经典模式专属声音开关与自定义词入口 */}
+        {practiceMode === 'classic' ? (
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border cursor-pointer ${
+                soundEnabled
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
+                  : 'bg-slate-800 text-stone-400 border-slate-700 hover:text-white'
+              }`}
+              title="切换按键发音"
+            >
+              {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              <span>{soundEnabled ? '按键发声开' : '静音'}</span>
+            </button>
 
-          <button
-            onClick={() => setIsEditingTarget(!isEditingTarget)}
-            className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-          >
-            <Edit3 className="w-3.5 h-3.5" />
-            <span>自定义练打</span>
-          </button>
-        </div>
+            <button
+              onClick={() => setIsEditingTarget(!isEditingTarget)}
+              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <Edit3 className="w-3.5 h-3.5" />
+              <span>自定义练打</span>
+            </button>
+          </div>
+        ) : (
+          <div className="text-[11px] text-slate-400 hidden sm:block">
+            底部键盘键位 ──▶ 隆波高频固定法语 ──▶ 对应法谈原句
+          </div>
+        )}
       </div>
+
+      {practiceMode === 'topology' ? (
+        <div className="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl">
+          <CorpusKeyboardTopologyView
+            onSpeak={onSpeak}
+            onPracticeCompleted={onPracticeCompleted}
+            initialTargetWord={initialTargetWord}
+          />
+        </div>
+      ) : (
+        <>
 
       {/* 自定义输入弹开条 */}
       {isEditingTarget && (
@@ -470,6 +504,8 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
         onToggleSound={() => setSoundEnabled(!soundEnabled)}
         lastVocalizedInfo={lastVocalizedInfo}
       />
+        </>
+      )}
     </div>
   );
 };

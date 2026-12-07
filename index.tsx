@@ -86,7 +86,7 @@ const App: React.FC = () => {
   });
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [showTextLabModal, setShowTextLabModal] = useState(false);
-  const [textLabInitialSolution, setTextLabInitialSolution] = useState<DhammaLabSolution>('apple');
+  const [textLabInitialSolution, setTextLabInitialSolution] = useState<DhammaLabSolution>('topology');
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(() => adminAuthService.getSession().isAuthenticated);
   const [showHiddenAdminGate, setShowHiddenAdminGate] = useState<boolean>(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#/admin') {
@@ -332,6 +332,7 @@ const App: React.FC = () => {
 
   const [selectedWord, setSelectedWord] = useState<WordToken | null>(null);
   const [keyboardTargetWord, setKeyboardTargetWord] = useState<string>('สัมมาสมาธิ');
+  const [keyboardTargetNonce, setKeyboardTargetNonce] = useState<number>(0);
 
   // 高保真泰语真人朗读驱动 (自带 Chromium 取消防抖、垃圾回收防护与多重回退)
   const handleSpeak = useCallback((text: string, rate: number = 0.95) => {
@@ -390,6 +391,7 @@ const App: React.FC = () => {
   // 句子/单词一键联动跳转到键盘打卡
   const handlePracticeInKeyboard = (thaiText: string) => {
     setKeyboardTargetWord(thaiText);
+    setKeyboardTargetNonce((n) => n + 1);
     setActiveTab('keyboard_lab');
   };
 
@@ -511,33 +513,12 @@ const App: React.FC = () => {
           />
         )}
 
-        {/* 3. 泰语打字练习：Kedmanee 键盘打卡实战 */}
+        {/* 3. 泰语打字练习：法语连线图谱 + Kedmanee 键盘打卡实战 */}
         {activeTab === 'keyboard_lab' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex-wrap gap-2">
-              <span className="text-xs text-amber-200 font-bold flex items-center gap-1.5">
-                <span>⌨️ 泰语键盘实战打卡</span>
-                <span className="text-stone-400 font-normal">| 当前练习目标:</span>
-                <span className="text-amber-400 font-bold">{keyboardTargetWord}</span>
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => navigateToTab('registration_checkin')}
-                  className="text-xs text-emerald-300 hover:text-white px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-500/30 hover:bg-emerald-900/40 transition cursor-pointer"
-                >
-                  查看打卡记录
-                </button>
-                <button
-                  onClick={() => navigateToTab(lastMediaTab)}
-                  className="text-xs text-stone-300 hover:text-white px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 transition cursor-pointer"
-                >
-                  ← 返回法谈学习
-                </button>
-              </div>
-            </div>
-
             <ThaiKeyboardPractice
               initialTargetWord={keyboardTargetWord}
+              targetNonce={keyboardTargetNonce}
               onSpeak={handleSpeak}
               onBackToStudy={() => navigateToTab(lastMediaTab)}
               onPracticeCompleted={handlePracticeCompleted}
@@ -752,12 +733,13 @@ const App: React.FC = () => {
         onFinish={handleTourComplete}
       />
 
-      {/* dhamma.com 法谈文本解构实验室（Apple 空间金字塔 + Google 语义网 + Musk 极简矩阵） */}
+      {/* 隆波高频法语键位连线打字实验室 */}
       <DhammaTextLabModal
         isOpen={showTextLabModal}
         initialSolution={textLabInitialSolution}
         onClose={() => setShowTextLabModal(false)}
         onSpeak={handleSpeak}
+        onPracticeCompleted={handlePracticeCompleted}
       />
     </div>
   );

@@ -95,15 +95,24 @@ export const THAI_KEY_SOUND_MAP: Record<string, KeySoundInfo> = {
   ' ': { char: ' ', nameThai: 'วรรค', nameZh: '空格分词', category: 'special', phoneticTip: '泰语分词停顿标志' }
 };
 
+// 极短静音 WAV（用于在首次触摸/点击手势中永久解锁移动端 HTMLAudioElement）
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
 class ThaiAudioEngine {
   private audioCtx: AudioContext | null = null;
   private voices: SpeechSynthesisVoice[] = [];
   private activeUtterance: SpeechSynthesisUtterance | null = null;
+  private activeBufferSource: AudioBufferSourceNode | null = null;
   private ttsAudio: HTMLAudioElement | null = null;
   private ttsBlobCache: Map<string, string> = new Map();
-  private ttsCachingKeys: Set<string> = new Set();
+  private ttsDecodedCache: Map<string, AudioBuffer> = new Map();
   private playSequenceId: number = 0;
   private cancelTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private webAudioUnlocked: boolean = false;
+  private htmlAudioUnlocked: boolean = false;
+  private htmlAudioUnlockInFlight: boolean = false;
+  private gestureHooksInstalled: boolean = false;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -111,16 +120,42 @@ class ThaiAudioEngine {
       if (window.speechSynthesis) {
         window.speechSynthesis.onvoiceschanged = () => this.initVoices();
       }
+      // 尽早探测后端 /api/thai-tts 可用性并挂载首触音频解锁器
+      void probeAudioProxySupport();
+      this.installGestureUnlockers();
     }
   }
 
   private initVoices() {
     if (typeof window !== 'undefined' && window.speechSynthesis) {
-      const v = window.speechSynthesis.getVoices();
-      if (v && v.length > 0) {
-        this.voices = v;
-      }
+      try {
+        const v = window.speechSynthesis.getVoices();
+        if (v && v.length > 0) {
+          this.voices = v;
+        }
+      } catch {}
     }
+  }
+
+  private installGestureUnlockers() {
+    if (this.gestureHooksInstalled || typeof window === 'undefined') return;
+    this.gestureHooksInstalled = true;
+
+    const onFirstGesture = () => {
+      this.unlockAudioContextInGesture();
+      if (!this.htmlAudioUnlocked && !this.htmlAudioUnlockInFlight) {
+        this.unlockHtmlAudioInGesture();
+      }
+      if (this.webAudioUnlocked && this.htmlAudioUnlocked) {
+        window.removeEventListener('pointerdown', onFirstGesture, true);
+        window.removeEventListener('touchstart', onFirstGesture, true);
+        window.removeEventListener('keydown', onFirstGesture, true);
+      }
+    };
+
+    window.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
+    window.addEventListener('touchstart', onFirstGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', onFirstGesture, { capture: true, passive: true });
   }
 
   private getOrCreateTtsAudio(): HTMLAudioElement | null {
@@ -128,49 +163,125 @@ class ThaiAudioEngine {
     if (!this.ttsAudio) {
       const audio = new Audio();
       audio.preload = 'auto';
+      audio.setAttribute('playsinline', 'true');
+      audio.setAttribute('webkit-playsinline', 'true');
       this.ttsAudio = audio;
     }
     return this.ttsAudio;
   }
 
-  private cacheTtsBlob(cleanText: string, apiUrl: string) {
-    if (this.ttsBlobCache.has(cleanText) || this.ttsCachingKeys.has(cleanText)) return;
-    this.ttsCachingKeys.add(cleanText);
-    fetch(apiUrl, { cache: 'force-cache' })
-      .then(async (res) => {
-        if (!res.ok) return null;
-        const ct = (res.headers.get('content-type') || '').toLowerCase();
-        if (!ct.includes('audio') && !ct.includes('octet-stream')) return null;
-        return res.blob();
-      })
-      .then((blob) => {
-        if (!blob || blob.size === 0) return;
-        const objectUrl = URL.createObjectURL(blob);
-        if (this.ttsBlobCache.size >= 250) {
-          const oldestKey = this.ttsBlobCache.keys().next().value;
-          if (oldestKey) {
-            const oldUrl = this.ttsBlobCache.get(oldestKey);
-            if (oldUrl) URL.revokeObjectURL(oldUrl);
-            this.ttsBlobCache.delete(oldestKey);
-          }
-        }
-        this.ttsBlobCache.set(cleanText, objectUrl);
-      })
-      .catch(() => {})
-      .finally(() => {
-        this.ttsCachingKeys.delete(cleanText);
-      });
+  private unlockAudioContextInGesture(): AudioContext | null {
+    const ctx = this.getAudioContext();
+    if (!ctx) return null;
+    try {
+      if (ctx.state !== 'running') {
+        void ctx.resume().catch(() => {});
+      }
+      if (!this.webAudioUnlocked) {
+        const buf = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+        this.webAudioUnlocked = true;
+      }
+    } catch {}
+    return ctx;
+  }
+
+  private unlockHtmlAudioInGesture() {
+    if (this.htmlAudioUnlocked || this.htmlAudioUnlockInFlight) return;
+    const audio = this.getOrCreateTtsAudio();
+    if (!audio) return;
+    try {
+      this.htmlAudioUnlockInFlight = true;
+      audio.onloadedmetadata = null;
+      audio.onplaying = null;
+      audio.oncanplay = null;
+      audio.onended = null;
+      audio.onerror = null;
+      audio.volume = 1.0;
+      audio.src = SILENT_WAV_DATA_URI;
+      const p = audio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          this.htmlAudioUnlocked = true;
+          this.htmlAudioUnlockInFlight = false;
+        }).catch(() => {
+          this.htmlAudioUnlockInFlight = false;
+        });
+      } else {
+        this.htmlAudioUnlocked = true;
+        this.htmlAudioUnlockInFlight = false;
+      }
+    } catch {
+      this.htmlAudioUnlockInFlight = false;
+    }
+  }
+
+  private stopActiveAudioPlayback() {
+    if (this.activeBufferSource) {
+      try {
+        this.activeBufferSource.onended = null;
+        this.activeBufferSource.stop();
+        this.activeBufferSource.disconnect();
+      } catch {}
+      this.activeBufferSource = null;
+    }
+    if (this.ttsAudio) {
+      try {
+        this.ttsAudio.onloadedmetadata = null;
+        this.ttsAudio.onplaying = null;
+        this.ttsAudio.oncanplay = null;
+        this.ttsAudio.onended = null;
+        this.ttsAudio.onerror = null;
+        this.ttsAudio.pause();
+      } catch {}
+    }
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
+    }
+  }
+
+  private storeBlobCache(cleanText: string, blob: Blob): string {
+    const existing = this.ttsBlobCache.get(cleanText);
+    if (existing) return existing;
+    const objectUrl = URL.createObjectURL(blob);
+    if (this.ttsBlobCache.size >= 250) {
+      const oldestKey = this.ttsBlobCache.keys().next().value;
+      if (oldestKey) {
+        const oldUrl = this.ttsBlobCache.get(oldestKey);
+        if (oldUrl) URL.revokeObjectURL(oldUrl);
+        this.ttsBlobCache.delete(oldestKey);
+      }
+    }
+    this.ttsBlobCache.set(cleanText, objectUrl);
+    return objectUrl;
+  }
+
+  private storeDecodedCache(cleanText: string, audioBuf: AudioBuffer) {
+    if (this.ttsDecodedCache.size >= 150) {
+      const oldestKey = this.ttsDecodedCache.keys().next().value;
+      if (oldestKey) this.ttsDecodedCache.delete(oldestKey);
+    }
+    this.ttsDecodedCache.set(cleanText, audioBuf);
   }
 
   /**
-   * 查找系统中可用的泰语发音人（preferLocalOnly=true 时仅匹配本机离线语音，避免静默的远程浏览器语音阻塞直连 MP3 降级）
+   * 查找系统中可用的泰语发音人（preferLocalOnly=true 时仅匹配本机离线语音）
    */
   public getThaiVoice(preferLocalOnly: boolean = false): SpeechSynthesisVoice | null {
     if (typeof window !== 'undefined' && window.speechSynthesis) {
-      const current = window.speechSynthesis.getVoices();
-      if (current && current.length > 0) {
-        this.voices = current;
-      }
+      try {
+        const current = window.speechSynthesis.getVoices();
+        if (current && current.length > 0) {
+          this.voices = current;
+        }
+      } catch {}
     }
     const thaiVoices = this.voices.filter(
       (v) =>
@@ -188,7 +299,8 @@ class ThaiAudioEngine {
     cleanText: string,
     rate: number,
     seqId: number,
-    preferLocalOnly: boolean = false
+    preferLocalOnly: boolean = false,
+    allowDefaultLangFallback: boolean = false
   ): Promise<boolean> {
     return new Promise((resolve) => {
       if (
@@ -201,7 +313,8 @@ class ThaiAudioEngine {
       }
 
       const thaiVoice = this.getThaiVoice(preferLocalOnly);
-      if (!thaiVoice) {
+      // 安卓 Chrome 常见问题：getVoices() 初期返回空数组，但设置 lang='th-TH' 仍可调用系统泰语 TTS
+      if (!thaiVoice && !allowDefaultLangFallback) {
         resolve(false);
         return;
       }
@@ -216,7 +329,9 @@ class ThaiAudioEngine {
           const utterance = new SpeechSynthesisUtterance(cleanText);
           utterance.lang = 'th-TH';
           utterance.rate = rate;
-          utterance.voice = thaiVoice;
+          if (thaiVoice) {
+            utterance.voice = thaiVoice;
+          }
           this.activeUtterance = utterance;
 
           let settled = false;
@@ -242,16 +357,16 @@ class ThaiAudioEngine {
               startWatchdog = null;
             }
           };
-          utterance.onend = () => finish(started || Boolean(thaiVoice.localService));
+          utterance.onend = () => finish(started || Boolean(thaiVoice?.localService));
           utterance.onerror = () => finish(false);
 
-          // 防止 Chrome/Edge 远程或卡死语音永久不触发 onend/onerror
+          // 防止 Chrome/Android WebView 卡死永久不触发 onend/onerror
           startWatchdog = setTimeout(() => {
             if (!started) {
               try { window.speechSynthesis.cancel(); } catch {}
               finish(false);
             }
-          }, thaiVoice.localService ? 1400 : 900);
+          }, thaiVoice?.localService ? 1600 : 1800);
 
           maxWatchdog = setTimeout(() => {
             finish(started);
@@ -278,59 +393,236 @@ class ThaiAudioEngine {
 
   private getAudioContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
+    if (this.audioCtx && this.audioCtx.state === 'closed') {
+      this.audioCtx = null;
+      this.webAudioUnlocked = false;
+    }
     if (!this.audioCtx) {
       const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
       if (AudioContextClass) {
         this.audioCtx = new AudioContextClass();
       }
     }
-    if (this.audioCtx && this.audioCtx.state === 'suspended') {
+    if (this.audioCtx && this.audioCtx.state !== 'running') {
       this.audioCtx.resume().catch(() => {});
     }
     return this.audioCtx;
   }
 
-  private async playApiViaWebAudio(
-    cleanText: string,
-    apiUrl: string,
+  private playDecodedBuffer(
+    audioBuf: AudioBuffer,
     rate: number,
     seqId: number
   ): Promise<boolean> {
     const ctx = this.getAudioContext();
-    if (!ctx || seqId !== this.playSequenceId) return false;
-    try {
-      const res = await fetch(apiUrl, { cache: 'force-cache' });
-      if (!res.ok || seqId !== this.playSequenceId) return false;
-      const ct = (res.headers.get('content-type') || '').toLowerCase();
-      if (!ct.includes('audio') && !ct.includes('octet-stream')) return false;
-      const ab = await res.arrayBuffer();
-      if (!ab || ab.byteLength === 0 || seqId !== this.playSequenceId) return false;
+    if (!ctx || seqId !== this.playSequenceId) return Promise.resolve(false);
 
-      // 顺便写入 Blob 缓存
-      if (!this.ttsBlobCache.has(cleanText)) {
-        const blob = new Blob([ab], { type: 'audio/mpeg' });
-        this.ttsBlobCache.set(cleanText, URL.createObjectURL(blob));
-      }
+    return new Promise<boolean>((resolve) => {
+      let settled = false;
+      let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+      const finish = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        resolve(ok);
+      };
 
-      if (ctx.state === 'suspended') {
-        await ctx.resume().catch(() => {});
-      }
-      const audioBuf = await ctx.decodeAudioData(ab.slice(0));
-      if (seqId !== this.playSequenceId) return false;
-      return await new Promise<boolean>((resolve) => {
+      const startPlayback = () => {
+        if (seqId !== this.playSequenceId) {
+          finish(false);
+          return;
+        }
         try {
+          if (this.activeBufferSource) {
+            try {
+              this.activeBufferSource.onended = null;
+              this.activeBufferSource.stop();
+              this.activeBufferSource.disconnect();
+            } catch {}
+          }
           const src = ctx.createBufferSource();
           src.buffer = audioBuf;
           src.playbackRate.value = rate;
           src.connect(ctx.destination);
-          src.onended = () => resolve(true);
+          this.activeBufferSource = src;
+          src.onended = () => {
+            if (this.activeBufferSource === src) {
+              this.activeBufferSource = null;
+            }
+            finish(true);
+          };
+          const expectedMs = Math.ceil((audioBuf.duration / Math.max(0.5, rate)) * 1000) + 700;
+          fallbackTimer = setTimeout(() => finish(true), expectedMs);
           src.start(0);
         } catch {
-          resolve(false);
+          finish(false);
         }
+      };
+
+      if (ctx.state !== 'running') {
+        ctx
+          .resume()
+          .then(() => {
+            if (ctx.state === 'running') startPlayback();
+            else finish(false);
+          })
+          .catch(() => finish(false));
+      } else {
+        startPlayback();
+      }
+    });
+  }
+
+  private playUrlViaHtmlAudio(
+    url: string,
+    rate: number,
+    seqId: number,
+    options?: { isExternal?: boolean; timeoutMs?: number }
+  ): Promise<boolean> {
+    const audio = this.getOrCreateTtsAudio();
+    if (!audio || seqId !== this.playSequenceId) return Promise.resolve(false);
+
+    return new Promise<boolean>((resolve) => {
+      let settled = false;
+      let started = false;
+      let startWatchdog: ReturnType<typeof setTimeout> | null = null;
+      let maxWatchdog: ReturnType<typeof setTimeout> | null = null;
+      const finish = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        if (startWatchdog) {
+          clearTimeout(startWatchdog);
+          startWatchdog = null;
+        }
+        if (maxWatchdog) {
+          clearTimeout(maxWatchdog);
+          maxWatchdog = null;
+        }
+        resolve(ok);
+      };
+
+      try {
+        this.htmlAudioUnlockInFlight = false;
+        audio.onloadedmetadata = null;
+        audio.onplaying = null;
+        audio.oncanplay = null;
+        audio.onended = null;
+        audio.onerror = null;
+
+        if (options?.isExternal) {
+          audio.setAttribute('referrerpolicy', 'no-referrer');
+        } else {
+          audio.removeAttribute('referrerpolicy');
+        }
+
+        audio.onloadedmetadata = () => {
+          if (seqId === this.playSequenceId) {
+            try {
+              audio.playbackRate = rate;
+            } catch {}
+          }
+        };
+        audio.onplaying = () => {
+          started = true;
+          this.htmlAudioUnlocked = true;
+          if (startWatchdog) {
+            clearTimeout(startWatchdog);
+            startWatchdog = null;
+          }
+        };
+        audio.onended = () => finish(true);
+        audio.onerror = () => finish(false);
+
+        audio.src = url;
+        audio.volume = 1.0;
+        try {
+          audio.playbackRate = rate;
+        } catch {}
+
+        if (options?.timeoutMs) {
+          startWatchdog = setTimeout(() => {
+            if (!started && seqId === this.playSequenceId) {
+              try { audio.pause(); } catch {}
+              finish(false);
+            }
+          }, options.timeoutMs);
+        }
+
+        // 防止流媒卡死导致永久不触发 onended
+        maxWatchdog = setTimeout(() => {
+          finish(started);
+        }, 15000);
+
+        const p = audio.play();
+        if (p !== undefined) {
+          p.then(() => {
+            this.htmlAudioUnlocked = true;
+          }).catch(() => finish(false));
+        }
+      } catch {
+        finish(false);
+      }
+    });
+  }
+
+  private async fetchAndPlayApiTts(
+    cleanText: string,
+    apiUrl: string,
+    rate: number,
+    seqId: number
+  ): Promise<'played' | 'skip_direct_api' | 'try_direct_api'> {
+    if (seqId !== this.playSequenceId) return 'skip_direct_api';
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const abortTimer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+    try {
+      const res = await fetch(apiUrl, {
+        credentials: 'same-origin',
+        cache: 'force-cache',
+        ...(controller ? { signal: controller.signal } : {}),
       });
+      if (abortTimer) clearTimeout(abortTimer);
+      if (seqId !== this.playSequenceId) return 'skip_direct_api';
+
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || ct.includes('text/html') || ct.includes('application/json')) {
+        return 'skip_direct_api';
+      }
+      if (!ct.includes('audio') && !ct.includes('octet-stream')) {
+        return 'try_direct_api';
+      }
+
+      const ab = await res.arrayBuffer();
+      if (!ab || ab.byteLength === 0 || seqId !== this.playSequenceId) {
+        return 'try_direct_api';
+      }
+
+      const blob = new Blob([ab], { type: 'audio/mpeg' });
+      const blobUrl = this.storeBlobCache(cleanText, blob);
+
+      // 优先用已在点击手势中解锁的 Web Audio 解码播放（完全绕开安卓原生 MediaPlayer 鉴权 Cookie / Range 限制）
+      const ctx = this.getAudioContext();
+      if (ctx) {
+        try {
+          if (ctx.state !== 'running') {
+            await ctx.resume().catch(() => {});
+          }
+          const audioBuf = await ctx.decodeAudioData(ab.slice(0));
+          if (seqId !== this.playSequenceId) return 'skip_direct_api';
+          this.storeDecodedCache(cleanText, audioBuf);
+          const webAudioOk = await this.playDecodedBuffer(audioBuf, rate, seqId);
+          if (webAudioOk || seqId !== this.playSequenceId) {
+            return webAudioOk ? 'played' : 'skip_direct_api';
+          }
+        } catch {
+          // decodeAudioData 失败时（如部分定制安卓 ROM 解码器限制），继续降级到已解锁的 <audio src="blob:">
+        }
+      }
+
+      const blobOk = await this.playUrlViaHtmlAudio(blobUrl, rate, seqId, { timeoutMs: 3000 });
+      return blobOk ? 'played' : 'try_direct_api';
     } catch {
-      return false;
+      if (abortTimer) clearTimeout(abortTimer);
+      return 'try_direct_api';
     }
   }
 
@@ -351,10 +643,11 @@ class ThaiAudioEngine {
   }
 
   /**
-   * 朗读泰文词句：
-   * 1. 在点击手势内同步解锁 AudioContext 并优先直连 /api/thai-tts（支持 Range/Safari 与 Blob 缓存）；
-   * 2. 若 <audio> 受浏览器拦截但服务端可用，自动切换已解锁的 Web Audio 解码播放；
-   * 3. 若处于纯静态部署（无后端代理），优先本地离线系统语音或直连多路公开 TTS（Google / Youdao），再回退浏览器语音。
+   * 朗读泰文词句（全面兼容安卓 Chrome / 国产手机浏览器 / iOS Safari / 桌面端）：
+   * 1. 点击手势内同步解锁 AudioContext 与 HTMLAudioElement；
+   * 2. 命中内存解码/Blob缓存时 0ms 同步播放；
+   * 3. 通过同源 fetch('/api/thai-tts', { credentials: 'same-origin' }) 拉取 MP3 后由 Web Audio 解码播放，彻底规避安卓 MediaPlayer 丢鉴权 Cookie 问题；
+   * 4. 纯静态部署或后端不可达时，降级本地语音 -> 公开 TTS -> 安卓兜底 th-TH SpeechSynthesis。
    */
   public speakThai(text: string, rate: number = 0.95): Promise<boolean> {
     return new Promise((resolve) => {
@@ -379,35 +672,43 @@ class ThaiAudioEngine {
         this.cancelTimeoutId = null;
       }
 
-      // 同步在用户手势中解锁 AudioContext，确保任意异步回退都能正常发声
-      this.getAudioContext();
+      this.stopActiveAudioPlayback();
+      // 同步在用户点击手势中解锁 Web Audio
+      this.unlockAudioContextInGesture();
 
-      // 中断仍在排队的 Web Speech 朗读
-      if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {}
-      }
-
-      const audio = this.getOrCreateTtsAudio();
-      if (!audio) {
-        this.speakViaSpeechSynthesis(cleanText, safeRate, seqId, false).then(resolve);
+      const decodedBuf = this.ttsDecodedCache.get(cleanText);
+      if (decodedBuf) {
+        this.playDecodedBuffer(decodedBuf, safeRate, seqId).then((ok) => {
+          if (ok || seqId !== this.playSequenceId) {
+            resolve(ok);
+            return;
+          }
+          const cachedBlob = this.ttsBlobCache.get(cleanText);
+          if (cachedBlob) {
+            this.playUrlViaHtmlAudio(cachedBlob, safeRate, seqId, { timeoutMs: 2500 }).then(resolve);
+          } else {
+            resolve(false);
+          }
+        });
         return;
       }
 
-      const apiUrl = `/api/thai-tts?text=${encodeURIComponent(cleanText)}`;
       const cachedUrl = this.ttsBlobCache.get(cleanText);
+      if (cachedUrl) {
+        this.playUrlViaHtmlAudio(cachedUrl, safeRate, seqId, { timeoutMs: 2500 }).then(resolve);
+        return;
+      }
+
+      // 即将发起异步网络请求前，先在同步手势内解锁 HTMLAudioElement，避免安卓异步回退时报错 NotAllowedError
+      if (!this.htmlAudioUnlocked && !this.htmlAudioUnlockInFlight) {
+        this.unlockHtmlAudioInGesture();
+      }
+
+      const apiUrl = `/api/thai-tts?text=${encodeURIComponent(cleanText)}`;
       const serverAvailable = isAudioProxyAvailableSync();
       if (serverAvailable === null) {
         void probeAudioProxySupport();
       }
-
-      let settled = false;
-      const finish = (ok: boolean) => {
-        if (settled) return;
-        settled = true;
-        resolve(ok);
-      };
 
       const shortPiece = encodeURIComponent(cleanText.slice(0, 150));
       const directTtsUrls = [
@@ -416,162 +717,56 @@ class ThaiAudioEngine {
         `https://dict.youdao.com/dictvoice?audio=${shortPiece}&le=th`,
       ];
 
-      const tryDirectUrlsSequentially = (idx: number) => {
-        if (seqId !== this.playSequenceId) {
-          finish(false);
-          return;
-        }
-        if (idx >= directTtsUrls.length) {
-          // 全部直连 TTS 不可达时，最后尝试任意浏览器 SpeechSynthesis 泰语语音
-          this.speakViaSpeechSynthesis(cleanText, safeRate, seqId, false).then(finish);
-          return;
-        }
-        let advanced = false;
-        let watchdog: ReturnType<typeof setTimeout> | null = null;
-        const clearWatchdog = () => {
-          if (watchdog) {
-            clearTimeout(watchdog);
-            watchdog = null;
-          }
-        };
-        const advanceNext = () => {
-          if (advanced) return;
-          advanced = true;
-          clearWatchdog();
-          tryDirectUrlsSequentially(idx + 1);
-        };
-        try {
-          audio.pause();
-          audio.onloadedmetadata = () => {
-            if (seqId === this.playSequenceId) {
-              audio.playbackRate = safeRate;
-            }
-          };
-          audio.onplaying = clearWatchdog;
-          audio.oncanplay = clearWatchdog;
-          audio.onended = () => {
-            clearWatchdog();
-            finish(true);
-          };
-          audio.onerror = advanceNext;
-          audio.setAttribute('referrerpolicy', 'no-referrer');
-          audio.src = directTtsUrls[idx];
-          audio.volume = 1.0;
-          audio.playbackRate = safeRate;
-          watchdog = setTimeout(() => {
-            if (seqId === this.playSequenceId && audio.paused) {
-              advanceNext();
-            }
-          }, 2800);
-          const p = audio.play();
-          if (p !== undefined) {
-            p.catch(advanceNext);
-          }
-        } catch {
-          advanceNext();
-        }
-      };
+      const runFallbackChain = async (): Promise<boolean> => {
+        if (seqId !== this.playSequenceId) return false;
 
-      const runStaticOrFallbackChain = (allowLocalSpeechFirst: boolean) => {
-        if (seqId !== this.playSequenceId) {
-          finish(false);
-          return;
+        // 1. 若设备已安装本地离线泰语发音人，优先使用
+        if (this.getThaiVoice(true)) {
+          const localOk = await this.speakViaSpeechSynthesis(cleanText, safeRate, seqId, true, false);
+          if (localOk || seqId !== this.playSequenceId) return localOk;
         }
-        const hasLocalVoice = allowLocalSpeechFirst && Boolean(this.getThaiVoice(true));
-        if (hasLocalVoice) {
-          this.speakViaSpeechSynthesis(cleanText, safeRate, seqId, true).then((speechOk) => {
-            if (speechOk || seqId !== this.playSequenceId) {
-              finish(speechOk);
-              return;
-            }
-            tryDirectUrlsSequentially(0);
+
+        // 2. 顺序尝试公开直连 TTS（1.5s 超时快速切换，避免阻塞）
+        for (const url of directTtsUrls) {
+          if (seqId !== this.playSequenceId) return false;
+          const ok = await this.playUrlViaHtmlAudio(url, safeRate, seqId, {
+            isExternal: true,
+            timeoutMs: 1500,
           });
-        } else {
-          // 无本地离线泰语语音时，直接同步发起直连 TTS 音频播放（保留用户点击手势）
-          tryDirectUrlsSequentially(0);
+          if (ok || seqId !== this.playSequenceId) return ok;
         }
+
+        // 3. 安卓终端兜底：即便 getVoices() 返回空，依然强制以 lang='th-TH' 唤醒系统 TTS
+        return await this.speakViaSpeechSynthesis(cleanText, safeRate, seqId, false, true);
       };
 
-      // 已确认是纯静态部署（无后端 /api/thai-tts）：同步走本地离线语音或直连 TTS，避免延迟或手势丢失
-      if (serverAvailable === false && !cachedUrl) {
-        runStaticOrFallbackChain(true);
+      if (serverAvailable === false) {
+        void runFallbackChain().then(resolve);
         return;
       }
 
-      let apiWebAudioTried = false;
-      const handleApiFailure = async () => {
-        if (seqId !== this.playSequenceId) {
-          finish(false);
+      void this.fetchAndPlayApiTts(cleanText, apiUrl, safeRate, seqId).then((status) => {
+        if (status === 'played') {
+          resolve(true);
           return;
         }
-        if (!apiWebAudioTried && !cachedUrl && serverAvailable !== false) {
-          apiWebAudioTried = true;
-          const webAudioOk = await this.playApiViaWebAudio(cleanText, apiUrl, safeRate, seqId);
-          if (webAudioOk || seqId !== this.playSequenceId) {
-            finish(webAudioOk);
-            return;
-          }
+        if (seqId !== this.playSequenceId) {
+          resolve(false);
+          return;
         }
-        runStaticOrFallbackChain(true);
-      };
-
-      try {
-        audio.pause();
-        audio.onloadedmetadata = null;
-        audio.onplaying = null;
-        audio.oncanplay = null;
-        audio.onended = null;
-        audio.onerror = null;
-        audio.removeAttribute('referrerpolicy');
-
-        audio.src = cachedUrl || apiUrl;
-        audio.volume = 1.0;
-        audio.playbackRate = safeRate;
-
-        audio.onloadedmetadata = () => {
-          if (seqId === this.playSequenceId) {
-            audio.playbackRate = safeRate;
-          }
-        };
-
-        audio.onended = () => {
-          if (seqId !== this.playSequenceId) {
-            finish(false);
-            return;
-          }
-          if (!cachedUrl) {
-            this.cacheTtsBlob(cleanText, apiUrl);
-          }
-          finish(true);
-        };
-
-        audio.onerror = () => {
-          if (seqId !== this.playSequenceId) {
-            finish(false);
-            return;
-          }
-          if (cachedUrl) {
-            this.ttsBlobCache.delete(cleanText);
-            URL.revokeObjectURL(cachedUrl);
-          }
-          void handleApiFailure();
-        };
-
-        const playPromise = audio.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              if (seqId === this.playSequenceId && !cachedUrl) {
-                this.cacheTtsBlob(cleanText, apiUrl);
-              }
-            })
-            .catch(() => {
-              void handleApiFailure();
-            });
+        if (status === 'skip_direct_api') {
+          void runFallbackChain().then(resolve);
+          return;
         }
-      } catch {
-        void handleApiFailure();
-      }
+        // 仅在网络异常或二进制解码失败时回退一次直接 <audio src="/api/thai-tts">
+        void this.playUrlViaHtmlAudio(apiUrl, safeRate, seqId, { timeoutMs: 2200 }).then((directApiOk) => {
+          if (directApiOk || seqId !== this.playSequenceId) {
+            resolve(directApiOk);
+            return;
+          }
+          void runFallbackChain().then(resolve);
+        });
+      });
     });
   }
 

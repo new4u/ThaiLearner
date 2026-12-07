@@ -7,7 +7,7 @@ import {
   CheckCircle2, Calendar, Award, Flame, LogOut, 
   Sparkles, Keyboard, BookOpen, Clock, 
   Copy, Check, History, RefreshCw, ArrowRight,
-  Cloud, X, UserCheck, Network, Terminal
+  Cloud, X, UserCheck
 } from 'lucide-react';
 
 interface RegistrationCheckinViewProps {
@@ -384,51 +384,36 @@ export const RegistrationCheckinView: React.FC<RegistrationCheckinViewProps> = (
         </div>
       </div>
 
-      {/* 个人专属进阶实验室：dhamma.com 官网法谈文本解构（不打扰主页播放器） */}
+      {/* 个人专属进阶实验室：现有精校课件高频法语 · 键位词句连线打字训练 */}
       {onOpenTextLab && (
         <section
-          aria-label="法谈文本解构实验室"
+          aria-label="隆波高频法语键位连线实验室"
           className="bg-gradient-to-r from-slate-900 via-[#111726] to-slate-900 border border-amber-500/25 rounded-3xl p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4"
         >
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span>法谈文本解构实验室</span>
+                <Keyboard className="w-3.5 h-3.5 text-amber-400" />
+                <span>隆波高频法语 · 键位词句连线打字</span>
               </span>
-              <span className="text-[11px] font-mono text-slate-400">
-                dhamma.com 最新 20 篇 · 词频 / 语义网 / 句型
+              <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                课件语料库 Top 10 / 20 / 30 / 40 / 50 / 100
               </span>
             </div>
             <p className="text-xs text-stone-400 leading-relaxed">
-              将官网法谈实录拆解为感官、五蕴、逻辑连词与常用句型金字塔，任选一种视图进入研习。
+              底部泰语 Kedmanee 打字键位向上连线到隆波常用固定法语，再连线到对应法谈原句，边打字边加深法语理解。
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => onOpenTextLab('apple')}
-              className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+              onClick={() => onOpenTextLab('topology')}
+              className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-amber-500/15 whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-sky-300" />
-              <span>Apple 空间金字塔</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenTextLab('google')}
-              className="px-3 py-2 rounded-xl bg-[#1A73E8]/20 hover:bg-[#1A73E8]/35 text-sky-200 border border-[#1A73E8]/40 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-            >
-              <Network className="w-3.5 h-3.5 text-sky-400" />
-              <span>Google 语义网</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenTextLab('musk')}
-              className="px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-            >
-              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Musk 极简矩阵</span>
+              <Keyboard className="w-3.5 h-3.5" />
+              <span>进入键位连线训练</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </section>

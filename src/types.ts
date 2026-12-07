@@ -399,5 +399,5 @@ export interface DecomposedCorpus {
   parables: ParableNode[];
 }
 
-export type DhammaLabSolution = 'apple' | 'google' | 'musk';
+export type DhammaLabSolution = 'topology' | 'apple' | 'google' | 'musk';
 
