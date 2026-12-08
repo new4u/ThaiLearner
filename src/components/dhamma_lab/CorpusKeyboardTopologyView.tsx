@@ -145,7 +145,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
     nameZh: string;
   } | null>(null);
 
-  // 切换目标词时重置输入与例句页码
+  // 切换目标词时重置输入、Shift 状态与例句页码
   const selectWord = useCallback(
     (word: CuratedCorpusWord, speakNow = false) => {
       setPracticingSentence(null);
@@ -153,6 +153,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
       setSentencePage(0);
       inputValRef.current = '';
       setInputVal('');
+      setIsShifted(false);
       setIsCompleted(false);
       if (speakNow && soundEnabled) {
         onSpeak(word.thai, 0.95);
@@ -173,6 +174,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
         setSentencePage(0);
         inputValRef.current = '';
         setInputVal('');
+        setIsShifted(false);
         setIsCompleted(false);
       }
     },
@@ -185,6 +187,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
       setPracticingSentence(sentence);
       inputValRef.current = '';
       setInputVal('');
+      setIsShifted(false);
       setIsCompleted(false);
       if (soundEnabled) {
         onSpeak(sentence.thai, 0.9);
@@ -209,33 +212,41 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
     [tierWords, activeWordIndex, selectWord]
   );
 
-  // 拆解当前目标文本字符与键位映射（句子模式截取最多展示字符连线，避免过长超出视图）
+  // 拆解当前目标文本字符与键位映射
   const keyMappings = useMemo(() => getKeyMappingsForText(activePracticeText), [activePracticeText]);
   const targetChars = useMemo(() => Array.from(activePracticeText), [activePracticeText]);
+  const inputChars = useMemo(() => Array.from(inputVal), [inputVal]);
 
-  // 计算当前待输入字符位置
-  const currentPendingIndex = useMemo(() => {
-    let i = 0;
-    while (i < inputVal.length && i < targetChars.length) {
-      if (inputVal[i] !== targetChars[i]) return i;
-      i++;
+  // 找出首个输入不匹配的字符位置；若无误返回 -1
+  const firstErrorIndex = useMemo(() => {
+    const len = Math.min(inputChars.length, targetChars.length);
+    for (let i = 0; i < len; i++) {
+      if (inputChars[i] !== targetChars[i]) return i;
     }
-    return i;
-  }, [inputVal, targetChars]);
+    return -1;
+  }, [inputChars, targetChars]);
+
+  const hasTypo = firstErrorIndex !== -1 && !isCompleted;
+
+  // 计算当前待输入字符位置（若前面有误，定位在首个错误格，但不鼓励继续往后堆错误）
+  const currentPendingIndex = useMemo(() => {
+    if (firstErrorIndex !== -1) return firstErrorIndex;
+    return inputChars.length;
+  }, [firstErrorIndex, inputChars.length]);
 
   const nextTargetChar = targetChars[currentPendingIndex] || null;
   const nextMapping = keyMappings[currentPendingIndex] || null;
 
   // 检查是否需要 Shift
   const nextCharRequiresShift = useMemo(() => {
-    if (!nextTargetChar) return false;
+    if (!nextTargetChar || hasTypo) return false;
     for (const row of THAI_KEDMANEE_LAYOUT) {
       for (const k of row) {
         if (k.shifted === nextTargetChar) return true;
       }
     }
     return false;
-  }, [nextTargetChar]);
+  }, [nextTargetChar, hasTypo]);
 
   // 键盘高亮所需全部字符（仅词练习或当前滑窗内字符）
   const wordTargetChars = useMemo(() => {
@@ -256,8 +267,18 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
   // 击键响应
   const handleKeyPress = useCallback(
     (char: string) => {
+      // 每次击键后自动释放手动 Shift，防止手机端误触 Shift 锁死导致后续全打成上档字符
+      setIsShifted(false);
+
       const info = thaiAudio.getCharInfo(char);
       setLastVocalizedInfo({ char, nameThai: info.nameThai, nameZh: info.nameZh });
+
+      const currentChars = Array.from(inputValRef.current);
+      // 若已满目标字数或已通关，不再向后堆积隐形字符，提示先用 ⌫ 删除修正
+      if (isCompleted || currentChars.length >= targetChars.length) {
+        thaiAudio.playKeyTick();
+        return;
+      }
 
       const nextVal = inputValRef.current + char;
       inputValRef.current = nextVal;
@@ -296,6 +317,8 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
       }
     },
     [
+      isCompleted,
+      targetChars.length,
       activePracticeText,
       onPracticeCompleted,
       practicingSentence,
@@ -311,20 +334,34 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
 
   const handleBackspace = useCallback(() => {
     thaiAudio.playKeyTick();
-    const nextVal = inputValRef.current.slice(0, -1);
+    const chars = Array.from(inputValRef.current);
+    const nextVal = chars.slice(0, -1).join('');
     inputValRef.current = nextVal;
     setInputVal(nextVal);
+    setIsShifted(false);
     setIsCompleted(false);
   }, []);
 
+  const handleTrimToIndex = useCallback((idx: number) => {
+    thaiAudio.playKeyTick();
+    const chars = Array.from(inputValRef.current);
+    if (idx < chars.length) {
+      const nextVal = chars.slice(0, idx).join('');
+      inputValRef.current = nextVal;
+      setInputVal(nextVal);
+      setIsShifted(false);
+      setIsCompleted(false);
+    }
+  }, []);
+
   const handleSpace = useCallback(() => {
-    if (nextTargetChar === ' ') {
+    if (nextTargetChar === ' ' && !hasTypo) {
       handleKeyPress(' ');
     } else {
       thaiAudio.playKeyTick();
       onSpeak(activePracticeText, 0.95);
     }
-  }, [nextTargetChar, handleKeyPress, onSpeak, activePracticeText]);
+  }, [nextTargetChar, hasTypo, handleKeyPress, onSpeak, activePracticeText]);
 
   const handleEnter = useCallback(() => {
     thaiAudio.playKeyTick();
@@ -338,6 +375,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
   const handleResetTyping = useCallback(() => {
     inputValRef.current = '';
     setInputVal('');
+    setIsShifted(false);
     setIsCompleted(false);
   }, []);
 
@@ -971,46 +1009,62 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
               </div>
             </div>
 
-            {/* 中：逐字符键位节点槽（直接发出向下的 SVG 键位连线） */}
+            {/* 中：逐字符键位节点槽（直接发出向下的 SVG 键位连线；点已打红/绿格可回退到该位重打） */}
             <div className="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
               {displayCharWindow.items.map((mapping) => {
                 const idx = mapping.indexInText;
-                const isTypedOk = idx < inputVal.length && inputVal[idx] === mapping.char;
-                const isTypo = idx < inputVal.length && inputVal[idx] !== mapping.char;
-                const isPending = idx === currentPendingIndex && !isCompleted;
+                const hasTypedHere = idx < inputChars.length;
+                const typedChar = hasTypedHere ? inputChars[idx] : null;
+                const isTypedOk = hasTypedHere && typedChar === mapping.char;
+                const isTypo = hasTypedHere && typedChar !== mapping.char;
+                const isPending = idx === currentPendingIndex && !isCompleted && !hasTypo;
 
                 return (
-                  <div
+                  <button
                     key={`${idx}_${mapping.char}`}
+                    type="button"
+                    onClick={() => hasTypedHere && handleTrimToIndex(idx)}
                     data-word-char-idx={idx}
                     data-word-char-qwerty={mapping.qwerty}
                     data-word-char-shift={mapping.requiresShift ? '1' : '0'}
-                    className={`flex flex-col items-center justify-center min-w-[38px] sm:min-w-[44px] px-1.5 py-1 rounded-lg border transition ${
+                    className={`flex flex-col items-center justify-center min-w-[40px] sm:min-w-[46px] px-1.5 py-1 rounded-lg border transition ${
+                      hasTypedHere ? 'cursor-pointer' : 'cursor-default'
+                    } ${
                       isTypedOk
-                        ? 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200'
+                        ? 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200 hover:bg-emerald-500/30'
                         : isTypo
-                        ? 'bg-rose-500/20 border-rose-400 text-rose-200'
+                        ? 'bg-rose-500/20 border-rose-400 text-rose-200 hover:bg-rose-500/30 ring-1 ring-rose-400/50'
                         : isPending
                         ? 'bg-amber-500/25 border-amber-400 text-amber-100 ring-2 ring-amber-400/70 shadow-md shadow-amber-500/20'
                         : 'bg-[#0B1018] border-white/15 text-slate-300'
                     }`}
-                    title={`${mapping.nameThai} (${mapping.nameZh}) · 键位 ${mapping.requiresShift ? 'Shift+' : ''}${mapping.qwerty}`}
+                    title={
+                      isTypo
+                        ? `第 ${idx + 1} 格应为「${mapping.char}」，实打「${typedChar}」（点击退回此处重打）`
+                        : `${mapping.nameThai} (${mapping.nameZh}) · 键位 ${mapping.requiresShift ? 'Shift+' : ''}${mapping.qwerty}`
+                    }
                   >
                     <span className="font-thai text-lg sm:text-xl font-bold leading-none">
                       {mapping.char === ' ' ? '␣' : mapping.char}
                     </span>
                     <span
                       className={`mt-0.5 text-[9px] font-mono tabular-nums leading-none ${
-                        isPending
+                        isTypo
+                          ? 'text-rose-300 font-bold'
+                          : isPending
                           ? 'text-amber-300 font-bold'
                           : isTypedOk
                           ? 'text-emerald-300'
                           : 'text-slate-400'
                       }`}
                     >
-                      {mapping.requiresShift ? `⇧${mapping.qwerty}` : mapping.qwerty}
+                      {isTypo
+                        ? `误:${typedChar === ' ' ? '␣' : typedChar}`
+                        : mapping.requiresShift
+                        ? `⇧${mapping.qwerty}`
+                        : mapping.qwerty}
                     </span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -1066,7 +1120,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
 
         {/* ==================== 3. BOTTOM ZONE：泰语 Kedmanee 打字键位键盘 ==================== */}
         <section aria-label="泰语打字键位区" className="relative z-20 space-y-1.5">
-          {/* 紧凑击键引导条 */}
+          {/* 紧凑击键引导条（全端可见已键入与误触提示） */}
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
             <div className="flex items-center gap-2 flex-wrap">
               {isCompleted ? (
@@ -1088,6 +1142,23 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
                     <ArrowRight className="w-3 h-3" />
                   </button>
                 </span>
+              ) : hasTypo ? (
+                <div className="flex items-center gap-2 flex-wrap text-rose-300 font-semibold">
+                  <span>
+                    第 {firstErrorIndex + 1} 格错按「
+                    <strong className="font-thai text-rose-200">{inputChars[firstErrorIndex]}</strong>
+                    」（应为「
+                    <strong className="font-thai text-amber-300">{targetChars[firstErrorIndex]}</strong>
+                    」）
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleBackspace}
+                    className="px-2 py-0.5 rounded bg-rose-500 hover:bg-rose-400 text-white text-[11px] font-bold cursor-pointer touch-manipulation"
+                  >
+                    点此 ⌫ 删除修改
+                  </button>
+                </div>
               ) : nextMapping ? (
                 <span className="text-slate-300 flex items-center gap-2">
                   <span>下一击键:</span>
@@ -1104,15 +1175,30 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
               ) : null}
             </div>
 
-            <div className="flex items-center gap-3 text-[11px] text-slate-400">
+            <div className="flex items-center gap-2.5 text-[11px] text-slate-400 flex-wrap">
+              {inputChars.length > 0 && (
+                <span className="font-mono flex items-center gap-1">
+                  <span>已键入:</span>
+                  <span className="font-thai font-bold tracking-wide">
+                    {inputChars.map((ch, idx) => (
+                      <span
+                        key={idx}
+                        className={ch === targetChars[idx] ? 'text-emerald-300' : 'text-rose-400 underline'}
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              )}
               {lastVocalizedInfo && (
-                <span className="hidden md:inline font-mono">
+                <span className="hidden lg:inline font-mono">
                   刚键入：<strong className="font-thai text-slate-200">{lastVocalizedInfo.char}</strong>{' '}
                   ({lastVocalizedInfo.nameThai})
                 </span>
               )}
               <span className="font-mono tabular-nums">
-                进度 {Math.min(inputVal.length, targetChars.length)}/{targetChars.length}
+                进度 {Math.min(inputChars.length, targetChars.length)}/{targetChars.length}
               </span>
               <span className="hidden sm:inline-flex items-center gap-1 text-slate-500">
                 <CornerDownLeft className="w-3 h-3" />
@@ -1122,7 +1208,8 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
           </div>
 
           <ThaiKedmaneeKeyboard
-            highlightChar={isCompleted ? null : nextTargetChar}
+            highlightChar={isCompleted || hasTypo ? null : nextTargetChar}
+            hasTypo={hasTypo}
             wordTargetChars={wordTargetChars}
             onKeyPress={handleKeyPress}
             isShifted={isShifted || nextCharRequiresShift}

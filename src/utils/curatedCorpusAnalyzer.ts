@@ -278,7 +278,7 @@ export function buildCuratedDharmaCorpus(
         if (!bucket.chinese && tok.chinese) bucket.chinese = tok.chinese.trim();
         bucket.lessonIds.add(lesson.id);
 
-        if (!bucket.seenSentenceIds.has(sentenceObj.id)) {
+        if (!bucket.seenSentenceIds.has(sentenceObj.id) && !/[0-9“”–]/.test(lineThai)) {
           bucket.seenSentenceIds.add(sentenceObj.id);
           const list = bucket.byLessonCandidates.get(lesson.id) || [];
           const score = scoreSentenceForDisplay(lineThai, wThai, Boolean(lineZh));

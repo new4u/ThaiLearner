@@ -14,6 +14,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import {
+  ALL_THREE_HOUR_SCHEDULES,
   CURRENT_THREE_HOUR_SCHEDULE,
   DailyPracticeSession,
   resolveScheduleSessionResources,
@@ -63,7 +64,11 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
   onOpenCuratedLesson,
   onBackToStudy,
 }) => {
-  const schedule = CURRENT_THREE_HOUR_SCHEDULE;
+  const [selectedWeekId, setSelectedWeekId] = useState<string>(CURRENT_THREE_HOUR_SCHEDULE.weekId);
+  const schedule = useMemo(
+    () => ALL_THREE_HOUR_SCHEDULES.find((s) => s.weekId === selectedWeekId) || CURRENT_THREE_HOUR_SCHEDULE,
+    [selectedWeekId]
+  );
   const todayIso = useMemo(() => getLocalIsoDate(), []);
 
   const [selectedDayDate, setSelectedDayDate] = useState<string>('all');
@@ -188,6 +193,34 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
               其中 <span className="font-mono tabular-nums text-amber-300 font-semibold">{stats.linked}</span> 场已直接关联站内音视频与课件，
               其余 <span className="font-mono tabular-nums text-slate-300">{stats.externalArchive + stats.live}</span> 场均在右侧附有检索指引或直播入口。
             </p>
+            {ALL_THREE_HOUR_SCHEDULES.length > 1 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                {ALL_THREE_HOUR_SCHEDULES.map((item, idx) => {
+                  const active = item.weekId === schedule.weekId;
+                  const startDay = item.days[0]?.dayIndex;
+                  const endDay = item.days[item.days.length - 1]?.dayIndex;
+                  return (
+                    <button
+                      key={item.weekId}
+                      type="button"
+                      onClick={() => {
+                        setSelectedWeekId(item.weekId);
+                        setSelectedDayDate('all');
+                        setSearchQuery('');
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer font-mono tabular-nums ${
+                        active
+                          ? 'bg-amber-500/20 text-amber-200 border border-amber-500/50'
+                          : 'bg-slate-950/70 text-slate-400 hover:text-slate-200 border border-slate-800'
+                      }`}
+                    >
+                      {idx === 0 ? '本周 · ' : '往期 · '}
+                      {item.weekRangeLabel}（第{startDay}–{endDay}天）
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Zoom 房间信息与操作区 */}

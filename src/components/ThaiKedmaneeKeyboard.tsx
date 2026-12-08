@@ -68,6 +68,7 @@ export const THAI_KEDMANEE_LAYOUT: KedmaneeKey[][] = [
 interface ThaiKedmaneeKeyboardProps {
   highlightChar?: string | null;
   wordTargetChars?: string[];
+  hasTypo?: boolean;
   onKeyPress?: (char: string) => void;
   isShifted?: boolean;
   onToggleShift?: () => void;
@@ -85,6 +86,7 @@ interface ThaiKedmaneeKeyboardProps {
 export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
   highlightChar,
   wordTargetChars = [],
+  hasTypo = false,
   onKeyPress,
   isShifted = false,
   onToggleShift,
@@ -203,7 +205,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
   return (
     <div
       className={`bg-slate-900/95 border border-slate-800 select-none relative overflow-hidden ${
-        compact ? 'rounded-2xl p-2 sm:p-3 shadow-xl' : 'rounded-3xl p-3 sm:p-5 shadow-2xl'
+        compact ? 'rounded-2xl p-1.5 sm:p-3 shadow-xl' : 'rounded-3xl p-2 sm:p-5 shadow-2xl'
       }`}
     >
       {/* Keyboard Header & Vocal Status Bar */}
@@ -227,7 +229,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                 <button
                   type="button"
                   onClick={onToggleSound}
-                  className={`px-2.5 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition border cursor-pointer touch-manipulation ${
                     soundEnabled
                       ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/30'
                       : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-slate-200'
@@ -248,16 +250,29 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                 </button>
               )}
 
-              {highlightChar && (
-                <div className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-xl text-xs flex items-center gap-1.5 shadow-sm">
-                  <span className="text-slate-300 text-[11px]">目标按键:</span>
-                  <strong className="text-base font-extrabold font-thai text-amber-400">{highlightChar}</strong>
-                  {isTargetNeedsShift && (
-                    <span className="text-[10px] text-cyan-300 font-black ml-1 bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-500/40">
-                      (按 ⇧ Shift)
-                    </span>
-                  )}
-                </div>
+              {hasTypo ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    thaiAudio.playKeyTick();
+                    onBackspace?.();
+                  }}
+                  className="bg-rose-500/25 hover:bg-rose-500/35 text-rose-200 border border-rose-400 px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer touch-manipulation"
+                >
+                  <span>输错请点 ⌫ 删除修改</span>
+                </button>
+              ) : (
+                highlightChar && (
+                  <div className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-xl text-xs flex items-center gap-1.5 shadow-sm">
+                    <span className="text-slate-300 text-[11px]">目标按键:</span>
+                    <strong className="text-base font-extrabold font-thai text-amber-400">{highlightChar}</strong>
+                    {isTargetNeedsShift && (
+                      <span className="text-[10px] text-cyan-300 font-black ml-1 bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-500/40">
+                        (按 ⇧ Shift)
+                      </span>
+                    )}
+                  </div>
+                )
               )}
             </div>
           </div>
@@ -271,7 +286,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                 <span className="text-amber-300 font-thai font-semibold">【{lastVocalizedInfo.nameThai}】</span>
                 <span className="text-slate-400 text-[11px]">({lastVocalizedInfo.nameZh})</span>
               </div>
-              <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+              <span className="text-[10px] text-emerald-400 font-mono hidden sm:flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 官方全名语音已激活
               </span>
@@ -280,10 +295,10 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
         </>
       )}
 
-      {/* Kedmanee Rows */}
+      {/* Kedmanee Rows (自适应收缩 min-w-0 杜绝手机端两侧裁切) */}
       <div className={`flex flex-col ${compact ? 'gap-1 sm:gap-1.5' : 'gap-1.5 sm:gap-2'}`}>
         {THAI_KEDMANEE_LAYOUT.map((row, rowIndex) => (
-          <div key={rowIndex} className="flex justify-center gap-1 sm:gap-1.5">
+          <div key={rowIndex} className="flex justify-center gap-[2px] sm:gap-1.5 w-full min-w-0">
             {/* Left Shift on Row 4 */}
             {rowIndex === 3 && (
               <button
@@ -293,7 +308,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                   thaiAudio.playKeyTick();
                   onToggleShift?.();
                 }}
-                className={`px-2 sm:px-3.5 py-1 rounded-lg text-[11px] font-bold tracking-wider transition-all border cursor-pointer ${
+                className={`px-1.5 sm:px-3 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wider transition-all border cursor-pointer shrink-0 touch-manipulation flex items-center justify-center ${
                   isShifted
                     ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/30'
                     : isTargetNeedsShift
@@ -302,13 +317,14 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                 }`}
                 title="切换 Shift (上层字符)"
               >
-                ⇧ SHIFT
+                <span className="sm:hidden">⇧</span>
+                <span className="hidden sm:inline">⇧ SHIFT</span>
               </button>
             )}
 
             {row.map((key, keyIndex) => {
-              const isTargetUnshifted = highlightChar === key.unshifted;
-              const isTargetShifted = highlightChar === key.shifted;
+              const isTargetUnshifted = !hasTypo && highlightChar === key.unshifted;
+              const isTargetShifted = !hasTypo && highlightChar === key.shifted;
               const isHighlighted = isTargetUnshifted || isTargetShifted;
               const isWordUnshifted = wordTargetCharSet.has(key.unshifted);
               const isWordShifted = wordTargetCharSet.has(key.shifted);
@@ -327,8 +343,8 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                   data-kedmanee-key={key.qwerty.toUpperCase()}
                   onClick={() => triggerKeyAction(activeChar)}
                   className={`relative flex flex-col items-center justify-center ${
-                    compact ? 'h-10 sm:h-11 max-w-[52px]' : 'h-12 sm:h-13 max-w-[50px]'
-                  } flex-1 min-w-[26px] rounded-lg border transition-all text-sm font-medium cursor-pointer ${
+                    compact ? 'h-10 sm:h-11 max-w-[52px]' : 'h-11 sm:h-13 max-w-[50px]'
+                  } flex-1 min-w-0 rounded-md sm:rounded-lg border transition-all text-xs sm:text-sm font-medium cursor-pointer touch-manipulation ${
                     isCurrentlyPressed
                       ? 'bg-amber-400 text-slate-950 font-black scale-95 shadow-inner border-amber-200 z-20'
                       : isHighlighted
@@ -345,7 +361,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                 >
                   {/* Shifted Char (Top Left) */}
                   <span
-                    className={`absolute top-0.5 left-1 text-[9px] sm:text-[10px] leading-tight font-thai ${
+                    className={`absolute top-0.5 left-0.5 sm:left-1 text-[8px] sm:text-[10px] leading-none font-thai ${
                       isTargetShifted
                         ? 'text-slate-950 font-black'
                         : isWordShifted
@@ -360,7 +376,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
 
                   {/* English QWERTY key reference (Top Right) */}
                   <span
-                    className={`absolute top-0.5 right-1 text-[8px] sm:text-[9px] font-mono leading-tight ${
+                    className={`absolute top-0.5 right-0.5 sm:right-1 text-[7px] sm:text-[9px] font-mono leading-none ${
                       isHighlighted || isCurrentlyPressed
                         ? 'text-slate-900 font-bold'
                         : isInActiveWord
@@ -373,7 +389,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
 
                   {/* Unshifted Main Char */}
                   <span
-                    className={`mt-2 ${compact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} font-thai leading-none ${
+                    className={`mt-2 ${compact ? 'text-[13px] sm:text-base' : 'text-sm sm:text-lg'} font-thai leading-none ${
                       isHighlighted || isCurrentlyPressed
                         ? 'text-slate-950 font-black'
                         : isWordUnshifted
@@ -389,7 +405,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
               );
             })}
 
-            {/* Backspace on Row 1 */}
+            {/* Backspace on Row 1 (不裁切，始终可见；若当前存在输错高亮提醒) */}
             {rowIndex === 0 && (
               <button
                 type="button"
@@ -397,8 +413,13 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                   thaiAudio.playKeyTick();
                   onBackspace?.();
                 }}
-                className="px-2 sm:px-3 rounded-lg text-xs font-bold bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 border border-slate-700 transition-all flex items-center justify-center cursor-pointer active:scale-95"
+                className={`px-1.5 sm:px-3 shrink-0 rounded-md sm:rounded-lg text-xs font-bold border transition-all flex items-center justify-center cursor-pointer active:scale-95 touch-manipulation ${
+                  hasTypo
+                    ? 'bg-rose-500 text-white border-rose-300 ring-2 ring-rose-400/80 shadow-lg shadow-rose-500/35'
+                    : 'bg-slate-800 hover:bg-rose-900/60 text-slate-200 hover:text-rose-200 border-slate-700'
+                }`}
                 title="删除退格 (Backspace)"
+                aria-label="删除上一个字符"
               >
                 ⌫
               </button>
@@ -413,7 +434,7 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                   thaiAudio.playKeyTick();
                   onToggleShift?.();
                 }}
-                className={`px-2 sm:px-3.5 py-1 rounded-lg text-[11px] font-bold tracking-wider transition-all border cursor-pointer ${
+                className={`px-1.5 sm:px-3 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold tracking-wider transition-all border cursor-pointer shrink-0 touch-manipulation flex items-center justify-center ${
                   isShifted
                     ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/30'
                     : isTargetNeedsShift
@@ -422,27 +443,47 @@ export const ThaiKedmaneeKeyboard: React.FC<ThaiKedmaneeKeyboardProps> = ({
                 }`}
                 title="切换 Shift (上层字符)"
               >
-                ⇧ SHIFT
+                <span className="sm:hidden">⇧</span>
+                <span className="hidden sm:inline">⇧ SHIFT</span>
               </button>
             )}
           </div>
         ))}
 
-        {/* Space Bar Row */}
-        <div className="flex justify-center items-center gap-3 mt-1">
+        {/* Space Bar + 拇指区大号删除键 (手机端无需伸手到右上角即可随时删除改字) */}
+        <div className="flex justify-center items-center gap-2 sm:gap-3 mt-1">
           <button
             type="button"
             data-kedmanee-key="SPACE"
             onClick={() => {
               onSpace?.();
             }}
-            className={`${
-              compact ? 'w-1/2 sm:w-1/3 py-1.5' : 'w-1/2 sm:w-2/5 py-2.5'
-            } rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold tracking-wider transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 shadow-md`}
+            className={`flex-1 max-w-sm ${
+              compact ? 'py-2 sm:py-1.5' : 'py-2.5'
+            } px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold tracking-wider transition-all active:scale-98 cursor-pointer touch-manipulation flex items-center justify-center gap-2 shadow-md`}
             title="朗读泰文词 (按物理空格键或回车亦可触发)"
           >
-            <Volume2 className="w-3.5 h-3.5 text-amber-400" />
-            <span>SPACE (空格 · 朗读当前法语)</span>
+            <Volume2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span className="truncate">SPACE (朗读当前法语)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              thaiAudio.playKeyTick();
+              onBackspace?.();
+            }}
+            className={`${
+              compact ? 'py-2 sm:py-1.5' : 'py-2.5'
+            } px-3.5 sm:px-5 rounded-lg border text-xs font-bold transition-all active:scale-95 cursor-pointer touch-manipulation flex items-center justify-center gap-1.5 shadow-md shrink-0 ${
+              hasTypo
+                ? 'bg-rose-500 hover:bg-rose-400 text-white border-rose-300 ring-2 ring-rose-400/80 shadow-rose-500/30'
+                : 'bg-slate-800 hover:bg-rose-950/70 text-slate-200 hover:text-rose-200 border-slate-700'
+            }`}
+            title="删除退格上一个字符 (Backspace)"
+          >
+            <span className="text-sm leading-none">⌫</span>
+            <span>删除</span>
           </button>
         </div>
       </div>

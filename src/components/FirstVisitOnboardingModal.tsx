@@ -142,16 +142,16 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold text-amber-200">法语连线打字 Top 100</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    键位直连高频法词与法谈原句，支持点词听音与整句盲打
+                    Top 10–100 分层进阶、跨多场开示原句抽样与点词听音盲打
                   </p>
                 </div>
               </div>
               <div className="rounded-xl bg-slate-950/75 border border-sky-500/20 px-3 py-2 flex items-start gap-2">
                 <CalendarDays className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-sky-200">3小时共修 &amp; 新课件</div>
+                  <div className="text-[11px] font-bold text-sky-200">3小时共修 · 12.07–12.13</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    早午晚共修课表、阿姜宋彩双篇及最新 99 场双频道归档
+                    第1970–1976天新课表、阿姜宋彩双篇及 99 场双频道归档
                   </p>
                 </div>
               </div>

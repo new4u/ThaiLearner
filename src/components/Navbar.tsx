@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md shadow-amber-500/20 font-black'
                 : 'text-amber-200/85 hover:text-white hover:bg-slate-800/80'
             }`}
-            title="日常 3 小时共修课表（每周更新，直连站内法谈与外搜提示）"
+            title="日常 3 小时共修课表（已更新至 2026.12.07–12.13 · 第 1970–1976 天，直连站内法谈与外搜提示）"
           >
             <CalendarDays className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden md:inline">日常 3 小时共修</span>

@@ -127,7 +127,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
   const [localAudioError, setLocalAudioError] = useState<string | null>(null);
   const [audioQuery, setAudioQuery] = useState('');
 
-  // 本组件内 YouTube 双频道目录状态（默认预载已固化 75 场双频道目录，零延迟无网络依赖）
+  // 本组件内 YouTube 双频道目录状态（默认预载已固化 99 场双频道目录，零延迟无网络依赖）
   const [ytCatalog, setYtCatalog] = useState<YouTubePairedCatalogResponse | null>(
     () => SOLIDIFIED_YOUTUBE_CATALOG
   );

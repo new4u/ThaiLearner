@@ -76,35 +76,38 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
   }, [initialTargetWord, targetNonce]);
 
   // 将目标词拆解为单个字符序列，用于字符级精准对齐反馈
-  const targetChars = useMemo(() => {
-    return Array.from(targetText);
-  }, [targetText]);
+  const targetChars = useMemo(() => Array.from(targetText), [targetText]);
+  const inputChars = useMemo(() => Array.from(inputVal), [inputVal]);
+
+  const firstErrorIndex = useMemo(() => {
+    const len = Math.min(inputChars.length, targetChars.length);
+    for (let i = 0; i < len; i++) {
+      if (inputChars[i] !== targetChars[i]) return i;
+    }
+    return -1;
+  }, [inputChars, targetChars]);
+
+  const hasTypo = firstErrorIndex !== -1 && !isCompleted;
 
   // 当前待打的下一个字符下标
   const currentPendingIndex = useMemo(() => {
-    let i = 0;
-    while (i < inputVal.length && i < targetChars.length) {
-      if (inputVal[i] !== targetChars[i]) {
-        return i; // 出现输入错误的位置
-      }
-      i++;
-    }
-    return i;
-  }, [inputVal, targetChars]);
+    if (firstErrorIndex !== -1) return firstErrorIndex;
+    return inputChars.length;
+  }, [firstErrorIndex, inputChars.length]);
 
   // 当前需要输入的字符
   const nextTargetChar = targetChars[currentPendingIndex] || null;
 
   // 检查待打字符是否需要按住 Shift
   const nextCharRequiresShift = useMemo(() => {
-    if (!nextTargetChar) return false;
+    if (!nextTargetChar || hasTypo) return false;
     for (const row of THAI_KEDMANEE_LAYOUT) {
       for (const k of row) {
         if (k.shifted === nextTargetChar) return true;
       }
     }
     return false;
-  }, [nextTargetChar]);
+  }, [nextTargetChar, hasTypo]);
 
   // 查找对应键盘 QWERTY 键位名称
   const nextCharKeyPrompt = useMemo(() => {
@@ -124,6 +127,8 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
 
   // 核心：单键敲击发声并上屏，打卡结束时干净朗读泰文词
   const handleKeyPress = useCallback((char: string) => {
+    setIsShifted(false);
+
     // 1. 获取字符发音信息并更新最近发声指示
     const info = thaiAudio.getCharInfo(char);
     setLastVocalizedInfo({
@@ -132,6 +137,12 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
       nameZh: info.nameZh
     });
 
+    const curChars = Array.from(inputValRef.current);
+    if (isCompleted || curChars.length >= targetChars.length) {
+      thaiAudio.playKeyTick();
+      return;
+    }
+
     const nextVal = inputValRef.current + char;
     inputValRef.current = nextVal;
     setInputVal(nextVal);
@@ -139,40 +150,52 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
     // 2. 检查按键敲击结束之后是否完成目标词
     if (nextVal === targetText) {
       setIsCompleted(true);
-      // 键入结束，完成打卡！播放成功和弦音，并在 260ms 后清晰朗读泰文词整词 (避免字符音冲突)
       thaiAudio.playSuccessChime();
       onPracticeCompleted?.(targetText);
       setTimeout(() => {
         onSpeak(targetText, 0.95);
       }, 260);
     } else {
-      // 未达到整词，打字过程中发出干净利落的单字符泰文发声
       if (soundEnabled) {
         thaiAudio.speakKeyChar(char);
       } else {
         thaiAudio.playKeyTick();
       }
     }
-  }, [soundEnabled, targetText, onSpeak, onPracticeCompleted]);
+  }, [isCompleted, targetChars.length, soundEnabled, targetText, onSpeak, onPracticeCompleted]);
 
   // 退格处理
   const handleBackspace = useCallback(() => {
     thaiAudio.playKeyTick();
-    const nextVal = inputValRef.current.slice(0, -1);
+    const chars = Array.from(inputValRef.current);
+    const nextVal = chars.slice(0, -1).join('');
     inputValRef.current = nextVal;
     setInputVal(nextVal);
+    setIsShifted(false);
     setIsCompleted(false);
+  }, []);
+
+  const handleTrimToIndex = useCallback((idx: number) => {
+    thaiAudio.playKeyTick();
+    const chars = Array.from(inputValRef.current);
+    if (idx < chars.length) {
+      const nextVal = chars.slice(0, idx).join('');
+      inputValRef.current = nextVal;
+      setInputVal(nextVal);
+      setIsShifted(false);
+      setIsCompleted(false);
+    }
   }, []);
 
   // 空格键处理：优先朗读泰文词；若待打字符本身恰好是空格，则输入空格
   const handleSpace = useCallback(() => {
-    if (nextTargetChar === ' ') {
+    if (nextTargetChar === ' ' && !hasTypo) {
       handleKeyPress(' ');
     } else {
       thaiAudio.playKeyTick();
       onSpeak(targetText || inputValRef.current, 0.95);
     }
-  }, [nextTargetChar, handleKeyPress, onSpeak, targetText]);
+  }, [nextTargetChar, hasTypo, handleKeyPress, onSpeak, targetText]);
 
   // 回车键处理：朗读当前泰文词
   const handleEnter = useCallback(() => {
@@ -184,6 +207,7 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
   const handleReset = useCallback(() => {
     inputValRef.current = '';
     setInputVal('');
+    setIsShifted(false);
     setIsCompleted(false);
   }, []);
 
@@ -199,6 +223,7 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
     setTargetText(thai);
     inputValRef.current = '';
     setInputVal('');
+    setIsShifted(false);
     setIsCompleted(false);
     onSpeak(thai, 0.95);
   };
@@ -210,6 +235,7 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
     setTargetText(trimmed);
     inputValRef.current = '';
     setInputVal('');
+    setIsShifted(false);
     setIsCompleted(false);
     setIsEditingTarget(false);
     onSpeak(trimmed, 0.95);
@@ -381,17 +407,23 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
           </div>
         </div>
 
-        {/* 逐字字符对比看板 (已打对绿色高亮，待打跳动提示) */}
+        {/* 逐字字符对比看板 (已打对绿色高亮，待打跳动提示，点已打格可回退) */}
         <div className="flex flex-wrap gap-2 items-center my-4 p-4 bg-slate-950/70 border border-slate-800/80 rounded-2xl min-h-[90px]">
           {targetChars.map((char, idx) => {
-            const isTypedCorrectly = idx < inputVal.length && inputVal[idx] === char;
-            const isTypo = idx < inputVal.length && inputVal[idx] !== char;
-            const isCurrentPending = idx === currentPendingIndex && !isCompleted;
+            const hasTypedHere = idx < inputChars.length;
+            const typedChar = hasTypedHere ? inputChars[idx] : null;
+            const isTypedCorrectly = hasTypedHere && typedChar === char;
+            const isTypo = hasTypedHere && typedChar !== char;
+            const isCurrentPending = idx === currentPendingIndex && !isCompleted && !hasTypo;
 
             return (
-              <div
+              <button
                 key={idx}
+                type="button"
+                onClick={() => hasTypedHere && handleTrimToIndex(idx)}
                 className={`flex flex-col items-center justify-center min-w-[40px] sm:min-w-[46px] h-14 rounded-xl border font-bold text-xl sm:text-2xl transition-all ${
+                  hasTypedHere ? 'cursor-pointer' : 'cursor-default'
+                } ${
                   isTypedCorrectly
                     ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-sm shadow-emerald-500/20'
                     : isTypo
@@ -400,14 +432,20 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
                     ? 'bg-amber-500/25 text-amber-200 border-amber-400 ring-2 ring-amber-400 scale-105 shadow-md shadow-amber-500/30'
                     : 'bg-slate-900/60 text-slate-500 border-slate-800'
                 }`}
+                title={isTypo ? `错按「${typedChar}」，点击回退到此格` : undefined}
               >
                 <span>{char === ' ' ? '␣' : char}</span>
+                {isTypo && (
+                  <span className="text-[9px] font-mono font-bold text-rose-300 mt-0.5">
+                    误:{typedChar === ' ' ? '␣' : typedChar}
+                  </span>
+                )}
                 {isCurrentPending && nextCharKeyPrompt && (
                   <span className="text-[9px] font-mono font-bold text-amber-400 mt-0.5">
                     {nextCharKeyPrompt.shift ? 'Shift+' : ''}{nextCharKeyPrompt.key}
                   </span>
                 )}
-              </div>
+              </button>
             );
           })}
         </div>
@@ -490,9 +528,10 @@ export const ThaiKeyboardPractice: React.FC<ThaiKeyboardPracticeProps> = ({
         )}
       </div>
 
-      {/* 虚拟泰语 Kedmanee 键盘 (带待打字符金色光环指示) */}
+      {/* 虚拟泰语 Kedmanee 键盘 (带待打字符金色光环指示与误触删改提示) */}
       <ThaiKedmaneeKeyboard
-        highlightChar={nextTargetChar}
+        highlightChar={isCompleted || hasTypo ? null : nextTargetChar}
+        hasTypo={hasTypo}
         onKeyPress={handleKeyPress}
         isShifted={isShifted || nextCharRequiresShift}
         onToggleShift={() => setIsShifted(!isShifted)}

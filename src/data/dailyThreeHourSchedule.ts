@@ -11,7 +11,7 @@ export interface DailyPracticeSession {
   periodLabel: string;       // e.g. "早课" | "午前" | "晚课"
   rawTitle: string;          // 课表原始法谈标题
   dateStr: string;           // YYYY-MM-DD 用于自动匹配站内 2025/2026/视频库
-  talkDateDisplay: string;   // 课表展示的开示日期，如 "2026.05.07" / "2020/12/26"
+  talkDateDisplay: string;   // 课表展示的开示日期，如 "2026.05.07B" / "2021/7/10"
   sessionSuffix?: 'A' | 'B';
   sequenceNote?: string;     // 如 "第1场" / "第2场"
   isLiveBroadcast?: boolean; // 周六/周日 10:00 实时开示直播
@@ -19,9 +19,9 @@ export interface DailyPracticeSession {
 }
 
 export interface DailyPracticeDay {
-  dayIndex: number;          // 1956..1962
+  dayIndex: number;          // 如 1970..1976
   date: string;              // YYYY-MM-DD (当周日期)
-  dateDisplay: string;       // "11月23日"
+  dateDisplay: string;       // "12月07日"
   weekdayLabel: string;      // "星期一"
   sessions: DailyPracticeSession[];
 }
@@ -51,7 +51,252 @@ export interface ResolvedSessionResources {
   };
 }
 
-export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = {
+export const SCHEDULE_2026_12_07_TO_12_13: WeeklyPracticeSchedule = {
+  weekId: '2026-12-07_12-13',
+  title: '日常 3 小时共修 · Zoom 播放课表',
+  weekRangeLabel: '2026.12.07 – 12.13',
+  zoomId: '8337654321',
+  zoomPasscode: '123456',
+  zoomJoinUrl: 'https://zoom.us/j/8337654321',
+  posterImageUrl: '/assets/aistudio/mmexport1796697757774_f2266f02.jpg',
+  days: [
+    {
+      dayIndex: 1970,
+      date: '2026-12-07',
+      dateDisplay: '12月07日',
+      weekdayLabel: '星期一',
+      sessions: [
+        {
+          id: 'd1970_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.07B阿姜巴山开示（上）',
+          dateStr: '2026-05-07',
+          talkDateDisplay: '2026.05.07B',
+          sessionSuffix: 'B',
+          searchQueryHint: '阿姜巴山 2026.05.07 开示',
+        },
+        {
+          id: 'd1970_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《攝護六根、三妙行、四念處、七覺支》——隆波帕默尊者',
+          dateStr: '2021-07-10',
+          talkDateDisplay: '2021/7/10',
+          searchQueryHint: '摄护六根 三妙行 四念处 七觉支 2021年7月10日 隆波帕默',
+        },
+        {
+          id: 'd1970_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《隆波帕默尊者直播》——隆波帕默尊者',
+          dateStr: '2025-08-03',
+          talkDateDisplay: '2025年08月03日',
+          searchQueryHint: '唯有看见真相 疑问才会消失 2025年8月3日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1971,
+      date: '2026-12-08',
+      dateDisplay: '12月08日',
+      weekdayLabel: '星期二',
+      sessions: [
+        {
+          id: 'd1971_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.07B阿姜巴山开示（下）',
+          dateStr: '2026-05-07',
+          talkDateDisplay: '2026.05.07B',
+          sessionSuffix: 'B',
+          searchQueryHint: '阿姜巴山 2026.05.07 开示',
+        },
+        {
+          id: 'd1971_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《身体被苦日夜啃食》——隆波帕默尊者',
+          dateStr: '2024-03-21',
+          talkDateDisplay: '2024/3/21',
+          searchQueryHint: '身体被苦日夜啃食 2024年3月21日 隆波帕默',
+        },
+        {
+          id: 'd1971_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《隆波帕默尊者直播》——隆波帕默尊者',
+          dateStr: '2025-08-09',
+          talkDateDisplay: '2025年08月09日',
+          searchQueryHint: '通过刹那定也可抵达一心 2025年8月9日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1972,
+      date: '2026-12-09',
+      dateDisplay: '12月09日',
+      weekdayLabel: '星期三',
+      sessions: [
+        {
+          id: 'd1972_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜巴山开示（上）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜巴山 2026.05.08 开示',
+        },
+        {
+          id: 'd1972_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《轮回的过患》——隆波帕默尊者',
+          dateStr: '2012-04-01',
+          talkDateDisplay: '2012/4/1',
+          searchQueryHint: '轮回的过患 2012年4月1日 隆波帕默',
+        },
+        {
+          id: 'd1972_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《隆波帕默尊者直播》——隆波帕默尊者',
+          dateStr: '2025-08-10',
+          talkDateDisplay: '2025年08月10日',
+          searchQueryHint: '学会正确的思维 要小心自己的念头 2025年8月10日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1973,
+      date: '2026-12-10',
+      dateDisplay: '12月10日',
+      weekdayLabel: '星期四',
+      sessions: [
+        {
+          id: 'd1973_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜巴山开示（下）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜巴山 2026.05.08 开示',
+        },
+        {
+          id: 'd1973_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《佛陀的每一条法都是为了实践》——隆波帕默尊者',
+          dateStr: '2023-05-20',
+          talkDateDisplay: '2023/5/20',
+          searchQueryHint: '佛陀的每一条法都是为了实践 2023年5月20日 隆波帕默',
+        },
+        {
+          id: 'd1973_2000_1',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          sequenceNote: '第1场',
+          rawTitle: '《隆波帕默尊者直播》——隆波帕默尊者',
+          dateStr: '2025-08-10',
+          talkDateDisplay: '2025年08月10日',
+          searchQueryHint: '学会正确的思维 要小心自己的念头 2025年8月10日',
+        },
+        {
+          id: 'd1973_2000_2',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          sequenceNote: '第2场',
+          rawTitle: '《体会心的自然与刻意》——隆波帕默尊者',
+          dateStr: '2025-08-29',
+          talkDateDisplay: '2025年08月29日',
+          searchQueryHint: '体会心的自然与刻意 2025年8月29日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1974,
+      date: '2026-12-11',
+      dateDisplay: '12月11日',
+      weekdayLabel: '星期五',
+      sessions: [
+        {
+          id: 'd1974_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜给尊者开示（上）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜给尊者 2026.05.08 开示',
+        },
+        {
+          id: 'd1974_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《修行一定要抓住原则》——隆波帕默尊者',
+          dateStr: '2025-08-16',
+          talkDateDisplay: '2025年08月10日（档案实录 2025-08-16）',
+          searchQueryHint: '修行一定要抓住原则 2025年8月16日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1975,
+      date: '2026-12-12',
+      dateDisplay: '12月12日',
+      weekdayLabel: '星期六',
+      sessions: [
+        {
+          id: 'd1975_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '隆波帕默尊者开示直播',
+          dateStr: '2026-12-12',
+          talkDateDisplay: '2026年12月12日 实时直播',
+          isLiveBroadcast: true,
+          searchQueryHint: '隆波帕默尊者 2026年12月12日 直播',
+        },
+        {
+          id: 'd1975_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《隆波帕默尊者直播》——隆波帕默尊者',
+          dateStr: '2025-08-17',
+          talkDateDisplay: '2025年08月17日',
+          searchQueryHint: '抽丝剥茧去观察自己 2025年8月17日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1976,
+      date: '2026-12-13',
+      dateDisplay: '12月13日',
+      weekdayLabel: '星期日',
+      sessions: [
+        {
+          id: 'd1976_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '隆波帕默尊者开示直播',
+          dateStr: '2026-12-13',
+          talkDateDisplay: '2026年12月13日 实时直播',
+          isLiveBroadcast: true,
+          searchQueryHint: '隆波帕默尊者 2026年12月13日 直播',
+        },
+        {
+          id: 'd1976_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《以戒御敌，以定退敌，以慧杀敌》——隆波帕默尊者',
+          dateStr: '2025-08-24',
+          talkDateDisplay: '2025年08月24日',
+          searchQueryHint: '以戒御敌 以定退敌 以慧杀敌 2025年8月24日 隆波帕默',
+        },
+      ],
+    },
+  ],
+};
+
+export const SCHEDULE_2026_11_23_TO_11_29: WeeklyPracticeSchedule = {
   weekId: '2026-11-23_11-29',
   title: '日常 3 小时共修 · Zoom 播放课表',
   weekRangeLabel: '2026.11.23 – 11.29',
@@ -292,6 +537,19 @@ export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = {
   ],
 };
 
+export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = SCHEDULE_2026_12_07_TO_12_13;
+
+export const ALL_THREE_HOUR_SCHEDULES: WeeklyPracticeSchedule[] = [
+  SCHEDULE_2026_12_07_TO_12_13,
+  SCHEDULE_2026_11_23_TO_11_29,
+];
+
+const GENERIC_TALK_TITLES = new Set([
+  '隆波帕默尊者直播',
+  '隆波帕默尊者开示',
+  '隆波帕默尊者开示直播',
+]);
+
 function cleanKeywordForSearch(rawTitle: string): string {
   const bracketMatch = rawTitle.match(/《([^》]+)》/);
   if (bracketMatch?.[1]) return bracketMatch[1].trim();
@@ -299,6 +557,7 @@ function cleanKeywordForSearch(rawTitle: string): string {
 }
 
 const DHAMMA_COM_BE_ARCHIVE: Record<string, string> = {
+  '2012': 'https://www.dhamma.com/download/2555/',
   '2018': 'https://www.dhamma.com/download/2561/',
   '2019': 'https://www.dhamma.com/download/2562/',
   '2020': 'https://www.dhamma.com/download/2563/',
@@ -316,34 +575,51 @@ export function resolveScheduleSessionResources(
 ): ResolvedSessionResources {
   const { dateStr, sessionSuffix, rawTitle } = session;
   const isOtherTeacher = /阿姜/.test(rawTitle) && !/隆波帕默/.test(rawTitle);
-
-  const matchedLesson = isOtherTeacher
-    ? null
-    : allLessons.find((l) => l.date === dateStr) || null;
+  const cleanTitle = cleanKeywordForSearch(rawTitle);
+  const isSpecificTitle = cleanTitle.length >= 4 && !GENERIC_TALK_TITLES.has(cleanTitle);
 
   const allAudioItems = [
     ...SOLIDIFIED_AUDIO_CATALOG_2026.items,
     ...SOLIDIFIED_AUDIO_CATALOG_2025.items,
   ];
-  const sameDateAudio = isOtherTeacher
-    ? []
-    : allAudioItems.filter((item) => item.date === dateStr);
-  const matchedAudio =
-    sameDateAudio.find(
-      (item) =>
-        (!sessionSuffix || !item.sessionSuffix || item.sessionSuffix === sessionSuffix) &&
-        Boolean(item.chinese?.mp3Url)
-    ) ||
-    sameDateAudio.find(
-      (item) =>
-        !sessionSuffix || !item.sessionSuffix || item.sessionSuffix === sessionSuffix
-    ) ||
-    sameDateAudio[0] ||
-    null;
+
+  let matchedAudio: LuangporPairedItem | null = null;
+  if (!isOtherTeacher) {
+    const sameDateAudio = allAudioItems.filter((item) => item.date === dateStr);
+    const titleMatchedAudio = isSpecificTitle
+      ? allAudioItems.find((item) => item.chinese?.title?.includes(cleanTitle)) || null
+      : null;
+
+    if (
+      titleMatchedAudio &&
+      (sameDateAudio.length === 0 || !sameDateAudio.some((item) => item.chinese?.title?.includes(cleanTitle)))
+    ) {
+      matchedAudio = titleMatchedAudio;
+    } else {
+      matchedAudio =
+        sameDateAudio.find(
+          (item) =>
+            (!sessionSuffix || !item.sessionSuffix || item.sessionSuffix === sessionSuffix) &&
+            Boolean(item.chinese?.mp3Url)
+        ) ||
+        sameDateAudio.find(
+          (item) =>
+            !sessionSuffix || !item.sessionSuffix || item.sessionSuffix === sessionSuffix
+        ) ||
+        sameDateAudio[0] ||
+        null;
+    }
+  }
+
+  const resolvedDateStr = matchedAudio?.date || dateStr;
+
+  const matchedLesson = isOtherTeacher
+    ? null
+    : allLessons.find((l) => l.date === resolvedDateStr) || null;
 
   const matchedYouTube = isOtherTeacher
     ? null
-    : SOLIDIFIED_YOUTUBE_CATALOG.items.find((item) => item.date === dateStr) || null;
+    : SOLIDIFIED_YOUTUBE_CATALOG.items.find((item) => item.date === resolvedDateStr) || null;
 
   const hasAnySiteContent = Boolean(
     matchedLesson ||
@@ -353,8 +629,8 @@ export function resolveScheduleSessionResources(
       matchedYouTube?.chinese?.videoId
   );
 
-  const keyword = cleanKeywordForSearch(session.rawTitle) || session.searchQueryHint;
-  const cnYear = dateStr.slice(0, 4);
+  const keyword = cleanTitle || session.searchQueryHint;
+  const cnYear = resolvedDateStr.slice(0, 4);
 
   return {
     matchedLesson,
