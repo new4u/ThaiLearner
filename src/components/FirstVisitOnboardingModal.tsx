@@ -10,6 +10,9 @@ import {
   Fingerprint,
   UserCheck,
   AlertCircle,
+  GitBranch,
+  CalendarDays,
+  Volume2,
 } from 'lucide-react';
 
 interface FirstVisitOnboardingModalProps {
@@ -129,6 +132,37 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <p className="text-xs text-slate-400 mt-0.5">
                   无需注册密码 · 填写称呼与发心即可自动绑定本机学习进度
                 </p>
+              </div>
+            </div>
+
+            {/* 近期新功能速览（Intro 亮点） */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <div className="rounded-xl bg-slate-950/75 border border-amber-500/20 px-3 py-2 flex items-start gap-2">
+                <GitBranch className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-amber-200">法语连线打字 Top 100</div>
+                  <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
+                    键位直连高频法词与法谈原句，支持点词听音与整句盲打
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-xl bg-slate-950/75 border border-sky-500/20 px-3 py-2 flex items-start gap-2">
+                <CalendarDays className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-sky-200">3小时共修 &amp; 新课件</div>
+                  <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
+                    早午晚共修课表、阿姜宋彩双篇及最新 99 场双频道归档
+                  </p>
+                </div>
+              </div>
+              <div className="rounded-xl bg-slate-950/75 border border-emerald-500/20 px-3 py-2 flex items-start gap-2">
+                <Volume2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-emerald-200">手机沉浸 &amp; 即点即读</div>
+                  <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
+                    手机一屏逐词卡拉OK，安卓与 iOS 点词点句皆可顺畅朗读
+                  </p>
+                </div>
               </div>
             </div>
           </div>

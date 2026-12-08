@@ -28,38 +28,53 @@ export const YOUTUBE_TOUR_STEPS: TourStep[] = [
   {
     id: 'yt_nav',
     targetSelector: '[data-tour-id="tour-navbar-modes"]',
-    title: '顶部精简三项导航：法谈学习、打字与打卡',
+    title: '顶部四项主导航：法谈、共修、打字与打卡',
     description:
-      '顶部精简为「法谈学习」「泰语打字」与「每日打卡」三项。点选后在学习区上方即可自由切换音频或视频，无需来回跳转页面。',
-    mobileTip: '手机端轻点顶部标签即可快速切换。',
+      '顶部整合为「法谈学习」「日常 3 小时共修」「泰语打字」与「每日打卡」四大核心专区，学习进度与个人发心全站同步。',
+    mobileTip: '手机端轻点顶部标签即可快速切换专区。',
   },
   {
     id: 'yt_fullscreen',
     targetSelector: '[data-tour-id="tour-yt-fullscreen"]',
-    title: '一键开启「全屏沉浸」',
+    title: '一键开启「手机一屏极简全屏沉浸」',
     description:
-      '点击此按钮即可将双视频与逐词字幕聚焦铺满屏幕；再点右上角「退出全屏」或按 Esc 键即可回到完整工作台。',
+      '点击即可进入极简沉浸视图：手机单屏同时呈现泰文视频、逐词彩色卡拉 OK 字幕与中文译文，且后台自动保持中文译版同步出声；点击右上角或按 Esc 即可退出。',
+    mobileTip: '手机竖屏打开全屏沉浸，单屏即可完整跟读。',
   },
   {
     id: 'yt_media_selector',
     targetSelector: '[data-tour-id="tour-yt-media-selector"]',
-    title: '统一选课栏 · 音/视频滑块与官方双频道目录',
+    title: '统一选课栏 · 新课件与 99 场双频道归档',
     description:
-      '可直接切换当前开示课件，并用「音频学习 | 视频学习」滑块无缝切换载体（共用同一套字幕进度）。点击「选音/视频 · 贴链接」可按日浏览官方双频道目录（自动区分正式版、直播中、直播回放与重播），粘贴动态直播链接也会自动锁定当场唯一视频 ID。',
+      '内置隆波帕默尊者最新全篇精校课件及阿姜宋彩尊者《与业处在一起》《陷入还是安住》双篇；上方滑块可在「音频学习 | 视频学习」间无缝切换，展开目录可按日浏览 99 场 YouTube 双频道与 131 场官方音频。',
   },
   {
     id: 'yt_video',
     targetSelector: '[data-tour-id="tour-video-stage"]',
     title: '泰中双视频并列对照 · 中文框常驻不丢失',
     description:
-      '左泰文原版支持查看泰文字幕状态与快速跳往 YouTube；右中文译版始终并排保留，支持「伴弱音量」与「收起画面」，若当前场次暂无中文视频也可直接在右侧从目录或链接一键补挂。',
+      '左泰文原版支持查看泰文字幕状态与快速跳往 YouTube；右中文译版始终并排保留，支持「伴弱音量」与「收起画面」，单泰语场次也可直接在右侧补挂中文视频或离线音轨。',
   },
   {
     id: 'yt_karaoke',
     targetSelector: '[data-tour-id="tour-karaoke-stage"]',
-    title: '严格绑定泰文媒体的逐词精读台',
+    title: '逐词卡拉 OK 精读台 · 全端触屏即点即读',
     description:
-      '字幕仅在对应当前泰语视频时展示，避免错位；每句拆解为泰文、朱拉音标与中文释义，轻触单词即可发音、查词根或跳转盲打练习。',
+      '字幕严格绑定当前泰语媒体，提供逐词彩色进度条、朱拉 Adapted IPA 五调音标与跨语料纠偏释义；安卓/iOS 与桌面端轻触任意单词即可听读发音、查词根或一键送去键盘盲打。',
+  },
+  {
+    id: 'yt_keyboard_lab',
+    targetSelector: '[data-tour-id="tour-nav-keyboard"]',
+    title: '新功能：高频法语「键位—词—句」连线打字',
+    description:
+      '基于站内精校课件自动筛选隆波常用固定法语 Top 10 / 20 / 30 / 40 / 50 / 100！底部泰语 Kedmanee 键盘键位向上连线到法语词，再连线到真实法谈原句，支持击键发音与整句盲打切换。',
+  },
+  {
+    id: 'yt_3h_schedule',
+    targetSelector: '[data-tour-id="tour-nav-3h"]',
+    title: '新功能：日常 3 小时共修课表与每日打卡',
+    description:
+      '「日常 3 小时共修」按早课、午前、晚课清晰列出每周 Zoom 共修与对应站内课件；前往「每日打卡」还可进入个人专属「法谈解构实验室」浏览官网最新 20 篇实录快照。',
   },
   {
     id: 'yt_dock',
@@ -72,11 +87,19 @@ export const YOUTUBE_TOUR_STEPS: TourStep[] = [
 
 export const MAINLAND_TOUR_STEPS: TourStep[] = [
   {
+    id: 'ml_nav',
+    targetSelector: '[data-tour-id="tour-navbar-modes"]',
+    title: '顶部四项主导航：学习、共修、连线打字与打卡',
+    description:
+      '除「法谈学习」外，新增「日常 3 小时共修」课表与「泰语打字 · 法语连线训练 (Top 10–100)」，点击顶部标签即可随时进入体验。',
+    mobileTip: '推荐先在「法谈学习」听法，再点「打字」练高频法语连线。',
+  },
+  {
     id: 'ml_hero',
     targetSelector: '[data-tour-id="tour-ml-hero"]',
     title: '泰中双音频同步对齐（默认推荐）',
     description:
-      '海内外各类网络环境下皆可顺畅收听，与「视频学习」共用同一套课件、字幕与学习句进度。',
+      '海内外各类网络环境下皆可顺畅收听，收录隆波 11 月最新精校开示及阿姜宋彩尊者双篇精校课件，与「视频学习」共用同一套字幕与进度。',
     mobileTip: '音频模式简洁轻快，打开即听。',
   },
   {
@@ -84,14 +107,14 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
     targetSelector: '[data-tour-id="tour-ml-fullscreen"]',
     title: '一键「全屏沉浸」模式',
     description:
-      '点一下即可进入全屏大字字幕剧场，专注跟读而不中断音频播放；按右上角「退出全屏」或 Esc 随时返回。',
+      '点一下即可进入全屏大字字幕剧场，支持手机单屏清晰展示逐词进度条与中文译文，专注跟读而不中断播放；按右上角「退出全屏」或 Esc 随时返回。',
   },
   {
     id: 'ml_audio_player',
     targetSelector: '[data-tour-id="tour-ml-audio-player"]',
-    title: '统一选课栏 · 切换载体与展开官方目录',
+    title: '统一选课栏 · 131 场官方音频与载体切换',
     description:
-      '可在此选择当前开示、通过中间滑块一键切换「音频学习 / 视频学习」，或点击「选音/视频 · 贴链接」原地展开 2026/2025 官方音频与 YouTube 双频道目录，并支持粘贴链接与导入本地音频、字幕。',
+      '可在此切换最新课件、通过中间滑块一键切换「音频学习 / 视频学习」，或展开 2026（131 场）/ 2025（135 场）官方音频目录及本地音视频、字幕导入面板。',
   },
   {
     id: 'ml_direct_mp3',
@@ -103,9 +126,23 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
   {
     id: 'ml_subtitles',
     targetSelector: '[data-tour-id="tour-ml-subtitle-studio"]',
-    title: '共用全篇字幕 · 严格匹配与逐词精读',
+    title: '逐词卡拉 OK 精读 · 安卓/iOS 触屏即读',
     description:
-      '仅当当前泰语音频与课件或已导入字幕对应时才展示字幕，防止错配。点击任意词句即可发音查词根，配合「对齐此刻」可将当前时刻精准绑定到字幕句。',
+      '仅当泰语音频与课件或已导入字幕对应时才展示字幕，防止错配。已针对安卓与 iOS 优化朗读引擎，点击任意单词或句子即可直接发声、查词根或跳转键盘打卡。',
+  },
+  {
+    id: 'ml_keyboard_lab',
+    targetSelector: '[data-tour-id="tour-nav-keyboard"]',
+    title: '新功能：高频法语「键位—词—句」连线打字',
+    description:
+      '将现有精校课件中隆波最常用的 Top 10–100 固定法语与泰语 Kedmanee 键盘连线：底部按键盘键位，中层亮起法词结构，顶部直连真实法谈原句，边敲边记超顺手！',
+  },
+  {
+    id: 'ml_3h_checkin',
+    targetSelector: '[data-tour-id="tour-nav-3h"]',
+    title: '日常 3 小时共修 & 个人实验室',
+    description:
+      '在「日常 3 小时共修」可一键对接每日早/午/晚 Zoom 共修场次；在「每日打卡」可沉淀共修记录并随时打开个人「法谈解构实验室」。',
   },
 ];
 

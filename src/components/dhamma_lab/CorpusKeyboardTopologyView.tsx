@@ -39,7 +39,23 @@ interface SvgConnectorPath {
   endY: number;
 }
 
-const TIER_OPTIONS: CorpusTier[] = [10, 20, 30, 40, 50, 100];
+const TIER_OPTIONS: Array<{ tier: CorpusTier; rangeLabel: string; startRank: number }> = [
+  { tier: 10, rangeLabel: '#01–10', startRank: 1 },
+  { tier: 20, rangeLabel: '#11–20', startRank: 11 },
+  { tier: 30, rangeLabel: '#21–30', startRank: 21 },
+  { tier: 40, rangeLabel: '#31–40', startRank: 31 },
+  { tier: 50, rangeLabel: '#41–50', startRank: 41 },
+  { tier: 100, rangeLabel: '#51–100', startRank: 51 },
+];
+
+function getTierBandStart(tier: CorpusTier): number {
+  if (tier === 10) return 0;
+  if (tier === 20) return 10;
+  if (tier === 30) return 20;
+  if (tier === 40) return 30;
+  if (tier === 50) return 40;
+  return 50;
+}
 
 export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProps> = ({
   onSpeak,
@@ -47,19 +63,35 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
   initialTargetWord,
 }) => {
   const [scope, setScope] = useState<CorpusScope>('luangpor');
-  const [tier, setTier] = useState<CorpusTier>(20);
+  const [tier, setTier] = useState<CorpusTier>(10);
+  const [tierViewMode, setTierViewMode] = useState<'band' | 'cumulative'>('band');
+  const [sentencePage, setSentencePage] = useState<number>(0);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [autoAdvance, setAutoAdvance] = useState<boolean>(false);
 
-  // 构建并缓存现有课件法谈语料库 Top 100 高频词
+  // 构建并缓存现有课件法谈语料库 Top 100 高频词（含跨 20 篇官网实录交叉词频）
   const corpus = useMemo(() => buildCuratedDharmaCorpus(scope), [scope]);
 
-  // 当前层级词汇 (Top 10 / 20 / 30 / 40 / 50 / 100)
+  // 当前层级词汇：分层进阶（仅本阶新增词，彻底区分各层级） vs 累计前 N 词
   const tierWords = useMemo(() => {
-    return corpus.words.slice(0, tier);
-  }, [corpus.words, tier]);
+    if (tierViewMode === 'cumulative') {
+      return corpus.words.slice(0, tier);
+    }
+    const start = getTierBandStart(tier);
+    return corpus.words.slice(start, tier);
+  }, [corpus.words, tier, tierViewMode]);
 
-  // 选中词索引，优先匹配外部传入词（如存在）
+  // 当前阶梯词频占比统计
+  const tierStats = useMemo(() => {
+    const freqSum = tierWords.reduce((sum, w) => sum + w.frequency, 0);
+    const sharePct =
+      corpus.totalTop100Occurrences > 0
+        ? Math.round((freqSum / corpus.totalTop100Occurrences) * 1000) / 10
+        : 0;
+    return { freqSum, sharePct };
+  }, [tierWords, corpus.totalTop100Occurrences]);
+
+  // 选中词，若传入了外部目标词则定位到所在层级并选中
   const [selectedWordThai, setSelectedWordThai] = useState<string>(() => {
     if (initialTargetWord) {
       const matched = corpus.words.find((w) => w.thai === initialTargetWord.trim());
@@ -68,7 +100,29 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
     return corpus.words[0]?.thai || 'จิต';
   });
 
-  // 若切换语料或层级后当前词不在层级内，自动回落到第一名
+  useEffect(() => {
+    if (!initialTargetWord) return;
+    const matched = corpus.words.find((w) => w.thai === initialTargetWord.trim());
+    if (matched) {
+      const matchedTier: CorpusTier =
+        matched.rank <= 10
+          ? 10
+          : matched.rank <= 20
+          ? 20
+          : matched.rank <= 30
+          ? 30
+          : matched.rank <= 40
+          ? 40
+          : matched.rank <= 50
+          ? 50
+          : 100;
+      setTier(matchedTier);
+      setSelectedWordThai(matched.thai);
+      setSentencePage(0);
+    }
+  }, [initialTargetWord, corpus.words]);
+
+  // 若切换语料或层级后当前词不在当前可见词表内，自动落到当前层级首词
   const activeWord: CuratedCorpusWord | undefined = useMemo(() => {
     return tierWords.find((w) => w.thai === selectedWordThai) || tierWords[0];
   }, [tierWords, selectedWordThai]);
@@ -91,11 +145,12 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
     nameZh: string;
   } | null>(null);
 
-  // 切换目标词时重置输入
+  // 切换目标词时重置输入与例句页码
   const selectWord = useCallback(
     (word: CuratedCorpusWord, speakNow = false) => {
       setPracticingSentence(null);
       setSelectedWordThai(word.thai);
+      setSentencePage(0);
       inputValRef.current = '';
       setInputVal('');
       setIsCompleted(false);
@@ -104,6 +159,24 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
       }
     },
     [onSpeak, soundEnabled]
+  );
+
+  // 切换 Top N 阶梯时，自动聚焦该阶梯新增的首词，让每一档呈现全新词句与连线
+  const handleSelectTier = useCallback(
+    (nextTier: CorpusTier) => {
+      setTier(nextTier);
+      const bandStart = getTierBandStart(nextTier);
+      const leadWord = corpus.words[bandStart] || corpus.words[0];
+      if (leadWord) {
+        setPracticingSentence(null);
+        setSelectedWordThai(leadWord.thai);
+        setSentencePage(0);
+        inputValRef.current = '';
+        setInputVal('');
+        setIsCompleted(false);
+      }
+    },
+    [corpus.words]
   );
 
   // 切换整句练打
@@ -268,11 +341,19 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
     setIsCompleted(false);
   }, []);
 
-  // 顶部展示的 3 句关联原句（始终关联当前法语词）
+  // 顶部展示的 3 句关联原句（跨不同开示场次抽样，支持换一批轮换）
   const visibleSentences = useMemo(() => {
-    if (!activeWord) return [];
-    return activeWord.sentences.slice(0, 3);
-  }, [activeWord]);
+    if (!activeWord || activeWord.sentences.length === 0) return [];
+    const total = activeWord.sentences.length;
+    const totalPages = Math.max(1, Math.ceil(total / 3));
+    const safePage = sentencePage % totalPages;
+    const start = safePage * 3;
+    const slice = activeWord.sentences.slice(start, start + 3);
+    if (slice.length < 3 && total >= 3) {
+      return [...slice, ...activeWord.sentences.slice(0, 3 - slice.length)];
+    }
+    return slice;
+  }, [activeWord, sentencePage]);
 
   // 用于在句中展示清晰字符滑窗（避免整句模式时几十个字符格子过长）
   const displayCharWindow = useMemo(() => {
@@ -394,6 +475,8 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
     activeWord,
     practicingSentence,
     tier,
+    tierViewMode,
+    sentencePage,
     scope,
     inputVal,
     visibleSentences.length,
@@ -450,7 +533,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
             aria-label="高频法语排名层级"
             className="flex items-center bg-[#070A0F] p-0.5 rounded-lg border border-white/[0.08] overflow-x-auto"
           >
-            {TIER_OPTIONS.map((t) => {
+            {TIER_OPTIONS.map(({ tier: t, rangeLabel }) => {
               const isActive = tier === t;
               return (
                 <button
@@ -458,42 +541,89 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setTier(t)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 tabular-nums transition cursor-pointer ${
+                  onClick={() => handleSelectTier(t)}
+                  className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 tabular-nums transition cursor-pointer flex items-center gap-1 ${
                     isActive
                       ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  Top {t}
+                  <span>Top {t}</span>
+                  {tierViewMode === 'band' && (
+                    <span className={`text-[10px] font-mono ${isActive ? 'text-slate-900/80' : 'text-slate-500'}`}>
+                      {rangeLabel}
+                    </span>
+                  )}
                 </button>
               );
             })}
+          </div>
+
+          {/* 分层进阶 vs 累计全览切换 */}
+          <div className="flex items-center bg-[#070A0F] p-0.5 rounded-lg border border-white/[0.08]">
+            <button
+              type="button"
+              onClick={() => setTierViewMode('band')}
+              className={`px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${
+                tierViewMode === 'band'
+                  ? 'bg-slate-800 text-emerald-300 font-semibold'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+              title="每档仅展示该阶梯新增的专属法语词汇，避免前后重复"
+            >
+              分层进阶
+            </button>
+            <button
+              type="button"
+              onClick={() => setTierViewMode('cumulative')}
+              className={`px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${
+                tierViewMode === 'cumulative'
+                  ? 'bg-slate-800 text-emerald-300 font-semibold'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+              title="展示从第 1 名到 Top N 的全部累计词表"
+            >
+              累计 1–{tier}
+            </button>
           </div>
 
           {/* 语料范围切换 */}
           <div className="flex items-center bg-[#070A0F] p-0.5 rounded-lg border border-white/[0.08]">
             <button
               type="button"
-              onClick={() => setScope('luangpor')}
+              onClick={() => {
+                setScope('luangpor');
+                setSentencePage(0);
+                setPracticingSentence(null);
+                inputValRef.current = '';
+                setInputVal('');
+                setIsCompleted(false);
+              }}
               className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${
                 scope === 'luangpor'
                   ? 'bg-slate-800 text-amber-300 font-semibold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              隆波开示语料
+              隆波开示 (9篇)
             </button>
             <button
               type="button"
-              onClick={() => setScope('all')}
+              onClick={() => {
+                setScope('all');
+                setSentencePage(0);
+                setPracticingSentence(null);
+                inputValRef.current = '';
+                setInputVal('');
+                setIsCompleted(false);
+              }}
               className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${
                 scope === 'all'
                   ? 'bg-slate-800 text-amber-300 font-semibold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              全站精校课件
+              全站精校 (11篇)
             </button>
           </div>
         </div>
@@ -501,7 +631,8 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
         {/* 右侧：统计与快捷操作（纯文本无胶囊） */}
         <div className="flex items-center gap-3 text-xs flex-wrap">
           <span className="text-slate-400 tabular-nums">
-            {corpus.lessonCount} 篇精校 · {corpus.sentenceCount.toLocaleString()} 句 · 已练{' '}
+            {corpus.lessonCount} 篇精校 · {corpus.sentenceCount.toLocaleString()} 句 · 本阶占 Top100 词频{' '}
+            <strong className="text-amber-300 font-semibold">{tierStats.sharePct}%</strong> · 已练{' '}
             <strong className="text-emerald-400 font-semibold">
               {completedWordsSet.size}/{tierWords.length}
             </strong>{' '}
@@ -648,17 +779,30 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
           </svg>
         )}
 
-        {/* ==================== 1. TOP ZONE：法谈原句 (词连线到句) ==================== */}
+        {/* ==================== 1. TOP ZONE：法谈原句 (词连线到句 · 跨多场开示均衡抽样) ==================== */}
         <section aria-label="关联法谈原句" className="relative z-20 space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] text-slate-400 px-0.5">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400 px-0.5 flex-wrap">
             <span>
-              法谈原句例证 · 包含「
+              跨场开示原句例证 · 包含「
               <strong className="text-amber-300 font-thai font-bold">{activeWord?.thai}</strong>
-              」的尊者原声句（点击听声，或切换练打整句）
+              」（覆盖 {activeWord?.lessonCount || 0} 场精校开示 · 点击句卡听声或练打整句）
             </span>
-            <span className="hidden sm:inline text-sky-300/80 tabular-nums">
-              {visibleSentences.length} 句高关联原句
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              {activeWord && activeWord.sentences.length > 3 && (
+                <button
+                  type="button"
+                  onClick={() => setSentencePage((p) => p + 1)}
+                  className="text-sky-300 hover:text-sky-200 font-medium flex items-center gap-1 cursor-pointer transition"
+                  title="切换来自其他开示日期的原句"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>
+                    换 3 句其他开示 ({(sentencePage % Math.ceil(activeWord.sentences.length / 3)) + 1}/
+                    {Math.ceil(activeWord.sentences.length / 3)})
+                  </span>
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -732,16 +876,22 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
         <section aria-label="隆波高频法语阵列" className="relative z-20 flex flex-col gap-3">
           {/* Top N 高频词选择矩阵 */}
           <div className="rounded-xl bg-[#0F1520] border border-white/[0.08] p-2.5">
-            <div className="flex items-center justify-between mb-2 px-0.5 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between mb-2 px-0.5 text-[11px] text-slate-400 flex-wrap gap-1">
               <span>
-                隆波法谈高频固定法语 · 排名 Top {tier}（按全篇课件出现频次排序）
+                {tierViewMode === 'band'
+                  ? `第 ${getTierBandStart(tier) + 1}–${tier} 名本阶高频法语（共 ${tierWords.length} 词 · 均跨 3 场以上开示）`
+                  : `累计 Top ${tier} 高频法语（#01–#${tier} 共 ${tierWords.length} 词）`}
               </span>
-              <span className="tabular-nums hidden sm:inline">
-                点击任意法语切换连线与打字训练
+              <span className="tabular-nums hidden sm:inline text-slate-500">
+                数字为精校总频次 · 点击任意法语切换跨场原句与键位连线
               </span>
             </div>
 
-            <div className="max-h-[138px] sm:max-h-[154px] overflow-y-auto pr-1 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-1.5">
+            <div
+              className={`pr-1 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-1.5 ${
+                tierWords.length > 20 ? 'max-h-[210px] overflow-y-auto' : ''
+              }`}
+            >
               {tierWords.map((word) => {
                 const isActive = activeWord?.thai === word.thai && !practicingSentence;
                 const isDone = completedWordsSet.has(word.thai);
@@ -812,7 +962,11 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
                 <div className="text-[11px] text-slate-400 font-mono truncate">
                   {practicingSentence
                     ? practicingSentence.chinese
-                    : `/${activeWord?.romanization}/ · 出现 ${activeWord?.frequency} 次 · 跨越 ${activeWord?.lessonCount} 篇开示`}
+                    : `/${activeWord?.romanization}/ · 精校 ${activeWord?.frequency} 次 (跨 ${activeWord?.lessonCount} 场)${
+                        activeWord?.officialTranscriptHits
+                          ? ` · 官网20篇实录 ${activeWord.officialTranscriptHits} 次`
+                          : ''
+                      }`}
                 </div>
               </div>
             </div>

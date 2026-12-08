@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </span>
         </div>
 
-        {/* 极简三项主导航：法谈学习（页内自由切换音频/视频） + 泰语打字 + 每日打卡 */}
+        {/* 顶部四项主导航：法谈学习（页内切换音/视频） + 日常 3 小时共修 + 泰语打字 + 每日打卡 */}
         <nav
           data-tour-id="tour-navbar-modes"
           className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 bg-slate-900/90 rounded-xl border border-slate-800/80 min-w-0 overflow-x-auto"
@@ -80,6 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* 2. 日常 3 小时共修（每周课表与站内法谈联动） */}
           <button
+            data-tour-id="tour-nav-3h"
             onClick={() => onTabChange('daily_three_hour')}
             className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
               activeTab === 'daily_three_hour'
@@ -93,30 +94,32 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span className="md:hidden">3小时共修</span>
           </button>
 
-          {/* 3. 泰语打字 */}
+          {/* 3. 泰语打字（含高频法语键位-词-句连线训练 Top 10-100） */}
           <button
+            data-tour-id="tour-nav-keyboard"
             onClick={() => onTabChange('keyboard_lab')}
             className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
               activeTab === 'keyboard_lab'
                 ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md shadow-amber-500/20 font-black'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
             }`}
-            title="Kedmanee 泰语键盘实战打卡与练习"
+            title="高频法语键位连线训练 (Top 10–100) 与 Kedmanee 泰语键盘打卡"
           >
             <Keyboard className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">泰语打字</span>
             <span className="sm:hidden">打字</span>
           </button>
 
-          {/* 4. 每日打卡 */}
+          {/* 4. 每日打卡（含个人专属法谈实验室入口） */}
           <button
+            data-tour-id="tour-nav-checkin"
             onClick={() => onTabChange('registration_checkin')}
             className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
               activeTab === 'registration_checkin'
                 ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md shadow-amber-500/20 font-black'
                 : 'text-emerald-300 hover:text-white hover:bg-slate-800/80'
             }`}
-            title="每日学习打卡与记录"
+            title="每日学习打卡、成长记录与法谈解构实验室"
           >
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
             <span className="hidden sm:inline">每日打卡</span>
