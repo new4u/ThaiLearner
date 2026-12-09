@@ -5,14 +5,17 @@ export async function solidifyCatalogs(existingData?: {
   ytCatalog?: any;
   audio2026?: any;
   audio2025?: any;
+  sourcesDigest?: any;
 }): Promise<{
   success: boolean;
   ytCount: number;
   audio2026Count: number;
   audio2025Count: number;
+  sourcesDigestCount: number;
   solidifiedAt: string;
   ytCatalog?: any;
   audio2026?: any;
+  sourcesDigest?: any;
 }> {
   console.log('[Solidify] 开始固化官方双频道视频目录与音频目录...');
 
@@ -63,6 +66,22 @@ export async function solidifyCatalogs(existingData?: {
       }
     } catch (err: any) {
       console.warn('[Solidify] 2025 音频获取失败:', err?.message);
+    }
+  }
+
+  // 4. 获取全网 7 大来源站巡检摘要
+  let sourcesDigest: any = existingData?.sourcesDigest || null;
+  if (!sourcesDigest) {
+    try {
+      const res = await fetch('http://localhost:3000/api/sources-digest?refresh=1', {
+        signal: AbortSignal.timeout(25000),
+      });
+      if (res.ok) {
+        sourcesDigest = await res.json();
+        console.log(`[Solidify] 全网来源巡检摘要获取成功: ${sourcesDigest.items?.length || 0} 个平台`);
+      }
+    } catch (err: any) {
+      console.warn('[Solidify] 全网来源巡检获取失败:', err?.message);
     }
   }
 
@@ -174,15 +193,34 @@ export const SOLIDIFIED_AUDIO_CATALOG_2025: LuangporPairedCatalogResponse = ${JS
     console.log(`[Solidify] 成功固化 2025 音频目录 -> src/data/solidifiedAudioCatalog2025.ts (${audio2025.items.length} 场)`);
   }
 
+  // 写入全网来源站巡检摘要固化数据
+  if (sourcesDigest && Array.isArray(sourcesDigest.items) && sourcesDigest.items.length > 0) {
+    const digestPayload = {
+      ...sourcesDigest,
+      isSolidified: true,
+    };
+    const tsDigest = `// 固化全网官网来源站点最新更新巡检摘要
+// 固化时间: ${nowIso}
+import { SourcesDigestResponse } from '../types';
+
+export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = ${JSON.stringify(digestPayload, null, 2)};
+`;
+    fs.writeFileSync(path.join(srcDataDir, 'solidifiedSourcesDigest.ts'), tsDigest, 'utf-8');
+    fs.writeFileSync(path.join(publicDataDir, 'sources-digest.json'), JSON.stringify(digestPayload, null, 2), 'utf-8');
+    console.log(`[Solidify] 成功固化全网来源巡检 -> src/data/solidifiedSourcesDigest.ts (${sourcesDigest.items.length} 站)`);
+  }
+
   console.log('[Solidify] 固化完成！所有目录数据已安全嵌入代码库与静态资源目录。');
   return {
     success: true,
     ytCount: ytCatalog?.items?.length || 0,
     audio2026Count: audio2026?.items?.length || 0,
     audio2025Count: audio2025?.items?.length || 0,
+    sourcesDigestCount: sourcesDigest?.items?.length || 0,
     solidifiedAt: nowIso,
     ytCatalog,
     audio2026,
+    sourcesDigest,
   };
 }
 

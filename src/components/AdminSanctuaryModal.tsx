@@ -14,13 +14,14 @@ import {
   RefreshCw, CheckCircle2, X, Sliders,
   FileSpreadsheet, Users, History, Clock, BookOpen, ExternalLink,
   ChevronRight, Save, LogOut, Check, Layers, Play, Sparkles, Copy,
-  FileText, Wand2, Volume2, Bot, Video, Globe, FolderOpen, Headphones
+  FileText, Wand2, Volume2, Bot, Video, Globe, FolderOpen, Headphones, KeyRound, AlertCircle
 } from 'lucide-react';
 import { 
   OFFICIAL_THAI_STREAMS_URL, 
   OFFICIAL_CHINESE_SEARCH_URL,
   DHAMMA_EXTERNAL_PLATFORMS 
 } from '../data/officialChannels';
+import { SOLIDIFIED_SOURCES_DIGEST } from '../data/solidifiedSourcesDigest';
 import { AI_SRT_CONVERSION_PROMPT, offlineTokenizeThaiText } from '../utils/lrFormatParser';
 import { thaiAudio } from '../utils/thaiAudioSynthesizer';
 import { searchDhammaDiscourses, sniffPageMedia, DhammaSearchResult, DhammaMediaItem } from '../utils/dhammaLookup';
@@ -116,6 +117,12 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
   // 审计日志
   const [auditLogs, setAuditLogs] = useState<AdminAuditLog[]>([]);
 
+  // 弹窗内快捷 admin 登录框（方便提交课件后直接在共学互助中心解锁审核）
+  const [showAdminUnlockBar, setShowAdminUnlockBar] = useState(false);
+  const [adminPassInput, setAdminPassInput] = useState('');
+  const [adminUnlockErr, setAdminUnlockErr] = useState<string | null>(null);
+  const [adminUnlockBusy, setAdminUnlockBusy] = useState(false);
+
   // 刷新共学互助与管理数据（机密与高权限数据仅在 ADM 登录后加载）
   const refreshAdminData = () => {
     try {
@@ -128,10 +135,11 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
         setCalibratedOffset(curr.defaultOffsetSeconds);
       }
 
+      setCommunityLessons(getAllCommunityLessons());
+
       if (currentSession.isAuthenticated) {
         const allStudents = secureStorageService.getConfidentialStudents();
         setStudents(allStudents);
-        setCommunityLessons(getAllCommunityLessons());
         setAuditLogs(adminAuthService.getAuditLogs());
       } else {
         setStudents([]);
@@ -168,9 +176,42 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
     setActiveTab('studio');
     setStudents([]);
     setAuditLogs([]);
+    setShowAdminUnlockBar(false);
+    setAdminPassInput('');
+    setAdminUnlockErr(null);
     setExportNotice('已退出 admin 管理界面');
     setTimeout(() => setExportNotice(null), 2500);
   };
+
+  const handleAdminUnlockSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!adminPassInput.trim() || adminUnlockBusy) return;
+    setAdminUnlockErr(null);
+    setAdminUnlockBusy(true);
+    try {
+      const res = await adminAuthService.unlock(adminPassInput);
+      if (res.success) {
+        setShowAdminUnlockBar(false);
+        setAdminPassInput('');
+        const latestPool = getAllCommunityLessons();
+        setCommunityLessons(latestPool);
+        refreshAdminData();
+        const hasPending = latestPool.some((l) => l.status === 'pending');
+        if (hasPending) {
+          setActiveTab('review');
+          setReviewFilter('pending');
+        }
+        setExportNotice('admin 已登录！现可在「课件审核」标签中批准或管理投稿课件。');
+        setTimeout(() => setExportNotice(null), 4000);
+      } else {
+        setAdminUnlockErr(res.message);
+      }
+    } finally {
+      setAdminUnlockBusy(false);
+    }
+  };
+
+  const pendingCommunityCount = communityLessons.filter((l) => l.status === 'pending').length;
 
   // 切换待校准课件
   const handleSelectLessonForCalibration = (lessonId: string) => {
@@ -266,7 +307,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {isAdmin && (
+            {isAdmin ? (
               <button
                 type="button"
                 onClick={handleAdminLogout}
@@ -275,6 +316,23 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">退出 admin</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAdminUnlockBar((v) => !v);
+                  setAdminUnlockErr(null);
+                }}
+                className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition cursor-pointer ${
+                  pendingCommunityCount > 0
+                    ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border-amber-500/40'
+                    : 'bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white border-slate-700'
+                }`}
+                title="管理员登录以审核共学投稿与管理课件库"
+              >
+                <KeyRound className="w-3.5 h-3.5 text-amber-400" />
+                <span>admin 登录{pendingCommunityCount > 0 ? ` (${pendingCommunityCount} 待审)` : ''}</span>
               </button>
             )}
             <button
@@ -286,6 +344,52 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
             </button>
           </div>
         </div>
+
+        {/* 快捷 admin 口令解锁栏 */}
+        {!isAdmin && showAdminUnlockBar && (
+          <form
+            onSubmit={handleAdminUnlockSubmit}
+            className="px-4 sm:px-6 py-3 bg-slate-900/95 border-b border-amber-500/30 flex flex-wrap items-center justify-between gap-2.5 shrink-0"
+          >
+            <div className="flex items-center gap-2 text-xs text-amber-200">
+              <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>输入 admin 口令解锁「课件审核」「时间轴调校」「学员记录」</span>
+            </div>
+            <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+              <input
+                type="password"
+                value={adminPassInput}
+                onChange={(e) => setAdminPassInput(e.target.value)}
+                placeholder="请输入 admin 口令"
+                autoFocus
+                className="w-44 sm:w-52 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-500 text-xs text-white outline-none"
+              />
+              <button
+                type="submit"
+                disabled={adminUnlockBusy || !adminPassInput.trim()}
+                className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition cursor-pointer disabled:opacity-50"
+              >
+                {adminUnlockBusy ? '验证中...' : '解锁'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAdminUnlockBar(false);
+                  setAdminUnlockErr(null);
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs cursor-pointer"
+              >
+                取消
+              </button>
+            </div>
+            {adminUnlockErr && (
+              <div className="w-full text-xs text-rose-400 flex items-center gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>{adminUnlockErr}</span>
+              </div>
+            )}
+          </form>
+        )}
 
         {/* 视窗内容 */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 min-h-0 space-y-5">
@@ -467,6 +571,118 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                       </button>
                     </div>
                   </div>
+
+                  {/* 本机提交至共学互助库的投稿记录（提交后立即可见，防止找不到） */}
+                  {communityLessons.length > 0 && (
+                    <div className="p-4 rounded-xl bg-slate-950/80 border border-amber-500/35 space-y-3">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-2">
+                          <Layers className="w-4 h-4 text-amber-400" />
+                          <h5 className="text-xs font-bold text-white">
+                            已提交至共学互助库的课件（本机暂存 {communityLessons.length} 条）
+                          </h5>
+                          {pendingCommunityCount > 0 && (
+                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold">
+                              {pendingCommunityCount} 条待 admin 批准上线
+                            </span>
+                          )}
+                        </div>
+                        {isAdmin ? (
+                          <button
+                            type="button"
+                            onClick={() => setActiveTab('review')}
+                            className="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold transition cursor-pointer"
+                          >
+                            前往「课件审核」管理 →
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowAdminUnlockBar(true);
+                              setAdminUnlockErr(null);
+                            }}
+                            className="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition cursor-pointer flex items-center gap-1"
+                          >
+                            <KeyRound className="w-3 h-3" />
+                            <span>admin 登录批准上线</span>
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        {communityLessons.map((cl) => (
+                          <div
+                            key={cl.id}
+                            className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
+                          >
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="font-mono text-amber-400 font-bold">{cl.date}</span>
+                                <span className="font-bold text-white truncate max-w-md">
+                                  {cl.chineseTitle || cl.title}
+                                </span>
+                                <span
+                                  className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                    cl.status === 'approved'
+                                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                      : cl.status === 'rejected'
+                                      ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                                      : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                  }`}
+                                >
+                                  {cl.status === 'approved'
+                                    ? '已批准上线'
+                                    : cl.status === 'rejected'
+                                    ? '已驳回'
+                                    : '待审核'}
+                                </span>
+                                <span className="text-[10px] text-slate-400 tabular-nums">
+                                  {cl.totalSentences} 句
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-slate-400">
+                                提交人: {cl.submittedBy?.name || '共学学友'}
+                                {cl.reviewNote ? ` · 审核备注: ${cl.reviewNote}` : ''}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              {onLoadLessonToPlayer && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onLoadLessonToPlayer(cl);
+                                    onClose();
+                                  }}
+                                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px] transition cursor-pointer flex items-center gap-1"
+                                >
+                                  <Play className="w-3 h-3 fill-current" />
+                                  <span>载入播放</span>
+                                </button>
+                              )}
+                              {isAdmin && cl.status === 'pending' && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const updated = approveCommunityLesson(cl.id, session.adminName || 'admin');
+                                    setCommunityLessons([...updated]);
+                                    refreshAdminData();
+                                    setExportNotice(`已批准《${cl.chineseTitle || cl.title}》上线至主课件库！`);
+                                    setTimeout(() => setExportNotice(null), 3500);
+                                  }}
+                                  className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] transition cursor-pointer flex items-center gap-1"
+                                >
+                                  <CheckCircle2 className="w-3 h-3" />
+                                  <span>批准上线</span>
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* 快捷载入预制模版 */}
                   <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
@@ -940,32 +1156,46 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
 
                   {/* 6 大官方与权威平台资源网格 */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {DHAMMA_EXTERNAL_PLATFORMS.map((platform) => (
-                      <a
-                        key={platform.id}
-                        href={platform.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-800/80 transition flex items-center justify-between group shadow-sm"
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm font-bold shrink-0">
-                            {platform.name.slice(0, 1)}
-                          </div>
-                          <div className="min-w-0">
-                            <div className="font-bold text-xs text-white group-hover:text-amber-300 truncate">
-                              {platform.name}
+                    {DHAMMA_EXTERNAL_PLATFORMS.map((platform) => {
+                      const digestId = platform.id === 'youtube' ? 'youtube_cn' : platform.id;
+                      const digest = SOLIDIFIED_SOURCES_DIGEST.items.find((d) => d.id === digestId);
+                      return (
+                        <a
+                          key={platform.id}
+                          href={platform.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:bg-slate-800/80 transition flex items-center justify-between group shadow-sm"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-sm font-bold shrink-0">
+                              {platform.name.slice(0, 1)}
                             </div>
-                            <div className="text-[11px] font-mono text-slate-400 truncate mt-0.5">
-                              {platform.domain}
+                            <div className="min-w-0">
+                              <div className="font-bold text-xs text-white group-hover:text-amber-300 truncate flex items-center gap-1.5">
+                                <span>{platform.name}</span>
+                                {digest?.latestDate && (
+                                  <span className="text-[10px] font-mono font-normal text-emerald-300/90">
+                                    {digest.latestDate}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[11px] font-mono text-slate-400 truncate mt-0.5">
+                                {platform.domain}
+                              </div>
+                              {digest?.statusLabel && (
+                                <div className="text-[10px] text-slate-400 truncate mt-0.5">
+                                  {digest.statusLabel}
+                                </div>
+                              )}
                             </div>
                           </div>
-                        </div>
-                        <div className="flex items-center text-slate-500 group-hover:text-amber-400 pl-2 shrink-0 transition">
-                          <ExternalLink className="w-4 h-4" />
-                        </div>
-                      </a>
-                    ))}
+                          <div className="flex items-center text-slate-500 group-hover:text-amber-400 pl-2 shrink-0 transition">
+                            <ExternalLink className="w-4 h-4" />
+                          </div>
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -1620,6 +1850,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                         type="button"
                         onClick={() => {
                           if (window.confirm('确认重置演示数据？这将刷新预置经典课件与学员打卡样本。')) {
+                            localStorage.removeItem('taixue_community_lessons_pool_v2');
                             localStorage.removeItem('taixue_community_lessons_v3');
                             localStorage.removeItem('taixue_confidential_students_v2');
                             refreshAdminData();
@@ -1672,8 +1903,20 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
           currentUserEmail={isAdmin ? (session.email || 'admin') : (currentStudent?.id || 'community_user')}
           currentUserName={isAdmin ? (session.adminName || 'admin') : (currentStudent?.name || '共学学友')}
           prefillConfig={studioPrefill || undefined}
-          onLessonCreatedAndLoaded={(lesson) => {
+          onLessonCreatedAndLoaded={(lesson, savedToCommunityPool) => {
             refreshAdminData();
+            if (savedToCommunityPool) {
+              if (isAdmin) {
+                setActiveTab('review');
+                setReviewFilter('all');
+                setExportNotice(`已保存并直接批准上线《${lesson.chineseTitle || lesson.title}》！可在主课件库中选择研读。`);
+              } else {
+                setActiveTab('studio');
+                setExportNotice(`已提交《${lesson.chineseTitle || lesson.title}》至本机「共学互助库」(待审核)。请点击右上角「admin 登录」即可在「课件审核」批准上线，或直接点击下方「载入播放」。`);
+              }
+              setTimeout(() => setExportNotice(null), 6000);
+              return;
+            }
             if (onLoadLessonToPlayer) {
               onLoadLessonToPlayer(lesson);
               onClose();

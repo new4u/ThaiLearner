@@ -149,9 +149,9 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
               <div className="rounded-xl bg-slate-950/75 border border-sky-500/20 px-3 py-2 flex items-start gap-2">
                 <CalendarDays className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-sky-200">3小时共修 · 12.07–12.13</div>
+                  <div className="text-[11px] font-bold text-sky-200">3小时共修 · 全网7站同步</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    第1970–1976天新课表、阿姜宋彩双篇及 99 场双频道归档
+                    12.07–12.13 新课表、第17届禅修营新传与99场双语归档
                   </p>
                 </div>
               </div>

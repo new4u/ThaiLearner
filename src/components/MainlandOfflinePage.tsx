@@ -78,6 +78,7 @@ interface MainlandOfflinePageProps {
   onSwitchToYouTubeMode: () => void;
   onOpenVideoWithPair?: (pair: { thaiVideoUrl: string; chineseVideoUrl?: string; title?: string }) => void;
   onStartTour: () => void;
+  isAdminAuthenticated?: boolean;
 }
 
 interface TrackAudioState {
@@ -119,6 +120,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
   onSwitchToYouTubeMode,
   onOpenVideoWithPair,
   onStartTour,
+  isAdminAuthenticated = false,
 }) => {
   const [lessonsVersion, setLessonsVersion] = useState(0);
   useEffect(() => {
@@ -2582,6 +2584,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
       <CourseStudioModal
         isOpen={showImportSubtitlesModal}
         onClose={() => setShowImportSubtitlesModal(false)}
+        isAdmin={isAdminAuthenticated}
         prefillConfig={{
           title: thaiTrack?.fileName || currentLesson.chineseTitle || '音频配套字幕',
           date: audioSubtitleBinding.inferredDate || thaiTrack?.dateLabel || currentLesson.date,
@@ -2589,13 +2592,19 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
           audioFileName: thaiTrack?.fileName,
           audioUrl: thaiTrack?.rawMp3Url,
         }}
-        onLessonCreatedAndLoaded={(lesson) => {
+        onLessonCreatedAndLoaded={(lesson, savedToCommunityPool) => {
           setBindingVersion((v) => v + 1);
           setCurrentLineIndex(0);
           setShowImportSubtitlesModal(false);
-          showToast(
-            `已为当前泰语音频「${thaiTrack?.fileName || lesson.date}」绑定 ${lesson.subtitles.length} 句专属字幕`
-          );
+          if (savedToCommunityPool && !isAdminAuthenticated) {
+            showToast(
+              `已提交至「共学互助库」(待审核)，点击顶部「共学互助」→「admin 登录」即可批准上线`
+            );
+          } else {
+            showToast(
+              `已为当前泰语音频「${thaiTrack?.fileName || lesson.date}」绑定 ${lesson.subtitles.length} 句专属字幕`
+            );
+          }
         }}
       />
     </div>

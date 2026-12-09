@@ -4,7 +4,7 @@ import { LuangporPairedCatalogResponse } from '../services/offlineAudioStorage';
 export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
   "year": "2026",
   "buddhistYear": "2569",
-  "fetchedAt": 1796697955767,
+  "fetchedAt": 1796799707947,
   "total": 131,
   "thaiCount": 130,
   "chineseCount": 94,
@@ -3285,5 +3285,5 @@ export const SOLIDIFIED_AUDIO_CATALOG_2026: LuangporPairedCatalogResponse = {
     }
   ],
   "isSolidified": true,
-  "solidifiedAt": "2026-12-08T02:45:56.985Z"
+  "solidifiedAt": "2026-12-09T07:01:50.141Z"
 };

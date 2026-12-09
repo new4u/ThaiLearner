@@ -52,6 +52,18 @@ import {
   LUANGPOR_NOV_22_SUBTITLES
 } from './luangporTalk22Nov';
 import {
+  LUANGPOR_DEC_05_TALK_TITLE,
+  LUANGPOR_DEC_05_TALK_ZH_TITLE,
+  LUANGPOR_DEC_05_KEY_TERMS,
+  LUANGPOR_DEC_05_SUBTITLES
+} from './luangporTalk05Dec';
+import {
+  LUANGPOR_NOV_28_TALK_TITLE,
+  LUANGPOR_NOV_28_TALK_ZH_TITLE,
+  LUANGPOR_NOV_28_KEY_TERMS,
+  LUANGPOR_NOV_28_SUBTITLES
+} from './luangporTalk28Nov';
+import {
   AJAHN_SOMCHAI_20180507_TALK_TITLE,
   AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE,
   AJAHN_SOMCHAI_20180507_KEY_TERMS,
@@ -214,6 +226,44 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     tags: ['E5.8与业处在一起', '阿姜宋彩尊者', '234句全篇对齐', '朱拉隆功五调音标'],
     keyTerms: AJAHN_SOMCHAI_20221005_KEY_TERMS,
     subtitles: AJAHN_SOMCHAI_20221005_SUBTITLES
+  },
+  {
+    id: 'lesson_20261205',
+    date: '2026-12-05',
+    title: LUANGPOR_DEC_05_TALK_TITLE,
+    chineseTitle: LUANGPOR_DEC_05_TALK_ZH_TITLE,
+    speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
+    source: 'Wat Suan Santidham 官方原版视频 & 解脱园中文同传 (924句全篇精准对齐)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=kzjPun--Spw',
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=gubrHfaV3xc',
+    thaiVideoId: 'kzjPun--Spw',
+    chineseVideoId: 'gubrHfaV3xc',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 924,
+    curationType: 'official',
+    alignedBy: '官方周度精校',
+    tags: ['12月05日官方开示', '924句全篇精准对齐', '双视频精准配对', '逐词泰中释义'],
+    keyTerms: LUANGPOR_DEC_05_KEY_TERMS,
+    subtitles: LUANGPOR_DEC_05_SUBTITLES
+  },
+  {
+    id: 'lesson_20261128',
+    date: '2026-11-28',
+    title: LUANGPOR_NOV_28_TALK_TITLE,
+    chineseTitle: LUANGPOR_NOV_28_TALK_ZH_TITLE,
+    speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
+    source: 'Wat Suan Santidham 官方原版正式剪辑视频 (935句全篇精准对齐)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=Ox56u-v2SMw',
+    chineseVideoUrl: '',
+    thaiVideoId: 'Ox56u-v2SMw',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 935,
+    curationType: 'official',
+    alignedBy: '官方周度精校',
+    tags: ['11月28日官方开示', '935句全篇精准对齐', '纯泰原声', '逐词泰中释义'],
+    keyTerms: LUANGPOR_NOV_28_KEY_TERMS,
+    subtitles: LUANGPOR_NOV_28_SUBTITLES
   },
   {
     id: 'lesson_20261122',

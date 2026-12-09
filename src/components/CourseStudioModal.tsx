@@ -40,7 +40,7 @@ interface CourseStudioModalProps {
     pageId?: number;
     subtitles?: SubtitleLine[];
   };
-  onLessonCreatedAndLoaded?: (lesson: CuratedLesson) => void;
+  onLessonCreatedAndLoaded?: (lesson: CuratedLesson, savedToCommunityPool?: boolean) => void;
 }
 
 const DEFAULT_SAMPLE_SRT = `1
@@ -446,7 +446,7 @@ export const CourseStudioModal: React.FC<CourseStudioModalProps> = ({
     }
 
     if (onLessonCreatedAndLoaded) {
-      onLessonCreatedAndLoaded(newLesson);
+      onLessonCreatedAndLoaded(newLesson, saveToCommunityPool);
     }
     onClose();
   };

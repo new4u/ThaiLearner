@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   CuratedLesson,
+  SourcesDigestResponse,
+  YouTubeOtherTeacherVideoItem,
   YouTubePairedCatalogResponse,
   YouTubePairedTalkItem,
 } from '../types';
@@ -14,6 +16,7 @@ import { OFFICIAL_THAI_STREAMS_URL } from '../data/officialChannels';
 import { SOLIDIFIED_YOUTUBE_CATALOG } from '../data/solidifiedYouTubeCatalog';
 import { SOLIDIFIED_AUDIO_CATALOG_2026 } from '../data/solidifiedAudioCatalog2026';
 import { SOLIDIFIED_AUDIO_CATALOG_2025 } from '../data/solidifiedAudioCatalog2025';
+import { SOLIDIFIED_SOURCES_DIGEST } from '../data/solidifiedSourcesDigest';
 import {
   Headphones,
   Video,
@@ -127,7 +130,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
   const [localAudioError, setLocalAudioError] = useState<string | null>(null);
   const [audioQuery, setAudioQuery] = useState('');
 
-  // 本组件内 YouTube 双频道目录状态（默认预载已固化 99 场双频道目录，零延迟无网络依赖）
+  // 本组件内 YouTube 双频道目录状态（默认预载已固化双频道目录，零延迟无网络依赖）
   const [ytCatalog, setYtCatalog] = useState<YouTubePairedCatalogResponse | null>(
     () => SOLIDIFIED_YOUTUBE_CATALOG
   );
@@ -136,6 +139,9 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
   const [ytQuery, setYtQuery] = useState('');
   const [ytOnlyPaired, setYtOnlyPaired] = useState(false);
   const [ytOnlyCC, setYtOnlyCC] = useState(false);
+  const [ytSubTab, setYtSubTab] = useState<'luangpor' | 'teachers' | 'sources'>('luangpor');
+  const [sourcesDigest, setSourcesDigest] = useState<SourcesDigestResponse>(() => SOLIDIFIED_SOURCES_DIGEST);
+  const [sourcesLoading, setSourcesLoading] = useState(false);
 
   // 贴链接 / 本地导入输入状态
   const [linkMediaType, setLinkMediaType] = useState<'audio' | 'video'>(mode);
@@ -164,9 +170,30 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     }
   }, []);
 
+  const loadSourcesDigest = useCallback(async (refresh = false) => {
+    setSourcesLoading(true);
+    try {
+      const res = await fetch(`/api/sources-digest${refresh ? '?refresh=1' : ''}`);
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && contentType.includes('application/json')) {
+        const data: SourcesDigestResponse = await res.json();
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          setSourcesDigest(data);
+        }
+      }
+    } catch {
+      // keep solidified digest fallback
+    } finally {
+      setSourcesLoading(false);
+    }
+  }, []);
+
   const loadYouTubeCatalog = useCallback(async (refresh = false) => {
     setYtLoading(true);
     setYtError(null);
+    if (refresh) {
+      loadSourcesDigest(true);
+    }
     try {
       const res = await fetch(`/api/luangpor-youtube-catalog${refresh ? '?refresh=1' : ''}`);
       const contentType = (res.headers.get('content-type') || '').toLowerCase();
@@ -192,7 +219,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     } finally {
       setYtLoading(false);
     }
-  }, []);
+  }, [loadSourcesDigest]);
 
   // 响应外部按钮展开信号（如「换音频」「换视频」）
   useEffect(() => {
@@ -277,6 +304,23 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
       );
     });
   }, [ytCatalog, ytQuery, ytOnlyPaired, ytOnlyCC]);
+
+  const filteredTeacherVideos = useMemo<YouTubeOtherTeacherVideoItem[]>(() => {
+    const list = ytCatalog?.recentTeacherVideos || SOLIDIFIED_YOUTUBE_CATALOG.recentTeacherVideos || [];
+    const q = ytQuery.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(
+      (v) =>
+        (v.title || '').toLowerCase().includes(q) ||
+        (v.teacherLabel || '').toLowerCase().includes(q) ||
+        (v.categoryLabel || '').toLowerCase().includes(q) ||
+        (v.gregorianDate || '').toLowerCase().includes(q)
+    );
+  }, [ytCatalog, ytQuery]);
+
+  const upcomingStreamsList = useMemo<YouTubeOtherTeacherVideoItem[]>(() => {
+    return ytCatalog?.upcomingStreams || SOLIDIFIED_YOUTUBE_CATALOG.upcomingStreams || [];
+  }, [ytCatalog]);
 
   const handleLessonSelectChange = (val: string) => {
     if (val === '__unmatched__') return;
@@ -760,51 +804,42 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                 </div>
               </div>
             ) : (
-              /* 视频目录：YouTube @luangpupramote + @JieTuoYuan 按日配对 */
+              /* 视频目录：YouTube @luangpupramote + @JieTuoYuan 按日配对 & 其他尊者/多源巡检 */
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 flex-1 max-w-md">
-                    <div className="relative flex-1">
-                      <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="text"
-                        value={ytQuery}
-                        onChange={(e) => setYtQuery(e.target.value)}
-                        placeholder="按日期 (如 2026-11) 或开示标题搜索..."
-                        className="w-full min-h-[36px] pl-8 pr-3 py-1 rounded-xl bg-white border border-stone-300 text-xs text-[#2d2a26] focus:outline-none focus:border-[#b58940]"
-                      />
-                    </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setYtOnlyPaired((v) => !v)}
-                      className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
-                        ytOnlyPaired
-                          ? 'bg-amber-500 text-slate-950 border-amber-500'
+                      onClick={() => setYtSubTab('luangpor')}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                        ytSubTab === 'luangpor'
+                          ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
                           : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
                       }`}
                     >
-                      {ytOnlyPaired ? '✓ 仅双语齐全' : '全部场次'}
+                      隆波主讲 ({ytCatalog?.items?.length || 0})
                     </button>
                     <button
                       type="button"
-                      onClick={() => setYtOnlyCC((v) => !v)}
-                      className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
-                        ytOnlyCC
-                          ? 'bg-emerald-600 text-white border-emerald-600'
+                      onClick={() => setYtSubTab('teachers')}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                        ytSubTab === 'teachers'
+                          ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
                           : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
                       }`}
-                      title="筛选已检测到 YouTube 官方 CC 字幕的视频，便于直接打开或导出"
                     >
-                      {ytOnlyCC ? '✓ 仅看官方 CC' : '官方 CC'}
+                      新传禅修营/尊者 ({(ytCatalog?.recentTeacherVideos || SOLIDIFIED_YOUTUBE_CATALOG.recentTeacherVideos || []).length})
                     </button>
                     <button
                       type="button"
-                      disabled={ytLoading}
-                      onClick={() => loadYouTubeCatalog(true)}
-                      className="min-h-[36px] px-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                      onClick={() => setYtSubTab('sources')}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                        ytSubTab === 'sources'
+                          ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
+                          : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                      }`}
                     >
-                      <RefreshCw className={`w-3.5 h-3.5 ${ytLoading ? 'animate-spin' : ''}`} />
-                      <span className="hidden sm:inline">刷新</span>
+                      7大来源站巡检
                     </button>
                   </div>
 
@@ -819,7 +854,216 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                   </div>
                 </div>
 
-                {ytLoading && !ytCatalog ? (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 flex-1 max-w-xl">
+                    {ytSubTab !== 'sources' && (
+                      <div className="relative flex-1">
+                        <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          value={ytQuery}
+                          onChange={(e) => setYtQuery(e.target.value)}
+                          placeholder={
+                            ytSubTab === 'luangpor'
+                              ? '按日期 (如 2026-12) 或开示标题搜索...'
+                              : '搜索阿姜妮、阿姜巴山、阿姜宋彩、第17届...'
+                          }
+                          className="w-full min-h-[36px] pl-8 pr-3 py-1 rounded-xl bg-white border border-stone-300 text-xs text-[#2d2a26] focus:outline-none focus:border-[#b58940]"
+                        />
+                      </div>
+                    )}
+                    {ytSubTab === 'luangpor' && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setYtOnlyPaired((v) => !v)}
+                          className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                            ytOnlyPaired
+                              ? 'bg-amber-500 text-slate-950 border-amber-500'
+                              : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                          }`}
+                        >
+                          {ytOnlyPaired ? '✓ 仅双语齐全' : '全部场次'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setYtOnlyCC((v) => !v)}
+                          className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                            ytOnlyCC
+                              ? 'bg-emerald-600 text-white border-emerald-600'
+                              : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                          }`}
+                          title="筛选已检测到 YouTube 官方 CC 字幕的视频，便于直接打开或导出"
+                        >
+                          {ytOnlyCC ? '✓ 仅看官方 CC' : '官方 CC'}
+                        </button>
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      disabled={ytLoading || sourcesLoading}
+                      onClick={() => {
+                        if (ytSubTab === 'sources') loadSourcesDigest(true);
+                        else loadYouTubeCatalog(true);
+                      }}
+                      className="min-h-[36px] px-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${ytLoading || sourcesLoading ? 'animate-spin' : ''}`} />
+                      <span className="hidden sm:inline">实时巡检刷新</span>
+                    </button>
+                  </div>
+                </div>
+
+                {ytSubTab === 'sources' ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-[11px] text-[#7a6f5f]">
+                      <span>最近巡检：{sourcesDigest.checkedAt.slice(0, 16).replace('T', ' ')} UTC</span>
+                      <span>点击「收听录音」可直接播放甘露雨 12月6日阿姜巴山同传音频</span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1">
+                      {sourcesDigest.items.map((src) => (
+                        <div key={src.id} className="p-2.5 rounded-xl border border-stone-200 bg-white space-y-1.5 text-xs">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span className="font-bold text-[#2d2a26] truncate">{src.name}</span>
+                              <span className="text-[10px] font-mono text-stone-400 truncate">{src.domain}</span>
+                            </div>
+                            <span
+                              className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                                src.hasNewSincePrevSync
+                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                  : 'bg-stone-100 text-stone-600 border border-stone-200'
+                              }`}
+                            >
+                              {src.statusLabel}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#5b3f1e] leading-snug line-clamp-2">
+                            {src.latestHeadline}
+                          </p>
+                          <div className="flex items-center justify-between gap-2 pt-0.5 text-[10px] text-stone-400">
+                            <span className="font-mono tabular-nums">最新日期：{src.latestDate || '-'}</span>
+                            <div className="flex items-center gap-2 shrink-0">
+                              {src.latestAudioUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onSelectAudioTrack({
+                                      mp3Url: src.latestAudioUrl!,
+                                      fileName: src.latestAudioTitle || '12.6.mp3',
+                                      dateLabel: src.latestDate || '2026-12-06',
+                                      trackType: 'chinese_audio',
+                                    });
+                                    onSwitchMode('audio');
+                                    setIsExpanded(false);
+                                  }}
+                                  className="px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold cursor-pointer"
+                                >
+                                  收听录音
+                                </button>
+                              )}
+                              <a
+                                href={src.latestUrl || src.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-0.5 text-[#5b3f1e] hover:text-[#b58940] underline"
+                              >
+                                <span>访问</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : ytSubTab === 'teachers' ? (
+                  <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                    {upcomingStreamsList.length > 0 && (
+                      <div className="grid grid-cols-1 gap-1.5">
+                        {upcomingStreamsList.map((up) => (
+                          <div
+                            key={up.videoId}
+                            className="p-2.5 rounded-xl border border-amber-300 bg-amber-50/70 flex items-center justify-between gap-2 text-xs"
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900">
+                                <span>⏳ 待开播预告</span>
+                                {up.gregorianDate && <span className="font-mono tabular-nums">{up.gregorianDate}</span>}
+                                {up.publishedText && <span className="text-[10px] font-normal text-amber-800">· {up.publishedText}</span>}
+                              </div>
+                              <div className="text-[11px] text-[#5b3f1e] truncate mt-0.5">{up.title}</div>
+                            </div>
+                            <a
+                              href={up.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="px-2.5 py-1 rounded-lg bg-[#2d2a26] text-amber-200 text-[11px] font-bold shrink-0 inline-flex items-center gap-1"
+                            >
+                              <span>看预告</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {filteredTeacherVideos.map((v) => {
+                        const isCn = v.channelRole === 'chinese_jietuoyuan';
+                        return (
+                          <div key={v.videoId} className="p-2.5 rounded-xl border border-stone-200 bg-white space-y-1.5 text-xs">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                                <span className="font-mono font-bold text-[11px] text-[#2d2a26] tabular-nums">
+                                  {v.gregorianDate || '近期上传'}
+                                </span>
+                                <span
+                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                    isCn
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : 'bg-amber-50 text-[#8f6724] border border-amber-200'
+                                  }`}
+                                >
+                                  {isCn ? '🇨🇳 中文同传' : '🇹🇭 泰寺原声'}
+                                </span>
+                                {v.categoryLabel && (
+                                  <span className="text-[10px] text-stone-500 truncate">{v.categoryLabel}</span>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onLoadCustomMediaPair({
+                                    thaiUrl: isCn ? '' : v.url,
+                                    chineseUrl: isCn ? v.url : undefined,
+                                    title: v.title,
+                                    mediaType: 'video',
+                                  });
+                                  setIsExpanded(false);
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-[#2d2a26] hover:bg-stone-800 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                              >
+                                <Play className="w-3 h-3 fill-current" />
+                                <span>载入视频</span>
+                              </button>
+                            </div>
+                            <div className="text-[11px] text-[#5b3f1e] flex items-center justify-between gap-1.5">
+                              <span className="truncate" title={v.title}>{v.title}</span>
+                              <a
+                                href={v.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="shrink-0 text-[10px] text-stone-400 hover:text-[#b58940]"
+                              >
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : ytLoading && !ytCatalog ? (
                   <div className="py-6 text-center text-xs text-[#7a6f5f]">
                     正在同步 YouTube 官方双频道近期开示并按日配对...
                   </div>

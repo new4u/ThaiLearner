@@ -8,6 +8,8 @@ import { LUANGPOR_NOV_08_TALK_TITLE, LUANGPOR_NOV_08_TALK_ZH_TITLE, LUANGPOR_NOV
 import { LUANGPOR_NOV_01_TALK_TITLE, LUANGPOR_NOV_01_TALK_ZH_TITLE, LUANGPOR_NOV_01_SUBTITLES } from './luangporTalk01Nov';
 import { LUANGPOR_NOV_21_TALK_TITLE, LUANGPOR_NOV_21_TALK_ZH_TITLE, LUANGPOR_NOV_21_SUBTITLES } from './luangporTalk21Nov';
 import { LUANGPOR_NOV_22_TALK_TITLE, LUANGPOR_NOV_22_TALK_ZH_TITLE, LUANGPOR_NOV_22_SUBTITLES } from './luangporTalk22Nov';
+import { LUANGPOR_DEC_05_TALK_TITLE, LUANGPOR_DEC_05_TALK_ZH_TITLE, LUANGPOR_DEC_05_SUBTITLES } from './luangporTalk05Dec';
+import { LUANGPOR_NOV_28_TALK_TITLE, LUANGPOR_NOV_28_TALK_ZH_TITLE, LUANGPOR_NOV_28_SUBTITLES } from './luangporTalk28Nov';
 import { AJAHN_SOMCHAI_20180507_TALK_TITLE, AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE, AJAHN_SOMCHAI_20180507_SUBTITLES } from './ajahnSomchai20180507';
 import { AJAHN_SOMCHAI_20221005_TALK_TITLE, AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE, AJAHN_SOMCHAI_20221005_SUBTITLES } from './ajahnSomchai20221005';
 
@@ -93,6 +95,42 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     offsetSeconds: 0.0,
     subtitles: AJAHN_SOMCHAI_20221005_SUBTITLES,
     description: '阿姜宋彩尊者《E5.8 与业处在一起，让心坚定有力》（2022年10月5日），结合 dhamma.cn 归档与解脱园 YouTube 现场中文同传逐句对齐，保留问答泰语原声、完成跨语料库同传纠偏并配备泰语规范文本、朱拉隆功五调音标与逐词释义。'
+  },
+  {
+    id: 'lesson_20261205',
+    date: '2026-12-05',
+    dateDisplay: '2026年12月5日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=kzjPun--Spw',
+    thaiVideoId: 'kzjPun--Spw',
+    thaiTitle: LUANGPOR_DEC_05_TALK_TITLE,
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=gubrHfaV3xc',
+    chineseVideoId: 'gubrHfaV3xc',
+    chineseTitle: LUANGPOR_DEC_05_TALK_ZH_TITLE,
+    combinedTitle: `${LUANGPOR_DEC_05_TALK_ZH_TITLE} ｜ ${LUANGPOR_DEC_05_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '官方人工精校字幕 (924句全篇)',
+    sentenceCount: 924,
+    offsetSeconds: 0.0,
+    subtitles: LUANGPOR_DEC_05_SUBTITLES,
+    description: 'Wat Suan Santidham 官方直播 & 解脱园中文同传（2026年12月05日《培育正念之因》），已完成全篇 924 句精细拆词、朱拉隆功五调音标核校、巴利核心词根注释及双轨精准绑定。'
+  },
+  {
+    id: 'lesson_20261128',
+    date: '2026-11-28',
+    dateDisplay: '2026年11月28日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=Ox56u-v2SMw',
+    thaiVideoId: 'Ox56u-v2SMw',
+    thaiTitle: LUANGPOR_NOV_28_TALK_TITLE,
+    chineseVideoUrl: '',
+    chineseVideoId: '',
+    chineseTitle: LUANGPOR_NOV_28_TALK_ZH_TITLE,
+    combinedTitle: `${LUANGPOR_NOV_28_TALK_ZH_TITLE} ｜ ${LUANGPOR_NOV_28_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '官方人工精校字幕 (935句全篇)',
+    sentenceCount: 935,
+    offsetSeconds: 0.0,
+    subtitles: LUANGPOR_NOV_28_SUBTITLES,
+    description: 'Wat Suan Santidham 官方正式剪辑版（2026年11月28日《圆满戒定慧》），已完成全篇 935 句精细拆词、朱拉隆功五调音标核校、高僧公案与核心法义注释及双语对照绑定。'
   },
   {
     id: 'lesson_20261122',

@@ -250,6 +250,32 @@ export interface YouTubePairedTalkItem {
   chineseCandidates?: YouTubePairedVideoItem[];
 }
 
+export interface YouTubeOtherTeacherVideoItem extends YouTubePairedVideoItem {
+  channelRole: 'thai_temple' | 'chinese_jietuoyuan';
+  teacherLabel?: string;
+  categoryLabel?: string;
+}
+
+export interface SourceSiteDigestItem {
+  id: string;
+  name: string;
+  domain: string;
+  url: string;
+  latestDate?: string;
+  statusLabel: string;
+  latestHeadline: string;
+  latestUrl?: string;
+  latestAudioUrl?: string;
+  latestAudioTitle?: string;
+  hasNewSincePrevSync?: boolean;
+}
+
+export interface SourcesDigestResponse {
+  checkedAt: string;
+  items: SourceSiteDigestItem[];
+  isSolidified?: boolean;
+}
+
 export interface YouTubePairedCatalogResponse {
   fetchedAt: number;
   total: number;
@@ -260,6 +286,8 @@ export interface YouTubePairedCatalogResponse {
   thaiChannelUrl: string;
   chineseChannelUrl: string;
   items: YouTubePairedTalkItem[];
+  recentTeacherVideos?: YouTubeOtherTeacherVideoItem[];
+  upcomingStreams?: YouTubeOtherTeacherVideoItem[];
   isSolidified?: boolean;
   solidifiedAt?: string;
 }

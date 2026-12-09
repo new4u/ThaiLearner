@@ -452,6 +452,7 @@ const App: React.FC = () => {
               navigateToTab('dual_sync_player');
             }}
             onStartTour={() => triggerTour('mainland')}
+            isAdminAuthenticated={isAdminAuthenticated}
           />
         )}
 

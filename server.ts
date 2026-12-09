@@ -68,6 +68,8 @@ async function createAppServer() {
     '2026-11-08': 'lesson_20261108',
     '2026-11-21': 'lesson_20261121',
     '2026-11-22': 'lesson_20261122',
+    '2026-11-28': 'lesson_20261128',
+    '2026-12-05': 'lesson_20261205',
   };
 
   function parseCodeToGregorian(fileCode: string): string | null {
@@ -82,6 +84,31 @@ async function createAppServer() {
     const m = title.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
     if (!m) return null;
     return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+  }
+
+  const ENGLISH_MONTH_MAP: Record<string, number> = {
+    january: 1, jan: 1,
+    february: 2, feb: 2,
+    march: 3, mar: 3,
+    april: 4, apr: 4,
+    may: 5,
+    june: 6, jun: 6,
+    july: 7, jul: 7,
+    august: 8, aug: 8,
+    september: 9, sep: 9, sept: 9,
+    october: 10, oct: 10,
+    november: 11, nov: 11,
+    december: 12, dec: 12,
+  };
+
+  function parseEnglishDate(title: string): string | null {
+    const m = title.match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{4})/i);
+    if (!m) return null;
+    const day = parseInt(m[1], 10);
+    const month = ENGLISH_MONTH_MAP[m[2].toLowerCase()];
+    const year = parseInt(m[3], 10);
+    if (!month || !day || !year) return null;
+    return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   }
 
   function extractSessionSuffix(str: string): 'A' | 'B' | '' {
@@ -624,10 +651,10 @@ async function createAppServer() {
     isRerun: boolean
   ): 'live_now' | 'upcoming' | 'formal_vod' | 'stream_archive' | 'rerun' {
     if (isRerun) return 'rerun';
+    if (v.isUpcoming) return 'upcoming';
     const hasStreamedPast = Boolean(v.publishedText && /Streamed|ago|前/i.test(v.publishedText));
     const looksActiveLiveFromTitle = /^(LIVE|ไลฟ์สด)\b/i.test(v.title.trim()) && !v.durationText && !hasStreamedPast;
     if (v.isLiveNow || looksActiveLiveFromTitle) return 'live_now';
-    if (v.isUpcoming) return 'upcoming';
     if (v.sourceTab === 'videos') return 'formal_vod';
     return 'stream_archive';
   }
@@ -799,8 +826,8 @@ async function createAppServer() {
         console.warn('[YouTube Catalog] @JieTuoYuan/videos fetch rejected:', cnVideosTabSettled.reason);
       }
 
-      const rawThaiEdited = (thaiVideosTabSettled.status === 'fulfilled' ? thaiVideosTabSettled.value : [])
-        .filter((v) => /หลวงปู่ปราโมทย์/.test(v.title));
+      const allThaiVideosTab = thaiVideosTabSettled.status === 'fulfilled' ? thaiVideosTabSettled.value : [];
+      const rawThaiEdited = allThaiVideosTab.filter((v) => /หลวงปู่ปราโมทย์/.test(v.title));
       let rawThaiStreams = thaiStreamsSettled.status === 'fulfilled' ? thaiStreamsSettled.value : [];
       if (rawThaiStreams.length === 0) {
         try {
@@ -819,10 +846,8 @@ async function createAppServer() {
         }
       }
 
-      const rawCn = [
-        ...rawCnStreams,
-        ...(cnVideosTabSettled.status === 'fulfilled' ? cnVideosTabSettled.value : []),
-      ];
+      const rawCnVideosTab = cnVideosTabSettled.status === 'fulfilled' ? cnVideosTabSettled.value : [];
+      const rawCn = [...rawCnStreams, ...rawCnVideosTab];
 
       const thaiVideosMap = new Map<string, any>();
       for (const v of [...rawThaiEdited, ...rawThaiStreams]) {
@@ -859,6 +884,99 @@ async function createAppServer() {
         });
       }
       const cnVideos = [...cnVideosMap.values()];
+
+      // 收集寺庙其他尊者/尼师 & 解脱园第17届泰国禅修营等非隆波最新上传视频
+      const extractTeacherLabel = (title: string): string | undefined => {
+        const mCn = title.match(/(?:｜|\|)\s*([^\s\-|]+?)\s*--/);
+        if (mCn?.[1]) return mCn[1].trim();
+        const mTh = title.match(/::\s*(.+?)\s+\d{1,2}\s+/);
+        if (mTh?.[1]) return mTh[1].trim();
+        return undefined;
+      };
+
+      const cnTeacherVideos: any[] = [];
+      const seenTeacherIds = new Set<string>();
+      for (const v of rawCnVideosTab) {
+        if (seenTeacherIds.has(v.videoId)) continue;
+        const isLuangpor = /隆波帕默/.test(v.title);
+        const isExcluded = /(Cantonese|粵語|粤语|English|Rerun|重播)/i.test(v.title);
+        if (isLuangpor || isExcluded) continue;
+        seenTeacherIds.add(v.videoId);
+        const gregorianDate = parseChineseDate(v.title) || undefined;
+        const retreatMatch = v.title.match(/第[一二三四五六七八九十百\d]+届[^｜|\s]*/);
+        cnTeacherVideos.push({
+          ...v,
+          gregorianDate,
+          isRerun: false,
+          streamState: classifyYouTubeStreamState(v, false),
+          channelRole: 'chinese_jietuoyuan',
+          teacherLabel: extractTeacherLabel(v.title),
+          categoryLabel: retreatMatch?.[0] || '解脱园中文同传',
+        });
+        if (cnTeacherVideos.length >= 18) break;
+      }
+
+      const thaiTeacherVideos: any[] = [];
+      for (const v of allThaiVideosTab) {
+        if (seenTeacherIds.has(v.videoId)) continue;
+        if (/หลวงปู่ปราโมทย์/.test(v.title)) continue;
+        seenTeacherIds.add(v.videoId);
+        const gregorianDate = parseThaiBeTitleDate(v.title) || undefined;
+        thaiTeacherVideos.push({
+          ...v,
+          gregorianDate,
+          isRerun: false,
+          streamState: classifyYouTubeStreamState(v, false),
+          channelRole: 'thai_temple',
+          teacherLabel: extractTeacherLabel(v.title),
+          categoryLabel: '泰寺其他尊者/尼师',
+        });
+        if (thaiTeacherVideos.length >= 15) break;
+      }
+
+      // 交替合并（泰寺最新 + 解脱园17届最新），保证两端其他尊者视频都能展示在前列
+      const recentTeacherVideos: any[] = [];
+      const maxLen = Math.max(thaiTeacherVideos.length, cnTeacherVideos.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (i < thaiTeacherVideos.length) recentTeacherVideos.push(thaiTeacherVideos[i]);
+        if (i < cnTeacherVideos.length) recentTeacherVideos.push(cnTeacherVideos[i]);
+      }
+
+      // 收集待开播预告（如 LIVE l 12 December 2026 l Luangpu Pramote Pamojjo's Dhamma Talk）
+      const upcomingMap = new Map<string, any>();
+      for (const v of rawCnStreams) {
+        const isRerun = /rerun|重播/i.test(v.title);
+        if (isRerun) continue;
+        const st = classifyYouTubeStreamState(v, false);
+        const looksUpcoming = v.isUpcoming || st === 'upcoming' || (st === 'live_now' && /^LIVE\b/i.test(v.title) && !v.durationText);
+        if (!looksUpcoming) continue;
+        const gregorianDate = parseChineseDate(v.title) || parseEnglishDate(v.title) || undefined;
+        upcomingMap.set(v.videoId, {
+          ...v,
+          gregorianDate,
+          isRerun: false,
+          streamState: st === 'live_now' ? 'live_now' : 'upcoming',
+          channelRole: 'chinese_jietuoyuan',
+          teacherLabel: '隆波帕默尊者',
+          categoryLabel: /Cantonese|粵語/i.test(v.title) ? '粤语直播预告' : '直播/双语预告',
+        });
+      }
+      for (const v of rawThaiStreams) {
+        if (upcomingMap.has(v.videoId)) continue;
+        const st = classifyYouTubeStreamState(v, /รีรัน|rerun/i.test(v.title));
+        if (!v.isUpcoming && st !== 'upcoming' && st !== 'live_now') continue;
+        const gregorianDate = parseThaiBeTitleDate(v.title) || undefined;
+        upcomingMap.set(v.videoId, {
+          ...v,
+          gregorianDate,
+          isRerun: false,
+          streamState: st,
+          channelRole: 'thai_temple',
+          teacherLabel: '隆波帕默尊者',
+          categoryLabel: '泰文官方直播',
+        });
+      }
+      const upcomingStreams = [...upcomingMap.values()].slice(0, 8);
 
       const slotMap = new Map<string, {
         id: string;
@@ -1013,6 +1131,8 @@ async function createAppServer() {
         thaiChannelUrl,
         chineseChannelUrl,
         items,
+        recentTeacherVideos,
+        upcomingStreams,
       };
 
       // 仅当泰/中双频道的 videos 与 streams 主源均有有效抓回数据时才写入 20 分钟缓存，避免单边超时污染缓存
@@ -1026,6 +1146,155 @@ async function createAppServer() {
     }
   });
 
+  // 全网 7 大来源站点最新状态巡检接口（含甘露雨最新音频/短篇、解脱园官网、法藏维基、一心等）
+  app.get('/api/sources-digest', async (req: Request, res: Response) => {
+    const cacheKey = 'sources_digest_v1';
+    const forceRefresh = req.query.refresh === '1';
+    const cached = catalogCache.get(cacheKey);
+    if (!forceRefresh && cached && Date.now() - cached.fetchedAt < 20 * 60 * 1000) {
+      res.json(cached.payload);
+      return;
+    }
+
+    try {
+      const [
+        ganluyuPostsRes,
+        ganluyu126Res,
+        jietuoyuanPostsRes,
+        dhammaCnRcRes,
+        dhammaComPostsRes,
+        satipatthanaRes,
+        ytRes,
+      ] = await Promise.allSettled([
+        fetch('https://www.ganluyu.net/wp-json/wp/v2/posts?per_page=5', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
+        fetch('https://www.ganluyu.net/wp-json/wp/v2/posts?slug=12-6', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
+        fetch('https://www.jietuoyuan.com/wp-json/wp/v2/posts?per_page=3', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
+        fetch('https://www.dhamma.cn/api.php?action=query&list=recentchanges&rclimit=6&rcprop=title|timestamp&format=json', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
+        fetch('https://www.dhamma.com/wp-json/wp/v2/posts?categories=723&per_page=3', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
+        fetch('https://www.satipatthana.life/.netlify/functions/dhamma-cache', { signal: AbortSignal.timeout(5000) }).then((r) => r.ok ? r.json() : null),
+        fetch(`http://127.0.0.1:${PORT}/api/luangpor-youtube-catalog${forceRefresh ? '?refresh=1' : ''}`, { signal: AbortSignal.timeout(12000) }).then((r) => r.ok ? r.json() : null),
+      ]);
+
+      const ytData: any = ytRes.status === 'fulfilled' ? ytRes.value : null;
+      const latestYt = ytData?.items?.[0];
+      const latestThaiTeacherYt = (ytData?.recentTeacherVideos || []).find((v: any) => v.channelRole === 'thai_temple');
+      const upcomingYt = ytData?.upcomingStreams?.[0];
+
+      const ganluyuPosts: any[] = ganluyuPostsRes.status === 'fulfilled' && Array.isArray(ganluyuPostsRes.value) ? ganluyuPostsRes.value : [];
+      const ganluyuLatest = ganluyuPosts[0];
+      const ganluyu126: any = ganluyu126Res.status === 'fulfilled' && Array.isArray(ganluyu126Res.value) ? ganluyu126Res.value[0] : null;
+      const ganluyuAudioMatch = String(ganluyu126?.content?.rendered || '').match(/https:\/\/www\.ganluyu\.net\/wp-content\/uploads\/[^"'\s]+\.mp3/);
+
+      const jietuoyuanPosts: any[] = jietuoyuanPostsRes.status === 'fulfilled' && Array.isArray(jietuoyuanPostsRes.value) ? jietuoyuanPostsRes.value : [];
+      const jietuoyuanLatest = jietuoyuanPosts[0];
+
+      const dhammaCnRc: any[] = dhammaCnRcRes.status === 'fulfilled' ? (dhammaCnRcRes.value?.query?.recentchanges || []) : [];
+      const dhammaComPosts: any[] = dhammaComPostsRes.status === 'fulfilled' && Array.isArray(dhammaComPostsRes.value) ? dhammaComPostsRes.value : [];
+      const satipatthanaJson: any = satipatthanaRes.status === 'fulfilled' ? satipatthanaRes.value : null;
+
+      const items = [
+        {
+          id: 'youtube_th',
+          name: '泰文官方频道',
+          domain: 'youtube.com/@luangpupramote',
+          url: 'https://www.youtube.com/@luangpupramote/videos',
+          latestDate: latestYt?.date || '2026-12-05',
+          statusLabel: '持续更新中',
+          latestHeadline: latestThaiTeacherYt
+            ? `隆波最新 ${latestYt?.date || '12-05'}｜其他尊者新传：${latestThaiTeacherYt.title}`
+            : latestYt?.thai?.title || 'ทำเหตุของสติ :: 5 ธ.ค. 2569',
+          latestUrl: latestYt?.thai?.url || 'https://www.youtube.com/@luangpupramote/streams',
+          hasNewSincePrevSync: true,
+        },
+        {
+          id: 'youtube_cn',
+          name: '解脱园 YouTube',
+          domain: 'youtube.com/@JieTuoYuan',
+          url: 'https://www.youtube.com/@JieTuoYuan/videos',
+          latestDate: upcomingYt?.gregorianDate || latestYt?.date || '2026-12-05',
+          statusLabel: upcomingYt ? '第17届日更 + 12/12待播' : '第17届禅修营日更',
+          latestHeadline: upcomingYt
+            ? `预告：${upcomingYt.title}（另有第17届阿姜妮/阿姜巴山开示持续上新）`
+            : latestYt?.chinese?.title || '2026年12月05日 隆波帕默尊者 網路直播（中文同聲翻譯）',
+          latestUrl: 'https://www.youtube.com/@JieTuoYuan/videos',
+          hasNewSincePrevSync: true,
+        },
+        {
+          id: 'ganluyu',
+          name: '甘露雨',
+          domain: 'ganluyu.net',
+          url: 'https://www.ganluyu.net/',
+          latestDate: ganluyuLatest?.date ? String(ganluyuLatest.date).slice(0, 10) : '2026-12-08',
+          statusLabel: '12月持续更新',
+          latestHeadline: ganluyuLatest?.title?.rendered
+            ? `${decodeHtmlEntities(ganluyuLatest.title.rendered)}（含 12月6日阿姜巴山讲法双语录音）`
+            : '看见无常，才能自然放下（含 12月6日阿姜巴山讲法录音）',
+          latestUrl: ganluyuLatest?.link || 'https://www.ganluyu.net/',
+          latestAudioUrl: ganluyuAudioMatch?.[0] || 'https://www.ganluyu.net/wp-content/uploads/2026/11/12.6.mp3',
+          latestAudioTitle: '12月6日 阿姜巴山讲法（普通话同传）',
+          hasNewSincePrevSync: true,
+        },
+        {
+          id: 'dhamma_com',
+          name: 'dhamma.com 官网',
+          domain: 'dhamma.com',
+          url: 'https://www.dhamma.com/download/2569/',
+          latestDate: dhammaComPosts[0]?.date ? String(dhammaComPosts[0].date).slice(0, 10) : '2026-11-22',
+          statusLabel: '暂无新隆波归档',
+          latestHeadline: `音频归档止于 2026-11-16 (691116.mp3)；文字实录最新为 ${dhammaComPosts[0]?.date ? String(dhammaComPosts[0].date).slice(0, 10) : '2026-11-22'}《${decodeHtmlEntities(dhammaComPosts[0]?.title?.rendered || 'วิธีให้เกิดจิตตั้งมั่น')}》`,
+          latestUrl: 'https://www.dhamma.com/download/2569/',
+          hasNewSincePrevSync: false,
+        },
+        {
+          id: 'fazang',
+          name: '法藏维基',
+          domain: 'dhamma.cn',
+          url: 'https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA',
+          latestDate: dhammaCnRc[0]?.timestamp ? String(dhammaCnRc[0].timestamp).slice(0, 10) : '2026-11-30',
+          statusLabel: '目录止于 D26.92',
+          latestHeadline: '2026年度开示止于 D26.92 (2026-11-15)；最近编辑 2026-11-30（11/16 增补《11月2日晨》等晨间开示）',
+          latestUrl: 'https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA',
+          hasNewSincePrevSync: false,
+        },
+        {
+          id: 'jietuoyuan',
+          name: '解脱园官网',
+          domain: 'jietuoyuan.com',
+          url: 'https://www.jietuoyuan.com/',
+          latestDate: jietuoyuanLatest?.date ? String(jietuoyuanLatest.date).slice(0, 10) : '2026-04-30',
+          statusLabel: '静态归档',
+          latestHeadline: jietuoyuanLatest?.title?.rendered
+            ? `最新文章：${decodeHtmlEntities(jietuoyuanLatest.title.rendered)} (${String(jietuoyuanLatest.date || '').slice(0, 10)})；音频页停于 2026-04-30`
+            : '最新公告为 2026-02-15，课程名录页停于 2026-04-30',
+          latestUrl: 'https://www.jietuoyuan.com/course/',
+          hasNewSincePrevSync: false,
+        },
+        {
+          id: 'yixin',
+          name: '一心',
+          domain: 'satipatthana.life',
+          url: 'https://www.satipatthana.life/',
+          latestDate: '2026-06-22',
+          statusLabel: satipatthanaJson?.found ? '在线缓存可用' : '禅修营主页',
+          latestHeadline: satipatthanaJson?.found
+            ? '云端词条缓存接口正常响应'
+            : '站内主显第十六届泰国四念处禅修营资讯 (2026-06)，远程检索缓存接口当前为空 (found: false)',
+          latestUrl: 'https://www.satipatthana.life/',
+          hasNewSincePrevSync: false,
+        },
+      ];
+
+      const payload = {
+        checkedAt: new Date().toISOString(),
+        items,
+      };
+      catalogCache.set(cacheKey, { fetchedAt: Date.now(), payload });
+      res.json(payload);
+    } catch (err: any) {
+      res.status(502).json({ error: err?.message || '巡检官网更新失败' });
+    }
+  });
+
   // 一键固化接口：主理人在 AI Studio 开发环境下一键将最新官方目录冻结到代码库中
   app.all('/api/solidify-catalogs', async (_req: Request, res: Response) => {
     try {
@@ -1033,10 +1302,12 @@ async function createAppServer() {
       const ytCached = catalogCache.get('luangpor_youtube_paired_v2')?.payload;
       const a26Cached = catalogCache.get('luangpor_paired_2026')?.payload;
       const a25Cached = catalogCache.get('luangpor_paired_2025')?.payload;
+      const digestCached = catalogCache.get('sources_digest_v1')?.payload;
       const result = await solidifyCatalogs({
         ytCatalog: ytCached,
         audio2026: a26Cached,
         audio2025: a25Cached,
+        sourcesDigest: digestCached,
       });
       res.json(result);
     } catch (err: any) {
