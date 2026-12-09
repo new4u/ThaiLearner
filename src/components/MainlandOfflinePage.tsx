@@ -234,8 +234,13 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     if (activeSubtitles.length === 0) return 0;
     return Math.max(0, Math.min(activeSubtitles.length - 1, raw));
   }, [propLineIndex, localLineIndex, activeSubtitles.length]);
+  const currentLineIndexRef = useRef<number>(currentLineIndex);
+  currentLineIndexRef.current = currentLineIndex;
+  const lastLoopSeekRef = useRef<{ lineIndex: number; atMs: number } | null>(null);
+
   const setCurrentLineIndex = useCallback(
     (idx: number) => {
+      currentLineIndexRef.current = idx;
       setLocalLineIndex(idx);
       onLineIndexChange?.(idx);
     },
@@ -586,18 +591,18 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     };
   }, [currentLesson.id, currentLesson.date, datePairedCandidates, replaceThaiTrack, replaceChineseTrack]);
 
-  // 同步倍速与音量（单轨时绝不将唯一可用声道消音）
+  // 同步倍速与音量（单播泰语时严格静音中文轨，单轨时绝不将唯一可用声道消音）
   useEffect(() => {
     if (thaiAudioRef.current) {
       thaiAudioRef.current.playbackRate = playbackRate;
-      thaiAudioRef.current.volume =
-        audioFocus === 'chinese' && hasChineseTrack && !isThaiPlaying ? 0.15 : 1.0;
+      thaiAudioRef.current.muted = audioFocus === 'chinese' && hasChineseTrack;
+      thaiAudioRef.current.volume = 1.0;
     }
     if (chineseAudioRef.current) {
       chineseAudioRef.current.playbackRate = playbackRate;
       const baseCnVol = Math.max(0, Math.min(1, chineseVol / 100));
-      chineseAudioRef.current.volume =
-        audioFocus === 'thai' && hasThaiTrack && !isChinesePlaying ? 0 : baseCnVol;
+      chineseAudioRef.current.muted = audioFocus === 'thai' && hasThaiTrack;
+      chineseAudioRef.current.volume = baseCnVol;
     }
   }, [
     playbackRate,
@@ -605,8 +610,6 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     chineseVol,
     hasThaiTrack,
     hasChineseTrack,
-    isThaiPlaying,
-    isChinesePlaying,
     thaiTrack?.srcUrl,
     chineseTrack?.srcUrl,
   ]);
@@ -650,8 +653,14 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
   useEffect(() => {
     const timer = window.setInterval(() => {
       const driverEl =
-        audioFocus === 'chinese' && chineseAudioRef.current && !chineseAudioRef.current.paused
-          ? chineseAudioRef.current
+        audioFocus === 'chinese'
+          ? chineseAudioRef.current && !chineseAudioRef.current.paused
+            ? chineseAudioRef.current
+            : null
+          : audioFocus === 'thai'
+          ? thaiAudioRef.current && !thaiAudioRef.current.paused
+            ? thaiAudioRef.current
+            : null
           : thaiAudioRef.current && !thaiAudioRef.current.paused
           ? thaiAudioRef.current
           : chineseAudioRef.current && !chineseAudioRef.current.paused
@@ -666,31 +675,80 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
           : thaiTrack?.offsetSeconds || 0;
       const t = Math.max(0, driverEl.currentTime - offset);
 
-      const line = activeSubtitles[currentLineIndex];
-      if (isLoopSentence && line && t >= line.secondsEnd) {
-        if (thaiAudioRef.current && thaiTrack) {
-          thaiAudioRef.current.currentTime = Math.max(0, line.secondsStart + (thaiTrack.offsetSeconds || 0));
-        }
-        if (chineseAudioRef.current && chineseTrack && audioFocus !== 'thai') {
-          chineseAudioRef.current.currentTime = Math.max(0, line.secondsStart + (chineseTrack.offsetSeconds || 0));
-        }
-        return;
-      }
+      const lineIdx = currentLineIndexRef.current;
+      const line = activeSubtitles[lineIdx];
 
-      if (!line || t < line.secondsStart || t >= line.secondsEnd) {
+      if (line) {
+        const nextLine = activeSubtitles[lineIdx + 1];
+        const effectiveEnd =
+          line.secondsEnd > line.secondsStart + 0.25
+            ? line.secondsEnd
+            : nextLine && nextLine.secondsStart > line.secondsStart + 0.25
+            ? nextLine.secondsStart
+            : line.secondsStart + 3;
+
+        if (isLoopSentence) {
+          const lastSeek = lastLoopSeekRef.current;
+          if (t < effectiveEnd - 0.15 && lastSeek?.lineIndex === lineIdx) {
+            lastLoopSeekRef.current = null;
+          }
+
+          if (t >= effectiveEnd) {
+            const now = Date.now();
+            if (
+              driverEl.seeking ||
+              (lastSeek && lastSeek.lineIndex === lineIdx && now - lastSeek.atMs < 650)
+            ) {
+              return;
+            }
+            lastLoopSeekRef.current = { lineIndex: lineIdx, atMs: now };
+
+            if (audioFocus === 'thai' && chineseAudioRef.current && !chineseAudioRef.current.paused) {
+              chineseAudioRef.current.pause();
+            } else if (audioFocus === 'chinese' && thaiAudioRef.current && !thaiAudioRef.current.paused) {
+              thaiAudioRef.current.pause();
+            }
+
+            if (thaiAudioRef.current && thaiTrack && audioFocus !== 'chinese') {
+              thaiAudioRef.current.currentTime = Math.max(
+                0,
+                line.secondsStart + (thaiTrack.offsetSeconds || 0)
+              );
+            }
+            if (chineseAudioRef.current && chineseTrack && audioFocus !== 'thai') {
+              chineseAudioRef.current.currentTime = Math.max(
+                0,
+                line.secondsStart + (chineseTrack.offsetSeconds || 0)
+              );
+            }
+            return;
+          }
+        }
+
+        if (t < line.secondsStart || t >= effectiveEnd) {
+          const idx = activeSubtitles.findIndex((s, i) => {
+            const next = activeSubtitles[i + 1];
+            const endBound = next ? Math.max(next.secondsStart, s.secondsEnd) : s.secondsEnd + 3;
+            return t >= s.secondsStart - 0.15 && t < endBound;
+          });
+          if (idx !== -1 && idx !== lineIdx) {
+            setCurrentLineIndex(idx);
+          }
+        }
+      } else if (activeSubtitles.length > 0) {
         const idx = activeSubtitles.findIndex((s, i) => {
           const next = activeSubtitles[i + 1];
           const endBound = next ? Math.max(next.secondsStart, s.secondsEnd) : s.secondsEnd + 3;
           return t >= s.secondsStart - 0.15 && t < endBound;
         });
-        if (idx !== -1 && idx !== currentLineIndex) {
+        if (idx !== -1 && idx !== lineIdx) {
           setCurrentLineIndex(idx);
         }
       }
     }, 100);
 
     return () => window.clearInterval(timer);
-  }, [audioFocus, thaiTrack, chineseTrack, activeSubtitles, currentLineIndex, isLoopSentence, setCurrentLineIndex]);
+  }, [audioFocus, thaiTrack, chineseTrack, activeSubtitles, isLoopSentence, setCurrentLineIndex]);
 
   const effectiveTime = useMemo(() => {
     if (isKaraokeDemoPlaying) return karaokeDemoTime;
@@ -736,6 +794,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     (index: number, autoPlayAudio = true) => {
       const target = activeSubtitles[index];
       if (!target) return;
+      lastLoopSeekRef.current = null;
       setCurrentLineIndex(index);
       setKaraokeDemoTime(target.secondsStart);
 
@@ -810,8 +869,13 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     }
     if (thaiAudioRef.current.paused) {
       setIsKaraokeDemoPlaying(false);
-      if (audioFocus === 'chinese') {
-        setAudioFocus(chineseTrack && !chineseAudioRef.current?.paused ? 'both' : 'thai');
+      const cnPlaying = Boolean(chineseTrack && chineseAudioRef.current && !chineseAudioRef.current.paused);
+      const nextFocus: 'thai' | 'both' = cnPlaying ? 'both' : 'thai';
+      if (nextFocus === 'thai') {
+        chineseAudioRef.current?.pause();
+      }
+      if (nextFocus !== audioFocus) {
+        setAudioFocus(nextFocus);
       }
       thaiAudioRef.current.play().catch(() => {});
     } else {
@@ -827,8 +891,13 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     }
     if (chineseAudioRef.current.paused) {
       setIsKaraokeDemoPlaying(false);
-      if (audioFocus === 'thai') {
-        setAudioFocus(thaiTrack && !thaiAudioRef.current?.paused ? 'both' : 'chinese');
+      const thPlaying = Boolean(thaiTrack && thaiAudioRef.current && !thaiAudioRef.current.paused);
+      const nextFocus: 'chinese' | 'both' = thPlaying ? 'both' : 'chinese';
+      if (nextFocus === 'chinese') {
+        thaiAudioRef.current?.pause();
+      }
+      if (nextFocus !== audioFocus) {
+        setAudioFocus(nextFocus);
       }
       chineseAudioRef.current.play().catch(() => {});
     } else {
@@ -1579,7 +1648,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                     referrerPolicy="no-referrer"
                     className="w-full h-10"
                     onCanPlay={(e) => {
-                      if (thaiTrack.autoPlay && e.currentTarget.paused) {
+                      if (thaiTrack.autoPlay && e.currentTarget.paused && audioFocus !== 'chinese') {
                         e.currentTarget.play().catch(() => {});
                       }
                     }}
@@ -1798,7 +1867,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                     referrerPolicy="no-referrer"
                     className="w-full h-10"
                     onCanPlay={(e) => {
-                      if (chineseTrack.autoPlay && e.currentTarget.paused) {
+                      if (chineseTrack.autoPlay && e.currentTarget.paused && audioFocus !== 'thai') {
                         e.currentTarget.play().catch(() => {});
                       }
                     }}
@@ -2265,6 +2334,8 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
         onTogglePlay={handleMasterPlayToggle}
         onNextLine={() => handleJumpToSentence(Math.min(activeSubtitles.length - 1, currentLineIndex + 1), isCurrentModePlaying)}
         onSelectFocus={(focus) => {
+          const prevFocus = audioFocus;
+          lastLoopSeekRef.current = null;
           setAudioFocus(focus);
           const anyPlaying = isThaiPlaying || isChinesePlaying;
           if (focus === 'thai') {
@@ -2273,12 +2344,28 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
           } else if (focus === 'chinese') {
             thaiAudioRef.current?.pause();
             if (anyPlaying && chineseTrack) chineseAudioRef.current?.play().catch(() => {});
-          } else if (anyPlaying) {
-            if (thaiTrack) thaiAudioRef.current?.play().catch(() => {});
-            if (chineseTrack) chineseAudioRef.current?.play().catch(() => {});
+          } else {
+            if (prevFocus === 'thai' && thaiAudioRef.current && chineseAudioRef.current && thaiTrack && chineseTrack) {
+              const logical = Math.max(0, thaiAudioRef.current.currentTime - (thaiTrack.offsetSeconds || 0));
+              chineseAudioRef.current.currentTime = Math.max(0, logical + (chineseTrack.offsetSeconds || 0));
+            } else if (prevFocus === 'chinese' && thaiAudioRef.current && chineseAudioRef.current && thaiTrack && chineseTrack) {
+              const logical = Math.max(0, chineseAudioRef.current.currentTime - (chineseTrack.offsetSeconds || 0));
+              thaiAudioRef.current.currentTime = Math.max(0, logical + (thaiTrack.offsetSeconds || 0));
+            }
+            if (anyPlaying) {
+              if (thaiTrack) thaiAudioRef.current?.play().catch(() => {});
+              if (chineseTrack) chineseAudioRef.current?.play().catch(() => {});
+            }
           }
         }}
-        onToggleLoop={() => setIsLoopSentence((v) => !v)}
+        onToggleLoop={() => {
+          lastLoopSeekRef.current = null;
+          setIsLoopSentence((v) => {
+            const next = !v;
+            showToast(next ? '已开启单句循环' : '已关闭循环');
+            return next;
+          });
+        }}
         onChangePlaybackRate={(rate) => setPlaybackRate(rate)}
       />
 
@@ -2317,7 +2404,10 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
 
               <button
                 type="button"
-                onClick={() => setIsLoopSentence((v) => !v)}
+                onClick={() => {
+                  lastLoopSeekRef.current = null;
+                  setIsLoopSentence((v) => !v);
+                }}
                 className={`min-h-[38px] px-2.5 rounded-xl border text-xs font-bold flex items-center gap-1 cursor-pointer ${
                   isLoopSentence
                     ? 'bg-amber-500 text-slate-950 border-amber-400'

@@ -929,6 +929,10 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     }
   }, []);
 
+  const lastLoopSeekRef = useRef<{ lineIndex: number; atMs: number } | null>(null);
+  const lastSoloThaiGuardAtRef = useRef<number>(0);
+  const lastSoloChineseGuardAtRef = useRef<number>(0);
+
   const latestInitConfigRef = useRef({
     playbackRate,
     audioFocus,
@@ -1041,8 +1045,20 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               onStateChange: (event: any) => {
                 if (!isMounted) return;
                 if (event.data === 1) {
+                  const latest = latestInitConfigRef.current;
+                  if (
+                    latest.audioFocus === 'chinese' &&
+                    Date.now() - lastSoloChineseGuardAtRef.current < 1800
+                  ) {
+                    try {
+                      event.target?.pauseVideo?.();
+                      event.target?.mute?.();
+                    } catch {}
+                    setIsThaiPlaying(false);
+                    return;
+                  }
                   setIsThaiPlaying(true);
-                  latestInitConfigRef.current.inspectThaiPlayerCaptions(event.target);
+                  latest.inspectThaiPlayerCaptions(event.target);
                   const fsSync = fullscreenSyncRef.current;
                   if (fsSync.isFullscreen && fsSync.hasChineseMedia && fsSync.audioFocus !== 'thai') {
                     try {
@@ -1112,6 +1128,18 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               onStateChange: (event: any) => {
                 if (!isMounted) return;
                 if (event.data === 1) {
+                  const latest = latestInitConfigRef.current;
+                  if (
+                    latest.audioFocus === 'thai' &&
+                    Date.now() - lastSoloThaiGuardAtRef.current < 1800
+                  ) {
+                    try {
+                      event.target?.pauseVideo?.();
+                      event.target?.mute?.();
+                    } catch {}
+                    setIsChinesePlaying(false);
+                    return;
+                  }
                   setIsChinesePlaying(true);
                 } else if (event.data === 2) {
                   setIsChinesePlaying(false);
@@ -1320,40 +1348,76 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     applyAudioSettings,
   };
 
-  // 泰文主控带中文随动：同步跳转到指定时间（尊重当前 offsetSeconds 与离线音频偏置）
-  const seekBothToTime = useCallback((thaiSec: number) => {
-    const clampedThai = Math.max(0, thaiSec);
-    const targetChinese = Math.max(0, clampedThai + offsetSeconds);
+  // 按当前声道作用域跳转指定时间（单播泰语时绝不触发未开播的中文 YouTube seekTo 自动起播）
+  const seekTrackToTime = useCallback(
+    (thaiSec: number, scope: 'thai' | 'chinese' | 'both' = 'both', updateLine = true) => {
+      const clampedThai = Math.max(0, thaiSec);
+      const targetChinese = Math.max(0, clampedThai + offsetSeconds);
 
-    setCurrentTime(clampedThai);
-    if (isThaiOfflineActive && thaiHtml5AudioRef.current) {
-      try {
-        thaiHtml5AudioRef.current.currentTime = Math.max(0, clampedThai + (thaiOfflineAudio?.offsetSeconds || 0));
-      } catch {}
-    } else {
-      try {
-        thaiPlayerRef.current?.seekTo?.(clampedThai, true);
-      } catch {}
-    }
+      setCurrentTime(clampedThai);
 
-    if (chineseHtml5MediaRef.current) {
-      try {
-        const chOfflineOffset = isChineseOfflineActive ? (chineseOfflineAudio?.offsetSeconds || 0) : 0;
-        chineseHtml5MediaRef.current.currentTime = Math.max(0, targetChinese + chOfflineOffset);
-      } catch {}
-    } else {
-      try {
-        chinesePlayerRef.current?.seekTo?.(targetChinese, true);
-      } catch {}
-    }
+      if (scope === 'thai' || scope === 'both') {
+        if (isThaiOfflineActive && thaiHtml5AudioRef.current) {
+          try {
+            thaiHtml5AudioRef.current.currentTime = Math.max(
+              0,
+              clampedThai + (thaiOfflineAudio?.offsetSeconds || 0)
+            );
+          } catch {}
+        } else {
+          try {
+            thaiPlayerRef.current?.seekTo?.(clampedThai, true);
+          } catch {}
+        }
+      }
 
-    const idx = activeSubtitles.findIndex(
-      (sub) => clampedThai >= sub.secondsStart && clampedThai < sub.secondsEnd
-    );
-    if (idx !== -1) {
-      setCurrentLineIndex(idx);
-    }
-  }, [offsetSeconds, activeSubtitles, isThaiOfflineActive, thaiOfflineAudio?.offsetSeconds, isChineseOfflineActive, chineseOfflineAudio?.offsetSeconds]);
+      if (scope === 'chinese' || scope === 'both') {
+        if (chineseHtml5MediaRef.current) {
+          try {
+            const chOfflineOffset = isChineseOfflineActive
+              ? chineseOfflineAudio?.offsetSeconds || 0
+              : 0;
+            chineseHtml5MediaRef.current.currentTime = Math.max(
+              0,
+              targetChinese + chOfflineOffset
+            );
+          } catch {}
+        } else {
+          try {
+            chinesePlayerRef.current?.seekTo?.(targetChinese, true);
+          } catch {}
+        }
+      }
+
+      if (updateLine) {
+        const idx = activeSubtitles.findIndex(
+          (sub) => clampedThai >= sub.secondsStart && clampedThai < sub.secondsEnd
+        );
+        if (idx !== -1) {
+          setCurrentLineIndex(idx);
+        }
+      }
+    },
+    [
+      offsetSeconds,
+      activeSubtitles,
+      isThaiOfflineActive,
+      thaiOfflineAudio?.offsetSeconds,
+      isChineseOfflineActive,
+      chineseOfflineAudio?.offsetSeconds,
+      setCurrentLineIndex,
+    ]
+  );
+
+  // 泰文主控带中文随动：尊重当前 audioFocus 声道模式，不惊扰未启用的轨道
+  const seekBothToTime = useCallback(
+    (thaiSec: number) => {
+      const scope: 'thai' | 'chinese' | 'both' =
+        audioFocus === 'thai' ? 'thai' : audioFocus === 'chinese' ? 'chinese' : 'both';
+      seekTrackToTime(thaiSec, scope, true);
+    },
+    [audioFocus, seekTrackToTime]
+  );
 
   // 外部 offsetSeconds prop 变化时同步到内部 state 与 config
   useEffect(() => {
@@ -1402,24 +1466,28 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     }
   }, [audioFocus, thaiVol, chineseVol, applyAudioSettings, isThaiTrackPlaying, isChineseTrackPlaying, pauseThaiTrack, pauseChineseTrack, playThaiTrack, playChineseTrack]);
 
-  // 核心操作 2：泰文轨道单独播放/暂停
+  // 核心操作 2：泰文轨道单独播放/暂停（若中文未在播，则切入纯净泰语单播模式以免后续误播中文）
   const handleToggleThaiAlone = useCallback(() => {
     if (isThaiTrackPlaying()) {
       pauseThaiTrack();
       setIsThaiPlaying(false);
     } else {
-      const nextFocus =
-        audioFocus === 'chinese'
-          ? hasChineseMedia && isChineseTrackPlaying()
-            ? 'both'
-            : 'thai'
-          : audioFocus;
+      const cnPlaying = hasChineseMedia && isChineseTrackPlaying();
+      const nextFocus: 'thai' | 'both' = cnPlaying ? 'both' : 'thai';
+      if (nextFocus === 'thai') {
+        lastSoloThaiGuardAtRef.current = Date.now();
+        pauseChineseTrack();
+        setIsChinesePlaying(false);
+        setIsBothPlaying(false);
+      } else {
+        setIsBothPlaying(true);
+      }
       if (nextFocus !== audioFocus) setAudioFocus(nextFocus);
       playThaiTrack();
       setIsThaiPlaying(true);
       applyAudioSettings(nextFocus, thaiVol, chineseVol);
     }
-  }, [audioFocus, hasChineseMedia, thaiVol, chineseVol, applyAudioSettings, isThaiTrackPlaying, isChineseTrackPlaying, pauseThaiTrack, playThaiTrack]);
+  }, [audioFocus, hasChineseMedia, thaiVol, chineseVol, applyAudioSettings, isThaiTrackPlaying, isChineseTrackPlaying, pauseThaiTrack, pauseChineseTrack, playThaiTrack]);
 
   // 核心操作 3：中文轨道单独播放/暂停
   const handleToggleChineseAlone = useCallback(() => {
@@ -1427,40 +1495,49 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
       pauseChineseTrack();
       setIsChinesePlaying(false);
     } else {
-      const nextFocus =
-        audioFocus === 'thai'
-          ? hasThaiMedia && isThaiTrackPlaying()
-            ? 'both'
-            : 'chinese'
-          : audioFocus;
+      const thPlaying = hasThaiMedia && isThaiTrackPlaying();
+      const nextFocus: 'chinese' | 'both' = thPlaying ? 'both' : 'chinese';
+      if (nextFocus === 'chinese') {
+        lastSoloChineseGuardAtRef.current = Date.now();
+        pauseThaiTrack();
+        setIsThaiPlaying(false);
+        setIsBothPlaying(false);
+      } else {
+        setIsBothPlaying(true);
+      }
       if (nextFocus !== audioFocus) setAudioFocus(nextFocus);
       playChineseTrack();
       setIsChinesePlaying(true);
       applyAudioSettings(nextFocus, thaiVol, chineseVol);
     }
-  }, [audioFocus, hasThaiMedia, thaiVol, chineseVol, applyAudioSettings, isThaiTrackPlaying, isChineseTrackPlaying, pauseChineseTrack, playChineseTrack]);
+  }, [audioFocus, hasThaiMedia, thaiVol, chineseVol, applyAudioSettings, isThaiTrackPlaying, isChineseTrackPlaying, pauseThaiTrack, pauseChineseTrack, playChineseTrack]);
 
-  // 跳转到指定句子 (遵循当前声道/单播模式)
+  // 跳转到指定句子 (严格遵循当前声道/单播模式)
   const handleJumpToSentence = (index: number) => {
     const target = activeSubtitles[index];
     if (!target) return;
+    lastLoopSeekRef.current = null;
     setCurrentLineIndex(index);
-    seekBothToTime(target.secondsStart);
 
     if (audioFocus === 'both') {
+      seekTrackToTime(target.secondsStart, 'both', false);
       playThaiTrack();
       playChineseTrack();
       setIsBothPlaying(true);
       setIsThaiPlaying(true);
       setIsChinesePlaying(true);
     } else if (audioFocus === 'thai') {
+      lastSoloThaiGuardAtRef.current = Date.now();
       pauseChineseTrack();
+      seekTrackToTime(target.secondsStart, 'thai', false);
       playThaiTrack();
       setIsBothPlaying(false);
       setIsChinesePlaying(false);
       setIsThaiPlaying(true);
     } else {
+      lastSoloChineseGuardAtRef.current = Date.now();
       pauseThaiTrack();
+      seekTrackToTime(target.secondsStart, 'chinese', false);
       playChineseTrack();
       setIsBothPlaying(false);
       setIsThaiPlaying(false);
@@ -1489,8 +1566,10 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
         pauseThaiTrack();
         setIsThaiPlaying(false);
       } else {
+        lastSoloThaiGuardAtRef.current = Date.now();
         pauseChineseTrack();
         setIsChinesePlaying(false);
+        setIsBothPlaying(false);
         playThaiTrack();
         setIsThaiPlaying(true);
         applyAudioSettings('thai', thaiVol, chineseVol);
@@ -1500,8 +1579,10 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
         pauseChineseTrack();
         setIsChinesePlaying(false);
       } else {
+        lastSoloChineseGuardAtRef.current = Date.now();
         pauseThaiTrack();
         setIsThaiPlaying(false);
+        setIsBothPlaying(false);
         playChineseTrack();
         setIsChinesePlaying(true);
         applyAudioSettings('chinese', thaiVol, chineseVol);
@@ -1509,15 +1590,19 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     }
   }, [audioFocus, handleToggleDualPlay, thaiVol, chineseVol, applyAudioSettings, isThaiTrackPlaying, isChineseTrackPlaying, pauseThaiTrack, pauseChineseTrack, playThaiTrack, playChineseTrack]);
 
-  // 三档分段滑块切换处理：无缝过渡播放与声道状态
+  // 三档分段滑块切换处理：无缝过渡播放与声道状态，切回双轨时补齐另一轨时差位置
   const handleSelectMode = useCallback((mode: 'thai' | 'both' | 'chinese') => {
+    const prevFocus = audioFocus;
+    lastLoopSeekRef.current = null;
     setAudioFocus(mode);
     const isAnyActive = isThaiPlaying || isChinesePlaying || isBothPlaying;
 
     if (mode === 'thai') {
+      lastSoloThaiGuardAtRef.current = Date.now();
       triggerToast('已切换至：🇹🇭 仅播泰语');
       pauseChineseTrack();
       setIsChinesePlaying(false);
+      setIsBothPlaying(false);
       if (isAnyActive) {
         playThaiTrack();
         setIsThaiPlaying(true);
@@ -1525,6 +1610,11 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
       applyAudioSettings('thai', thaiVol, chineseVol);
     } else if (mode === 'both') {
       triggerToast('已切换至：🎧 双轨齐播');
+      if (prevFocus === 'thai') {
+        seekTrackToTime(currentTime, 'chinese', false);
+      } else if (prevFocus === 'chinese') {
+        seekTrackToTime(currentTime, 'thai', false);
+      }
       if (isAnyActive) {
         playThaiTrack();
         playChineseTrack();
@@ -1534,16 +1624,18 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
       }
       applyAudioSettings('both', thaiVol, chineseVol);
     } else if (mode === 'chinese') {
+      lastSoloChineseGuardAtRef.current = Date.now();
       triggerToast('已切换至：🇨🇳 仅播中文');
       pauseThaiTrack();
       setIsThaiPlaying(false);
+      setIsBothPlaying(false);
       if (isAnyActive) {
         playChineseTrack();
         setIsChinesePlaying(true);
       }
       applyAudioSettings('chinese', thaiVol, chineseVol);
     }
-  }, [isThaiPlaying, isChinesePlaying, isBothPlaying, thaiVol, chineseVol, applyAudioSettings, pauseChineseTrack, pauseThaiTrack, playThaiTrack, playChineseTrack]);
+  }, [audioFocus, currentTime, isThaiPlaying, isChinesePlaying, isBothPlaying, thaiVol, chineseVol, applyAudioSettings, seekTrackToTime, pauseChineseTrack, pauseThaiTrack, playThaiTrack, playChineseTrack]);
 
   // 倍速控制（同步驱动 YT.Player 与 HTML5 离线音频）
   const handleSetPlaybackRate = useCallback((rate: number) => {
@@ -1839,45 +1931,107 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
         setIsChinesePlaying(isChineseActivelyPlaying);
 
         let realTime = 0;
-        if (isThaiOfflineActive && thaiHtml5AudioRef.current) {
-          realTime = Math.max(0, (thaiHtml5AudioRef.current.currentTime || 0) - (thaiOfflineAudio?.offsetSeconds || 0));
-        } else if (thaiPlayerRef.current && typeof thaiPlayerRef.current.getCurrentTime === 'function') {
-          realTime = thaiPlayerRef.current.getCurrentTime() || 0;
-        } else if (chineseHtml5MediaRef.current) {
-          const cTime = chineseHtml5MediaRef.current.currentTime || 0;
-          const chOfflineOffset = isChineseOfflineActive ? (chineseOfflineAudio?.offsetSeconds || 0) : 0;
-          realTime = Math.max(0, cTime - chOfflineOffset - offsetSeconds);
-        } else if (chinesePlayerRef.current && typeof chinesePlayerRef.current.getCurrentTime === 'function') {
-          const cTime = chinesePlayerRef.current.getCurrentTime() || 0;
-          realTime = Math.max(0, cTime - offsetSeconds);
-        }
-
-        if (!isThaiActivelyPlaying && isChineseActivelyPlaying && audioFocus === 'chinese') {
+        const readChineseLogicalTime = (): number | null => {
           if (chineseHtml5MediaRef.current) {
             const cTime = chineseHtml5MediaRef.current.currentTime || 0;
             const chOfflineOffset = isChineseOfflineActive ? (chineseOfflineAudio?.offsetSeconds || 0) : 0;
-            realTime = Math.max(0, cTime - chOfflineOffset - offsetSeconds);
-          } else {
-            const cTime = chinesePlayerRef.current?.getCurrentTime?.() || 0;
-            realTime = Math.max(0, cTime - offsetSeconds);
+            return Math.max(0, cTime - chOfflineOffset - offsetSeconds);
           }
+          if (chinesePlayerRef.current && typeof chinesePlayerRef.current.getCurrentTime === 'function') {
+            const cTime = chinesePlayerRef.current.getCurrentTime() || 0;
+            return Math.max(0, cTime - offsetSeconds);
+          }
+          return null;
+        };
+
+        const readThaiLogicalTime = (): number | null => {
+          if (isThaiOfflineActive && thaiHtml5AudioRef.current) {
+            return Math.max(0, (thaiHtml5AudioRef.current.currentTime || 0) - (thaiOfflineAudio?.offsetSeconds || 0));
+          }
+          if (thaiPlayerRef.current && typeof thaiPlayerRef.current.getCurrentTime === 'function') {
+            return thaiPlayerRef.current.getCurrentTime() || 0;
+          }
+          return null;
+        };
+
+        if (audioFocus === 'chinese') {
+          realTime = readChineseLogicalTime() ?? readThaiLogicalTime() ?? 0;
+        } else {
+          realTime = readThaiLogicalTime() ?? readChineseLogicalTime() ?? 0;
         }
 
         setCurrentTime(realTime);
 
-        const targetLine = activeSubtitles[currentLineIndex];
+        const activeIdx = currentLineIndexRef.current;
+        const targetLine = activeSubtitles[activeIdx];
 
-        if (isLoopSentence && targetLine && realTime >= targetLine.secondsEnd) {
-          if (isThaiActivelyPlaying || isChineseActivelyPlaying) {
-            playThaiTrack();
-            playChineseTrack();
+        if (targetLine) {
+          const nextLine = activeSubtitles[activeIdx + 1];
+          const effectiveEnd =
+            targetLine.secondsEnd > targetLine.secondsStart + 0.25
+              ? targetLine.secondsEnd
+              : nextLine && nextLine.secondsStart > targetLine.secondsStart + 0.25
+              ? nextLine.secondsStart
+              : targetLine.secondsStart + 3;
+
+          const isFocusPlaying =
+            audioFocus === 'thai'
+              ? isThaiActivelyPlaying
+              : audioFocus === 'chinese'
+              ? isChineseActivelyPlaying
+              : isThaiActivelyPlaying || isChineseActivelyPlaying;
+
+          if (isLoopSentence && isFocusPlaying) {
+            const lastSeek = lastLoopSeekRef.current;
+            if (realTime < effectiveEnd - 0.15 && lastSeek?.lineIndex === activeIdx) {
+              lastLoopSeekRef.current = null;
+            }
+
+            if (realTime >= effectiveEnd) {
+              const now = Date.now();
+              if (lastSeek && lastSeek.lineIndex === activeIdx && now - lastSeek.atMs < 750) {
+                // 等待 YouTube / HTML5 seekTo 完成回跳，避免重复寻址或误跳下一句
+                return;
+              }
+              lastLoopSeekRef.current = { lineIndex: activeIdx, atMs: now };
+
+              if (audioFocus === 'thai') {
+                lastSoloThaiGuardAtRef.current = now;
+                if (isChineseActivelyPlaying) {
+                  pauseChineseTrack();
+                  setIsChinesePlaying(false);
+                }
+                seekTrackToTime(targetLine.secondsStart, 'thai', false);
+                playThaiTrack();
+                applyAudioSettings('thai', thaiVol, chineseVol);
+              } else if (audioFocus === 'chinese') {
+                lastSoloChineseGuardAtRef.current = now;
+                if (isThaiActivelyPlaying) {
+                  pauseThaiTrack();
+                  setIsThaiPlaying(false);
+                }
+                seekTrackToTime(targetLine.secondsStart, 'chinese', false);
+                playChineseTrack();
+                applyAudioSettings('chinese', thaiVol, chineseVol);
+              } else {
+                seekTrackToTime(targetLine.secondsStart, 'both', false);
+                playThaiTrack();
+                playChineseTrack();
+                applyAudioSettings('both', thaiVol, chineseVol);
+              }
+              return;
+            }
           }
-          return;
-        }
 
-        if (!targetLine || realTime < targetLine.secondsStart || realTime >= targetLine.secondsEnd) {
+          if (realTime < targetLine.secondsStart || realTime >= effectiveEnd) {
+            const newIdx = findActiveSubtitleIndex(realTime, activeSubtitles);
+            if (newIdx !== -1 && newIdx !== activeIdx) {
+              setCurrentLineIndex(newIdx);
+            }
+          }
+        } else if (activeSubtitles.length > 0) {
           const newIdx = findActiveSubtitleIndex(realTime, activeSubtitles);
-          if (newIdx !== -1 && newIdx !== currentLineIndex) {
+          if (newIdx !== -1 && newIdx !== activeIdx) {
             setCurrentLineIndex(newIdx);
           }
         }
@@ -1892,11 +2046,15 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     };
   }, [
     activeSubtitles,
-    currentLineIndex,
     isLoopSentence,
     audioFocus,
     offsetSeconds,
+    thaiVol,
+    chineseVol,
+    applyAudioSettings,
     findActiveSubtitleIndex,
+    seekTrackToTime,
+    setCurrentLineIndex,
     isThaiTrackPlaying,
     isChineseTrackPlaying,
     isThaiOfflineActive,
@@ -1904,7 +2062,9 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     isChineseOfflineActive,
     chineseOfflineAudio?.offsetSeconds,
     playThaiTrack,
+    pauseThaiTrack,
     playChineseTrack,
+    pauseChineseTrack,
   ]);
 
   // 自动滚动列表
@@ -2660,7 +2820,15 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                       playsInline
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-contain"
-                      onPlay={() => {
+                      onPlay={(e) => {
+                        if (
+                          audioFocus === 'thai' &&
+                          Date.now() - lastSoloThaiGuardAtRef.current < 1500
+                        ) {
+                          e.currentTarget.pause();
+                          setIsChinesePlaying(false);
+                          return;
+                        }
                         setIsChinesePlaying(true);
                         if (audioFocus === 'thai') {
                           const nextFocus = hasThaiMedia && isThaiTrackPlaying() ? 'both' : 'chinese';
@@ -2729,7 +2897,15 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                         controls
                         referrerPolicy="no-referrer"
                         className="w-full max-w-md mt-3 h-8"
-                        onPlay={() => {
+                        onPlay={(e) => {
+                          if (
+                            audioFocus === 'thai' &&
+                            Date.now() - lastSoloThaiGuardAtRef.current < 1500
+                          ) {
+                            e.currentTarget.pause();
+                            setIsChinesePlaying(false);
+                            return;
+                          }
                           setIsChinesePlaying(true);
                           if (audioFocus === 'thai') {
                             const nextFocus = hasThaiMedia && isThaiTrackPlaying() ? 'both' : 'chinese';
@@ -3516,6 +3692,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
         onNextLine={() => handleJumpToSentence(Math.min(activeSubtitles.length - 1, safeLineIndex + 1))}
         onSelectFocus={(focus) => handleSelectMode(focus)}
         onToggleLoop={() => {
+          lastLoopSeekRef.current = null;
           const nextVal = !isLoopSentence;
           setIsLoopSentence(nextVal);
           triggerToast(nextVal ? '已开启每一句循环' : '已关闭循环');

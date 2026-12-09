@@ -161,7 +161,7 @@ export const UnifiedPlayerDock: React.FC<UnifiedPlayerDockProps> = ({
             <button
               type="button"
               onClick={onToggleLoop}
-              className={`px-1.5 py-1 sm:px-2 rounded text-xs transition cursor-pointer flex items-center gap-1 ${
+              className={`px-1.5 py-1 sm:px-2 rounded text-[11px] sm:text-xs font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                 isLoopSentence
                   ? 'bg-amber-500 text-slate-950 font-black'
                   : 'text-stone-400 hover:text-stone-200'
@@ -169,7 +169,7 @@ export const UnifiedPlayerDock: React.FC<UnifiedPlayerDockProps> = ({
               title="单句循环"
             >
               <Repeat className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">循环</span>
+              <span>循环</span>
             </button>
 
             <span className="w-px h-3 bg-stone-800" />
