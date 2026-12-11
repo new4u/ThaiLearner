@@ -2350,6 +2350,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
         hasChineseTrack={hasChineseTrack}
         isLoopSentence={isLoopSentence}
         playbackRate={playbackRate}
+        isFullscreen={isFullscreen}
         onAlignCurrent={() => handleAlignCurrentTrack(audioFocus === 'chinese' ? 'chinese_audio' : 'thai_audio')}
         onPrevLine={() => handleJumpToSentence(Math.max(0, currentLineIndex - 1), isCurrentModePlaying)}
         onTogglePlay={handleMasterPlayToggle}
@@ -2388,6 +2389,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
           });
         }}
         onChangePlaybackRate={(rate) => setPlaybackRate(rate)}
+        onToggleFullscreen={toggleFullscreen}
       />
 
       {/* 6. 一键全屏沉浸舞台（保留底层 <audio> 不断播） */}

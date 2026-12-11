@@ -3727,6 +3727,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
         hasChineseTrack={hasChineseMedia}
         isLoopSentence={isLoopSentence}
         playbackRate={playbackRate}
+        isFullscreen={isFullscreen}
         onAlignCurrent={handleAlignCurrent}
         onPrevLine={() => handleJumpToSentence(Math.max(0, safeLineIndex - 1))}
         onTogglePlay={handleMasterPlayToggle}
@@ -3739,6 +3740,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           triggerToast(nextVal ? '已开启每一句循环' : '已关闭循环');
         }}
         onChangePlaybackRate={(rate) => handleSetPlaybackRate(rate)}
+        onToggleFullscreen={toggleFullscreen}
       />
 
       {/* 5. 装载法谈与双视频弹窗 (统一整合链接装载与法谈字幕于同一弹窗) */}

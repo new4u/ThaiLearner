@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Pause, ChevronLeft, ChevronRight, Repeat } from 'lucide-react';
+import { Play, Pause, ChevronLeft, ChevronRight, Repeat, Maximize2, Minimize2 } from 'lucide-react';
 
 interface UnifiedPlayerDockProps {
   currentLineIndex: number;
@@ -11,6 +11,7 @@ interface UnifiedPlayerDockProps {
   hasChineseTrack?: boolean;
   isLoopSentence: boolean;
   playbackRate: number;
+  isFullscreen?: boolean;
   onAlignCurrent: () => void;
   onPrevLine: () => void;
   onTogglePlay: () => void;
@@ -18,6 +19,7 @@ interface UnifiedPlayerDockProps {
   onSelectFocus: (focus: 'thai' | 'both' | 'chinese') => void;
   onToggleLoop: () => void;
   onChangePlaybackRate: (rate: number) => void;
+  onToggleFullscreen?: () => void;
   tourId?: string;
 }
 
@@ -33,6 +35,7 @@ export const UnifiedPlayerDock: React.FC<UnifiedPlayerDockProps> = ({
   hasChineseTrack = true,
   isLoopSentence,
   playbackRate,
+  isFullscreen = false,
   onAlignCurrent,
   onPrevLine,
   onTogglePlay,
@@ -40,6 +43,7 @@ export const UnifiedPlayerDock: React.FC<UnifiedPlayerDockProps> = ({
   onSelectFocus,
   onToggleLoop,
   onChangePlaybackRate,
+  onToggleFullscreen,
   tourId,
 }) => {
   const hasBothTracks = hasThaiTrack && hasChineseTrack;
@@ -75,7 +79,7 @@ export const UnifiedPlayerDock: React.FC<UnifiedPlayerDockProps> = ({
   return (
     <div
       data-tour-id={tourId}
-      className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-20px)] max-w-sm sm:w-auto sm:max-w-md xl:max-w-4xl mx-auto bg-stone-900/95 backdrop-blur-xl border border-stone-800/80 hover:border-amber-500/30 rounded-2xl p-1.5 sm:px-4 sm:py-2.5 shadow-2xl shadow-black/90 text-white transition-all box-border overflow-hidden"
+      className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100vw-20px)] max-w-sm sm:w-auto sm:max-w-lg xl:max-w-5xl mx-auto bg-stone-900/95 backdrop-blur-xl border border-stone-800/80 hover:border-amber-500/30 rounded-2xl p-1.5 sm:px-4 sm:py-2.5 shadow-2xl shadow-black/90 text-white transition-all box-border overflow-hidden"
     >
       {/* 移动端 / 平板端 (< 1280px) */}
       <div className="flex flex-col xl:hidden gap-1.5 sm:gap-2">
@@ -202,6 +206,29 @@ export const UnifiedPlayerDock: React.FC<UnifiedPlayerDockProps> = ({
                 </button>
               ))}
             </div>
+
+            {onToggleFullscreen && (
+              <>
+                <span className="w-px h-3 bg-stone-800" />
+                <button
+                  type="button"
+                  onClick={onToggleFullscreen}
+                  className={`px-2 py-1 rounded text-[11px] sm:text-xs font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+                    isFullscreen
+                      ? 'bg-amber-500 text-slate-950 font-black'
+                      : 'bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35'
+                  }`}
+                  title={isFullscreen ? '退出全屏沉浸' : '一键全屏沉浸'}
+                >
+                  {isFullscreen ? (
+                    <Minimize2 className="w-3.5 h-3.5" />
+                  ) : (
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  )}
+                  <span>{isFullscreen ? '退出' : '沉浸'}</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -320,6 +347,29 @@ export const UnifiedPlayerDock: React.FC<UnifiedPlayerDockProps> = ({
               </button>
             ))}
           </div>
+
+          {onToggleFullscreen && (
+            <>
+              <span className="w-px h-3.5 bg-stone-800" />
+              <button
+                type="button"
+                onClick={onToggleFullscreen}
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+                  isFullscreen
+                    ? 'bg-amber-500 text-slate-950 font-black shadow-xs'
+                    : 'bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/35'
+                }`}
+                title={isFullscreen ? '退出全屏沉浸' : '随时点击进入全屏沉浸'}
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="w-3.5 h-3.5" />
+                ) : (
+                  <Maximize2 className="w-3.5 h-3.5" />
+                )}
+                <span>{isFullscreen ? '退出全屏' : '全屏沉浸'}</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>
