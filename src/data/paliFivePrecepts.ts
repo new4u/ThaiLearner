@@ -6,10 +6,10 @@
 import { SubtitleLine, WordToken } from '../types';
 
 export const PALI_FIVE_PRECEPTS_TITLE =
-  'สมาทานศีล 5 (ธรรมยุต) · ไตรสรณคมน์และศีล 5 บาลีสำเนียงไทย';
+  'Namo Tassa · Tisaraṇa · Pañcasīla Samādāna（สมาทานศีล 5 · ไตรสรณคมน์）';
 
 export const PALI_FIVE_PRECEPTS_ZH_TITLE =
-  '上座部佛教受持三皈五戒（泰国法宗派 · 巴利语泰音诵持仪轨）';
+  '上座部佛教受持三皈五戒（巴利原文 · 泰语为辅）';
 
 export const PALI_FIVE_PRECEPTS_KEY_TERMS = [
   {
@@ -316,11 +316,18 @@ function fmtClock(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+function extractFivePreceptPaliFromRoot(root?: string): string | undefined {
+  if (!root) return undefined;
+  const m = root.match(/^巴利语\s+([A-Za-zāīūṭḍṇṅñṃṁśṣḥĀĪŪṬḌṆṄÑṂṀ-]+)/);
+  if (!m?.[1]) return undefined;
+  return m[1].replace(/^-+|-+$/g, '').trim() || undefined;
+}
+
 function buildKaraokeLine(
   lineId: number,
   wordTexts: string[],
   activeDurationSec: number
-): { words: WordToken[]; lineRomanization: string } {
+): { words: WordToken[]; lineRomanization: string; linePali?: string } {
   const weights = wordTexts.map((w, idx) => {
     const entry = FIVE_PRECEPTS_WORD_DICT[w];
     const ipa = entry?.ipa || w;
@@ -342,9 +349,17 @@ function buildKaraokeLine(
     cursor += dur;
     const endOffset = Number((idx === wordTexts.length - 1 ? activeDurationSec : cursor).toFixed(2));
 
+    const rawPali = extractFivePreceptPaliFromRoot(entry.root);
+    const formattedPali = rawPali
+      ? idx === 0
+        ? rawPali.charAt(0).toUpperCase() + rawPali.slice(1).toLowerCase()
+        : rawPali.toLowerCase()
+      : undefined;
+
     const token: WordToken = {
       id: `precept_${lineId}_${idx + 1}`,
       thai: w,
+      pali: formattedPali,
       romanization: entry.ipa,
       chinese: entry.cn,
       isCore: Boolean(entry.isCore),
@@ -356,9 +371,11 @@ function buildKaraokeLine(
     return token;
   });
 
+  const hasPali = words.some((t) => Boolean(t.pali));
   return {
     words,
     lineRomanization: words.map((t) => t.romanization).join(' '),
+    linePali: hasPali ? words.map((t) => t.pali || t.thai).join(' ') : undefined,
   };
 }
 
@@ -700,7 +717,7 @@ const RAW_FIVE_PRECEPTS_CUES: RawPreceptCue[] = [
 export const PALI_FIVE_PRECEPTS_SUBTITLES: SubtitleLine[] = RAW_FIVE_PRECEPTS_CUES.map((cue) => {
   const fullDur = Math.max(1, cue.end - cue.start);
   const activeSpan = cue.activeSpan ? Math.min(fullDur, cue.activeSpan) : fullDur;
-  const { words, lineRomanization } = buildKaraokeLine(cue.id, cue.words, activeSpan);
+  const { words, lineRomanization, linePali } = buildKaraokeLine(cue.id, cue.words, activeSpan);
   return {
     id: cue.id,
     timeStart: fmtClock(cue.start),
@@ -708,6 +725,7 @@ export const PALI_FIVE_PRECEPTS_SUBTITLES: SubtitleLine[] = RAW_FIVE_PRECEPTS_CU
     secondsStart: cue.start,
     secondsEnd: cue.end,
     thai: cue.words.join(' '),
+    pali: linePali,
     romanization: lineRomanization,
     chinese: cue.chinese,
     dhammaNote: cue.dhammaNote,

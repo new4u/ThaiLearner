@@ -15,6 +15,7 @@ export interface DailyPracticeSession {
   sessionSuffix?: 'A' | 'B';
   sequenceNote?: string;     // 如 "第1场" / "第2场"
   isLiveBroadcast?: boolean; // 周六/周日 10:00 实时开示直播
+  lessonId?: string;         // 关联站内常诵/固定课件 ID（无日期限制）
   searchQueryHint: string;   // 若站内未收录，用于外部搜索的关键词
 }
 
@@ -539,6 +540,29 @@ export const SCHEDULE_2026_11_23_TO_11_29: WeeklyPracticeSchedule = {
 
 export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = SCHEDULE_2026_12_07_TO_12_13;
 
+export const THREE_HOUR_COMMON_CHANTING_SESSIONS: DailyPracticeSession[] = [
+  {
+    id: 'common_five_precepts',
+    timeSlot: '受戒仪轨',
+    periodLabel: '共修前导',
+    rawTitle: '上座部佛教受持三皈五戒（巴利原文 · 泰语为辅）',
+    dateStr: '',
+    talkDateDisplay: '常诵仪轨 · 40 句',
+    lessonId: 'lesson_pali_five_precepts',
+    searchQueryHint: '受持三皈五戒 巴利语',
+  },
+  {
+    id: 'common_morning_chanting',
+    timeSlot: '早晚常诵',
+    periodLabel: '早晚课诵',
+    rawTitle: '南传早晚课（巴利原文）+ 五思法 + 隆波·慈悲喜舍',
+    dateStr: '',
+    talkDateDisplay: '常诵仪轨 · 87 句',
+    lessonId: 'lesson_pali_morning_chanting',
+    searchQueryHint: '南传早晚课 巴利文 五思法 慈悲喜舍',
+  },
+];
+
 export const ALL_THREE_HOUR_SCHEDULES: WeeklyPracticeSchedule[] = [
   SCHEDULE_2026_12_07_TO_12_13,
   SCHEDULE_2026_11_23_TO_11_29,
@@ -584,8 +608,8 @@ export function resolveScheduleSessionResources(
   ];
 
   let matchedAudio: LuangporPairedItem | null = null;
-  if (!isOtherTeacher) {
-    const sameDateAudio = allAudioItems.filter((item) => item.date === dateStr);
+  if (!isOtherTeacher && dateStr) {
+    const sameDateAudio = allAudioItems.filter((item) => Boolean(item.date) && item.date === dateStr);
     const titleMatchedAudio = isSpecificTitle
       ? allAudioItems.find((item) => item.chinese?.title?.includes(cleanTitle)) || null
       : null;
@@ -613,13 +637,16 @@ export function resolveScheduleSessionResources(
 
   const resolvedDateStr = matchedAudio?.date || dateStr;
 
-  const matchedLesson = isOtherTeacher
+  const matchedLesson = session.lessonId
+    ? allLessons.find((l) => l.id === session.lessonId) || null
+    : isOtherTeacher || !resolvedDateStr
     ? null
-    : allLessons.find((l) => l.date === resolvedDateStr) || null;
+    : allLessons.find((l) => Boolean(l.date) && l.date === resolvedDateStr) || null;
 
-  const matchedYouTube = isOtherTeacher
-    ? null
-    : SOLIDIFIED_YOUTUBE_CATALOG.items.find((item) => item.date === resolvedDateStr) || null;
+  const matchedYouTube =
+    isOtherTeacher || !resolvedDateStr
+      ? null
+      : SOLIDIFIED_YOUTUBE_CATALOG.items.find((item) => Boolean(item.date) && item.date === resolvedDateStr) || null;
 
   const hasAnySiteContent = Boolean(
     matchedLesson ||

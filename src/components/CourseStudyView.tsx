@@ -465,8 +465,13 @@ export const CourseStudyView: React.FC<CourseStudyViewProps> = ({
                       </span>
                       <div>
                         <div className="font-semibold text-amber-300" style={{ fontFamily: selectedFont }}>
-                          {sub.thai}
+                          {sub.pali || sub.thai}
                         </div>
+                        {sub.pali && (
+                          <div className="text-xs text-slate-400 mt-0.5" style={{ fontFamily: selectedFont }}>
+                            {sub.thai}
+                          </div>
+                        )}
                         <div className="text-slate-500 text-xs mt-0.5 opacity-80">
                           <span className="text-slate-500/80 mr-1">机器翻译仅供参考：</span>
                           <span>{sub.chinese}</span>

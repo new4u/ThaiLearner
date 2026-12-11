@@ -8,7 +8,15 @@ import { Readable } from 'node:stream';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT || 3000);
+function readCliArg(flag: string): string | undefined {
+  const idx = process.argv.indexOf(flag);
+  if (idx !== -1 && process.argv[idx + 1]) return process.argv[idx + 1];
+  const eq = process.argv.find((arg) => arg.startsWith(`${flag}=`));
+  return eq ? eq.slice(flag.length + 1) : undefined;
+}
+
+const PORT = Number(readCliArg('--port') || process.env.PORT || 3000);
+const HOST = readCliArg('--host') || process.env.HOST || '0.0.0.0';
 const IS_PROD = process.env.NODE_ENV === 'production';
 
 // 严格白名单：仅允许合法公开佛教音频站点透传（纯音频 Audio-Only，绝不代理视频下载）
@@ -885,15 +893,7 @@ async function createAppServer() {
       }
       const cnVideos = [...cnVideosMap.values()];
 
-      // 收集尊者 / 圣者老师 & 第17届禅修营等近期上传视频（统一以 hashtag 呈现，不强分来源类别）
-      const extractTeacherLabel = (title: string): string | undefined => {
-        const mCn = title.match(/(?:｜|\|)\s*([^\s\-|]+?)\s*--/);
-        if (mCn?.[1]) return mCn[1].replace(/^.*》/, '').trim();
-        const mTh = title.match(/::\s*(.+?)\s+\d{1,2}\s+/);
-        if (mTh?.[1]) return mTh[1].trim();
-        return undefined;
-      };
-
+      // 收集近期频道单语上传视频与直播预告（统一收录，不做身份称谓分类或标签拆分）
       const cnTeacherVideos: any[] = [];
       const seenTeacherIds = new Set<string>();
       for (const v of rawCnVideosTab) {
@@ -903,17 +903,12 @@ async function createAppServer() {
         if (isLuangpor || isExcluded) continue;
         seenTeacherIds.add(v.videoId);
         const gregorianDate = parseChineseDate(v.title) || undefined;
-        const retreatMatch = v.title.match(/第[一二三四五六七八九十百\d]+届[^｜|\s]*/);
-        const tLabel = extractTeacherLabel(v.title);
-        const isHolyTeacher = /麦琪|แม่ชี/.test(v.title);
         cnTeacherVideos.push({
           ...v,
           gregorianDate,
           isRerun: false,
           streamState: classifyYouTubeStreamState(v, false),
           channelRole: 'chinese_jietuoyuan',
-          teacherLabel: tLabel,
-          categoryLabel: retreatMatch?.[0] || (isHolyTeacher ? '圣者老师' : '尊者'),
         });
         if (cnTeacherVideos.length >= 18) break;
       }
@@ -924,21 +919,17 @@ async function createAppServer() {
         if (/หลวงปู่ปราโมทย์/.test(v.title)) continue;
         seenTeacherIds.add(v.videoId);
         const gregorianDate = parseThaiBeTitleDate(v.title) || undefined;
-        const isLuangporEn = /Luangpu\s+Pramote/i.test(v.title);
-        const isHolyTeacher = /แม่ชี/.test(v.title);
         thaiTeacherVideos.push({
           ...v,
           gregorianDate,
           isRerun: false,
           streamState: classifyYouTubeStreamState(v, false),
           channelRole: 'thai_temple',
-          teacherLabel: extractTeacherLabel(v.title),
-          categoryLabel: isLuangporEn ? '隆波' : isHolyTeacher ? '圣者老师' : '尊者',
         });
         if (thaiTeacherVideos.length >= 15) break;
       }
 
-      // 交替合并（泰寺最新 + 解脱园17届最新），保证两端其他尊者视频都能展示在前列
+      // 交替合并（泰寺最新 + 解脱园最新），统一按发布时序展示
       const recentTeacherVideos: any[] = [];
       const maxLen = Math.max(thaiTeacherVideos.length, cnTeacherVideos.length);
       for (let i = 0; i < maxLen; i++) {
@@ -961,8 +952,6 @@ async function createAppServer() {
           isRerun: false,
           streamState: st === 'live_now' ? 'live_now' : 'upcoming',
           channelRole: 'chinese_jietuoyuan',
-          teacherLabel: '隆波帕默尊者',
-          categoryLabel: /Cantonese|粵語/i.test(v.title) ? '粤语直播预告' : '直播/双语预告',
         });
       }
       for (const v of rawThaiStreams) {
@@ -976,8 +965,6 @@ async function createAppServer() {
           isRerun: false,
           streamState: st,
           channelRole: 'thai_temple',
-          teacherLabel: '隆波帕默尊者',
-          categoryLabel: '泰文官方直播',
         });
       }
       const upcomingStreams = [...upcomingMap.values()].slice(0, 8);
@@ -1205,9 +1192,9 @@ async function createAppServer() {
           latestDate: latestYt?.date || '2026-12-05',
           statusLabel: '持续更新中',
           latestHeadline: latestThaiTeacherYt
-            ? `隆波最新 ${latestYt?.date || '12-05'}｜其他尊者新传：${latestThaiTeacherYt.title}`
+            ? `近期上传：${latestThaiTeacherYt.title}｜直播归档至 ${latestYt?.date || '2026-12-05'}`
             : latestYt?.thai?.title || 'ทำเหตุของสติ :: 5 ธ.ค. 2569',
-          latestUrl: latestYt?.thai?.url || 'https://www.youtube.com/@luangpupramote/streams',
+          latestUrl: latestThaiTeacherYt?.url || latestYt?.thai?.url || 'https://www.youtube.com/@luangpupramote/videos',
           hasNewSincePrevSync: true,
         },
         {
@@ -1733,12 +1720,39 @@ async function createAppServer() {
   });
 
   if (!IS_PROD) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
+    let viteMiddleware: ((req: Request, res: Response, next: (err?: any) => void) => void) | null = null;
+    const viteReadyPromise = import('vite')
+      .then(({ createServer: createViteServer }) =>
+        createViteServer({
+          server: { middlewareMode: true, hmr: false },
+          appType: 'spa',
+        })
+      )
+      .then((vite) => {
+        viteMiddleware = vite.middlewares;
+        return vite;
+      })
+      .catch((err) => {
+        console.error('Failed to initialize Vite dev middleware:', err);
+        throw err;
+      });
+
+    app.use(async (req, res, next) => {
+      if (viteMiddleware) {
+        viteMiddleware(req, res, next);
+        return;
+      }
+      try {
+        await viteReadyPromise;
+        if (viteMiddleware) {
+          viteMiddleware(req, res, next);
+          return;
+        }
+        next();
+      } catch (err) {
+        next(err);
+      }
     });
-    app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
@@ -1750,8 +1764,12 @@ async function createAppServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Taixue server running on http://0.0.0.0:${PORT} (${IS_PROD ? 'prod' : 'dev'})`);
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`Taixue server running on http://${HOST}:${PORT} (${IS_PROD ? 'prod' : 'dev'})`);
+  });
+  server.on('error', (err) => {
+    console.error('HTTP server listen error:', err);
+    process.exit(1);
   });
 }
 

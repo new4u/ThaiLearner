@@ -200,7 +200,7 @@ export function findCuratedLessonByAudioMeta(
   }
   const inferredDate = inferGregorianDateFromAudio(params);
   if (inferredDate) {
-    return lessons.find((l) => l.date === inferredDate);
+    return lessons.find((l) => Boolean(l.date) && l.date === inferredDate);
   }
   return undefined;
 }

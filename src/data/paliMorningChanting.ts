@@ -4,10 +4,10 @@
 import { SubtitleLine, WordToken } from '../types';
 
 export const PALI_MORNING_CHANTING_TITLE =
-  'ทำวัตรเช้า (บาลี) · อภิณหปัจจเวกขณปาฐะ · แผ่เมตตาพรหมวิหาร 4';
+  'Namo Tassa · Tiratanavandanā · Buddhaguṇa · Abhiṇhapaccavekkhaṇa · Brahmavihāra（ทำวัตรเช้า · ปัจจเวกขณปาฐะ · แผ่เมตตา）';
 
 export const PALI_MORNING_CHANTING_ZH_TITLE =
-  '南传早晚课（巴利文）+ 五思法 + 隆波·慈悲喜舍';
+  '南传早晚课（巴利原文）+ 五思法 + 隆波·慈悲喜舍';
 
 export const PALI_MORNING_CHANTING_KEY_TERMS = [
   {
@@ -894,11 +894,18 @@ function fmtClock(sec: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+function extractPaliWordFromRoot(root?: string): string | undefined {
+  if (!root) return undefined;
+  const m = root.match(/^巴利语\s+([A-Za-zāīūṭḍṇṅñṃṁśṣḥĀĪŪṬḌṆṄÑṂṀ-]+)/);
+  if (!m?.[1]) return undefined;
+  return m[1].replace(/^-+|-+$/g, '').trim() || undefined;
+}
+
 function buildWordsWithPreciseKaraoke(
   lineId: number,
   wordTexts: string[],
   activeDurationSec: number
-): { words: WordToken[]; lineRomanization: string } {
+): { words: WordToken[]; lineRomanization: string; linePali?: string } {
   const weights = wordTexts.map((w, idx) => {
     const entry = PALI_WORD_DICT[w];
     const ipa = entry?.ipa || w;
@@ -924,9 +931,17 @@ function buildWordsWithPreciseKaraoke(
       (idx === wordTexts.length - 1 ? activeDurationSec : cursor).toFixed(2)
     );
 
+    const rawPali = extractPaliWordFromRoot(entry.root);
+    const formattedPali = rawPali
+      ? idx === 0
+        ? rawPali.charAt(0).toUpperCase() + rawPali.slice(1).toLowerCase()
+        : rawPali.toLowerCase()
+      : undefined;
+
     const token: WordToken = {
       id: `pali_${lineId}_${idx + 1}`,
       thai: w,
+      pali: formattedPali,
       romanization: entry.ipa,
       chinese: entry.cn,
       isCore: Boolean(entry.isCore),
@@ -938,9 +953,11 @@ function buildWordsWithPreciseKaraoke(
     return token;
   });
 
+  const hasPali = words.some((t) => Boolean(t.pali));
   return {
     words,
     lineRomanization: words.map((t) => t.romanization).join(' '),
+    linePali: hasPali ? words.map((t) => t.pali || t.thai).join(' ') : undefined,
   };
 }
 
@@ -1662,7 +1679,7 @@ const RAW_CHANTING_CUES: RawChantingCue[] = [
 export const PALI_MORNING_CHANTING_SUBTITLES: SubtitleLine[] = RAW_CHANTING_CUES.map((cue) => {
   const fullDur = Math.max(1, cue.end - cue.start);
   const activeSpan = cue.activeSpan ? Math.min(fullDur, cue.activeSpan) : fullDur;
-  const { words, lineRomanization } = buildWordsWithPreciseKaraoke(cue.id, cue.words, activeSpan);
+  const { words, lineRomanization, linePali } = buildWordsWithPreciseKaraoke(cue.id, cue.words, activeSpan);
   return {
     id: cue.id,
     timeStart: fmtClock(cue.start),
@@ -1670,6 +1687,7 @@ export const PALI_MORNING_CHANTING_SUBTITLES: SubtitleLine[] = RAW_CHANTING_CUES
     secondsStart: cue.start,
     secondsEnd: cue.end,
     thai: cue.words.join(' '),
+    pali: linePali,
     romanization: lineRomanization,
     chinese: cue.chinese,
     dhammaNote: cue.dhammaNote,

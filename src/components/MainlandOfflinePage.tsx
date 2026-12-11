@@ -207,7 +207,8 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     const isLessonIdMatch =
       !thaiTrack.lessonId.startsWith('unmatched::') &&
       thaiTrack.lessonId === currentLesson.id;
-    const isDateCompatible = !inferredDate || inferredDate === currentLesson.date;
+    const isDateCompatible =
+      !inferredDate || (Boolean(currentLesson.date) && inferredDate === currentLesson.date);
 
     if (isLessonIdMatch && isDateCompatible) {
       return {
@@ -420,10 +421,10 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
           curCn!.lessonId.startsWith('unmatched::')));
 
     const staticThai = OFFICIAL_FREE_AUDIO_ARCHIVES.find(
-      (a) => (a.suggestedLessonId === currentLesson.id || a.date === currentLesson.date) && a.trackType === 'thai_audio'
+      (a) => (a.suggestedLessonId === currentLesson.id || (Boolean(currentLesson.date) && a.date === currentLesson.date)) && a.trackType === 'thai_audio'
     );
     const staticChinese = OFFICIAL_FREE_AUDIO_ARCHIVES.find(
-      (a) => (a.suggestedLessonId === currentLesson.id || a.date === currentLesson.date) && a.trackType === 'chinese_audio'
+      (a) => (a.suggestedLessonId === currentLesson.id || (Boolean(currentLesson.date) && a.date === currentLesson.date)) && a.trackType === 'chinese_audio'
     );
     const catalogThai = datePairedCandidates.find((r) => r.thai)?.thai;
     const catalogChinese = datePairedCandidates.find((r) => r.chinese)?.chinese;
@@ -440,7 +441,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
             ? inferGregorianDateFromAudio({ fileName: cachedThai.fileName })
             : null;
           const isCachedThaiDateValid =
-            !cachedInferredDate || cachedInferredDate === currentLesson.date;
+            !cachedInferredDate || (Boolean(currentLesson.date) && cachedInferredDate === currentLesson.date);
 
           if (cachedThai && isCachedThaiDateValid) {
             replaceThaiTrack({
@@ -1319,6 +1320,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
     const q = searchQuery.toLowerCase().trim();
     return activeSubtitles.filter(
       (s) =>
+        (s.pali?.toLowerCase().includes(q) ?? false) ||
         s.thai.toLowerCase().includes(q) ||
         s.chinese.toLowerCase().includes(q) ||
         s.romanization.toLowerCase().includes(q)
@@ -1381,7 +1383,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               </div>
               <p className="text-xs text-[#7a6f5f] truncate max-w-md sm:max-w-xl">
                 {audioSubtitleBinding.isMatched
-                  ? `${currentLesson.date} · ${currentLesson.chineseTitle} ｜ ${currentLesson.title}`
+                  ? `${currentLesson.date ? `${currentLesson.date} · ` : ''}${currentLesson.chineseTitle} ｜ ${currentLesson.title}`
                   : `当前泰语音频：${thaiTrack?.fileName || '自定义音频'}（暂无对应字幕）`}
               </p>
             </div>
@@ -1460,7 +1462,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
           onSelectLesson={(lesson) => {
             setCurrentLessonId(lesson.id);
             setCurrentLineIndex(0);
-            showToast(`已切换开示：${lesson.date} · ${lesson.chineseTitle}`);
+            showToast(`已切换开示：${lesson.date ? `${lesson.date} · ` : ''}${lesson.chineseTitle}`);
           }}
           pairedAudioCatalog={pairedCatalog}
           isAudioCatalogLoading={isCatalogLoading}
@@ -1716,7 +1718,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               ) : (
                 <div className="py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                   <div className="text-stone-300">
-                    本课（{currentLesson.date}）暂未自动匹配到泰语录音
+                    本课（{currentLesson.date || currentLesson.chineseTitle}）暂未自动匹配到泰语录音
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
@@ -1952,7 +1954,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               ) : (
                 <div className="py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                   <div className="text-stone-300">
-                    本课（{currentLesson.date}）暂未自动匹配到中文同传
+                    本课（{currentLesson.date || currentLesson.chineseTitle}）暂未自动匹配到中文同传
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
@@ -2006,7 +2008,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               });
               setBindingVersion((v) => v + 1);
               setCurrentLineIndex(0);
-              showToast(`已将「${thaiTrack.fileName}」确认关联到《${currentLesson.date}》字幕！`);
+              showToast(`已将「${thaiTrack.fileName}」确认关联到《${currentLesson.date || currentLesson.chineseTitle}》字幕！`);
             }}
             onImportSubtitles={() => setShowImportSubtitlesModal(true)}
             onSwitchBackToMatchedLesson={() => {
@@ -2015,7 +2017,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                 setCurrentLessonId(target.id);
                 setCurrentLineIndex(0);
                 replaceThaiTrack(null);
-                showToast(`已切回课件：${target.date} · ${target.chineseTitle}`);
+                showToast(`已切回课件：${target.date ? `${target.date} · ` : ''}${target.chineseTitle}`);
               }
             }}
           />
@@ -2129,7 +2131,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               <div className="text-xs text-stone-600">
                 {activeSlotIndex >= 0 && currentWordSlots[activeSlotIndex] ? (
                   <span className="font-medium text-amber-900">
-                    第 {activeSlotIndex + 1}/{currentWordSlots.length} 词：{currentWordSlots[activeSlotIndex].word.thai}
+                    第 {activeSlotIndex + 1}/{currentWordSlots.length} 词：{currentWordSlots[activeSlotIndex].word.pali || currentWordSlots[activeSlotIndex].word.thai}
                   </span>
                 ) : (
                   <span className="text-stone-500 text-[11px]">
@@ -2161,7 +2163,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                           : 'text-stone-700 hover:text-stone-900'
                       }`}
                     >
-                      <span>{slot.word.thai}</span>
+                      <span>{slot.word.pali || slot.word.thai}</span>
                       <span className="block w-full h-[3px] bg-stone-200/60 rounded-full overflow-hidden mt-0.5">
                         <span
                           className={`block h-full rounded-full transition-all duration-75 ${
@@ -2178,9 +2180,14 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                   );
                 })
               ) : (
-                <span>{currentLine.thai}</span>
+                <span>{currentLine.pali || currentLine.thai}</span>
               )}
             </div>
+            {currentLine.pali && (
+              <div className="text-xs sm:text-sm text-stone-500 -mt-1 mb-2 leading-relaxed">
+                {currentLine.thai}
+              </div>
+            )}
 
             {/* 逐词卡片 */}
             {currentLine.words && currentLine.words.length > 0 && (
@@ -2208,8 +2215,11 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                       }`}
                     >
                       <span className={`font-bold text-base leading-tight ${isActive ? 'text-amber-950 font-extrabold' : 'text-[#2d2a26]'}`}>
-                        {w.thai}
+                        {w.pali || w.thai}
                       </span>
+                      {w.pali && (
+                        <span className="text-[11px] text-stone-500 mt-0.5 leading-tight">{w.thai}</span>
+                      )}
                       <span className="text-[11px] font-mono text-[#b58940] mt-0.5">/{w.romanization}/</span>
                       <span className="text-[11px] font-medium text-[#7a6f5f] group-hover:text-amber-900 mt-0.5">{w.chinese}</span>
                       <div className="w-full h-1.5 bg-stone-200/90 rounded-full overflow-hidden mt-1.5">
@@ -2301,7 +2311,10 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                     <div className="text-[11px] font-mono text-[#b58940] font-bold tabular-nums">
                       第 {sub.id} 句 · {sub.timeStart}
                     </div>
-                    <div className="text-sm font-semibold text-[#2d2a26]">{sub.thai}</div>
+                    <div className="text-sm font-semibold text-[#2d2a26]">{sub.pali || sub.thai}</div>
+                    {sub.pali && (
+                      <div className="text-xs text-stone-500">{sub.thai}</div>
+                    )}
                     <div className="text-[11px] text-stone-400 opacity-80">
                       <span className="text-stone-400/75 mr-1">机器翻译仅供参考：</span>
                       <span>{sub.chinese}</span>
@@ -2388,7 +2401,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               <Headphones className="w-4 h-4 text-amber-400 shrink-0" />
               <span className="font-bold text-white truncate max-w-[180px] sm:max-w-md">
                 {audioSubtitleBinding.isMatched
-                  ? `${currentLesson.date} · ${currentLesson.chineseTitle || currentLesson.title}`
+                  ? `${currentLesson.date ? `${currentLesson.date} · ` : ''}${currentLesson.chineseTitle || currentLesson.title}`
                   : thaiTrack?.fileName || '自定义音频'}
               </span>
               <span className="text-slate-400 font-mono tabular-nums shrink-0">
@@ -2454,7 +2467,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                     setCurrentLessonId(target.id);
                     setCurrentLineIndex(0);
                     replaceThaiTrack(null);
-                    showToast(`已切回课件：${target.date} · ${target.chineseTitle}`);
+                    showToast(`已切回课件：${target.date ? `${target.date} · ` : ''}${target.chineseTitle}`);
                   }
                 }}
               />
@@ -2494,8 +2507,11 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                         }`}
                       >
                         <span className={`text-2xl sm:text-4xl font-extrabold tracking-wide ${isActive ? 'text-amber-300' : 'text-white'}`}>
-                          {w.thai}
+                          {w.pali || w.thai}
                         </span>
+                        {w.pali && (
+                          <span className="text-xs sm:text-sm text-slate-400/90 mt-0.5">{w.thai}</span>
+                        )}
                         <span className="text-xs sm:text-sm font-mono text-amber-400 mt-1">/{w.romanization}/</span>
                         <span className="text-xs sm:text-sm text-slate-300 mt-0.5">{w.chinese}</span>
                         <div className="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-2">
@@ -2505,7 +2521,12 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                     );
                   })
                 ) : (
-                  <div className="text-3xl sm:text-4xl font-extrabold text-white text-center">{currentLine.thai}</div>
+                  <div className="text-center space-y-1">
+                    <div className="text-3xl sm:text-4xl font-extrabold text-white">{currentLine.pali || currentLine.thai}</div>
+                    {currentLine.pali && (
+                      <div className="text-sm sm:text-base text-slate-400/90">{currentLine.thai}</div>
+                    )}
+                  </div>
                 )}
               </div>
 

@@ -21,6 +21,7 @@ export interface WordToken {
   isCore?: boolean;     // Highlighted Dhamma core vocabulary
   rootBreakdown?: string; // e.g., "มิจฉา (邪/错) + สมาธิ (禅定)"
   status?: WordStatus;
+  pali?: string; // Canonical IAST Pali word (when Pali primary display is enabled)
 }
 
 export interface SubtitleLine {
@@ -33,6 +34,7 @@ export interface SubtitleLine {
   romanization: string; // Chula adapted IPA
   chinese: string;
   dhammaNote?: string; // 法义讲解与背景提示
+  pali?: string; // 巴利语原文 (IAST 罗马转写为主显示)
   words: WordToken[];
 }
 
@@ -252,8 +254,6 @@ export interface YouTubePairedTalkItem {
 
 export interface YouTubeOtherTeacherVideoItem extends YouTubePairedVideoItem {
   channelRole: 'thai_temple' | 'chinese_jietuoyuan';
-  teacherLabel?: string;
-  categoryLabel?: string;
 }
 
 export interface SourceSiteDigestItem {

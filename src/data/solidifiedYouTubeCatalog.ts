@@ -1,13 +1,13 @@
 // 由主理人同步固化的 YouTube 官方双频道视频目录 (静态部署零网络依赖，永无 JSON 报错)
-// 固化时间: 2026-12-09T07:01:50.141Z
+// 固化时间: 2026-12-11T12:00:00.000Z
 import { YouTubePairedCatalogResponse } from '../types';
 
 export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
-  "fetchedAt": 1796799706519,
+  "fetchedAt": 1796990452495,
   "total": 99,
-  "pairedCount": 27,
+  "pairedCount": 28,
   "thaiCount": 111,
-  "chineseCount": 27,
+  "chineseCount": 29,
   "captionApiEnabled": false,
   "thaiChannelUrl": "https://www.youtube.com/@luangpupramote/streams",
   "chineseChannelUrl": "https://www.youtube.com/@JieTuoYuan/streams",
@@ -32,17 +32,17 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
         "streamState": "stream_archive"
       },
       "chinese": {
-        "videoId": "gubrHfaV3xc",
+        "videoId": "ZVnhZI9gDbo",
         "title": "2026年12月05日 隆波帕默尊者 網路直播（中文同聲翻譯)",
-        "url": "https://www.youtube.com/watch?v=gubrHfaV3xc",
-        "publishedText": "Streamed 4d ago",
-        "thumbnailUrl": "https://i.ytimg.com/vi/gubrHfaV3xc/hqdefault.jpg",
+        "url": "https://www.youtube.com/watch?v=ZVnhZI9gDbo",
+        "publishedText": "1d ago",
+        "thumbnailUrl": "https://i.ytimg.com/vi/ZVnhZI9gDbo/hqdefault.jpg",
         "isLiveNow": false,
         "isUpcoming": false,
-        "sourceTab": "streams",
+        "sourceTab": "videos",
         "gregorianDate": "2026-12-05",
         "isRerun": false,
-        "streamState": "stream_archive"
+        "streamState": "formal_vod"
       },
       "thaiCandidates": [
         {
@@ -60,6 +60,19 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
         }
       ],
       "chineseCandidates": [
+        {
+          "videoId": "ZVnhZI9gDbo",
+          "title": "2026年12月05日 隆波帕默尊者 網路直播（中文同聲翻譯)",
+          "url": "https://www.youtube.com/watch?v=ZVnhZI9gDbo",
+          "publishedText": "1d ago",
+          "thumbnailUrl": "https://i.ytimg.com/vi/ZVnhZI9gDbo/hqdefault.jpg",
+          "isLiveNow": false,
+          "isUpcoming": false,
+          "sourceTab": "videos",
+          "gregorianDate": "2026-12-05",
+          "isRerun": false,
+          "streamState": "formal_vod"
+        },
         {
           "videoId": "gubrHfaV3xc",
           "title": "2026年12月05日 隆波帕默尊者 網路直播（中文同聲翻譯)",
@@ -707,7 +720,19 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
         "isRerun": false,
         "streamState": "formal_vod"
       },
-      "chinese": null,
+      "chinese": {
+        "videoId": "nbELOEJt6Ag",
+        "title": "2026年10月27日 隆波帕默尊者 網路直播（中文同聲翻譯)",
+        "url": "https://www.youtube.com/watch?v=nbELOEJt6Ag",
+        "publishedText": "1h ago",
+        "thumbnailUrl": "https://i.ytimg.com/vi/nbELOEJt6Ag/hqdefault.jpg",
+        "isLiveNow": false,
+        "isUpcoming": false,
+        "sourceTab": "videos",
+        "gregorianDate": "2026-10-27",
+        "isRerun": false,
+        "streamState": "formal_vod"
+      },
       "thaiCandidates": [
         {
           "videoId": "-u6K6NN53lI",
@@ -723,7 +748,21 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
           "streamState": "formal_vod"
         }
       ],
-      "chineseCandidates": []
+      "chineseCandidates": [
+        {
+          "videoId": "nbELOEJt6Ag",
+          "title": "2026年10月27日 隆波帕默尊者 網路直播（中文同聲翻譯)",
+          "url": "https://www.youtube.com/watch?v=nbELOEJt6Ag",
+          "publishedText": "1h ago",
+          "thumbnailUrl": "https://i.ytimg.com/vi/nbELOEJt6Ag/hqdefault.jpg",
+          "isLiveNow": false,
+          "isUpcoming": false,
+          "sourceTab": "videos",
+          "gregorianDate": "2026-10-27",
+          "isRerun": false,
+          "streamState": "formal_vod"
+        }
+      ]
     },
     {
       "id": "yt_2026-10-25",
@@ -4448,6 +4487,20 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
   ],
   "recentTeacherVideos": [
     {
+      "videoId": "IqT3ccZ8fyQ",
+      "title": "เรียนรู้กายใจของเราเอง :: พระอาจารย์สมชาย กิตฺติญาโณ 18 มิ.ย. 2569",
+      "url": "https://www.youtube.com/watch?v=IqT3ccZ8fyQ",
+      "publishedText": "23h ago",
+      "thumbnailUrl": "https://i.ytimg.com/vi/IqT3ccZ8fyQ/hqdefault.jpg",
+      "isLiveNow": false,
+      "isUpcoming": false,
+      "sourceTab": "videos",
+      "gregorianDate": "2026-06-18",
+      "isRerun": false,
+      "streamState": "formal_vod",
+      "channelRole": "thai_temple"
+    },
+    {
       "videoId": "a_U4YqEyo5A",
       "title": "ฝึกเจริญสติ :: พระธนุสรณ์ จิรสรโณ (ครูบาม่อน) 11 มิ.ย. 2569",
       "url": "https://www.youtube.com/watch?v=a_U4YqEyo5A",
@@ -4459,9 +4512,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-06-11",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระธนุสรณ์ จิรสรโณ (ครูบาม่อน)",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "scDdYwQ5qRw",
@@ -4475,9 +4526,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-29",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜妮",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "cQxzp81smE8",
@@ -4491,9 +4540,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-06-01",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "圣者老师"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "ppBcsKCyOaQ",
@@ -4507,9 +4554,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-10-03",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜巴山",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "eMRDRDLn474",
@@ -4523,9 +4568,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-05-30",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "yDr20EHyHiI",
@@ -4539,9 +4582,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-10-02",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜巴山",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "zuzvVVtdc04",
@@ -4555,9 +4596,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-05-04",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "CqI3oDoteTg",
@@ -4571,9 +4610,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-10-01",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜巴山",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "ExlNH91Pmok",
@@ -4587,9 +4624,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-05-05",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "qsZKKT2lG60",
@@ -4603,9 +4638,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-10-01",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜巴山",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "hjyi9h83b3k",
@@ -4618,9 +4651,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "sourceTab": "videos",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "Luangpu Pramote Pamojjo",
-      "categoryLabel": "隆波"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "IK2ntrVYeLQ",
@@ -4634,9 +4665,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-30",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜巴山",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "mltAAtvJc8A",
@@ -4650,9 +4679,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-11-08",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระธนุสรณ์ จิรสรโณ (ครูบาม่อน)",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "agkrBQI9H_Q",
@@ -4666,9 +4693,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-29",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜巴山",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "fyI4GijoXrc",
@@ -4682,9 +4707,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-03-20",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "X54pbR31xps",
@@ -4698,9 +4721,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-28",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜妮",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "LYpWRGRbiTM",
@@ -4714,9 +4735,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-05-01",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "圣者老师"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "Fluzz6iU81c",
@@ -4730,9 +4749,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-28",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜巴山",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "YxQoWIZlBDc",
@@ -4746,9 +4763,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-03-12",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "NxMNbO9LaBI",
@@ -4762,9 +4777,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-27",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜纳",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "5R0I_B7X5bM",
@@ -4778,9 +4791,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-10-11",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "lzBcJc7E0i0",
@@ -4794,9 +4805,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-10-02",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜塔努宋尊者（库巴默尊者）",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "arxS9lQVRa0",
@@ -4810,9 +4819,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-13",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "圣者老师"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "6kU6y6JBuDw",
@@ -4826,9 +4833,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-30",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "麦琪奥兰努",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "li3159WE070",
@@ -4842,9 +4847,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-08-02",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระธนุสรณ์ จิรสรโณ (ครูบาม่อน)",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "-gIGacVXbaU",
@@ -4858,9 +4861,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-25",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "麦琪奥兰努",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "9ua_5Xyb30c",
@@ -4874,9 +4875,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-07-12",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "尊者"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "pqBPMx9lLQA",
@@ -4890,9 +4889,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-28",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜宋猜尊者",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "NVJ-VwZW5bA",
@@ -4906,9 +4903,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-06-14",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "thai_temple",
-      "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "圣者老师"
+      "channelRole": "thai_temple"
     },
     {
       "videoId": "xpF7RbCXITw",
@@ -4922,9 +4917,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-09-26",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜宋猜尊者",
-      "categoryLabel": "第十七届泰国"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "w77Y64IFfkI",
@@ -4937,8 +4930,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "sourceTab": "videos",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "categoryLabel": "中文同传"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "evpFG78Fm-Q",
@@ -4952,9 +4944,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-06-17",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜纳",
-      "categoryLabel": "中文同传"
+      "channelRole": "chinese_jietuoyuan"
     },
     {
       "videoId": "wK5kHLV2Oxo",
@@ -4968,17 +4958,43 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-06-18",
       "isRerun": false,
       "streamState": "formal_vod",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "阿姜妮",
-      "categoryLabel": "中文同传"
+      "channelRole": "chinese_jietuoyuan"
     }
   ],
   "upcomingStreams": [
     {
+      "videoId": "cDvf3RqjZqo",
+      "title": "LIVE l 2026年12月12日 隆波帕默尊者 網路直播（中文同聲翻譯)",
+      "url": "https://www.youtube.com/watch?v=cDvf3RqjZqo",
+      "publishedText": "Scheduled for 2026/12/11 18:00",
+      "thumbnailUrl": "https://i.ytimg.com/vi/cDvf3RqjZqo/hqdefault.jpg",
+      "isLiveNow": false,
+      "isUpcoming": true,
+      "sourceTab": "streams",
+      "gregorianDate": "2026-12-12",
+      "isRerun": false,
+      "streamState": "upcoming",
+      "channelRole": "chinese_jietuoyuan"
+    },
+    {
+      "videoId": "Si-qNA9qftc",
+      "title": "LIVE l 12 ธ.ค. 2569 ไลฟ์สดหลวงปู่ปราโมทย์ ปาโมชฺโช",
+      "url": "https://www.youtube.com/watch?v=Si-qNA9qftc",
+      "publishedText": "Scheduled for 2026/12/11 18:00",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Si-qNA9qftc/hqdefault.jpg",
+      "isLiveNow": false,
+      "isUpcoming": true,
+      "sourceTab": "streams",
+      "gregorianDate": "2026-12-12",
+      "isRerun": false,
+      "streamState": "upcoming",
+      "channelRole": "thai_temple"
+    },
+    {
       "videoId": "CEVmk5f6mLE",
       "title": "LIVE l 12 December 2026 l Luangpu Pramote Pamojjo's Dhamma Talk",
       "url": "https://www.youtube.com/watch?v=CEVmk5f6mLE",
-      "publishedText": "Scheduled for 12/11/26, 6:00 PM",
+      "publishedText": "Scheduled for 2026/12/11 18:00",
       "thumbnailUrl": "https://i.ytimg.com/vi/CEVmk5f6mLE/hqdefault.jpg",
       "isLiveNow": false,
       "isUpcoming": true,
@@ -4986,11 +5002,9 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "gregorianDate": "2026-12-12",
       "isRerun": false,
       "streamState": "upcoming",
-      "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "隆波帕默尊者",
-      "categoryLabel": "直播/双语预告"
+      "channelRole": "chinese_jietuoyuan"
     }
   ],
   "isSolidified": true,
-  "solidifiedAt": "2026-12-09T07:01:50.141Z"
+  "solidifiedAt": "2026-12-11T12:00:00.000Z"
 };

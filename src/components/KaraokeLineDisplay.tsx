@@ -92,11 +92,11 @@ export const KaraokeLineDisplay: React.FC<KaraokeLineDisplayProps> = ({
                     <CheckCircle className="w-3 h-3 text-emerald-400 absolute -top-1.5 -right-1.5 drop-shadow" />
                   )}
 
-                  {/* Karaoke Thai Word with gradient sweep */}
+                  {/* Karaoke Primary Word (Pali IAST when available, else Thai) with gradient sweep */}
                   <div className="relative text-2xl sm:text-3xl font-extrabold tracking-wide">
                     {/* Background inactive text */}
                     <span className={`${isWordPassed ? 'text-amber-200' : 'text-slate-400'} transition-colors`}>
-                      {w.thai}
+                      {w.pali || w.thai}
                     </span>
 
                     {/* Active Karaoke sweep overlay */}
@@ -107,10 +107,17 @@ export const KaraokeLineDisplay: React.FC<KaraokeLineDisplayProps> = ({
                           clipPath: `polygon(0 0, ${wordProgress}% 0, ${wordProgress}% 100%, 0 100%)`
                         }}
                       >
-                        {w.thai}
+                        {w.pali || w.thai}
                       </span>
                     )}
                   </div>
+
+                  {/* Secondary Thai script aid for Pali words */}
+                  {w.pali && (
+                    <div className="text-[11px] text-slate-400/90 mt-0.5 leading-tight">
+                      {w.thai}
+                    </div>
+                  )}
 
                   {/* Chulalongkorn Adapted IPA with tone diacritics */}
                   <div

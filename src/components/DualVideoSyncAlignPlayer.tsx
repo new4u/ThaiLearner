@@ -2308,6 +2308,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     if (!searchQuery.trim()) return activeSubtitles;
     const q = searchQuery.toLowerCase().trim();
     return activeSubtitles.filter((sub) => 
+      (sub.pali?.toLowerCase().includes(q) ?? false) ||
       sub.thai.toLowerCase().includes(q) ||
       sub.chinese.toLowerCase().includes(q) ||
       sub.romanization.toLowerCase().includes(q)
@@ -3118,8 +3119,13 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                               : 'text-slate-300/90'
                           }`}
                         >
-                          {w.thai}
+                          {w.pali || w.thai}
                         </span>
+                        {w.pali && (
+                          <span className="text-[11px] sm:text-xs text-slate-400/90 leading-tight mt-0.5">
+                            {w.thai}
+                          </span>
+                        )}
                         <span className="text-[11px] sm:text-xs font-mono text-amber-400/85 leading-tight">
                           /{w.romanization}/
                         </span>
@@ -3145,8 +3151,13 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               ) : (
                 <div className="text-center space-y-1">
                   <div className="text-xl sm:text-2xl font-bold text-white leading-relaxed">
-                    {currentLine.thai}
+                    {currentLine.pali || currentLine.thai}
                   </div>
+                  {currentLine.pali && (
+                    <div className="text-xs sm:text-sm text-slate-400/90 leading-relaxed">
+                      {currentLine.thai}
+                    </div>
+                  )}
                   {currentLine.romanization && (
                     <div className="text-xs sm:text-sm font-mono text-amber-400/85">
                       /{currentLine.romanization}/
@@ -3313,7 +3324,9 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                   <span className="flex items-center gap-1.5 font-medium text-amber-900 bg-white/90 px-2.5 py-1 rounded-full border border-amber-300/80 shadow-xs">
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
                     <span>第 {activeSlotIndex + 1}/{currentWordSlots.length} 词:</span>
-                    <span className="font-bold text-[#2d2a26]">{currentWordSlots[activeSlotIndex].word.thai}</span>
+                    <span className="font-bold text-[#2d2a26]">
+                      {currentWordSlots[activeSlotIndex].word.pali || currentWordSlots[activeSlotIndex].word.thai}
+                    </span>
                     <span className="text-[#b58940] font-mono text-[11px]">/{currentWordSlots[activeSlotIndex].word.romanization}/</span>
                   </span>
                 ) : (
@@ -3342,9 +3355,9 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                           ? 'text-stone-800'
                           : 'text-stone-700 hover:text-stone-900'
                       }`}
-                      title={`点击定格并朗读：${slot.word.thai}`}
+                      title={`点击定格并朗读：${slot.word.pali || slot.word.thai}`}
                     >
-                      <span>{slot.word.thai}</span>
+                      <span>{slot.word.pali || slot.word.thai}</span>
                       {/* 文字下方彩色卡拉OK进度线条 */}
                       <span className="block w-full h-[3px] bg-stone-200/60 rounded-full overflow-hidden mt-0.5 relative">
                         <span
@@ -3362,9 +3375,14 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                   );
                 })
               ) : (
-                <span>{currentLine.thai}</span>
+                <span>{currentLine.pali || currentLine.thai}</span>
               )}
             </div>
+            {currentLine.pali && (
+              <div className="text-xs sm:text-sm text-stone-500 -mt-1 mb-2 leading-relaxed">
+                {currentLine.thai}
+              </div>
+            )}
 
             {/* 逐词泰中对照与朱拉隆功音标 (卡拉OK彩色线条强化) */}
             {currentLine.words && currentLine.words.length > 0 && (
@@ -3386,13 +3404,16 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                           ? 'bg-amber-500/10 border-amber-500/40 hover:bg-amber-500/20'
                           : 'bg-white hover:bg-amber-50/80 border-amber-200/80'
                       }`}
-                      title={`点击查看生词释义并朗读: ${w.thai}`}
+                      title={`点击查看生词释义并朗读: ${w.pali || w.thai}`}
                     >
                       <span className={`font-bold text-base leading-tight transition-colors ${
                         isActive ? 'text-amber-950 font-extrabold' : 'text-[#2d2a26]'
                       }`}>
-                        {w.thai}
+                        {w.pali || w.thai}
                       </span>
+                      {w.pali && (
+                        <span className="text-[11px] text-stone-500 mt-0.5 leading-tight">{w.thai}</span>
+                      )}
                       <span className="text-[11px] font-mono text-[#b58940] mt-0.5">/{w.romanization}/</span>
                       <span className="text-[11px] font-medium text-[#7a6f5f] group-hover:text-amber-900 mt-0.5">{w.chinese}</span>
                       
@@ -3597,8 +3618,13 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                     </div>
 
                     <div className="text-sm font-semibold text-[#2d2a26]">
-                      {sub.thai}
+                      {sub.pali || sub.thai}
                     </div>
+                    {sub.pali && (
+                      <div className="text-xs text-stone-500">
+                        {sub.thai}
+                      </div>
+                    )}
 
                     {sub.words && sub.words.length > 0 && isActive && (
                       <div className="my-2 flex flex-wrap gap-1.5 items-end">
@@ -3620,9 +3646,12 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                                   ? 'bg-emerald-50/50 border border-emerald-300'
                                   : 'bg-white/90 border border-amber-300/80 hover:bg-amber-100'
                               }`}
-                              title={`点击查看生词并跟读: ${w.thai}`}
+                              title={`点击查看生词并跟读: ${w.pali || w.thai}`}
                             >
-                              <span className="font-bold text-xs text-[#2d2a26]">{w.thai}</span>
+                              <span className="font-bold text-xs text-[#2d2a26]">{w.pali || w.thai}</span>
+                              {w.pali && (
+                                <span className="text-[10px] text-stone-500">{w.thai}</span>
+                              )}
                               <span className="text-[10px] font-mono text-[#b58940]">/{w.romanization}/</span>
                               <span className="text-[10px] text-[#7a6f5f] font-medium">{w.chinese}</span>
                               {/* 列表中的微型卡拉OK彩色线条 */}

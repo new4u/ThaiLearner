@@ -118,8 +118,8 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
   },
   {
     id: 'lesson_pali_morning_chanting',
-    date: '2026-12-10',
-    dateDisplay: '早晚课·五思法·慈悲喜舍',
+    date: '',
+    dateDisplay: '巴利原文 · 泰语为辅',
     thaiVideoUrl: 'https://www.youtube.com/watch?v=VkSSG7ZUxV0',
     thaiVideoId: 'VkSSG7ZUxV0',
     thaiTitle: PALI_MORNING_CHANTING_TITLE,
@@ -132,12 +132,12 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     sentenceCount: 87,
     offsetSeconds: 0.0,
     subtitles: PALI_MORNING_CHANTING_SUBTITLES,
-    description: '南传早晚课（巴利文）+ 五思法 + 隆波·慈悲喜舍（VkSSG7ZUxV0）：涵盖礼敬三宝偈、三皈依、佛法僧随念、五思法及四无量心慈悲喜舍与功德回向全篇 87 句精校字幕与逐词卡拉OK音标。'
+    description: '南传早晚课（巴利原文）+ 五思法 + 隆波·慈悲喜舍（VkSSG7ZUxV0）：以巴利语原文为主、泰语诵读音标为辅，涵盖礼敬三宝偈、三皈依、佛法僧随念、五思法及四无量心慈悲喜舍与功德回向全篇 87 句精校字幕。'
   },
   {
     id: 'lesson_pali_five_precepts',
-    date: '2026-12-10',
-    dateDisplay: '受持三皈五戒（巴利仪轨）',
+    date: '',
+    dateDisplay: '巴利原文 · 泰语为辅',
     thaiVideoUrl: 'https://www.youtube.com/watch?v=lbn1tiqO9Hs',
     thaiVideoId: 'lbn1tiqO9Hs',
     thaiTitle: PALI_FIVE_PRECEPTS_TITLE,
@@ -146,11 +146,11 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     chineseTitle: PALI_FIVE_PRECEPTS_ZH_TITLE,
     combinedTitle: `${PALI_FIVE_PRECEPTS_ZH_TITLE} ｜ ${PALI_FIVE_PRECEPTS_TITLE}`,
     subtitleType: 'manual_verified',
-    subtitleStatusLabel: '巴利泰音仪轨精校字幕 (40句全篇)',
+    subtitleStatusLabel: '巴利原文仪轨精校字幕 (40句全篇)',
     sentenceCount: 40,
     offsetSeconds: 0.0,
     subtitles: PALI_FIVE_PRECEPTS_SUBTITLES,
-    description: '上座部佛教受持三皈五戒（泰国法宗派僧团 · 香积林寺视频 lbn1tiqO9Hs）：开篇保留真实泰语引导（ทำให้ศีล），仪轨主体全面还原被自动字幕误听的巴利原文并依泰国法宗派泰音标注朱拉隆功 Adapted IPA 与原典 IAST 语法词根，尾声以 สาธุ 回接泰巴礼赞。'
+    description: '上座部佛教受持三皈五戒（香积林寺视频 lbn1tiqO9Hs）：以规范巴利原文（Namo Tassa · Tisaraṇa · Pañcasīla）为主显示，泰语诵读脚本及朱拉隆功音标为辅，尾声以 สาธุ / Sādhu 回接随喜礼赞。'
   },
   {
     id: 'lesson_20261128',

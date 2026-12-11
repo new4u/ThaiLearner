@@ -16,6 +16,7 @@ import {
 import {
   ALL_THREE_HOUR_SCHEDULES,
   CURRENT_THREE_HOUR_SCHEDULE,
+  THREE_HOUR_COMMON_CHANTING_SESSIONS,
   DailyPracticeSession,
   resolveScheduleSessionResources,
 } from '../data/dailyThreeHourSchedule';
@@ -107,6 +108,27 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
     }
     return { total, linked, live, externalArchive };
   }, [enrichedDays]);
+
+  const commonChantingSessions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return THREE_HOUR_COMMON_CHANTING_SESSIONS.map((session) => ({
+      session,
+      resolved: resolveScheduleSessionResources(session, allLessons),
+    })).filter(({ session, resolved }) => {
+      if (!q) return true;
+      const haystack = [
+        session.rawTitle,
+        session.talkDateDisplay,
+        session.timeSlot,
+        session.periodLabel,
+        resolved.matchedLesson?.title || '',
+        resolved.matchedLesson?.chineseTitle || '',
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [allLessons, searchQuery]);
 
   const filteredDays = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -370,8 +392,97 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
         </div>
       </section>
 
+      {/* 共修常诵仪轨：受持三皈五戒 + 南传早晚课 + 五思法 + 隆波·慈悲喜舍 */}
+      {commonChantingSessions.length > 0 && (
+        <article className="rounded-2xl border border-amber-500/35 bg-slate-900/70 overflow-hidden shadow-lg">
+          <div className="px-4 sm:px-5 py-3 bg-slate-950/80 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
+              <h2 className="text-sm sm:text-base font-bold text-white">
+                共修常诵仪轨（巴利原文 · 泰语为辅）
+              </h2>
+            </div>
+            <span className="text-xs text-slate-400">
+              每日共修随喜受持五戒与早晚课诵
+            </span>
+          </div>
+
+          <div className="divide-y divide-slate-800/80">
+            {commonChantingSessions.map(({ session, resolved }) => {
+              const { matchedLesson, matchedYouTube } = resolved;
+              const videoUrl = matchedYouTube?.thai?.url || matchedLesson?.thaiVideoUrl || '';
+              return (
+                <div
+                  key={session.id}
+                  className="p-4 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-900/90 transition-colors"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
+                    <div className="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0 sm:w-20">
+                      <span className="text-xs sm:text-sm font-extrabold text-amber-300 leading-tight">
+                        {session.timeSlot}
+                      </span>
+                      <span className="text-xs text-slate-400">
+                        {session.periodLabel}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1 flex-1 min-w-0">
+                      <h3 className="text-sm sm:text-base font-bold text-slate-100 leading-snug">
+                        {matchedLesson?.chineseTitle || session.rawTitle}
+                      </h3>
+                      {matchedLesson?.title && (
+                        <p className="text-xs text-amber-200/85 truncate">
+                          {matchedLesson.title}
+                        </p>
+                      )}
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                        <span className="font-mono tabular-nums text-slate-300">
+                          {session.talkDateDisplay}
+                        </span>
+                        <span className="text-sky-300 font-medium">
+                          巴利原文主显 · 泰语注音为辅
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:w-[400px] xl:w-[440px] shrink-0 flex flex-wrap items-center lg:justify-end gap-2">
+                    {matchedLesson && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenCuratedLesson(matchedLesson.id)}
+                        className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>进入逐词课件</span>
+                      </button>
+                    )}
+                    {videoUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenVideoPair({
+                            thaiVideoUrl: videoUrl,
+                            chineseVideoUrl: matchedYouTube?.chinese?.url || matchedLesson?.chineseVideoUrl || '',
+                            title: matchedLesson?.chineseTitle || session.rawTitle,
+                          })
+                        }
+                        className="px-3 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
+                      >
+                        <Video className="w-3.5 h-3.5" />
+                        <span>播放诵经视频</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </article>
+      )}
+
       {/* 每日课表明细 */}
-      {filteredDays.length === 0 ? (
+      {filteredDays.length === 0 && commonChantingSessions.length === 0 ? (
         <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-10 text-center space-y-2">
           <p className="text-sm font-semibold text-slate-200">没有符合当前筛选条件的共修场次</p>
           <p className="text-xs text-slate-400">可尝试清空关键词或关闭「仅看站内已关联」。</p>
@@ -387,7 +498,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
             重置筛选
           </button>
         </div>
-      ) : (
+      ) : filteredDays.length > 0 ? (
         <div className="space-y-4">
           {filteredDays.map((day) => (
             <article
@@ -662,7 +773,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
             </article>
           ))}
         </div>
-      )}
+      ) : null}
 
       {/* 原图课表查看弹窗 */}
       {showPosterModal && (

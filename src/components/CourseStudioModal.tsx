@@ -531,7 +531,7 @@ export const CourseStudioModal: React.FC<CourseStudioModalProps> = ({
                   <option value="">-- 从官方目录选择要配对的视频期数（或直接粘贴带标题的 v1.1.1 SRT 自动匹配） --</option>
                   {catalogOptions.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.date} · {c.chineseTitle || c.thaiTitle} ({c.hasChinese ? '泰/中双播' : '纯泰原声'}
+                      {c.date ? `${c.date} · ` : ''}{c.chineseTitle || c.thaiTitle} ({c.hasChinese ? '泰/中双播' : '纯泰原声'}
                       {c.matchedLessonId ? ' · 已有内置课件' : ''})
                     </option>
                   ))}
@@ -539,8 +539,12 @@ export const CourseStudioModal: React.FC<CourseStudioModalProps> = ({
 
                 {/* 简洁无胶囊的当前绑定摘要 */}
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
-                  <span className="font-mono tabular-nums text-stone-700">{lessonDate}</span>
-                  <span aria-hidden="true">·</span>
+                  {lessonDate && (
+                    <>
+                      <span className="font-mono tabular-nums text-stone-700">{lessonDate}</span>
+                      <span aria-hidden="true">·</span>
+                    </>
+                  )}
                   <span className="text-stone-800 font-medium truncate max-w-md">{displayTargetTitle}</span>
                   <span aria-hidden="true">·</span>
                   <span className={hasThaiLink ? 'text-emerald-700 font-medium' : 'text-amber-700'}>

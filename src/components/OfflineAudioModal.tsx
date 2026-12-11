@@ -471,7 +471,7 @@ export const OfflineAudioModal: React.FC<OfflineAudioModalProps> = ({
             >
               {lessons.map(l => (
                 <option key={l.id} value={l.id}>
-                  {l.date} · {l.chineseTitle}
+                  {l.date ? `${l.date} · ` : ''}{l.chineseTitle}
                 </option>
               ))}
             </select>
@@ -527,7 +527,7 @@ export const OfflineAudioModal: React.FC<OfflineAudioModalProps> = ({
                     <span>1. 选取本地纯音频文件（自动存入浏览器离线库）</span>
                   </h4>
                   <span className="text-[11px] text-slate-400 font-mono">
-                    目标：{selectedLesson.date} · {getTrackLabel(targetTrackType)}
+                    目标：{selectedLesson.date || selectedLesson.chineseTitle} · {getTrackLabel(targetTrackType)}
                   </span>
                 </div>
 

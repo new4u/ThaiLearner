@@ -137,8 +137,8 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
   const [ytLoading, setYtLoading] = useState(false);
   const [ytError, setYtError] = useState<string | null>(null);
   const [ytQuery, setYtQuery] = useState('');
-  const [selectedHashtags, setSelectedHashtags] = useState<string[]>([]);
-  const [showSourcesHashtag, setShowSourcesHashtag] = useState(false);
+  const [onlyBilingual, setOnlyBilingual] = useState(false);
+  const [showSourcesPanel, setShowSourcesPanel] = useState(false);
   const [sourcesDigest, setSourcesDigest] = useState<SourcesDigestResponse>(() => SOLIDIFIED_SOURCES_DIGEST);
   const [sourcesLoading, setSourcesLoading] = useState(false);
 
@@ -273,44 +273,21 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     );
   }, [effectiveAudioCatalog, audioQuery]);
 
-  const audioPairDateSet = useMemo(() => {
-    const map = new Map<string, { hasThai: boolean; hasChinese: boolean }>();
-    const allAudio = [
-      ...(effectiveAudioCatalog?.items || []),
-      ...SOLIDIFIED_AUDIO_CATALOG_2026.items,
-      ...SOLIDIFIED_AUDIO_CATALOG_2025.items,
-    ];
-    for (const row of allAudio) {
-      const prev = map.get(row.date) || { hasThai: false, hasChinese: false };
-      map.set(row.date, {
-        hasThai: prev.hasThai || Boolean(row.thai),
-        hasChinese: prev.hasChinese || Boolean(row.chinese),
-      });
-    }
-    return map;
-  }, [effectiveAudioCatalog]);
-
-  const toggleHashtag = useCallback((tag: string) => {
-    setSelectedHashtags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
-    );
-  }, []);
-
   type UnifiedVideoCardEntry =
     | {
         kind: 'paired';
         key: string;
         sortDate: string;
+        isBilingual: boolean;
         item: YouTubePairedTalkItem;
-        hashtags: string[];
         searchText: string;
       }
     | {
         kind: 'single';
         key: string;
         sortDate: string;
+        isBilingual: boolean;
         video: YouTubeOtherTeacherVideoItem;
-        hashtags: string[];
         searchText: string;
       };
 
@@ -321,26 +298,17 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     for (const item of ytCatalog?.items || []) {
       if (item.thai?.videoId) seenVideoIds.add(item.thai.videoId);
       if (item.chinese?.videoId) seenVideoIds.add(item.chinese.videoId);
-      const au = audioPairDateSet.get(item.date);
-      const hashtags = ['#隆波'];
-      if (item.thai) hashtags.push('#泰原声');
-      if (item.chinese) hashtags.push('#中文同传');
-      if (item.thai && item.chinese) hashtags.push('#泰中双语');
-      if (item.thaiCaptionStatus === 'manual') hashtags.push('#官方CC');
-      if (au?.hasThai && au?.hasChinese) hashtags.push('#泰中录音齐');
-      if (item.matchedLessonId) hashtags.push('#已有字幕');
 
       entries.push({
         kind: 'paired',
         key: `paired_${item.id}`,
         sortDate: item.date || '0000-00-00',
+        isBilingual: Boolean(item.thai && item.chinese),
         item,
-        hashtags,
         searchText: [
           item.date,
           item.thai?.title || '',
           item.chinese?.title || '',
-          ...hashtags,
         ]
           .join(' ')
           .toLowerCase(),
@@ -352,26 +320,16 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     for (const v of teacherList) {
       if (seenVideoIds.has(v.videoId)) continue;
       seenVideoIds.add(v.videoId);
-      const isCn = v.channelRole === 'chinese_jietuoyuan';
-      const isLuangpor =
-        /Luangpu\s+Pramote|หลวงปู่ปราโมทย์|隆波帕默/i.test(v.title) || v.categoryLabel === '隆波';
-      const isHolyTeacher = /แม่ชี|麦琪/.test(v.title) || v.categoryLabel === '圣者老师';
-      const roleTag = isLuangpor ? '#隆波' : isHolyTeacher ? '#圣者老师' : '#尊者';
-      const hashtags = [roleTag, isCn ? '#中文同传' : '#泰原声'];
-      if (/第十七届|第17届/.test(v.title)) hashtags.push('#第17届禅修营');
-      if (/四念處覺性之旅|一心/.test(v.title)) hashtags.push('#四念处之旅');
 
       entries.push({
         kind: 'single',
         key: `single_${v.videoId}`,
         sortDate: v.gregorianDate || '0000-00-00',
+        isBilingual: false,
         video: v,
-        hashtags,
         searchText: [
           v.gregorianDate || '',
           v.title || '',
-          v.teacherLabel || '',
-          ...hashtags,
         ]
           .join(' ')
           .toLowerCase(),
@@ -380,19 +338,16 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
 
     entries.sort((a, b) => b.sortDate.localeCompare(a.sortDate));
     return entries;
-  }, [ytCatalog, audioPairDateSet]);
+  }, [ytCatalog]);
 
   const filteredUnifiedVideos = useMemo<UnifiedVideoCardEntry[]>(() => {
     const q = ytQuery.trim().toLowerCase();
     return unifiedVideoEntries.filter((entry) => {
-      if (selectedHashtags.length > 0) {
-        const hasAllTags = selectedHashtags.every((tag) => entry.hashtags.includes(tag));
-        if (!hasAllTags) return false;
-      }
+      if (onlyBilingual && !entry.isBilingual) return false;
       if (q && !entry.searchText.includes(q)) return false;
       return true;
     });
-  }, [unifiedVideoEntries, selectedHashtags, ytQuery]);
+  }, [unifiedVideoEntries, onlyBilingual, ytQuery]);
 
   const filteredSourcesDigest = useMemo(() => {
     const q = ytQuery.trim().toLowerCase();
@@ -401,8 +356,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
       return (
         src.name.toLowerCase().includes(q) ||
         src.domain.toLowerCase().includes(q) ||
-        src.latestHeadline.toLowerCase().includes(q) ||
-        '#来源'.includes(q)
+        src.latestHeadline.toLowerCase().includes(q)
       );
     });
   }, [sourcesDigest, ytQuery]);
@@ -544,7 +498,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
             )}
             {lessons.map((l) => (
               <option key={l.id} value={l.id}>
-                {l.date} · {l.chineseTitle} ({l.totalSentences}句)
+                {l.date ? `${l.date} · ` : ''}{l.chineseTitle} ({l.totalSentences}句)
               </option>
             ))}
           </select>
@@ -893,7 +847,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                 </div>
               </div>
             ) : (
-              /* 统一视频与来源检索：去除硬分类，采用 #hashtag 与勾选筛选 */
+              /* 统一视频与来源检索：无任何标签分类，纯按时间排序与关键词检索 */
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 flex-1 min-w-[220px] max-w-2xl">
@@ -903,7 +857,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                         type="text"
                         value={ytQuery}
                         onChange={(e) => setYtQuery(e.target.value)}
-                        placeholder="搜索日期 (2026-12)、标题、尊者/圣者老师或 #hashtag..."
+                        placeholder="搜索日期 (2026-12) 或视频标题关键词..."
                         className="w-full min-h-[36px] pl-8 pr-3 py-1 rounded-xl bg-white border border-stone-300 text-xs text-[#2d2a26] focus:outline-none focus:border-[#b58940]"
                       />
                     </div>
@@ -921,7 +875,31 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                     </button>
                   </div>
 
-                  <div className="text-[11px] text-[#7a6f5f]">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-[#5b3f1e]">
+                    <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={onlyBilingual}
+                        onChange={() => setOnlyBilingual((v) => !v)}
+                        className="accent-amber-600 rounded"
+                      />
+                      <span>仅看泰中双语 ({unifiedVideoEntries.filter((e) => e.isBilingual).length})</span>
+                    </label>
+                    <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={showSourcesPanel}
+                        onChange={() => setShowSourcesPanel((v) => !v)}
+                        className="accent-[#b58940] rounded"
+                      />
+                      <span>官网来源最新动态 ({sourcesDigest.items.length})</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#7a6f5f]">
+                  <span>共 {filteredUnifiedVideos.length} 条记录（按日期统一排序）</span>
+                  <div>
                     <a href={OFFICIAL_THAI_STREAMS_URL} target="_blank" rel="noreferrer" className="underline hover:text-[#b58940]">
                       @luangpupramote
                     </a>
@@ -932,84 +910,12 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                   </div>
                 </div>
 
-                {/* Hashtag 标签与勾选筛选行（不强分类别，支持多选叠加） */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedHashtags([]);
-                      setShowSourcesHashtag(false);
-                    }}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
-                      selectedHashtags.length === 0 && !showSourcesHashtag
-                        ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
-                        : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                    }`}
-                  >
-                    #全部 ({unifiedVideoEntries.length})
-                  </button>
-
-                  {['#隆波', '#尊者', '#圣者老师', '#第17届禅修营', '#泰原声', '#中文同传'].map((tag) => {
-                    const active = selectedHashtags.includes(tag);
-                    return (
-                      <button
-                        key={tag}
-                        type="button"
-                        onClick={() => toggleHashtag(tag)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
-                          active
-                            ? 'bg-amber-500 text-slate-950 border-amber-500'
-                            : 'bg-white text-stone-700 border-stone-300 hover:bg-amber-50'
-                        }`}
-                      >
-                        {active ? `✓ ${tag}` : tag}
-                      </button>
-                    );
-                  })}
-
-                  <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={selectedHashtags.includes('#泰中双语')}
-                      onChange={() => toggleHashtag('#泰中双语')}
-                      className="accent-amber-600 rounded"
-                    />
-                    <span>#泰中双语</span>
-                  </label>
-
-                  <label
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer select-none"
-                    title="勾选后仅看已检测到 YouTube 官方 CC 字幕的视频"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selectedHashtags.includes('#官方CC')}
-                      onChange={() => toggleHashtag('#官方CC')}
-                      className="accent-emerald-600 rounded"
-                    />
-                    <span>#官方CC</span>
-                  </label>
-
-                  <label
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer select-none"
-                    title="勾选后展示 7 大官方站点来源及直链"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={showSourcesHashtag}
-                      onChange={() => setShowSourcesHashtag((v) => !v)}
-                      className="accent-[#b58940] rounded"
-                    />
-                    <span>#7大来源 ({sourcesDigest.items.length})</span>
-                  </label>
-                </div>
-
-                {/* 勾选 #7大来源 时，于同一列表内自然展开来源卡片（均以 #hashtag 标记） */}
-                {showSourcesHashtag && (
+                {/* 官网来源最新动态面板（无标签纯列表） */}
+                {showSourcesPanel && (
                   <div className="space-y-1.5 pt-1">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#7a6f5f]">
-                      <span>#来源巡检：{sourcesDigest.checkedAt.slice(0, 16).replace('T', ' ')} UTC</span>
-                      <span>点击「收听录音」可直接播放甘露雨 12月6日阿姜巴山尊者同传音频</span>
+                      <span>来源巡检时间：{sourcesDigest.checkedAt.slice(0, 16).replace('T', ' ')} UTC</span>
+                      <span>点击「收听录音」可直接播放甘露雨 12月6日同传音频</span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
                       {filteredSourcesDigest.map((src) => (
@@ -1017,16 +923,10 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5 min-w-0">
                               <span className="font-bold text-[#2d2a26] truncate">{src.name}</span>
-                              <span className="text-[10px] font-mono text-stone-400 truncate">#{src.domain}</span>
+                              <span className="text-[10px] font-mono text-stone-400 truncate">{src.domain}</span>
                             </div>
-                            <span
-                              className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
-                                src.hasNewSincePrevSync
-                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                  : 'bg-stone-100 text-stone-600 border border-stone-200'
-                              }`}
-                            >
-                              #{src.statusLabel}
+                            <span className="text-[10px] font-medium text-stone-500 shrink-0">
+                              {src.statusLabel}
                             </span>
                           </div>
                           <p className="text-[11px] text-[#5b3f1e] leading-snug line-clamp-2">
@@ -1072,7 +972,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
 
                 {ytLoading && !ytCatalog ? (
                   <div className="py-6 text-center text-xs text-[#7a6f5f]">
-                    正在同步 YouTube 官方双频道近期开示并整理 #hashtag 列表...
+                    正在同步 YouTube 官方双频道近期视频...
                   </div>
                 ) : ytError ? (
                   <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center justify-between gap-2">
@@ -1087,9 +987,8 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                   </div>
                 ) : (
                   <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-                    {/* 直播预告（当未筛选排除隆波时展示） */}
                     {upcomingStreamsList.length > 0 &&
-                      (!selectedHashtags.length || selectedHashtags.every((t) => ['#隆波', '#中文同传', '#泰原声'].includes(t))) &&
+                      !onlyBilingual &&
                       (!ytQuery.trim() ||
                         upcomingStreamsList.some((u) =>
                           `${u.title} ${u.gregorianDate || ''}`.toLowerCase().includes(ytQuery.trim().toLowerCase())
@@ -1102,7 +1001,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                             >
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900 flex-wrap">
-                                  <span>⏳ #待开播 #隆波</span>
+                                  <span>⏳ 待开播预告</span>
                                   {up.gregorianDate && <span className="font-mono tabular-nums">{up.gregorianDate}</span>}
                                   {up.publishedText && <span className="text-[10px] font-normal text-amber-800">· {up.publishedText}</span>}
                                 </div>
@@ -1130,27 +1029,10 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                           return (
                             <div key={entry.key} className="p-2.5 rounded-xl border border-stone-200 bg-white space-y-1.5 text-xs">
                               <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-1 min-w-0 flex-wrap">
-                                  <span className="font-mono font-bold text-[11px] text-[#2d2a26] tabular-nums mr-1">
-                                    {v.gregorianDate || '近期上传'}
-                                  </span>
-                                  {entry.hashtags.map((tag) => (
-                                    <button
-                                      key={tag}
-                                      type="button"
-                                      onClick={() => toggleHashtag(tag)}
-                                      className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border cursor-pointer transition ${
-                                        selectedHashtags.includes(tag)
-                                          ? 'bg-amber-500 text-slate-950 border-amber-500'
-                                          : tag === '#中文同传'
-                                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                                          : 'bg-amber-50 text-[#8f6724] border-amber-200 hover:bg-amber-100'
-                                      }`}
-                                    >
-                                      {tag}
-                                    </button>
-                                  ))}
-                                </div>
+                                <span className="font-mono font-bold text-[11px] text-[#2d2a26] tabular-nums">
+                                  {v.gregorianDate || '近期上传'}
+                                  {v.publishedText ? ` · ${v.publishedText}` : ''}
+                                </span>
                                 <button
                                   type="button"
                                   onClick={() => {
@@ -1202,27 +1084,16 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <div className="text-[11px] font-mono text-[#2d2a26] truncate flex items-center gap-1 flex-wrap">
-                                <span className="font-bold tabular-nums mr-0.5">{item.date}</span>
-                                {entry.hashtags.map((tag) => (
-                                  <button
-                                    key={tag}
-                                    type="button"
-                                    onClick={() => toggleHashtag(tag)}
-                                    className={`px-1.5 py-0.5 rounded font-sans text-[10px] font-semibold border cursor-pointer transition ${
-                                      selectedHashtags.includes(tag)
-                                        ? 'bg-amber-500 text-slate-950 border-amber-500'
-                                        : tag === '#官方CC'
-                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                                        : 'bg-amber-50/80 text-[#8f6724] border-amber-200/80 hover:bg-amber-100'
-                                    }`}
-                                  >
-                                    {tag}
-                                  </button>
-                                ))}
+                              <div className="text-[11px] font-mono text-[#2d2a26] truncate flex items-center gap-1.5">
+                                <span className="font-bold tabular-nums">{item.date}</span>
+                                {item.thaiCaptionStatus === 'manual' && (
+                                  <span className="font-sans text-[10px] font-semibold text-emerald-700">
+                                    含官方CC字幕
+                                  </span>
+                                )}
                                 {matchedLesson && (
                                   <span className="font-sans text-[10px] font-bold text-[#b58940]">
-                                    ({matchedLesson.totalSentences}句)
+                                    ({matchedLesson.totalSentences}句课件)
                                   </span>
                                 )}
                               </div>

@@ -1,9 +1,9 @@
 // 固化全网官网来源站点最新更新巡检摘要
-// 固化时间: 2026-12-09T07:01:50.141Z
+// 固化时间: 2026-12-11T12:00:00.000Z
 import { SourcesDigestResponse } from '../types';
 
 export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
-  "checkedAt": "2026-12-09T07:01:50.138Z",
+  "checkedAt": "2026-12-11T12:00:00.000Z",
   "items": [
     {
       "id": "youtube_th",
@@ -12,8 +12,8 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "url": "https://www.youtube.com/@luangpupramote/videos",
       "latestDate": "2026-12-05",
       "statusLabel": "持续更新中",
-      "latestHeadline": "隆波最新 2026-12-05｜尊者新传：ฝึกเจริญสติ :: พระธนุสรณ์ จิรสรโณ (ครูบาม่อน) 11 มิ.ย. 2569",
-      "latestUrl": "https://www.youtube.com/watch?v=kzjPun--Spw",
+      "latestHeadline": "最新上传：เรียนรู้กายใจของเราเอง :: พระอาจารย์สมชาย กิตฺติญาโณ (2026-06-18 开示)；另有 12-12 直播待播",
+      "latestUrl": "https://www.youtube.com/watch?v=IqT3ccZ8fyQ",
       "hasNewSincePrevSync": true
     },
     {
@@ -22,9 +22,9 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "domain": "youtube.com/@JieTuoYuan",
       "url": "https://www.youtube.com/@JieTuoYuan/videos",
       "latestDate": "2026-12-12",
-      "statusLabel": "第17届日更 + 12/12待播",
-      "latestHeadline": "预告：LIVE l 12 December 2026 l Luangpu Pramote Pamojjo's Dhamma Talk（另有第17届阿姜妮/阿姜巴山开示持续上新）",
-      "latestUrl": "https://www.youtube.com/@JieTuoYuan/videos",
+      "statusLabel": "持续更新 + 12/12待播",
+      "latestHeadline": "今日补齐 2026-10-27 隆波开示中文同传（已与泰文原版 -u6K6NN53lI 配对）；12-05 正式版上线及 12-12 直播预告",
+      "latestUrl": "https://www.youtube.com/watch?v=nbELOEJt6Ag",
       "hasNewSincePrevSync": true
     },
     {
@@ -32,10 +32,10 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "name": "甘露雨",
       "domain": "ganluyu.net",
       "url": "https://www.ganluyu.net/",
-      "latestDate": "2026-12-08",
+      "latestDate": "2026-12-10",
       "statusLabel": "12月持续更新",
-      "latestHeadline": "看见无常，才能自然放下（含 12月6日阿姜巴山讲法双语录音）",
-      "latestUrl": "https://www.ganluyu.net/%e7%9c%8b%e8%a7%81%e6%97%a0%e5%b8%b8%ef%bc%8c%e6%89%8d%e8%83%bd%e8%87%aa%e7%84%b6%e6%94%be%e4%b8%8b/",
+      "latestHeadline": "最新：善知识让修行更有力量 (2026-12-10)、精进始于一颗勇敢的心 (12-09)（附 12月6日同传音频）",
+      "latestUrl": "https://www.ganluyu.net/%e5%96%84%e7%9f%a5%e8%af%86%e8%ae%a9%e4%bf%ae%e8%a1%8c%e6%9b%b4%e6%9c%89%e5%8a%9b%e9%87%8f/",
       "latestAudioUrl": "https://www.ganluyu.net/wp-content/uploads/2026/11/12.6.mp3",
       "latestAudioTitle": "12月6日 阿姜巴山讲法（普通话同传）",
       "hasNewSincePrevSync": true
@@ -56,9 +56,9 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "name": "法藏维基",
       "domain": "dhamma.cn",
       "url": "https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA",
-      "latestDate": "2026-11-30",
+      "latestDate": "2026-12-10",
       "statusLabel": "目录止于 D26.92",
-      "latestHeadline": "2026年度开示止于 D26.92 (2026-11-15)；最近编辑 2026-11-30（11/16 增补《11月2日晨》等晨间开示）",
+      "latestHeadline": "2026年度开示止于 D26.92 (2026-11-15)；词条近期修订至 2026-12-10",
       "latestUrl": "https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA",
       "hasNewSincePrevSync": false
     },

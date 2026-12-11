@@ -618,7 +618,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                           >
                             <div className="min-w-0 space-y-0.5">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-mono text-amber-400 font-bold">{cl.date}</span>
+                                <span className="font-mono text-amber-400 font-bold">{cl.date || '常诵/无日期'}</span>
                                 <span className="font-bold text-white truncate max-w-md">
                                   {cl.chineseTitle || cl.title}
                                 </span>
@@ -705,7 +705,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                           <div>
                             <div className="flex items-center justify-between mb-1 text-[11px] text-slate-400 tabular-nums">
                               <span className="text-amber-400 font-mono font-bold">
-                                {lesson.date}
+                                {lesson.date || '常诵仪轨'}
                               </span>
                               <span className="text-emerald-300 font-medium">
                                 {lesson.totalSentences} 句全篇
@@ -1327,7 +1327,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                                   })()}
                                 </div>
                                 <p className="text-xs text-slate-400 mt-1">
-                                  主讲: {lesson.speaker} · 日期: {lesson.date} · 提交人: {lesson.submittedBy?.name || '学员'} ({lesson.submittedBy?.emailOrPhone || '匿名'})
+                                  主讲: {lesson.speaker} · 日期: {lesson.date || '常诵'} · 提交人: {lesson.submittedBy?.name || '学员'} ({lesson.submittedBy?.emailOrPhone || '匿名'})
                                 </p>
                               </div>
 
@@ -1637,7 +1637,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                             }`}
                           >
                             <div className="flex items-center justify-between text-xs mb-1">
-                              <span className="font-mono text-slate-400">{lesson.date}</span>
+                              <span className="font-mono text-slate-400">{lesson.date || '常诵仪轨'}</span>
                               <span className="font-bold text-amber-400 font-mono">{lesson.totalSentences} 句全篇对齐</span>
                             </div>
                             <div className="text-xs font-bold text-white line-clamp-1">{lesson.chineseTitle}</div>
