@@ -137,9 +137,8 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
   const [ytLoading, setYtLoading] = useState(false);
   const [ytError, setYtError] = useState<string | null>(null);
   const [ytQuery, setYtQuery] = useState('');
-  const [ytOnlyPaired, setYtOnlyPaired] = useState(false);
-  const [ytOnlyCC, setYtOnlyCC] = useState(false);
-  const [ytSubTab, setYtSubTab] = useState<'luangpor' | 'teachers' | 'sources'>('luangpor');
+  const [selectedHashtags, setSelectedHashtags] = useState<string[]>([]);
+  const [showSourcesHashtag, setShowSourcesHashtag] = useState(false);
   const [sourcesDigest, setSourcesDigest] = useState<SourcesDigestResponse>(() => SOLIDIFIED_SOURCES_DIGEST);
   const [sourcesLoading, setSourcesLoading] = useState(false);
 
@@ -291,32 +290,122 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     return map;
   }, [effectiveAudioCatalog]);
 
-  const filteredYouTubeItems = useMemo<YouTubePairedTalkItem[]>(() => {
+  const toggleHashtag = useCallback((tag: string) => {
+    setSelectedHashtags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  }, []);
+
+  type UnifiedVideoCardEntry =
+    | {
+        kind: 'paired';
+        key: string;
+        sortDate: string;
+        item: YouTubePairedTalkItem;
+        hashtags: string[];
+        searchText: string;
+      }
+    | {
+        kind: 'single';
+        key: string;
+        sortDate: string;
+        video: YouTubeOtherTeacherVideoItem;
+        hashtags: string[];
+        searchText: string;
+      };
+
+  const unifiedVideoEntries = useMemo<UnifiedVideoCardEntry[]>(() => {
+    const seenVideoIds = new Set<string>();
+    const entries: UnifiedVideoCardEntry[] = [];
+
+    for (const item of ytCatalog?.items || []) {
+      if (item.thai?.videoId) seenVideoIds.add(item.thai.videoId);
+      if (item.chinese?.videoId) seenVideoIds.add(item.chinese.videoId);
+      const au = audioPairDateSet.get(item.date);
+      const hashtags = ['#隆波'];
+      if (item.thai) hashtags.push('#泰原声');
+      if (item.chinese) hashtags.push('#中文同传');
+      if (item.thai && item.chinese) hashtags.push('#泰中双语');
+      if (item.thaiCaptionStatus === 'manual') hashtags.push('#官方CC');
+      if (au?.hasThai && au?.hasChinese) hashtags.push('#泰中录音齐');
+      if (item.matchedLessonId) hashtags.push('#已有字幕');
+
+      entries.push({
+        kind: 'paired',
+        key: `paired_${item.id}`,
+        sortDate: item.date || '0000-00-00',
+        item,
+        hashtags,
+        searchText: [
+          item.date,
+          item.thai?.title || '',
+          item.chinese?.title || '',
+          ...hashtags,
+        ]
+          .join(' ')
+          .toLowerCase(),
+      });
+    }
+
+    const teacherList =
+      ytCatalog?.recentTeacherVideos || SOLIDIFIED_YOUTUBE_CATALOG.recentTeacherVideos || [];
+    for (const v of teacherList) {
+      if (seenVideoIds.has(v.videoId)) continue;
+      seenVideoIds.add(v.videoId);
+      const isCn = v.channelRole === 'chinese_jietuoyuan';
+      const isLuangpor =
+        /Luangpu\s+Pramote|หลวงปู่ปราโมทย์|隆波帕默/i.test(v.title) || v.categoryLabel === '隆波';
+      const isHolyTeacher = /แม่ชี|麦琪/.test(v.title) || v.categoryLabel === '圣者老师';
+      const roleTag = isLuangpor ? '#隆波' : isHolyTeacher ? '#圣者老师' : '#尊者';
+      const hashtags = [roleTag, isCn ? '#中文同传' : '#泰原声'];
+      if (/第十七届|第17届/.test(v.title)) hashtags.push('#第17届禅修营');
+      if (/四念處覺性之旅|一心/.test(v.title)) hashtags.push('#四念处之旅');
+
+      entries.push({
+        kind: 'single',
+        key: `single_${v.videoId}`,
+        sortDate: v.gregorianDate || '0000-00-00',
+        video: v,
+        hashtags,
+        searchText: [
+          v.gregorianDate || '',
+          v.title || '',
+          v.teacherLabel || '',
+          ...hashtags,
+        ]
+          .join(' ')
+          .toLowerCase(),
+      });
+    }
+
+    entries.sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+    return entries;
+  }, [ytCatalog, audioPairDateSet]);
+
+  const filteredUnifiedVideos = useMemo<UnifiedVideoCardEntry[]>(() => {
     const q = ytQuery.trim().toLowerCase();
-    return (ytCatalog?.items || []).filter((item) => {
-      if (ytOnlyPaired && !(item.thai && item.chinese)) return false;
-      if (ytOnlyCC && item.thaiCaptionStatus !== 'manual') return false;
+    return unifiedVideoEntries.filter((entry) => {
+      if (selectedHashtags.length > 0) {
+        const hasAllTags = selectedHashtags.every((tag) => entry.hashtags.includes(tag));
+        if (!hasAllTags) return false;
+      }
+      if (q && !entry.searchText.includes(q)) return false;
+      return true;
+    });
+  }, [unifiedVideoEntries, selectedHashtags, ytQuery]);
+
+  const filteredSourcesDigest = useMemo(() => {
+    const q = ytQuery.trim().toLowerCase();
+    return sourcesDigest.items.filter((src) => {
       if (!q) return true;
       return (
-        item.date.toLowerCase().includes(q) ||
-        (item.thai?.title || '').toLowerCase().includes(q) ||
-        (item.chinese?.title || '').toLowerCase().includes(q)
+        src.name.toLowerCase().includes(q) ||
+        src.domain.toLowerCase().includes(q) ||
+        src.latestHeadline.toLowerCase().includes(q) ||
+        '#来源'.includes(q)
       );
     });
-  }, [ytCatalog, ytQuery, ytOnlyPaired, ytOnlyCC]);
-
-  const filteredTeacherVideos = useMemo<YouTubeOtherTeacherVideoItem[]>(() => {
-    const list = ytCatalog?.recentTeacherVideos || SOLIDIFIED_YOUTUBE_CATALOG.recentTeacherVideos || [];
-    const q = ytQuery.trim().toLowerCase();
-    if (!q) return list;
-    return list.filter(
-      (v) =>
-        (v.title || '').toLowerCase().includes(q) ||
-        (v.teacherLabel || '').toLowerCase().includes(q) ||
-        (v.categoryLabel || '').toLowerCase().includes(q) ||
-        (v.gregorianDate || '').toLowerCase().includes(q)
-    );
-  }, [ytCatalog, ytQuery]);
+  }, [sourcesDigest, ytQuery]);
 
   const upcomingStreamsList = useMemo<YouTubeOtherTeacherVideoItem[]>(() => {
     return ytCatalog?.upcomingStreams || SOLIDIFIED_YOUTUBE_CATALOG.upcomingStreams || [];
@@ -804,42 +893,31 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                 </div>
               </div>
             ) : (
-              /* 视频目录：YouTube @luangpupramote + @JieTuoYuan 按日配对 & 其他尊者/多源巡检 */
+              /* 统一视频与来源检索：去除硬分类，采用 #hashtag 与勾选筛选 */
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex items-center gap-2 flex-1 min-w-[220px] max-w-2xl">
+                    <div className="relative flex-1">
+                      <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={ytQuery}
+                        onChange={(e) => setYtQuery(e.target.value)}
+                        placeholder="搜索日期 (2026-12)、标题、尊者/圣者老师或 #hashtag..."
+                        className="w-full min-h-[36px] pl-8 pr-3 py-1 rounded-xl bg-white border border-stone-300 text-xs text-[#2d2a26] focus:outline-none focus:border-[#b58940]"
+                      />
+                    </div>
                     <button
                       type="button"
-                      onClick={() => setYtSubTab('luangpor')}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
-                        ytSubTab === 'luangpor'
-                          ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
-                          : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                      }`}
+                      disabled={ytLoading || sourcesLoading}
+                      onClick={() => {
+                        loadSourcesDigest(true);
+                        loadYouTubeCatalog(true);
+                      }}
+                      className="min-h-[36px] px-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50 shrink-0"
                     >
-                      隆波主讲 ({ytCatalog?.items?.length || 0})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setYtSubTab('teachers')}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
-                        ytSubTab === 'teachers'
-                          ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
-                          : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                      }`}
-                    >
-                      新传禅修营/尊者 ({(ytCatalog?.recentTeacherVideos || SOLIDIFIED_YOUTUBE_CATALOG.recentTeacherVideos || []).length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setYtSubTab('sources')}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
-                        ytSubTab === 'sources'
-                          ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
-                          : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                      }`}
-                    >
-                      7大来源站巡检
+                      <RefreshCw className={`w-3.5 h-3.5 ${ytLoading || sourcesLoading ? 'animate-spin' : ''}`} />
+                      <span className="hidden sm:inline">实时巡检刷新</span>
                     </button>
                   </div>
 
@@ -854,79 +932,92 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 flex-1 max-w-xl">
-                    {ytSubTab !== 'sources' && (
-                      <div className="relative flex-1">
-                        <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-                        <input
-                          type="text"
-                          value={ytQuery}
-                          onChange={(e) => setYtQuery(e.target.value)}
-                          placeholder={
-                            ytSubTab === 'luangpor'
-                              ? '按日期 (如 2026-12) 或开示标题搜索...'
-                              : '搜索阿姜妮、阿姜巴山、阿姜宋彩、第17届...'
-                          }
-                          className="w-full min-h-[36px] pl-8 pr-3 py-1 rounded-xl bg-white border border-stone-300 text-xs text-[#2d2a26] focus:outline-none focus:border-[#b58940]"
-                        />
-                      </div>
-                    )}
-                    {ytSubTab === 'luangpor' && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setYtOnlyPaired((v) => !v)}
-                          className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
-                            ytOnlyPaired
-                              ? 'bg-amber-500 text-slate-950 border-amber-500'
-                              : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                          }`}
-                        >
-                          {ytOnlyPaired ? '✓ 仅双语齐全' : '全部场次'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setYtOnlyCC((v) => !v)}
-                          className={`min-h-[36px] px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
-                            ytOnlyCC
-                              ? 'bg-emerald-600 text-white border-emerald-600'
-                              : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
-                          }`}
-                          title="筛选已检测到 YouTube 官方 CC 字幕的视频，便于直接打开或导出"
-                        >
-                          {ytOnlyCC ? '✓ 仅看官方 CC' : '官方 CC'}
-                        </button>
-                      </>
-                    )}
-                    <button
-                      type="button"
-                      disabled={ytLoading || sourcesLoading}
-                      onClick={() => {
-                        if (ytSubTab === 'sources') loadSourcesDigest(true);
-                        else loadYouTubeCatalog(true);
-                      }}
-                      className="min-h-[36px] px-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                    >
-                      <RefreshCw className={`w-3.5 h-3.5 ${ytLoading || sourcesLoading ? 'animate-spin' : ''}`} />
-                      <span className="hidden sm:inline">实时巡检刷新</span>
-                    </button>
-                  </div>
+                {/* Hashtag 标签与勾选筛选行（不强分类别，支持多选叠加） */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedHashtags([]);
+                      setShowSourcesHashtag(false);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                      selectedHashtags.length === 0 && !showSourcesHashtag
+                        ? 'bg-[#2d2a26] text-amber-200 border-[#2d2a26]'
+                        : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
+                    }`}
+                  >
+                    #全部 ({unifiedVideoEntries.length})
+                  </button>
+
+                  {['#隆波', '#尊者', '#圣者老师', '#第17届禅修营', '#泰原声', '#中文同传'].map((tag) => {
+                    const active = selectedHashtags.includes(tag);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => toggleHashtag(tag)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                          active
+                            ? 'bg-amber-500 text-slate-950 border-amber-500'
+                            : 'bg-white text-stone-700 border-stone-300 hover:bg-amber-50'
+                        }`}
+                      >
+                        {active ? `✓ ${tag}` : tag}
+                      </button>
+                    );
+                  })}
+
+                  <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={selectedHashtags.includes('#泰中双语')}
+                      onChange={() => toggleHashtag('#泰中双语')}
+                      className="accent-amber-600 rounded"
+                    />
+                    <span>#泰中双语</span>
+                  </label>
+
+                  <label
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer select-none"
+                    title="勾选后仅看已检测到 YouTube 官方 CC 字幕的视频"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedHashtags.includes('#官方CC')}
+                      onChange={() => toggleHashtag('#官方CC')}
+                      className="accent-emerald-600 rounded"
+                    />
+                    <span>#官方CC</span>
+                  </label>
+
+                  <label
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer select-none"
+                    title="勾选后展示 7 大官方站点来源及直链"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={showSourcesHashtag}
+                      onChange={() => setShowSourcesHashtag((v) => !v)}
+                      className="accent-[#b58940] rounded"
+                    />
+                    <span>#7大来源 ({sourcesDigest.items.length})</span>
+                  </label>
                 </div>
 
-                {ytSubTab === 'sources' ? (
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] text-[#7a6f5f]">
-                      <span>最近巡检：{sourcesDigest.checkedAt.slice(0, 16).replace('T', ' ')} UTC</span>
-                      <span>点击「收听录音」可直接播放甘露雨 12月6日阿姜巴山同传音频</span>
+                {/* 勾选 #7大来源 时，于同一列表内自然展开来源卡片（均以 #hashtag 标记） */}
+                {showSourcesHashtag && (
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#7a6f5f]">
+                      <span>#来源巡检：{sourcesDigest.checkedAt.slice(0, 16).replace('T', ' ')} UTC</span>
+                      <span>点击「收听录音」可直接播放甘露雨 12月6日阿姜巴山尊者同传音频</span>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1">
-                      {sourcesDigest.items.map((src) => (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+                      {filteredSourcesDigest.map((src) => (
                         <div key={src.id} className="p-2.5 rounded-xl border border-stone-200 bg-white space-y-1.5 text-xs">
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-1.5 min-w-0">
                               <span className="font-bold text-[#2d2a26] truncate">{src.name}</span>
-                              <span className="text-[10px] font-mono text-stone-400 truncate">{src.domain}</span>
+                              <span className="text-[10px] font-mono text-stone-400 truncate">#{src.domain}</span>
                             </div>
                             <span
                               className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
@@ -935,7 +1026,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                                   : 'bg-stone-100 text-stone-600 border border-stone-200'
                               }`}
                             >
-                              {src.statusLabel}
+                              #{src.statusLabel}
                             </span>
                           </div>
                           <p className="text-[11px] text-[#5b3f1e] leading-snug line-clamp-2">
@@ -977,95 +1068,11 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                       ))}
                     </div>
                   </div>
-                ) : ytSubTab === 'teachers' ? (
-                  <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
-                    {upcomingStreamsList.length > 0 && (
-                      <div className="grid grid-cols-1 gap-1.5">
-                        {upcomingStreamsList.map((up) => (
-                          <div
-                            key={up.videoId}
-                            className="p-2.5 rounded-xl border border-amber-300 bg-amber-50/70 flex items-center justify-between gap-2 text-xs"
-                          >
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900">
-                                <span>⏳ 待开播预告</span>
-                                {up.gregorianDate && <span className="font-mono tabular-nums">{up.gregorianDate}</span>}
-                                {up.publishedText && <span className="text-[10px] font-normal text-amber-800">· {up.publishedText}</span>}
-                              </div>
-                              <div className="text-[11px] text-[#5b3f1e] truncate mt-0.5">{up.title}</div>
-                            </div>
-                            <a
-                              href={up.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="px-2.5 py-1 rounded-lg bg-[#2d2a26] text-amber-200 text-[11px] font-bold shrink-0 inline-flex items-center gap-1"
-                            >
-                              <span>看预告</span>
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                      {filteredTeacherVideos.map((v) => {
-                        const isCn = v.channelRole === 'chinese_jietuoyuan';
-                        return (
-                          <div key={v.videoId} className="p-2.5 rounded-xl border border-stone-200 bg-white space-y-1.5 text-xs">
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                                <span className="font-mono font-bold text-[11px] text-[#2d2a26] tabular-nums">
-                                  {v.gregorianDate || '近期上传'}
-                                </span>
-                                <span
-                                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                                    isCn
-                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                      : 'bg-amber-50 text-[#8f6724] border border-amber-200'
-                                  }`}
-                                >
-                                  {isCn ? '🇨🇳 中文同传' : '🇹🇭 泰寺原声'}
-                                </span>
-                                {v.categoryLabel && (
-                                  <span className="text-[10px] text-stone-500 truncate">{v.categoryLabel}</span>
-                                )}
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  onLoadCustomMediaPair({
-                                    thaiUrl: isCn ? '' : v.url,
-                                    chineseUrl: isCn ? v.url : undefined,
-                                    title: v.title,
-                                    mediaType: 'video',
-                                  });
-                                  setIsExpanded(false);
-                                }}
-                                className="px-2.5 py-1 rounded-lg bg-[#2d2a26] hover:bg-stone-800 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
-                              >
-                                <Play className="w-3 h-3 fill-current" />
-                                <span>载入视频</span>
-                              </button>
-                            </div>
-                            <div className="text-[11px] text-[#5b3f1e] flex items-center justify-between gap-1.5">
-                              <span className="truncate" title={v.title}>{v.title}</span>
-                              <a
-                                href={v.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="shrink-0 text-[10px] text-stone-400 hover:text-[#b58940]"
-                              >
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ) : ytLoading && !ytCatalog ? (
+                )}
+
+                {ytLoading && !ytCatalog ? (
                   <div className="py-6 text-center text-xs text-[#7a6f5f]">
-                    正在同步 YouTube 官方双频道近期开示并按日配对...
+                    正在同步 YouTube 官方双频道近期开示并整理 #hashtag 列表...
                   </div>
                 ) : ytError ? (
                   <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center justify-between gap-2">
@@ -1079,122 +1086,215 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1">
-                    {filteredYouTubeItems.slice(0, 40).map((item) => {
-                      const matchedLesson = item.matchedLessonId
-                        ? lessons.find((l) => l.id === item.matchedLessonId)
-                        : undefined;
-                      const isSameDate = currentDate && item.date === currentDate;
-                      const thaiBadge = renderStreamStateLabel(item.thai?.streamState);
-                      const cnBadge = renderStreamStateLabel(item.chinese?.streamState);
-                      const extraThai = item.thaiCandidates && item.thaiCandidates.length > 1 ? item.thaiCandidates : null;
-                      const extraCn = item.chineseCandidates && item.chineseCandidates.length > 1 ? item.chineseCandidates : null;
-                      return (
-                        <div
-                          key={item.id}
-                          className={`p-2.5 rounded-xl border bg-white space-y-1.5 text-xs ${
-                            isSameDate ? 'border-amber-400 ring-1 ring-amber-300/60' : 'border-stone-200'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="text-[11px] font-mono text-[#2d2a26] truncate flex items-center gap-1.5 flex-wrap">
-                              <span className="font-bold tabular-nums">{item.date}</span>
-                              <span className="font-sans text-[#7a6f5f]">
-                                {item.thai && item.chinese ? '· 泰中双语' : item.thai ? '· 仅泰语' : '· 仅中文'}
-                              </span>
-                              {item.thaiCaptionStatus === 'manual' && (
-                                <span
-                                  className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-sans text-[10px] font-bold"
-                                  title="已检测到 YouTube 官方 CC 字幕"
-                                >
-                                  官方 CC
-                                </span>
-                              )}
-                              {(() => {
-                                const au = audioPairDateSet.get(item.date);
-                                if (au?.hasThai && au?.hasChinese) {
-                                  return (
-                                    <span className="px-1.5 py-0.5 rounded bg-amber-50 text-[#8f6724] border border-amber-200 font-sans text-[10px] font-semibold">
-                                      泰/中录音齐
-                                    </span>
-                                  );
-                                }
-                                return null;
-                              })()}
-                              {matchedLesson && (
-                                <span className="font-sans text-[10px] font-bold text-[#b58940]">
-                                  · 已有字幕({matchedLesson.totalSentences}句)
-                                </span>
-                              )}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                onSelectYouTubePair(item);
-                                setIsExpanded(false);
-                              }}
-                              className="px-2.5 py-1 rounded-lg bg-[#2d2a26] hover:bg-stone-800 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                  <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                    {/* 直播预告（当未筛选排除隆波时展示） */}
+                    {upcomingStreamsList.length > 0 &&
+                      (!selectedHashtags.length || selectedHashtags.every((t) => ['#隆波', '#中文同传', '#泰原声'].includes(t))) &&
+                      (!ytQuery.trim() ||
+                        upcomingStreamsList.some((u) =>
+                          `${u.title} ${u.gregorianDate || ''}`.toLowerCase().includes(ytQuery.trim().toLowerCase())
+                        )) && (
+                        <div className="grid grid-cols-1 gap-1.5">
+                          {upcomingStreamsList.map((up) => (
+                            <div
+                              key={up.videoId}
+                              className="p-2.5 rounded-xl border border-amber-300 bg-amber-50/70 flex items-center justify-between gap-2 text-xs"
                             >
-                              <Play className="w-3 h-3 fill-current" />
-                              <span>{matchedLesson ? '载入课件' : '载入视频'}</span>
-                            </button>
-                          </div>
-                          <div className="text-[11px] text-[#5b3f1e] flex items-center justify-between gap-1.5">
-                            <span className="truncate">
-                              🇹🇭 {thaiBadge ? `[${thaiBadge}] ` : ''}{item.thai?.title || '暂无同日泰语视频'}
-                            </span>
-                            {item.thai?.url && (
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-900 flex-wrap">
+                                  <span>⏳ #待开播 #隆波</span>
+                                  {up.gregorianDate && <span className="font-mono tabular-nums">{up.gregorianDate}</span>}
+                                  {up.publishedText && <span className="text-[10px] font-normal text-amber-800">· {up.publishedText}</span>}
+                                </div>
+                                <div className="text-[11px] text-[#5b3f1e] truncate mt-0.5">{up.title}</div>
+                              </div>
                               <a
-                                href={item.thai.url}
+                                href={up.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="shrink-0 text-[10px] text-stone-400 hover:text-[#b58940] inline-flex items-center gap-0.5"
-                                title="在 YouTube 打开泰文原版视频（便于查字幕或导出）"
+                                className="px-2.5 py-1 rounded-lg bg-[#2d2a26] text-amber-200 text-[11px] font-bold shrink-0 inline-flex items-center gap-1"
                               >
+                                <span>看预告</span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {filteredUnifiedVideos.slice(0, 60).map((entry) => {
+                        if (entry.kind === 'single') {
+                          const v = entry.video;
+                          const isCn = v.channelRole === 'chinese_jietuoyuan';
+                          return (
+                            <div key={entry.key} className="p-2.5 rounded-xl border border-stone-200 bg-white space-y-1.5 text-xs">
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-1 min-w-0 flex-wrap">
+                                  <span className="font-mono font-bold text-[11px] text-[#2d2a26] tabular-nums mr-1">
+                                    {v.gregorianDate || '近期上传'}
+                                  </span>
+                                  {entry.hashtags.map((tag) => (
+                                    <button
+                                      key={tag}
+                                      type="button"
+                                      onClick={() => toggleHashtag(tag)}
+                                      className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border cursor-pointer transition ${
+                                        selectedHashtags.includes(tag)
+                                          ? 'bg-amber-500 text-slate-950 border-amber-500'
+                                          : tag === '#中文同传'
+                                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                                          : 'bg-amber-50 text-[#8f6724] border-amber-200 hover:bg-amber-100'
+                                      }`}
+                                    >
+                                      {tag}
+                                    </button>
+                                  ))}
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onLoadCustomMediaPair({
+                                      thaiUrl: isCn ? '' : v.url,
+                                      chineseUrl: isCn ? v.url : undefined,
+                                      title: v.title,
+                                      mediaType: 'video',
+                                    });
+                                    setIsExpanded(false);
+                                  }}
+                                  className="px-2.5 py-1 rounded-lg bg-[#2d2a26] hover:bg-stone-800 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                                >
+                                  <Play className="w-3 h-3 fill-current" />
+                                  <span>载入视频</span>
+                                </button>
+                              </div>
+                              <div className="text-[11px] text-[#5b3f1e] flex items-center justify-between gap-1.5">
+                                <span className="truncate" title={v.title}>
+                                  {isCn ? '🇨🇳' : '🇹🇭'} {v.title}
+                                </span>
+                                <a
+                                  href={v.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="shrink-0 text-[10px] text-stone-400 hover:text-[#b58940]"
+                                >
+                                  <ExternalLink className="w-3 h-3" />
+                                </a>
+                              </div>
+                            </div>
+                          );
+                        }
+
+                        const item = entry.item;
+                        const matchedLesson = item.matchedLessonId
+                          ? lessons.find((l) => l.id === item.matchedLessonId)
+                          : undefined;
+                        const isSameDate = currentDate && item.date === currentDate;
+                        const thaiBadge = renderStreamStateLabel(item.thai?.streamState);
+                        const cnBadge = renderStreamStateLabel(item.chinese?.streamState);
+                        const extraThai = item.thaiCandidates && item.thaiCandidates.length > 1 ? item.thaiCandidates : null;
+                        const extraCn = item.chineseCandidates && item.chineseCandidates.length > 1 ? item.chineseCandidates : null;
+                        return (
+                          <div
+                            key={entry.key}
+                            className={`p-2.5 rounded-xl border bg-white space-y-1.5 text-xs ${
+                              isSameDate ? 'border-amber-400 ring-1 ring-amber-300/60' : 'border-stone-200'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="text-[11px] font-mono text-[#2d2a26] truncate flex items-center gap-1 flex-wrap">
+                                <span className="font-bold tabular-nums mr-0.5">{item.date}</span>
+                                {entry.hashtags.map((tag) => (
+                                  <button
+                                    key={tag}
+                                    type="button"
+                                    onClick={() => toggleHashtag(tag)}
+                                    className={`px-1.5 py-0.5 rounded font-sans text-[10px] font-semibold border cursor-pointer transition ${
+                                      selectedHashtags.includes(tag)
+                                        ? 'bg-amber-500 text-slate-950 border-amber-500'
+                                        : tag === '#官方CC'
+                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                                        : 'bg-amber-50/80 text-[#8f6724] border-amber-200/80 hover:bg-amber-100'
+                                    }`}
+                                  >
+                                    {tag}
+                                  </button>
+                                ))}
+                                {matchedLesson && (
+                                  <span className="font-sans text-[10px] font-bold text-[#b58940]">
+                                    ({matchedLesson.totalSentences}句)
+                                  </span>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onSelectYouTubePair(item);
+                                  setIsExpanded(false);
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-[#2d2a26] hover:bg-stone-800 text-amber-200 text-[11px] font-bold flex items-center gap-1 cursor-pointer shrink-0"
+                              >
+                                <Play className="w-3 h-3 fill-current" />
+                                <span>{matchedLesson ? '载入课件' : '载入视频'}</span>
+                              </button>
+                            </div>
+                            <div className="text-[11px] text-[#5b3f1e] flex items-center justify-between gap-1.5">
+                              <span className="truncate">
+                                🇹🇭 {thaiBadge ? `[${thaiBadge}] ` : ''}{item.thai?.title || '暂无同日泰语视频'}
+                              </span>
+                              {item.thai?.url && (
+                                <a
+                                  href={item.thai.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="shrink-0 text-[10px] text-stone-400 hover:text-[#b58940] inline-flex items-center gap-0.5"
+                                  title="在 YouTube 打开泰文原版视频（便于查字幕或导出）"
+                                >
+                                  <ExternalLink className="w-3 h-3" />
+                                </a>
+                              )}
+                            </div>
+                            <div className="text-[11px] text-[#7a6f5f] truncate flex items-center gap-1">
+                              <span className="truncate">
+                                🇨🇳 {cnBadge ? `[${cnBadge}] ` : ''}{item.chinese?.title || '暂无同日中文视频'}
+                              </span>
+                            </div>
+                            {(extraThai || extraCn) && (
+                              <div className="pt-1 border-t border-stone-100 flex flex-wrap items-center gap-1 text-[10px]">
+                                {extraThai && extraThai.map((cand, idx) => (
+                                  <button
+                                    key={cand.videoId}
+                                    type="button"
+                                    onClick={() => {
+                                      onSelectYouTubePair({ ...item, thai: cand });
+                                      setIsExpanded(false);
+                                    }}
+                                    className="px-1.5 py-0.5 rounded bg-[#faf7f2] hover:bg-amber-100 text-[#5b3f1e] border border-[#e6d3ac] cursor-pointer truncate max-w-[160px]"
+                                    title={`${cand.title} (${cand.videoId})`}
+                                  >
+                                    🇹🇭版本{idx + 1}: {renderStreamStateLabel(cand.streamState) || cand.videoId.slice(0, 6)}
+                                  </button>
+                                ))}
+                                {extraCn && extraCn.map((cand, idx) => (
+                                  <button
+                                    key={cand.videoId}
+                                    type="button"
+                                    onClick={() => {
+                                      onSelectYouTubePair({ ...item, chinese: cand });
+                                      setIsExpanded(false);
+                                    }}
+                                    className="px-1.5 py-0.5 rounded bg-stone-50 hover:bg-emerald-50 text-stone-700 border border-stone-200 cursor-pointer truncate max-w-[160px]"
+                                    title={`${cand.title} (${cand.videoId})`}
+                                  >
+                                    🇨🇳版本{idx + 1}: {renderStreamStateLabel(cand.streamState) || cand.videoId.slice(0, 6)}
+                                  </button>
+                                ))}
+                              </div>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#7a6f5f] truncate flex items-center gap-1">
-                            <span className="truncate">
-                              🇨🇳 {cnBadge ? `[${cnBadge}] ` : ''}{item.chinese?.title || '暂无同日中文视频'}
-                            </span>
-                          </div>
-                          {(extraThai || extraCn) && (
-                            <div className="pt-1 border-t border-stone-100 flex flex-wrap items-center gap-1 text-[10px]">
-                              {extraThai && extraThai.map((cand, idx) => (
-                                <button
-                                  key={cand.videoId}
-                                  type="button"
-                                  onClick={() => {
-                                    onSelectYouTubePair({ ...item, thai: cand });
-                                    setIsExpanded(false);
-                                  }}
-                                  className="px-1.5 py-0.5 rounded bg-[#faf7f2] hover:bg-amber-100 text-[#5b3f1e] border border-[#e6d3ac] cursor-pointer truncate max-w-[160px]"
-                                  title={`${cand.title} (${cand.videoId})`}
-                                >
-                                  🇹🇭版本{idx + 1}: {renderStreamStateLabel(cand.streamState) || cand.videoId.slice(0, 6)}
-                                </button>
-                              ))}
-                              {extraCn && extraCn.map((cand, idx) => (
-                                <button
-                                  key={cand.videoId}
-                                  type="button"
-                                  onClick={() => {
-                                    onSelectYouTubePair({ ...item, chinese: cand });
-                                    setIsExpanded(false);
-                                  }}
-                                  className="px-1.5 py-0.5 rounded bg-stone-50 hover:bg-emerald-50 text-stone-700 border border-stone-200 cursor-pointer truncate max-w-[160px]"
-                                  title={`${cand.title} (${cand.videoId})`}
-                                >
-                                  🇨🇳版本{idx + 1}: {renderStreamStateLabel(cand.streamState) || cand.videoId.slice(0, 6)}
-                                </button>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
               </div>

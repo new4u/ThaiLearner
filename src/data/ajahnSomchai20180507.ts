@@ -25009,7 +25009,7 @@ export const AJAHN_SOMCHAI_20180507_SUBTITLES: SubtitleLine[] = [
         "id": "w150_4",
         "thai": "คุณแม่ชี",
         "romanization": "kʰun mɛ̂ɛ-cʰii",
-        "chinese": "美琪师(女尼师)",
+        "chinese": "麦琪圣者老师",
         "isCore": true
       },
       {
@@ -48020,7 +48020,7 @@ export const AJAHN_SOMCHAI_20180507_SUBTITLES: SubtitleLine[] = [
         "id": "w261_30",
         "thai": "คุณแม่ชี",
         "romanization": "kʰun mɛ̂ɛ-cʰii",
-        "chinese": "美琪师(女尼师)",
+        "chinese": "麦琪圣者老师",
         "isCore": true
       },
       {

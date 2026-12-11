@@ -885,10 +885,10 @@ async function createAppServer() {
       }
       const cnVideos = [...cnVideosMap.values()];
 
-      // 收集寺庙其他尊者/尼师 & 解脱园第17届泰国禅修营等非隆波最新上传视频
+      // 收集尊者 / 圣者老师 & 第17届禅修营等近期上传视频（统一以 hashtag 呈现，不强分来源类别）
       const extractTeacherLabel = (title: string): string | undefined => {
         const mCn = title.match(/(?:｜|\|)\s*([^\s\-|]+?)\s*--/);
-        if (mCn?.[1]) return mCn[1].trim();
+        if (mCn?.[1]) return mCn[1].replace(/^.*》/, '').trim();
         const mTh = title.match(/::\s*(.+?)\s+\d{1,2}\s+/);
         if (mTh?.[1]) return mTh[1].trim();
         return undefined;
@@ -904,14 +904,16 @@ async function createAppServer() {
         seenTeacherIds.add(v.videoId);
         const gregorianDate = parseChineseDate(v.title) || undefined;
         const retreatMatch = v.title.match(/第[一二三四五六七八九十百\d]+届[^｜|\s]*/);
+        const tLabel = extractTeacherLabel(v.title);
+        const isHolyTeacher = /麦琪|แม่ชี/.test(v.title);
         cnTeacherVideos.push({
           ...v,
           gregorianDate,
           isRerun: false,
           streamState: classifyYouTubeStreamState(v, false),
           channelRole: 'chinese_jietuoyuan',
-          teacherLabel: extractTeacherLabel(v.title),
-          categoryLabel: retreatMatch?.[0] || '解脱园中文同传',
+          teacherLabel: tLabel,
+          categoryLabel: retreatMatch?.[0] || (isHolyTeacher ? '圣者老师' : '尊者'),
         });
         if (cnTeacherVideos.length >= 18) break;
       }
@@ -922,6 +924,8 @@ async function createAppServer() {
         if (/หลวงปู่ปราโมทย์/.test(v.title)) continue;
         seenTeacherIds.add(v.videoId);
         const gregorianDate = parseThaiBeTitleDate(v.title) || undefined;
+        const isLuangporEn = /Luangpu\s+Pramote/i.test(v.title);
+        const isHolyTeacher = /แม่ชี/.test(v.title);
         thaiTeacherVideos.push({
           ...v,
           gregorianDate,
@@ -929,7 +933,7 @@ async function createAppServer() {
           streamState: classifyYouTubeStreamState(v, false),
           channelRole: 'thai_temple',
           teacherLabel: extractTeacherLabel(v.title),
-          categoryLabel: '泰寺其他尊者/尼师',
+          categoryLabel: isLuangporEn ? '隆波' : isHolyTeacher ? '圣者老师' : '尊者',
         });
         if (thaiTeacherVideos.length >= 15) break;
       }

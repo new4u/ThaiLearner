@@ -2240,6 +2240,12 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               <span className="text-[11px] text-stone-400/80 mr-1.5 select-none">机器翻译仅供参考：</span>
               <span>{currentLine.chinese}</span>
             </div>
+
+            {currentLine.dhammaNote && (
+              <div className="mt-2 px-3 py-1.5 rounded-lg bg-amber-100/50 border border-amber-200/70 text-[11px] sm:text-xs text-[#6f5728] leading-relaxed">
+                {currentLine.dhammaNote}
+              </div>
+            )}
           </div>
         )}
 
@@ -2507,6 +2513,12 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
                 <span className="text-xs text-slate-500 mr-1.5 select-none">机器翻译仅供参考：</span>
                 <span>{currentLine.chinese}</span>
               </div>
+
+              {currentLine.dhammaNote && (
+                <div className="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-400/20 text-center text-xs text-amber-200/85 leading-relaxed max-w-3xl">
+                  {currentLine.dhammaNote}
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <button

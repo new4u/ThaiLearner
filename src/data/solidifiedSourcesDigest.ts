@@ -12,7 +12,7 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "url": "https://www.youtube.com/@luangpupramote/videos",
       "latestDate": "2026-12-05",
       "statusLabel": "持续更新中",
-      "latestHeadline": "隆波最新 2026-12-05｜其他尊者新传：ฝึกเจริญสติ :: พระธนุสรณ์ จิรสรโณ (ครูบาม่อน) 11 มิ.ย. 2569",
+      "latestHeadline": "隆波最新 2026-12-05｜尊者新传：ฝึกเจริญสติ :: พระธนุสรณ์ จิรสรโณ (ครูบาม่อน) 11 มิ.ย. 2569",
       "latestUrl": "https://www.youtube.com/watch?v=kzjPun--Spw",
       "hasNewSincePrevSync": true
     },

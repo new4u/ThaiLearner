@@ -25,7 +25,7 @@ export const LUANGPOR_NOV_28_KEY_TERMS = [
     "romanization": "jɛ̂ɛk tʰâat jɛ̂ɛk kʰǎn",
     "chinese": "析界拆蕴（五蕴分离）",
     "explanation": "隆达摩诃布瓦尊者铁训：唯有令色、受、想、行、识各归其位，方称得上真正开展毗婆舍那观智",
-    "shortcutKey": "K"
+    "shortcutKey": "J"
   },
   {
     "thai": "ธรรมธาตุ",
@@ -13946,7 +13946,7 @@ export const LUANGPOR_NOV_28_SUBTITLES: SubtitleLine[] = [
     "secondsStart": 839,
     "secondsEnd": 841,
     "thai": "เจอหน้าท่านก็บอกผู้รู้ๆ ทำอย่างนี้",
-    "romanization": "cəə nâa tʰâan kɔ̂ɔ bɔ̀ɔk pʰûu-rúu maáj-já-mók tʰam jàaŋ níi",
+    "romanization": "cəə nâa tʰâan kɔ̂ɔ bɔ̀ɔk pʰûu-rúu pʰûu-rúu tʰam jàaŋ níi",
     "chinese": "每次一见面就说：“知者、知者，应当这样做；",
     "words": [
       {
@@ -13986,17 +13986,10 @@ export const LUANGPOR_NOV_28_SUBTITLES: SubtitleLine[] = [
       },
       {
         "id": "tok_1589",
-        "thai": "ผู้รู้",
-        "romanization": "pʰûu-rúu",
-        "chinese": "知者(知者心)",
+        "thai": "ผู้รู้ๆ",
+        "romanization": "pʰûu-rúu pʰûu-rúu",
+        "chinese": "知者、知者(知者心)",
         "isCore": true
-      },
-      {
-        "id": "tok_1590",
-        "thai": "ๆ",
-        "romanization": "maáj-já-mók",
-        "chinese": "（叠词号）",
-        "isCore": false
       },
       {
         "id": "tok_1591",
@@ -32486,7 +32479,7 @@ export const LUANGPOR_NOV_28_SUBTITLES: SubtitleLine[] = [
     "secondsStart": 1822,
     "secondsEnd": 1827,
     "thai": "มันเห็นของหยาบ แล้วมันก็วางๆๆ เข้ามา",
-    "romanization": "man hěn kʰɔ̌ɔŋ jàap lɛ́ɛw man kɔ̂ɔ waaŋ-waaŋ maáj-já-mók kʰâw maa",
+    "romanization": "man hěn kʰɔ̌ɔŋ jàap lɛ́ɛw man kɔ̂ɔ waaŋ-waaŋ-waaŋ kʰâw maa",
     "chinese": "先看破了粗重的前四蕴，层层放下、步步向内收拢，",
     "words": [
       {
@@ -32540,16 +32533,9 @@ export const LUANGPOR_NOV_28_SUBTITLES: SubtitleLine[] = [
       },
       {
         "id": "tok_3717",
-        "thai": "วางๆ",
-        "romanization": "waaŋ-waaŋ",
+        "thai": "วางๆๆ",
+        "romanization": "waaŋ-waaŋ-waaŋ",
         "chinese": "放下再放下",
-        "isCore": false
-      },
-      {
-        "id": "tok_3718",
-        "thai": "ๆ",
-        "romanization": "maáj-já-mók",
-        "chinese": "（叠词号）",
         "isCore": false
       },
       {
@@ -51007,7 +50993,7 @@ export const LUANGPOR_NOV_28_SUBTITLES: SubtitleLine[] = [
     "secondsStart": 2786,
     "secondsEnd": 2791,
     "thai": "หลวงพ่อก็ “ครับๆๆ” แต่ไม่เชื่อ",
-    "romanization": "lǔaŋ pʰɔ̂ɔ kɔ̂ɔ kʰráp-kʰráp maáj-já-mók tɛ̀ɛ mâj cʰɯ̂a",
+    "romanization": "lǔaŋ pʰɔ̂ɔ kɔ̂ɔ kʰráp-kʰráp-kʰráp tɛ̀ɛ mâj cʰɯ̂a",
     "chinese": "隆波嘴上乖乖连声应诺：“是、是、是！”可心里压根没听进去，",
     "words": [
       {
@@ -51033,16 +51019,9 @@ export const LUANGPOR_NOV_28_SUBTITLES: SubtitleLine[] = [
       },
       {
         "id": "tok_5852",
-        "thai": "ครับๆ",
-        "romanization": "kʰráp-kʰráp",
-        "chinese": "是是是（恭敬应诺）",
-        "isCore": false
-      },
-      {
-        "id": "tok_5853",
-        "thai": "ๆ",
-        "romanization": "maáj-já-mók",
-        "chinese": "（叠词号）",
+        "thai": "ครับๆๆ",
+        "romanization": "kʰráp-kʰráp-kʰráp",
+        "chinese": "是是是（连声应诺）",
         "isCore": false
       },
       {

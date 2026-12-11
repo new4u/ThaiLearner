@@ -4461,7 +4461,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระธนุสรณ์ จิรสรโณ (ครูบาม่อน)",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "scDdYwQ5qRw",
@@ -4493,7 +4493,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "圣者老师"
     },
     {
       "videoId": "ppBcsKCyOaQ",
@@ -4525,7 +4525,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "yDr20EHyHiI",
@@ -4557,7 +4557,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "CqI3oDoteTg",
@@ -4589,7 +4589,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "qsZKKT2lG60",
@@ -4620,7 +4620,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "Luangpu Pramote Pamojjo",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "隆波"
     },
     {
       "videoId": "IK2ntrVYeLQ",
@@ -4652,7 +4652,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระธนุสรณ์ จิรสรโณ (ครูบาม่อน)",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "agkrBQI9H_Q",
@@ -4684,7 +4684,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "X54pbR31xps",
@@ -4716,7 +4716,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "圣者老师"
     },
     {
       "videoId": "Fluzz6iU81c",
@@ -4748,7 +4748,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "NxMNbO9LaBI",
@@ -4780,7 +4780,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "lzBcJc7E0i0",
@@ -4812,7 +4812,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "圣者老师"
     },
     {
       "videoId": "6kU6y6JBuDw",
@@ -4844,7 +4844,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระธนุสรณ์ จิรสรโณ (ครูบาม่อน)",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "-gIGacVXbaU",
@@ -4876,7 +4876,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "พระอาจารย์สมชาย กิตฺติญาโณ",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "尊者"
     },
     {
       "videoId": "pqBPMx9lLQA",
@@ -4908,7 +4908,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "streamState": "formal_vod",
       "channelRole": "thai_temple",
       "teacherLabel": "คุณแม่ชีอรนุช สันตยากร",
-      "categoryLabel": "泰寺其他尊者/尼师"
+      "categoryLabel": "圣者老师"
     },
     {
       "videoId": "xpF7RbCXITw",
@@ -4938,7 +4938,7 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "isRerun": false,
       "streamState": "formal_vod",
       "channelRole": "chinese_jietuoyuan",
-      "categoryLabel": "解脱园中文同传"
+      "categoryLabel": "中文同传"
     },
     {
       "videoId": "evpFG78Fm-Q",
@@ -4953,8 +4953,8 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "isRerun": false,
       "streamState": "formal_vod",
       "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "四念處覺性之旅》阿姜纳",
-      "categoryLabel": "解脱园中文同传"
+      "teacherLabel": "阿姜纳",
+      "categoryLabel": "中文同传"
     },
     {
       "videoId": "wK5kHLV2Oxo",
@@ -4969,8 +4969,8 @@ export const SOLIDIFIED_YOUTUBE_CATALOG: YouTubePairedCatalogResponse = {
       "isRerun": false,
       "streamState": "formal_vod",
       "channelRole": "chinese_jietuoyuan",
-      "teacherLabel": "四念處覺性之旅》阿姜妮",
-      "categoryLabel": "解脱园中文同传"
+      "teacherLabel": "阿姜妮",
+      "categoryLabel": "中文同传"
     }
   ],
   "upcomingStreams": [

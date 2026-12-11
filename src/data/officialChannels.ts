@@ -12,6 +12,8 @@ import { LUANGPOR_DEC_05_TALK_TITLE, LUANGPOR_DEC_05_TALK_ZH_TITLE, LUANGPOR_DEC
 import { LUANGPOR_NOV_28_TALK_TITLE, LUANGPOR_NOV_28_TALK_ZH_TITLE, LUANGPOR_NOV_28_SUBTITLES } from './luangporTalk28Nov';
 import { AJAHN_SOMCHAI_20180507_TALK_TITLE, AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE, AJAHN_SOMCHAI_20180507_SUBTITLES } from './ajahnSomchai20180507';
 import { AJAHN_SOMCHAI_20221005_TALK_TITLE, AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE, AJAHN_SOMCHAI_20221005_SUBTITLES } from './ajahnSomchai20221005';
+import { PALI_FIVE_PRECEPTS_TITLE, PALI_FIVE_PRECEPTS_ZH_TITLE, PALI_FIVE_PRECEPTS_SUBTITLES } from './paliFivePrecepts';
+import { PALI_MORNING_CHANTING_TITLE, PALI_MORNING_CHANTING_ZH_TITLE, PALI_MORNING_CHANTING_SUBTITLES } from './paliMorningChanting';
 
 // 官方频道直接直达链接（供师兄师姐直接点击，避免复制粘贴繁琐步骤）
 export const OFFICIAL_THAI_STREAMS_URL = 'https://www.youtube.com/@luangpupramote/streams';
@@ -113,6 +115,42 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     offsetSeconds: 0.0,
     subtitles: LUANGPOR_DEC_05_SUBTITLES,
     description: 'Wat Suan Santidham 官方直播 & 解脱园中文同传（2026年12月05日《培育正念之因》），已完成全篇 924 句精细拆词、朱拉隆功五调音标核校、巴利核心词根注释及双轨精准绑定。'
+  },
+  {
+    id: 'lesson_pali_morning_chanting',
+    date: '2026-12-10',
+    dateDisplay: '早晚课·五思法·慈悲喜舍',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=VkSSG7ZUxV0',
+    thaiVideoId: 'VkSSG7ZUxV0',
+    thaiTitle: PALI_MORNING_CHANTING_TITLE,
+    chineseVideoUrl: '',
+    chineseVideoId: '',
+    chineseTitle: PALI_MORNING_CHANTING_ZH_TITLE,
+    combinedTitle: `${PALI_MORNING_CHANTING_ZH_TITLE} ｜ ${PALI_MORNING_CHANTING_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '巴利早晚课精校字幕 (87句全篇)',
+    sentenceCount: 87,
+    offsetSeconds: 0.0,
+    subtitles: PALI_MORNING_CHANTING_SUBTITLES,
+    description: '南传早晚课（巴利文）+ 五思法 + 隆波·慈悲喜舍（VkSSG7ZUxV0）：涵盖礼敬三宝偈、三皈依、佛法僧随念、五思法及四无量心慈悲喜舍与功德回向全篇 87 句精校字幕与逐词卡拉OK音标。'
+  },
+  {
+    id: 'lesson_pali_five_precepts',
+    date: '2026-12-10',
+    dateDisplay: '受持三皈五戒（巴利仪轨）',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=lbn1tiqO9Hs',
+    thaiVideoId: 'lbn1tiqO9Hs',
+    thaiTitle: PALI_FIVE_PRECEPTS_TITLE,
+    chineseVideoUrl: '',
+    chineseVideoId: '',
+    chineseTitle: PALI_FIVE_PRECEPTS_ZH_TITLE,
+    combinedTitle: `${PALI_FIVE_PRECEPTS_ZH_TITLE} ｜ ${PALI_FIVE_PRECEPTS_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '巴利泰音仪轨精校字幕 (40句全篇)',
+    sentenceCount: 40,
+    offsetSeconds: 0.0,
+    subtitles: PALI_FIVE_PRECEPTS_SUBTITLES,
+    description: '上座部佛教受持三皈五戒（泰国法宗派僧团 · 香积林寺视频 lbn1tiqO9Hs）：开篇保留真实泰语引导（ทำให้ศีล），仪轨主体全面还原被自动字幕误听的巴利原文并依泰国法宗派泰音标注朱拉隆功 Adapted IPA 与原典 IAST 语法词根，尾声以 สาธุ 回接泰巴礼赞。'
   },
   {
     id: 'lesson_20261128',

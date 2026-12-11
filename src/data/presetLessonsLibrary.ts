@@ -75,6 +75,18 @@ import {
   AJAHN_SOMCHAI_20221005_KEY_TERMS,
   AJAHN_SOMCHAI_20221005_SUBTITLES
 } from './ajahnSomchai20221005';
+import {
+  PALI_FIVE_PRECEPTS_TITLE,
+  PALI_FIVE_PRECEPTS_ZH_TITLE,
+  PALI_FIVE_PRECEPTS_KEY_TERMS,
+  PALI_FIVE_PRECEPTS_SUBTITLES
+} from './paliFivePrecepts';
+import {
+  PALI_MORNING_CHANTING_TITLE,
+  PALI_MORNING_CHANTING_ZH_TITLE,
+  PALI_MORNING_CHANTING_KEY_TERMS,
+  PALI_MORNING_CHANTING_SUBTITLES
+} from './paliMorningChanting';
 
 // 2026年10月17日官方开示 6 大核心巴利法词
 export const DAILY_PRACTICE_KEY_TERMS = [
@@ -245,6 +257,44 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     tags: ['12月05日官方开示', '924句全篇精准对齐', '双视频精准配对', '逐词泰中释义'],
     keyTerms: LUANGPOR_DEC_05_KEY_TERMS,
     subtitles: LUANGPOR_DEC_05_SUBTITLES
+  },
+  {
+    id: 'lesson_pali_morning_chanting',
+    date: '2026-12-10',
+    title: PALI_MORNING_CHANTING_TITLE,
+    chineseTitle: PALI_MORNING_CHANTING_ZH_TITLE,
+    speaker: '上座部早晚课诵 · 五思法与慈悲喜舍（台湾四念处学会辑）',
+    source: 'YouTube 巴利诵经精校影音（87句逐词卡拉OK · 早晚课、五思法与四无量心回向）',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=VkSSG7ZUxV0',
+    chineseVideoUrl: '',
+    thaiVideoId: 'VkSSG7ZUxV0',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 87,
+    curationType: 'official',
+    alignedBy: '巴利泰音精校',
+    tags: ['南传早晚课', '巴利文', '五思法', '慈悲喜舍', '87句卡拉OK精校'],
+    keyTerms: PALI_MORNING_CHANTING_KEY_TERMS,
+    subtitles: PALI_MORNING_CHANTING_SUBTITLES
+  },
+  {
+    id: 'lesson_pali_five_precepts',
+    date: '2026-12-10',
+    title: PALI_FIVE_PRECEPTS_TITLE,
+    chineseTitle: PALI_FIVE_PRECEPTS_ZH_TITLE,
+    speaker: '泰国法宗派僧团（香积林寺辑 · 巴利三皈五戒）',
+    source: '上座部佛教 香積林寺 YouTube 仪轨音影（40句巴利还原精校 · 法师领诵与大众跟诵逐词卡拉OK）',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=lbn1tiqO9Hs',
+    chineseVideoUrl: '',
+    thaiVideoId: 'lbn1tiqO9Hs',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 40,
+    curationType: 'official',
+    alignedBy: '泰国法宗派巴利泰音精校',
+    tags: ['三皈五戒', '泰国法宗派', '巴利泰音诵持', '40句卡拉OK精校'],
+    keyTerms: PALI_FIVE_PRECEPTS_KEY_TERMS,
+    subtitles: PALI_FIVE_PRECEPTS_SUBTITLES
   },
   {
     id: 'lesson_20261128',

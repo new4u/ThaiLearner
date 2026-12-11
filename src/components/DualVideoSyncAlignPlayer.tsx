@@ -3160,6 +3160,12 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                   {currentLine.chinese}
                 </div>
               )}
+
+              {currentLine.dhammaNote && (
+                <div className="mt-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/20 text-center text-[11px] sm:text-xs text-amber-200/85 leading-relaxed">
+                  {currentLine.dhammaNote}
+                </div>
+              )}
             </div>
           ) : (
           <div
@@ -3436,6 +3442,12 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               <span className="text-[11px] text-stone-400/80 mr-1.5 select-none">机器翻译仅供参考：</span>
               <span>{currentLine.chinese}</span>
             </div>
+
+            {currentLine.dhammaNote && (
+              <div className="mt-2 px-3 py-1.5 rounded-lg bg-amber-100/50 border border-amber-200/70 text-[11px] sm:text-xs text-[#6f5728] leading-relaxed">
+                {currentLine.dhammaNote}
+              </div>
+            )}
           </div>
           )
         )}
