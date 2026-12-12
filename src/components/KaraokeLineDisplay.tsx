@@ -184,6 +184,9 @@ export const KaraokeLineDisplay: React.FC<KaraokeLineDisplayProps> = ({
           )}
         </div>
         <p className="leading-relaxed">{currentLine.chinese}</p>
+        {currentLine.english && (
+          <p className="text-xs text-slate-400/90 mt-1 italic leading-relaxed">{currentLine.english}</p>
+        )}
       </div>
 
       {/* Dhamma Root & Context breakdown */}

@@ -7,6 +7,7 @@ import {
   buildCuratedDharmaCorpus,
   getKeyMappingsForText,
 } from '../../utils/curatedCorpusAnalyzer';
+import { CURATED_LESSONS_PRESETS } from '../../data/presetLessonsLibrary';
 import { ThaiKedmaneeKeyboard, THAI_KEDMANEE_LAYOUT } from '../ThaiKedmaneeKeyboard';
 import { thaiAudio } from '../../utils/thaiAudioSynthesizer';
 import {
@@ -71,6 +72,11 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
 
   // 构建并缓存现有课件法谈语料库 Top 100 高频词（含跨 20 篇官网实录交叉词频）
   const corpus = useMemo(() => buildCuratedDharmaCorpus(scope), [scope]);
+  const luangporLessonCount = useMemo(
+    () => CURATED_LESSONS_PRESETS.filter((l) => l.speaker.includes('隆波')).length,
+    []
+  );
+  const totalLessonCount = CURATED_LESSONS_PRESETS.length;
 
   // 当前层级词汇：分层进阶（仅本阶新增词，彻底区分各层级） vs 累计前 N 词
   const tierWords = useMemo(() => {
@@ -643,7 +649,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              隆波开示 (9篇)
+              隆波开示 ({luangporLessonCount}篇)
             </button>
             <button
               type="button"
@@ -661,7 +667,7 @@ export const CorpusKeyboardTopologyView: React.FC<CorpusKeyboardTopologyViewProp
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              全站精校 (11篇)
+              全站精校 ({totalLessonCount}篇)
             </button>
           </div>
         </div>

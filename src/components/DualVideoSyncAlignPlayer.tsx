@@ -39,7 +39,7 @@ import {
   Repeat, Headphones, Video, BookOpen, Check, Search, ClipboardPaste,
   SlidersHorizontal, Clock, Bot, Copy, ChevronLeft, ChevronRight,
   FolderOpen, Upload, FileText, FileCheck2, Trash2, Library, X, ExternalLink,
-  Lock, LockOpen, Mic, Globe, Maximize2, Minimize2, RefreshCw, Eraser, Compass
+  Lock, LockOpen, Mic, Globe, Maximize2, Minimize2, RefreshCw, Eraser, Compass, Music
 } from 'lucide-react';
 import { useFullscreenStage } from '../hooks/useFullscreenStage';
 import {
@@ -88,6 +88,7 @@ interface DualVideoSyncAlignPlayerProps {
     thaiVideoUrl: string;
     chineseVideoUrl?: string;
     title?: string;
+    startSeconds?: number;
     nonce: number;
   } | null;
   onSwitchToAudioMode?: () => void;
@@ -111,6 +112,23 @@ declare global {
 // 提取 YouTube Video ID 辅助函数
 export function extractYouTubeId(url: string): string {
   return extractYouTubeVideoId(url);
+}
+
+// 解析 YouTube URL 中的起始时间戳 (?t=40s / &t=170 / ?start=771 / 2m50s)
+export function parseYouTubeStartSeconds(url: string): number {
+  if (!url) return 0;
+  const match = url.match(/[?&#](?:t|start)=([^&#]+)/i);
+  if (!match?.[1]) return 0;
+  const raw = match[1].trim();
+  if (/^\d+s?$/i.test(raw)) {
+    return parseInt(raw, 10) || 0;
+  }
+  const hms = raw.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?/i);
+  if (!hms) return 0;
+  const h = parseInt(hms[1] || '0', 10);
+  const m = parseInt(hms[2] || '0', 10);
+  const s = parseInt(hms[3] || '0', 10);
+  return h * 3600 + m * 60 + s;
 }
 
 // 检测是否为苹果 iOS / iPadOS 设备 (WebKit 单一音频输出通道限制，坚决确保安卓与PC绝不误伤)
@@ -356,21 +374,49 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     triggerToast(`已成功调入课件: ${lesson.chineseTitle}`);
   };
 
-  // 从主页面统一选源栏或跨模式载入双视频（严格按泰文视频校验字幕）
+  // 从主页面统一选源栏或跨模式载入双视频（严格按泰文视频校验字幕，并支持时间戳精准跳转）
+  const pendingSeekSecondsRef = useRef<number | null>(null);
   const handleLoadCustomVideoPair = useCallback((params: {
     thaiUrl: string;
     chineseUrl?: string;
     title?: string;
+    startSeconds?: number;
   }) => {
     const thaiUrl = (params.thaiUrl || '').trim();
     const chineseUrl = (params.chineseUrl || '').trim();
+    const resolvedStartSec =
+      typeof params.startSeconds === 'number' && params.startSeconds > 0
+        ? Math.floor(params.startSeconds)
+        : parseYouTubeStartSeconds(thaiUrl);
+
     const matchedLesson = thaiUrl
       ? resolveVideoSubtitlesBinding({ thaiVideoUrl: thaiUrl, lessons: curatedLessons }).matchedLesson
       : undefined;
 
-    if (matchedLesson && !chineseUrl) {
+    const targetThaiId = extractYouTubeVideoId(thaiUrl);
+    const primaryLessonThaiId = matchedLesson ? extractYouTubeVideoId(matchedLesson.thaiVideoUrl) : '';
+    const isExactPrimaryLessonVideo = Boolean(
+      matchedLesson && targetThaiId && primaryLessonThaiId && targetThaiId === primaryLessonThaiId
+    );
+
+    if (matchedLesson && !chineseUrl && isExactPrimaryLessonVideo && resolvedStartSec <= 0) {
+      pendingSeekSecondsRef.current = null;
       handleSelectPresetLesson(matchedLesson);
       return;
+    }
+
+    if (resolvedStartSec > 0) {
+      pendingSeekSecondsRef.current = resolvedStartSec;
+      const currentLoadedId = thaiPlayerRef.current?.getVideoData?.()?.video_id || '';
+      if (thaiPlayerRef.current && isThaiReadyRef.current && targetThaiId && currentLoadedId === targetThaiId) {
+        try {
+          thaiPlayerRef.current.seekTo?.(resolvedStartSec, true);
+          thaiPlayerRef.current.playVideo?.();
+          pendingSeekSecondsRef.current = null;
+        } catch {}
+      }
+    } else {
+      pendingSeekSecondsRef.current = null;
     }
 
     const displayTitle = (params.title || '').trim() || matchedLesson?.chineseTitle || '自定义对照视频';
@@ -393,16 +439,20 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     setBindingVersion(v => v + 1);
 
     const checkBinding = resolveVideoSubtitlesBinding({ thaiVideoUrl: thaiUrl, lessons: curatedLessons });
-    triggerToast(
-      checkBinding.isMatched
-        ? `已载入视频并严格匹配到对应字幕（${checkBinding.subtitles.length} 句）`
-        : thaiUrl
-        ? '已载入新泰文视频；本视频暂未匹配字幕（已自动隐藏其他场次字幕）'
-        : '已切换为中文视频/音频单播'
-    );
+    if (resolvedStartSec > 0) {
+      triggerToast(`已载入视频并定位至 ${formatSecondsToTime(resolvedStartSec)}`);
+    } else {
+      triggerToast(
+        checkBinding.isMatched
+          ? `已载入视频并严格匹配到对应字幕（${checkBinding.subtitles.length} 句）`
+          : thaiUrl
+          ? '已载入新泰文视频；本视频暂未匹配字幕（已自动隐藏其他场次字幕）'
+          : '已切换为中文视频/音频单播'
+      );
+    }
   }, [curatedLessons, chineseVol, isOffsetLocked, onOffsetChange]);
 
-  // 响应从「音频学习」跨模式传入的视频链接
+  // 响应从「音频学习」或「日常3小时共修」跨模式传入的视频链接
   const lastHandledVideoNonceRef = useRef<number>(0);
   useEffect(() => {
     if (!pendingVideoSelection || pendingVideoSelection.nonce === lastHandledVideoNonceRef.current) return;
@@ -411,6 +461,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
       thaiUrl: pendingVideoSelection.thaiVideoUrl,
       chineseUrl: pendingVideoSelection.chineseVideoUrl,
       title: pendingVideoSelection.title,
+      startSeconds: pendingVideoSelection.startSeconds,
     });
   }, [pendingVideoSelection, handleLoadCustomVideoPair]);
 
@@ -1025,6 +1076,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               modestbranding: 1,
               controls: 1,
               enablejsapi: 1,
+              ...(pendingSeekSecondsRef.current ? { start: pendingSeekSecondsRef.current } : {}),
               ...(ytOrigin ? { origin: ytOrigin } : {}),
             },
             events: {
@@ -1037,6 +1089,14 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                 } catch {}
                 latest.applyAudioSettings(latest.audioFocus, latest.thaiVol, latest.chineseVol);
                 latest.inspectThaiPlayerCaptions(event.target);
+                const seekTarget = pendingSeekSecondsRef.current;
+                if (typeof seekTarget === 'number' && seekTarget > 0) {
+                  pendingSeekSecondsRef.current = null;
+                  try {
+                    event.target.seekTo?.(seekTarget, true);
+                    event.target.playVideo?.();
+                  } catch {}
+                }
               },
               onApiChange: (event: any) => {
                 if (!isMounted) return;
@@ -1191,14 +1251,24 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     };
   }, [thaiVideoId, chineseVideoId, isThaiOfflineActive, isChineseOfflineActive]);
 
-  // 动态更换视频链接时自动切片
+  // 动态更换视频链接时自动切片或按时间戳定位
   useEffect(() => {
     if (thaiVideoId && thaiPlayerRef.current && typeof thaiPlayerRef.current.cueVideoById === 'function') {
       try {
         const iframe = thaiPlayerRef.current.getIframe?.();
         if (iframe && !document.contains(iframe)) return;
         setThaiCaptionLiveStatus('checking');
-        thaiPlayerRef.current.cueVideoById(thaiVideoId);
+        const seekTarget = pendingSeekSecondsRef.current;
+        if (
+          typeof seekTarget === 'number' &&
+          seekTarget > 0 &&
+          typeof thaiPlayerRef.current.loadVideoById === 'function'
+        ) {
+          pendingSeekSecondsRef.current = null;
+          thaiPlayerRef.current.loadVideoById({ videoId: thaiVideoId, startSeconds: seekTarget });
+        } else {
+          thaiPlayerRef.current.cueVideoById(thaiVideoId);
+        }
         window.setTimeout(() => {
           inspectThaiPlayerCaptions(thaiPlayerRef.current);
         }, 700);
@@ -2385,7 +2455,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
 
       {/* 提示气泡 */}
       {showSaveToast && (
-        <div className="fixed top-16 right-6 z-50 bg-[#2d2a26] text-amber-200 px-4 py-2 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2 border border-amber-500/30">
+        <div className="fixed top-16 right-6 z-[95] bg-[#2d2a26] text-amber-200 px-4 py-2 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2 border border-amber-500/30">
           <Check className="w-4 h-4 text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
@@ -2438,27 +2508,141 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           />
         )}
 
+        {/* 多源影音与直链 MP3 / 精准时间戳快捷栏（来自当前课件 mediaLinks） */}
+        {!isFullscreen && currentCuratedLesson?.mediaLinks && currentCuratedLesson.mediaLinks.length > 0 && (
+          <div className="bg-white/95 rounded-2xl border border-[#e6d3ac]/80 px-4 py-3 shadow-xs space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-bold text-[#452b14] flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#b58940]" />
+                <span>本课多源影音 · 精准时间戳与直链 MP3（{currentCuratedLesson.mediaLinks.length} 源）</span>
+              </span>
+              <span className="text-[11px] text-stone-500">
+                点击任意 YouTube 源或时间戳即刻在播放器跳转，点击 MP3 切至音频播放器收听
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {currentCuratedLesson.mediaLinks.map((link) => {
+                if (link.kind === 'mp3') {
+                  return (
+                    <button
+                      key={link.id}
+                      type="button"
+                      onClick={() => {
+                        if (onOpenAudioWithTrack) {
+                          onOpenAudioWithTrack({
+                            mp3Url: link.url,
+                            fileName: link.label,
+                            trackType: 'thai_audio',
+                          });
+                        } else {
+                          onSwitchToAudioMode?.();
+                        }
+                      }}
+                      title={link.description || link.label}
+                      className="px-2.5 py-1 rounded-lg border border-emerald-300/80 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      <Music className="w-3 h-3 shrink-0" />
+                      <span>{link.label}</span>
+                    </button>
+                  );
+                }
+                if (link.kind === 'youtube' || link.kind === 'youtube_timestamp') {
+                  return (
+                    <button
+                      key={link.id}
+                      type="button"
+                      onClick={() =>
+                        handleLoadCustomVideoPair({
+                          thaiUrl: link.url,
+                          chineseUrl: currentCuratedLesson.chineseVideoUrl || '',
+                          title: `${currentCuratedLesson.chineseTitle} · ${link.label}`,
+                          startSeconds: link.startSeconds,
+                        })
+                      }
+                      title={link.description || link.label}
+                      className="px-2.5 py-1 rounded-lg border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 text-stone-700 hover:text-amber-950 text-[11px] font-medium flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      {link.kind === 'youtube_timestamp' ? (
+                        <Clock className="w-3 h-3 text-amber-600 shrink-0" />
+                      ) : (
+                        <Video className="w-3 h-3 text-sky-600 shrink-0" />
+                      )}
+                      <span>{link.label}</span>
+                    </button>
+                  );
+                }
+                return (
+                  <a
+                    key={link.id}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={link.description || link.label}
+                    className="px-2.5 py-1 rounded-lg border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-600 hover:text-stone-900 text-[11px] font-medium inline-flex items-center gap-1 transition"
+                  >
+                    <span>{link.label}</span>
+                    <ExternalLink className="w-3 h-3 text-stone-400" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* 可一键全屏沉浸容器：保持播放器不卸载不断播 */}
         <div
           ref={fullscreenStageRef}
           className={
             isFullscreen
-              ? 'fixed inset-0 z-[70] bg-[#0b0d11] text-slate-100 overflow-x-hidden overflow-y-auto flex flex-col items-center justify-start sm:justify-center p-0 sm:p-4 gap-0 sm:gap-3'
+              ? 'fixed inset-0 z-[70] bg-[#0b0d11] text-slate-100 overflow-x-hidden overflow-y-auto flex flex-col items-center justify-between p-2 sm:p-4 gap-2 sm:gap-3'
               : 'space-y-4 sm:space-y-5'
           }
         >
           {isFullscreen && (
-            <button
-              type="button"
-              onClick={exitFullscreen}
-              aria-label="退出全屏"
-              title="退出全屏"
-              className="fixed top-2 right-2 z-[80] min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer group"
-            >
-              <span className="w-8 h-8 rounded-full bg-black/55 group-hover:bg-black/80 text-white/75 group-hover:text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition">
-                <Minimize2 className="w-4 h-4" />
-              </span>
-            </button>
+            <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 px-2 py-1.5 sm:py-2 border-b border-white/10 shrink-0">
+              <div className="min-w-0 flex items-center gap-2 text-xs">
+                <span className="font-bold text-white truncate max-w-[180px] sm:max-w-md">
+                  {displayTitle || '泰法共学 · 沉浸模式'}
+                </span>
+                {activeSubtitles.length > 0 && (
+                  <span className="text-slate-400 font-mono tabular-nums whitespace-nowrap shrink-0">
+                    · 第 {safeLineIndex + 1} / {activeSubtitles.length} 句
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {currentLine && (
+                  <button
+                    type="button"
+                    onClick={() => handleSpeakText(currentLine.thai)}
+                    className="min-h-[36px] px-2.5 rounded-lg bg-white/8 hover:bg-white/15 text-amber-300 border border-white/10 text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    title="朗读当前句泰语发音"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">朗读本句</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={handleAlignCurrent}
+                  className="min-h-[36px] px-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                  title="以当前视频播放时刻强力对齐字幕"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">对齐进度</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={exitFullscreen}
+                  aria-label="退出全屏"
+                  title="退出全屏沉浸 (Esc)"
+                  className="min-h-[36px] px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                >
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span>退出全屏</span>
+                </button>
+              </div>
+            </div>
           )}
 
         {/* 1. 视频视窗区域 (始终保持泰中双框左右并列对照，与音频模式视觉完全对称；沉浸模式下隐藏中文画面仅保留背景音频同步) */}
@@ -2466,7 +2650,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           data-tour-id="tour-video-stage"
           className={
             isFullscreen
-              ? 'relative w-full max-w-4xl mx-auto shrink-0'
+              ? 'relative w-full max-w-3xl mx-auto shrink-0'
               : 'grid grid-cols-1 lg:grid-cols-2 gap-4'
           }
         >
@@ -3167,8 +3351,13 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               )}
 
               {currentLine.chinese && (
-                <div className="border-t border-white/10 pt-2.5 text-center text-sm sm:text-base text-slate-300/95 leading-relaxed">
-                  {currentLine.chinese}
+                <div className="border-t border-white/10 pt-2.5 text-center text-sm sm:text-base text-slate-300/95 leading-relaxed space-y-1">
+                  <div>{currentLine.chinese}</div>
+                  {currentLine.english && (
+                    <div className="text-xs sm:text-sm text-slate-400/90 italic">
+                      {currentLine.english}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -3458,10 +3647,15 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               </div>
             )}
 
-            {/* 中文翻译 */}
+            {/* 中文翻译与英文释义 */}
             <div className="text-xs sm:text-sm font-normal text-stone-400 opacity-75 hover:opacity-100 transition-opacity mt-2 border-t border-amber-200/40 pt-2">
               <span className="text-[11px] text-stone-400/80 mr-1.5 select-none">机器翻译仅供参考：</span>
               <span>{currentLine.chinese}</span>
+              {currentLine.english && (
+                <div className="text-xs text-stone-500 italic mt-1 leading-relaxed">
+                  {currentLine.english}
+                </div>
+              )}
             </div>
 
             {currentLine.dhammaNote && (
@@ -3471,6 +3665,36 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
             )}
           </div>
           )
+        )}
+
+        {isFullscreen && (
+          <UnifiedPlayerDock
+            variant="embedded"
+            currentLineIndex={safeLineIndex}
+            totalLines={activeSubtitles.length}
+            clockLabel={formatSecondsToTime(currentTime)}
+            isPlaying={isCurrentModePlaying}
+            audioFocus={audioFocus}
+            hasThaiTrack={hasThaiMedia}
+            hasChineseTrack={hasChineseMedia}
+            isLoopSentence={isLoopSentence}
+            playbackRate={playbackRate}
+            isFullscreen={isFullscreen}
+            onAlignCurrent={handleAlignCurrent}
+            onPrevLine={() => handleJumpToSentence(Math.max(0, safeLineIndex - 1))}
+            onTogglePlay={handleMasterPlayToggle}
+            onNextLine={() => handleJumpToSentence(Math.min(activeSubtitles.length - 1, safeLineIndex + 1))}
+            onSelectFocus={(focus) => handleSelectMode(focus)}
+            onToggleLoop={() => {
+              lastLoopSeekRef.current = null;
+              const nextVal = !isLoopSentence;
+              setIsLoopSentence(nextVal);
+              triggerToast(nextVal ? '已开启每一句循环' : '已关闭循环');
+            }}
+            onChangePlaybackRate={(rate) => handleSetPlaybackRate(rate)}
+            onSpeakCurrent={currentLine ? () => handleSpeakText(currentLine.thai) : undefined}
+            onToggleFullscreen={exitFullscreen}
+          />
         )}
         </div>
 
@@ -3683,6 +3907,11 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                       <span className="text-stone-400/75 mr-1">机器翻译仅供参考：</span>
                       <span>{sub.chinese}</span>
                     </div>
+                    {sub.english && (
+                      <div className="text-[11px] text-stone-500 italic">
+                        {sub.english}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0">
@@ -3715,33 +3944,35 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
         </div>
       </div>
 
-      {/* 4. 统一极简悬浮主控播放栏 */}
-      <UnifiedPlayerDock
-        tourId="tour-bottom-dock"
-        currentLineIndex={safeLineIndex}
-        totalLines={activeSubtitles.length}
-        clockLabel={formatSecondsToTime(currentTime)}
-        isPlaying={isCurrentModePlaying}
-        audioFocus={audioFocus}
-        hasThaiTrack={hasThaiMedia}
-        hasChineseTrack={hasChineseMedia}
-        isLoopSentence={isLoopSentence}
-        playbackRate={playbackRate}
-        isFullscreen={isFullscreen}
-        onAlignCurrent={handleAlignCurrent}
-        onPrevLine={() => handleJumpToSentence(Math.max(0, safeLineIndex - 1))}
-        onTogglePlay={handleMasterPlayToggle}
-        onNextLine={() => handleJumpToSentence(Math.min(activeSubtitles.length - 1, safeLineIndex + 1))}
-        onSelectFocus={(focus) => handleSelectMode(focus)}
-        onToggleLoop={() => {
-          lastLoopSeekRef.current = null;
-          const nextVal = !isLoopSentence;
-          setIsLoopSentence(nextVal);
-          triggerToast(nextVal ? '已开启每一句循环' : '已关闭循环');
-        }}
-        onChangePlaybackRate={(rate) => handleSetPlaybackRate(rate)}
-        onToggleFullscreen={toggleFullscreen}
-      />
+      {/* 4. 统一极简悬浮主控播放栏（非全屏模式显示，全屏沉浸时内嵌在沉浸舞台底部） */}
+      {!isFullscreen && (
+        <UnifiedPlayerDock
+          tourId="tour-bottom-dock"
+          currentLineIndex={safeLineIndex}
+          totalLines={activeSubtitles.length}
+          clockLabel={formatSecondsToTime(currentTime)}
+          isPlaying={isCurrentModePlaying}
+          audioFocus={audioFocus}
+          hasThaiTrack={hasThaiMedia}
+          hasChineseTrack={hasChineseMedia}
+          isLoopSentence={isLoopSentence}
+          playbackRate={playbackRate}
+          isFullscreen={isFullscreen}
+          onAlignCurrent={handleAlignCurrent}
+          onPrevLine={() => handleJumpToSentence(Math.max(0, safeLineIndex - 1))}
+          onTogglePlay={handleMasterPlayToggle}
+          onNextLine={() => handleJumpToSentence(Math.min(activeSubtitles.length - 1, safeLineIndex + 1))}
+          onSelectFocus={(focus) => handleSelectMode(focus)}
+          onToggleLoop={() => {
+            lastLoopSeekRef.current = null;
+            const nextVal = !isLoopSentence;
+            setIsLoopSentence(nextVal);
+            triggerToast(nextVal ? '已开启每一句循环' : '已关闭循环');
+          }}
+          onChangePlaybackRate={(rate) => handleSetPlaybackRate(rate)}
+          onToggleFullscreen={toggleFullscreen}
+        />
+      )}
 
       {/* 5. 装载法谈与双视频弹窗 (统一整合链接装载与法谈字幕于同一弹窗) */}
       {showPasteModal && (

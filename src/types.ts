@@ -33,6 +33,7 @@ export interface SubtitleLine {
   thai: string;
   romanization: string; // Chula adapted IPA
   chinese: string;
+  english?: string; // 英文原义对照（如 Buddhist Chants Pali-Thai-English）
   dhammaNote?: string; // 法义讲解与背景提示
   pali?: string; // 巴利语原文 (IAST 罗马转写为主显示)
   words: WordToken[];
@@ -223,6 +224,17 @@ export interface CuratedLesson {
   approvedBy?: string;
   approvedAt?: string;
   reviewNote?: string;
+  mediaLinks?: ChantMediaLink[]; // 多源音视频对照链接（YouTube、精确时间戳跳转、直链 MP3、官网参考）
+}
+
+export interface ChantMediaLink {
+  id: string;
+  label: string;
+  kind: 'youtube' | 'youtube_timestamp' | 'mp3' | 'reference';
+  url: string;
+  startSeconds?: number;
+  description?: string;
+  isPrimary?: boolean;
 }
 
 export interface YouTubePairedVideoItem {

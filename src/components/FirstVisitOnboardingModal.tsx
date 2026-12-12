@@ -137,30 +137,30 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
 
             {/* 近期新功能速览（Intro 亮点） */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-              <div className="rounded-xl bg-slate-950/75 border border-amber-500/20 px-3 py-2 flex items-start gap-2">
-                <GitBranch className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-slate-950/75 border border-emerald-500/20 px-3 py-2 flex items-start gap-2">
+                <Volume2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-amber-200">法语连线打字 Top 100</div>
+                  <div className="text-[11px] font-bold text-emerald-200">随身播放栏 · 一键全屏沉浸</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    Top 10–100 分层进阶、跨多场开示原句抽样与点词听音盲打
+                    翻到哪点底部「沉浸」即可全屏跟读；早晚课/三皈五戒巴利主显且即点即读
                   </p>
                 </div>
               </div>
               <div className="rounded-xl bg-slate-950/75 border border-sky-500/20 px-3 py-2 flex items-start gap-2">
                 <CalendarDays className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-sky-200">3小时共修 · 全网7站同步</div>
+                  <div className="text-[11px] font-bold text-sky-200">3小时共修 · 巴利常诵与直链 MP3</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    12.07–12.13 新课表、第17届禅修营新传与99场双语归档
+                    含 Wat Pacharoenrat 邀请天神/早晚课/护卫经、19 篇精校课件与时间戳直达
                   </p>
                 </div>
               </div>
-              <div className="rounded-xl bg-slate-950/75 border border-emerald-500/20 px-3 py-2 flex items-start gap-2">
-                <Volume2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-slate-950/75 border border-amber-500/20 px-3 py-2 flex items-start gap-2">
+                <GitBranch className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <div className="text-[11px] font-bold text-emerald-200">手机沉浸 &amp; 即点即读</div>
+                  <div className="text-[11px] font-bold text-amber-200">法语连线打字 Top 100</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    手机一屏逐词卡拉OK，安卓与 iOS 点词点句皆可顺畅朗读
+                    Top 10–100 分层进阶、跨 19 篇精校语料抽样与点词听音盲打
                   </p>
                 </div>
               </div>
@@ -233,7 +233,7 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <div className="min-w-0">
                   <div className="text-sm font-bold text-white">音频学习（推荐 · 全球通用）</div>
                   <p className="text-xs text-slate-400 mt-0.5 leading-snug">
-                    海内外皆可用：听隆波开示 MP3、离线缓存与全套逐词字幕
+                    海内外皆可用：听 2026/2025 官方开示与慈经/四无量心直链 MP3、19 篇逐词/巴利常诵字幕
                   </p>
                 </div>
               </button>
@@ -259,7 +259,7 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <div className="min-w-0">
                   <div className="text-sm font-bold text-white">视频学习（YouTube）</div>
                   <p className="text-xs text-slate-400 mt-0.5 leading-snug">
-                    可用 YouTube 时：泰中双视频同步对照，共用同一套字幕
+                    可用 YouTube 时：99 场泰中双视频同步对照与巴利早晚课诵，共用同一套字幕
                   </p>
                 </div>
               </button>

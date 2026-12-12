@@ -9,6 +9,7 @@ import { LUANGPOR_NOV_01_TALK_TITLE, LUANGPOR_NOV_01_TALK_ZH_TITLE, LUANGPOR_NOV
 import { LUANGPOR_NOV_21_TALK_TITLE, LUANGPOR_NOV_21_TALK_ZH_TITLE, LUANGPOR_NOV_21_SUBTITLES } from './luangporTalk21Nov';
 import { LUANGPOR_NOV_22_TALK_TITLE, LUANGPOR_NOV_22_TALK_ZH_TITLE, LUANGPOR_NOV_22_SUBTITLES } from './luangporTalk22Nov';
 import { LUANGPOR_DEC_05_TALK_TITLE, LUANGPOR_DEC_05_TALK_ZH_TITLE, LUANGPOR_DEC_05_SUBTITLES } from './luangporTalk05Dec';
+import { KRUBA_MON_20260611_TALK_TITLE, KRUBA_MON_20260611_TALK_ZH_TITLE, KRUBA_MON_20260611_SUBTITLES } from './krubaMon20260611';
 import { LUANGPOR_NOV_28_TALK_TITLE, LUANGPOR_NOV_28_TALK_ZH_TITLE, LUANGPOR_NOV_28_SUBTITLES } from './luangporTalk28Nov';
 import { AJAHN_SOMCHAI_20180507_TALK_TITLE, AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE, AJAHN_SOMCHAI_20180507_SUBTITLES } from './ajahnSomchai20180507';
 import { AJAHN_SOMCHAI_20221005_TALK_TITLE, AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE, AJAHN_SOMCHAI_20221005_SUBTITLES } from './ajahnSomchai20221005';
@@ -117,6 +118,24 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     description: 'Wat Suan Santidham 官方直播 & 解脱园中文同传（2026年12月05日《培育正念之因》），已完成全篇 924 句精细拆词、朱拉隆功五调音标核校、巴利核心词根注释及双轨精准绑定。'
   },
   {
+    id: 'lesson_20260611',
+    date: '2026-06-11',
+    dateDisplay: '2026年6月11日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=a_U4YqEyo5A',
+    thaiVideoId: 'a_U4YqEyo5A',
+    thaiTitle: KRUBA_MON_20260611_TALK_TITLE,
+    chineseVideoUrl: '',
+    chineseVideoId: '',
+    chineseTitle: KRUBA_MON_20260611_TALK_ZH_TITLE,
+    combinedTitle: `${KRUBA_MON_20260611_TALK_ZH_TITLE} ｜ ${KRUBA_MON_20260611_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '精校字幕与巴利词根拆解 (376句全篇)',
+    sentenceCount: KRUBA_MON_20260611_SUBTITLES.length,
+    offsetSeconds: 0.0,
+    subtitles: KRUBA_MON_20260611_SUBTITLES,
+    description: '库巴蒙尊者（พระธนุสรณ์ จิรสรโณ / ครูบาม่อน）于拉玛九医院（โรงพยาบาลพระรามเก้า）所作《修习正念（ฝึกเจริญสติ）》专题开示（2026年6月11日 / 佛历2569年）。已完成全篇 376 句 ASR 勘误精校、朱拉隆功 Adapted IPA 五声调注音、正统佛法译文与巴利核心词根词源拆解。'
+  },
+  {
     id: 'lesson_pali_morning_chanting',
     date: '',
     dateDisplay: '巴利原文 · 泰语为辅',
@@ -128,11 +147,11 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     chineseTitle: PALI_MORNING_CHANTING_ZH_TITLE,
     combinedTitle: `${PALI_MORNING_CHANTING_ZH_TITLE} ｜ ${PALI_MORNING_CHANTING_TITLE}`,
     subtitleType: 'manual_verified',
-    subtitleStatusLabel: '巴利早晚课精校字幕 (87句全篇)',
-    sentenceCount: 87,
+    subtitleStatusLabel: `巴利早晚课精校字幕 (${PALI_MORNING_CHANTING_SUBTITLES.length}屏翻页全篇)`,
+    sentenceCount: PALI_MORNING_CHANTING_SUBTITLES.length,
     offsetSeconds: 0.0,
     subtitles: PALI_MORNING_CHANTING_SUBTITLES,
-    description: '南传早晚课（巴利原文）+ 五思法 + 隆波·慈悲喜舍（VkSSG7ZUxV0）：以巴利语原文为主、泰语诵读音标为辅，涵盖礼敬三宝偈、三皈依、佛法僧随念、五思法及四无量心慈悲喜舍与功德回向全篇 87 句精校字幕。'
+    description: '南传早晚课（巴利原文）+ 五思法 + 隆波·慈悲喜舍（VkSSG7ZUxV0）：以巴利语罗马正字为主、泰语诵读音标为辅，严格按照视频屏幕翻页切分，涵盖礼敬三宝偈、三皈依、佛法僧随念、五思法及四无量心慈悲喜舍与泰语功德回向全篇词根语法拆解与纯现代口语大白话精校字幕。'
   },
   {
     id: 'lesson_pali_five_precepts',

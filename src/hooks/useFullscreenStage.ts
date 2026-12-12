@@ -11,7 +11,7 @@ export function useFullscreenStage() {
 
   const enterFullscreen = useCallback(() => {
     setIsFullscreen(true);
-    const el = stageRef.current;
+    const el = typeof document !== 'undefined' ? document.documentElement : null;
     if (el && typeof el.requestFullscreen === 'function') {
       el.requestFullscreen().catch(() => {
         // iFrame 或移动端不支持原生 Fullscreen API 时，CSS fixed inset-0 兜底已自动生效

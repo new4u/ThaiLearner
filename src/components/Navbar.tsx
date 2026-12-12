@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md shadow-amber-500/20 font-black'
                 : 'text-amber-200/90 hover:text-white hover:bg-slate-800/80'
             }`}
-            title="法谈共学主工作台（页内可直接切换音频学习与视频学习，共用同一套课件与字幕）"
+            title="法谈共学主工作台（页内可直接切换音频与视频学习，底部播放栏支持随时一键全屏沉浸）"
           >
             {lastMediaTab === 'dual_sync_player' ? (
               <Video className="w-3.5 h-3.5 shrink-0" />
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md shadow-amber-500/20 font-black'
                 : 'text-amber-200/85 hover:text-white hover:bg-slate-800/80'
             }`}
-            title="日常 3 小时共修课表（已更新至 2026.12.07–12.13 · 第 1970–1976 天，直连站内法谈与外搜提示）"
+            title="日常 3 小时共修（含巴利原文常诵仪轨：三皈五戒·早晚课，及本周 2026.12.07–12.13 Zoom 课表）"
           >
             <CalendarDays className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden md:inline">日常 3 小时共修</span>

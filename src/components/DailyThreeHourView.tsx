@@ -2,13 +2,17 @@ import React, { useMemo, useState } from 'react';
 import {
   CalendarDays,
   Check,
+  Clock,
   Copy,
   ExternalLink,
   Headphones,
   Image as ImageIcon,
+  Music,
+  Play,
   Radio,
   Search,
   Sparkles,
+  Square,
   Video,
   X,
   BookOpen,
@@ -20,7 +24,7 @@ import {
   DailyPracticeSession,
   resolveScheduleSessionResources,
 } from '../data/dailyThreeHourSchedule';
-import { CuratedLesson } from '../types';
+import { ChantMediaLink, CuratedLesson } from '../types';
 
 export interface DailyThreeHourAudioTrackPayload {
   mp3Url: string;
@@ -34,6 +38,7 @@ export interface DailyThreeHourVideoPairPayload {
   thaiVideoUrl: string;
   chineseVideoUrl?: string;
   title?: string;
+  startSeconds?: number;
 }
 
 interface DailyThreeHourViewProps {
@@ -77,6 +82,10 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedZoom, setCopiedZoom] = useState<boolean>(false);
   const [showPosterModal, setShowPosterModal] = useState<boolean>(false);
+  const [activeInlineMp3, setActiveInlineMp3] = useState<{
+    sessionId: string;
+    link: ChantMediaLink;
+  } | null>(null);
 
   const enrichedDays = useMemo(() => {
     return schedule.days.map((day) => ({
@@ -123,6 +132,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
         session.periodLabel,
         resolved.matchedLesson?.title || '',
         resolved.matchedLesson?.chineseTitle || '',
+        ...(resolved.matchedLesson?.mediaLinks?.map((m) => `${m.label} ${m.description || ''}`) || []),
       ]
         .join(' ')
         .toLowerCase();
@@ -392,7 +402,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
         </div>
       </section>
 
-      {/* 共修常诵仪轨：受持三皈五戒 + 南传早晚课 + 五思法 + 隆波·慈悲喜舍 */}
+      {/* 共修常诵仪轨：邀请天神前导 + 受持五戒 + Wat Pacharoenrat 早晚课与护卫经总集 */}
       {commonChantingSessions.length > 0 && (
         <article className="rounded-2xl border border-amber-500/35 bg-slate-900/70 overflow-hidden shadow-lg">
           <div className="px-4 sm:px-5 py-3 bg-slate-950/80 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
@@ -403,7 +413,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
               </h2>
             </div>
             <span className="text-xs text-slate-400">
-              每日共修随喜受持五戒与早晚课诵
+              含《Buddhist Chants · Wat Pacharoenrat》早晚课、邀请天神、护卫经与直链 MP3
             </span>
           </div>
 
@@ -411,69 +421,210 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
             {commonChantingSessions.map(({ session, resolved }) => {
               const { matchedLesson, matchedYouTube } = resolved;
               const videoUrl = matchedYouTube?.thai?.url || matchedLesson?.thaiVideoUrl || '';
+              const mediaLinks = matchedLesson?.mediaLinks || [];
+              const inlineForSession =
+                activeInlineMp3 && activeInlineMp3.sessionId === session.id ? activeInlineMp3 : null;
               return (
                 <div
                   key={session.id}
-                  className="p-4 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-900/90 transition-colors"
+                  className="p-4 sm:px-5 sm:py-4 space-y-3 hover:bg-slate-900/90 transition-colors"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
-                    <div className="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0 sm:w-20">
-                      <span className="text-xs sm:text-sm font-extrabold text-amber-300 leading-tight">
-                        {session.timeSlot}
-                      </span>
-                      <span className="text-xs text-slate-400">
-                        {session.periodLabel}
-                      </span>
-                    </div>
-
-                    <div className="space-y-1 flex-1 min-w-0">
-                      <h3 className="text-sm sm:text-base font-bold text-slate-100 leading-snug">
-                        {matchedLesson?.chineseTitle || session.rawTitle}
-                      </h3>
-                      {matchedLesson?.title && (
-                        <p className="text-xs text-amber-200/85 truncate">
-                          {matchedLesson.title}
-                        </p>
-                      )}
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                        <span className="font-mono tabular-nums text-slate-300">
-                          {session.talkDateDisplay}
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
+                      <div className="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0 sm:w-20">
+                        <span className="text-xs sm:text-sm font-extrabold text-amber-300 leading-tight">
+                          {session.timeSlot}
                         </span>
-                        <span className="text-sky-300 font-medium">
-                          巴利原文主显 · 泰语注音为辅
+                        <span className="text-xs text-slate-400">
+                          {session.periodLabel}
                         </span>
                       </div>
+
+                      <div className="space-y-1 flex-1 min-w-0">
+                        <h3 className="text-sm sm:text-base font-bold text-slate-100 leading-snug">
+                          {matchedLesson?.chineseTitle || session.rawTitle}
+                        </h3>
+                        {matchedLesson?.title && (
+                          <p className="text-xs text-amber-200/85 truncate">
+                            {matchedLesson.title}
+                          </p>
+                        )}
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                          <span className="font-mono tabular-nums text-slate-300">
+                            {session.talkDateDisplay}
+                          </span>
+                          <span className="text-sky-300 font-medium">
+                            巴利原文主显 · 泰语与英中释义为辅
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="lg:w-[400px] xl:w-[440px] shrink-0 flex flex-wrap items-center lg:justify-end gap-2">
+                      {matchedLesson && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenCuratedLesson(matchedLesson.id)}
+                          className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>进入逐词课件</span>
+                        </button>
+                      )}
+                      {videoUrl && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenVideoPair({
+                              thaiVideoUrl: videoUrl,
+                              chineseVideoUrl: matchedYouTube?.chinese?.url || matchedLesson?.chineseVideoUrl || '',
+                              title: matchedLesson?.chineseTitle || session.rawTitle,
+                            })
+                          }
+                          className="px-3 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
+                        >
+                          <Video className="w-3.5 h-3.5" />
+                          <span>播放诵经视频</span>
+                        </button>
+                      )}
                     </div>
                   </div>
 
-                  <div className="lg:w-[400px] xl:w-[440px] shrink-0 flex flex-wrap items-center lg:justify-end gap-2">
-                    {matchedLesson && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenCuratedLesson(matchedLesson.id)}
-                        className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>进入逐词课件</span>
-                      </button>
-                    )}
-                    {videoUrl && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenVideoPair({
-                            thaiVideoUrl: videoUrl,
-                            chineseVideoUrl: matchedYouTube?.chinese?.url || matchedLesson?.chineseVideoUrl || '',
-                            title: matchedLesson?.chineseTitle || session.rawTitle,
-                          })
-                        }
-                        className="px-3 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
-                      >
-                        <Video className="w-3.5 h-3.5" />
-                        <span>播放诵经视频</span>
-                      </button>
-                    )}
-                  </div>
+                  {/* 多源影音链接与直链 MP3 / 时间戳跳转区 */}
+                  {mediaLinks.length > 0 && (
+                    <div className="sm:pl-[100px] space-y-2">
+                      <div className="text-[11px] font-semibold text-slate-400">
+                        多源影音 · 精准时间戳与直链 MP3（共 {mediaLinks.length} 源）
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {mediaLinks.map((link) => {
+                          if (link.kind === 'mp3') {
+                            const isInlineActive = inlineForSession?.link.id === link.id;
+                            return (
+                              <div
+                                key={link.id}
+                                className="inline-flex items-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 overflow-hidden"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveInlineMp3(
+                                      isInlineActive ? null : { sessionId: session.id, link }
+                                    )
+                                  }
+                                  title={link.description || link.label}
+                                  className="px-2.5 py-1 text-[11px] font-semibold text-emerald-200 hover:bg-emerald-500/20 flex items-center gap-1.5 cursor-pointer transition"
+                                >
+                                  {isInlineActive ? (
+                                    <Square className="w-3 h-3 text-emerald-300" />
+                                  ) : (
+                                    <Play className="w-3 h-3 text-emerald-300" />
+                                  )}
+                                  <Music className="w-3 h-3 text-emerald-400" />
+                                  <span>{link.label}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (matchedLesson) {
+                                      onOpenCuratedLesson(matchedLesson.id);
+                                    }
+                                    onOpenAudioTrack({
+                                      mp3Url: link.url,
+                                      fileName: link.label,
+                                      trackType: 'thai_audio',
+                                    });
+                                  }}
+                                  className="px-2 py-1 border-l border-emerald-500/30 text-[10px] font-medium text-emerald-300 hover:bg-emerald-500/25 cursor-pointer transition"
+                                  title="加载到音频主播放器并联动巴利课件"
+                                >
+                                  主播放器
+                                </button>
+                              </div>
+                            );
+                          }
+
+                          if (link.kind === 'youtube' || link.kind === 'youtube_timestamp') {
+                            return (
+                              <div
+                                key={link.id}
+                                className="inline-flex items-center rounded-lg border border-slate-700 bg-slate-950/80 overflow-hidden"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onOpenVideoPair({
+                                      thaiVideoUrl: link.url,
+                                      chineseVideoUrl: matchedLesson?.chineseVideoUrl || '',
+                                      title: `${matchedLesson?.chineseTitle || session.rawTitle} · ${link.label}`,
+                                      startSeconds: link.startSeconds,
+                                    })
+                                  }
+                                  title={link.description || link.label}
+                                  className="px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:text-amber-200 hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer transition"
+                                >
+                                  {link.kind === 'youtube_timestamp' ? (
+                                    <Clock className="w-3 h-3 text-amber-400 shrink-0" />
+                                  ) : (
+                                    <Video className="w-3 h-3 text-sky-400 shrink-0" />
+                                  )}
+                                  <span>{link.label}</span>
+                                </button>
+                                <a
+                                  href={link.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="px-1.5 py-1 border-l border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                  title="在 YouTube 新标签打开"
+                                >
+                                  <ExternalLink className="w-3 h-3" />
+                                </a>
+                              </div>
+                            );
+                          }
+
+                          return (
+                            <a
+                              key={link.id}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={link.description || link.label}
+                              className="px-2.5 py-1 rounded-lg border border-slate-700/80 bg-slate-950/70 hover:bg-slate-800 text-[11px] font-medium text-slate-300 hover:text-white inline-flex items-center gap-1.5 transition"
+                            >
+                              <span>{link.label}</span>
+                              <ExternalLink className="w-3 h-3 text-slate-400" />
+                            </a>
+                          );
+                        })}
+                      </div>
+
+                      {inlineForSession && (
+                        <div className="rounded-xl border border-emerald-500/40 bg-slate-950/90 p-2.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                          <div className="flex items-center justify-between gap-2 min-w-0 sm:max-w-[240px]">
+                            <span className="text-xs font-semibold text-emerald-200 truncate">
+                              {inlineForSession.link.label}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setActiveInlineMp3(null)}
+                              className="text-slate-400 hover:text-white p-0.5 cursor-pointer"
+                              aria-label="收起 MP3 试听"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                          <audio
+                            key={inlineForSession.link.url}
+                            controls
+                            autoPlay
+                            src={inlineForSession.link.url}
+                            className="w-full h-8"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               );
             })}

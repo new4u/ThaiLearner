@@ -171,10 +171,16 @@ export function findCuratedLessonByThaiVideo(
 ): CuratedLesson | undefined {
   const thaiId = extractYouTubeVideoId(thaiVideoUrl);
   if (thaiId) {
-    return lessons.find((l) => {
+    const primaryMatch = lessons.find((l) => {
       const lessonThaiId = l.thaiVideoId ? extractYouTubeVideoId(l.thaiVideoId) || l.thaiVideoId : extractYouTubeVideoId(l.thaiVideoUrl);
       return Boolean(lessonThaiId && lessonThaiId === thaiId);
     });
+    if (primaryMatch) return primaryMatch;
+    return lessons.find((l) =>
+      l.mediaLinks?.some(
+        (m) => m.kind === 'youtube' && extractYouTubeVideoId(m.url) === thaiId
+      )
+    );
   }
   const normalizedUrl = (thaiVideoUrl || '').trim();
   if (!normalizedUrl) return undefined;
@@ -197,6 +203,13 @@ export function findCuratedLessonByAudioMeta(
   if (params.matchedLessonId) {
     const byId = lessons.find((l) => l.id === params.matchedLessonId);
     if (byId) return byId;
+  }
+  const normalizedMp3 = (params.rawMp3Url || '').trim();
+  if (normalizedMp3) {
+    const byMediaLink = lessons.find((l) =>
+      l.mediaLinks?.some((m) => m.kind === 'mp3' && m.url.trim() === normalizedMp3)
+    );
+    if (byMediaLink) return byMediaLink;
   }
   const inferredDate = inferGregorianDateFromAudio(params);
   if (inferredDate) {

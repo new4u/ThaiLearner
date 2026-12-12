@@ -58,6 +58,12 @@ import {
   LUANGPOR_DEC_05_SUBTITLES
 } from './luangporTalk05Dec';
 import {
+  KRUBA_MON_20260611_TALK_TITLE,
+  KRUBA_MON_20260611_TALK_ZH_TITLE,
+  KRUBA_MON_20260611_KEY_TERMS,
+  KRUBA_MON_20260611_SUBTITLES
+} from './krubaMon20260611';
+import {
   LUANGPOR_NOV_28_TALK_TITLE,
   LUANGPOR_NOV_28_TALK_ZH_TITLE,
   LUANGPOR_NOV_28_KEY_TERMS,
@@ -87,6 +93,7 @@ import {
   PALI_MORNING_CHANTING_KEY_TERMS,
   PALI_MORNING_CHANTING_SUBTITLES
 } from './paliMorningChanting';
+import { WAT_PACHAROENRAT_CHANT_LESSONS } from './watPacharoenratChants';
 
 // 2026年10月17日官方开示 6 大核心巴利法词
 export const DAILY_PRACTICE_KEY_TERMS = [
@@ -259,20 +266,39 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     subtitles: LUANGPOR_DEC_05_SUBTITLES
   },
   {
+    id: 'lesson_20260611',
+    date: '2026-06-11',
+    title: KRUBA_MON_20260611_TALK_TITLE,
+    chineseTitle: KRUBA_MON_20260611_TALK_ZH_TITLE,
+    speaker: '库巴蒙尊者 (พระธนุสรณ์ จิรสรโณ / ครูบาม่อน)',
+    source: '拉玛九医院专题开示 · YouTube 原声全篇 (376句精校对齐 · 含巴利词根拆解)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=a_U4YqEyo5A',
+    chineseVideoUrl: '',
+    thaiVideoId: 'a_U4YqEyo5A',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: KRUBA_MON_20260611_SUBTITLES.length,
+    curationType: 'official',
+    alignedBy: '官方精校 · 巴利词根与朱拉隆功五调音标',
+    tags: ['06月11日专题开示', '库巴蒙尊者', '376句全篇对齐', '巴利词根拆解'],
+    keyTerms: KRUBA_MON_20260611_KEY_TERMS,
+    subtitles: KRUBA_MON_20260611_SUBTITLES
+  },
+  {
     id: 'lesson_pali_morning_chanting',
     date: '',
     title: PALI_MORNING_CHANTING_TITLE,
     chineseTitle: PALI_MORNING_CHANTING_ZH_TITLE,
     speaker: '上座部早晚课诵 · 五思法与慈悲喜舍（台湾四念处学会辑）',
-    source: 'YouTube 巴利诵经精校影音（87句逐词卡拉OK · 巴利原文为主，泰语注音为辅）',
+    source: 'YouTube 巴利诵经精校影音（屏幕画面翻页逐词卡拉OK · 罗马巴利原文为主，泰语注音为辅）',
     thaiVideoUrl: 'https://www.youtube.com/watch?v=VkSSG7ZUxV0',
     chineseVideoUrl: '',
     thaiVideoId: 'VkSSG7ZUxV0',
     chineseVideoId: '',
     defaultOffsetSeconds: 0.0,
-    totalSentences: 87,
+    totalSentences: PALI_MORNING_CHANTING_SUBTITLES.length,
     curationType: 'official',
-    alignedBy: '巴利原文与泰音精校',
+    alignedBy: '严格按屏幕画面翻页切分 · 巴利真词根拆解与纯现代大白话',
     tags: [],
     keyTerms: PALI_MORNING_CHANTING_KEY_TERMS,
     subtitles: PALI_MORNING_CHANTING_SUBTITLES
@@ -296,6 +322,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     keyTerms: PALI_FIVE_PRECEPTS_KEY_TERMS,
     subtitles: PALI_FIVE_PRECEPTS_SUBTITLES
   },
+  ...WAT_PACHAROENRAT_CHANT_LESSONS,
   {
     id: 'lesson_20261128',
     date: '2026-11-28',

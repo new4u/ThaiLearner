@@ -20,7 +20,7 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
   if (!word) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
+    <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
       <div className="relative w-full max-w-lg bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl p-6 text-slate-100 overflow-hidden">
         {/* Subtle decorative background glow */}
         <div className="absolute -top-12 -right-12 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -50,10 +50,21 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
         {/* Main Word Display */}
         <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
           <div>
-            <div className="text-4xl font-bold tracking-wide text-amber-400 font-thai">
-              {word.thai}
-            </div>
-            <div className="mt-1 text-lg font-mono text-cyan-300 font-medium">
+            {word.pali ? (
+              <>
+                <div className="text-3xl sm:text-4xl font-extrabold tracking-wide text-amber-300">
+                  {word.pali}
+                </div>
+                <div className="text-base sm:text-lg text-slate-300 font-thai mt-0.5">
+                  {word.thai}
+                </div>
+              </>
+            ) : (
+              <div className="text-4xl font-bold tracking-wide text-amber-400 font-thai">
+                {word.thai}
+              </div>
+            )}
+            <div className="mt-1 text-base sm:text-lg font-mono text-cyan-300 font-medium">
               /{word.romanization}/
             </div>
           </div>

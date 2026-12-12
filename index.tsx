@@ -300,6 +300,7 @@ const App: React.FC = () => {
     thaiVideoUrl: string;
     chineseVideoUrl?: string;
     title?: string;
+    startSeconds?: number;
     nonce: number;
   } | null>(null);
 

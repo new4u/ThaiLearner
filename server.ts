@@ -67,6 +67,7 @@ async function createAppServer() {
   const LESSON_DATE_MAP: Record<string, string> = {
     '2018-05-07': 'lesson_20180507',
     '2022-10-05': 'lesson_20221005',
+    '2026-06-11': 'lesson_20260611',
     '2026-10-10': 'lesson_20261010',
     '2026-10-17': 'lesson_20261017',
     '2026-10-18': 'lesson_20261018',
@@ -1719,40 +1720,21 @@ async function createAppServer() {
     }
   });
 
-  if (!IS_PROD) {
-    let viteMiddleware: ((req: Request, res: Response, next: (err?: any) => void) => void) | null = null;
-    const viteReadyPromise = import('vite')
-      .then(({ createServer: createViteServer }) =>
-        createViteServer({
-          server: { middlewareMode: true, hmr: false },
-          appType: 'spa',
-        })
-      )
-      .then((vite) => {
-        viteMiddleware = vite.middlewares;
-        return vite;
-      })
-      .catch((err) => {
-        console.error('Failed to initialize Vite dev middleware:', err);
-        throw err;
-      });
+  let viteInstance: any = null;
 
-    app.use(async (req, res, next) => {
-      if (viteMiddleware) {
-        viteMiddleware(req, res, next);
-        return;
-      }
-      try {
-        await viteReadyPromise;
-        if (viteMiddleware) {
-          viteMiddleware(req, res, next);
-          return;
-        }
-        next();
-      } catch (err) {
-        next(err);
-      }
+  if (!IS_PROD) {
+    const { createServer: createViteServer } = await import('vite');
+    viteInstance = await createViteServer({
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        watch: {
+          ignored: ['**/node_modules/**', '**/dist/**', '**/.aistudio/**', '**/scripts/**'],
+        },
+      },
+      appType: 'spa',
     });
+    app.use(viteInstance.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
@@ -1764,14 +1746,52 @@ async function createAppServer() {
     });
   }
 
-  const server = app.listen(PORT, HOST, () => {
-    console.log(`Taixue server running on http://${HOST}:${PORT} (${IS_PROD ? 'prod' : 'dev'})`);
-  });
-  server.on('error', (err) => {
-    console.error('HTTP server listen error:', err);
-    process.exit(1);
-  });
+  let server: ReturnType<typeof app.listen>;
+  let listenAttempts = 0;
+
+  const startListening = () => {
+    server = app.listen(PORT, HOST, () => {
+      console.log(`Taixue server running on http://${HOST}:${PORT} (${IS_PROD ? 'prod' : 'dev'})`);
+    });
+    server.on('error', (err: any) => {
+      if (err?.code === 'EADDRINUSE' && listenAttempts < 5) {
+        listenAttempts += 1;
+        console.warn(`Port ${PORT} busy, retrying listen (${listenAttempts}/5)...`);
+        setTimeout(startListening, 500);
+        return;
+      }
+      console.error('HTTP server listen error:', err);
+      process.exit(1);
+    });
+  };
+
+  startListening();
+
+  const shutdown = async () => {
+    try {
+      if (viteInstance) {
+        await viteInstance.close();
+      }
+    } catch {}
+    try {
+      server?.close(() => process.exit(0));
+      setTimeout(() => process.exit(0), 1500).unref();
+    } catch {
+      process.exit(0);
+    }
+  };
+
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
 }
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Promise Rejection in server:', reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception in server:', err);
+});
 
 createAppServer().catch((err) => {
   console.error('Failed to start server:', err);
