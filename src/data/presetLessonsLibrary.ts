@@ -650,9 +650,14 @@ export function getAllCuratedLessons(): CuratedLesson[] {
             (lesson.id === 'lesson_20261017' ? (overrides['lesson_daily_life_practice'] as any) : undefined) ||
             (lesson.id === 'lesson_20261018' ? (overrides['lesson_20261018_flagship'] as any) : undefined);
           if (override) {
+            const isStaleDevasOverride =
+              lesson.id === 'invitation_to_devas' &&
+              ['Q8XvClAiBtM', 'oTDsibHYoks', 'AsC4fF37430', 'lowRalTDiR8', 'O8jwW5HEVWw'].includes(
+                String(override.thaiVideoId || '')
+              );
             return {
               ...lesson,
-              ...override,
+              ...(isStaleDevasOverride ? {} : override),
               title: lesson.title,
               chineseTitle: lesson.chineseTitle,
               subtitles: lesson.subtitles
