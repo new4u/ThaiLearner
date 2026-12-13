@@ -35,7 +35,7 @@ import {
 } from '../utils/tampermonkeyImport';
 import { thaiAudio } from '../utils/thaiAudioSynthesizer';
 import { 
-  Play, Pause, RotateCcw, Volume2, Volume1, Settings, Sparkles, CheckCircle2,
+  Play, Pause, RotateCcw, Volume2, Settings, Sparkles, CheckCircle2,
   Repeat, Headphones, Video, BookOpen, Check, Search, ClipboardPaste,
   SlidersHorizontal, Clock, Bot, Copy, ChevronLeft, ChevronRight,
   FolderOpen, Upload, FileText, FileCheck2, Trash2, Library, X, ExternalLink,
@@ -316,19 +316,10 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     return true;
   });
 
-  // 4. 声道管理与伴弱音量 (Dim)
+  // 4. 声道管理与音量
   const [audioFocus, setAudioFocus] = useState<'thai' | 'chinese' | 'both'>('both');
-  const [thaiVol, setThaiVol] = useState(100);
-  const [chineseVol, setChineseVol] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('luangpor_chinese_dim_vol');
-      if (saved !== null) {
-        const val = parseInt(saved, 10);
-        if (!isNaN(val) && val >= 0 && val <= 100) return val;
-      }
-    } catch {}
-    return 70; // 默认采用 70% 伴弱飘心音量 (-30% 递减)
-  });
+  const [thaiVol] = useState(100);
+  const [chineseVol] = useState(100);
 
   // 5. 纯净每一句循环与播放倍速
   const [isLoopSentence, setIsLoopSentence] = useState(false);
@@ -934,46 +925,6 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
       chineseHtml5MediaRef.current.playbackRate = playbackRate;
     }
   }, [playbackRate, isThaiOfflineActive, isChineseOfflineActive, thaiOfflineAudio?.url, chineseOfflineAudio?.url]);
-
-  // 调整中文伴弱音量 (以 30% 幅度递减：100% -> 70% -> 40% -> 10%)
-  const handleSetChineseVol = useCallback((vol: number) => {
-    setChineseVol(vol);
-    try {
-      localStorage.setItem('luangpor_chinese_dim_vol', vol.toString());
-    } catch {}
-
-    // 如果之前是仅听泰语模式，用户调节中文音量表明需要伴随听中文，自动切换为有效声道
-    if (audioFocus === 'thai') {
-      setAudioFocus(hasThaiMedia ? 'both' : 'chinese');
-    }
-
-    try {
-      chinesePlayerRef.current?.unMute?.();
-      chinesePlayerRef.current?.setVolume?.(vol);
-    } catch {}
-
-    const tip = vol === 100 
-      ? '中文音量已恢复 100% (标准同传)'
-      : vol === 70 
-      ? '中文伴弱 Dim: 70% (-30% 递减) · 意蕴飘心'
-      : vol === 40 
-      ? '中文伴弱 Dim: 40% (-60% 递减) · 轻声随听'
-      : '中文伴弱 Dim: 10% (-90% 递减) · 微声浸润';
-    triggerToast(tip);
-  }, [audioFocus, hasThaiMedia]);
-
-  // 循环递减中文音量 (移动端一键 Dim 快捷切换：100% -> 70% -> 40% -> 10% -> 100%)
-  const handleCycleChineseDim = useCallback(() => {
-    if (chineseVol > 70) {
-      handleSetChineseVol(70);
-    } else if (chineseVol > 40) {
-      handleSetChineseVol(40);
-    } else if (chineseVol > 10) {
-      handleSetChineseVol(10);
-    } else {
-      handleSetChineseVol(100);
-    }
-  }, [chineseVol, handleSetChineseVol]);
 
   const inspectThaiPlayerCaptions = useCallback((player: any) => {
     try {
@@ -2830,20 +2781,10 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                 )}
               </div>
 
-              {/* 中文伴弱随听音量与画面控制 */}
+              {/* 中文画面与独立播放控制 */}
               <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
                 {hasChineseMedia ? (
                   <>
-                    <button
-                      type="button"
-                      onClick={handleCycleChineseDim}
-                      className="px-2 py-1 rounded bg-stone-900/90 hover:bg-stone-800 text-amber-200 border border-amber-500/30 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer whitespace-nowrap"
-                      title="点击以30%幅度循环切换伴弱音量 (100% → 70% → 40% → 10%)"
-                    >
-                      <Volume1 className="w-3 h-3 text-amber-400" />
-                      <span>伴弱 {chineseVol}%</span>
-                    </button>
-
                     <button
                       type="button"
                       onClick={() => {
@@ -3232,40 +3173,6 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
           </div>
         )}
 
-        {/* 伴弱意蕴飘心提醒条 (当中文音量被减弱时，温润提示；沉浸全屏模式下隐藏) */}
-        {!isFullscreen && chineseVol < 100 && (
-          <div className="flex flex-wrap items-center justify-between gap-2.5 bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-transparent border border-amber-500/30 rounded-2xl p-3 text-xs text-amber-950 shadow-sm animate-fadeIn">
-            <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-900 flex items-center justify-center text-sm shrink-0">
-                🎐
-              </span>
-              <div>
-                <span className="font-bold text-[#452b14]">中文伴随音量: {chineseVol}%</span>
-                <span className="text-[#694827] text-[11px] ml-2">
-                  适合以泰语原声为主听闻。
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
-              <button
-                type="button"
-                onClick={handleCycleChineseDim}
-                className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] shadow-xs transition cursor-pointer"
-                title="继续以30%幅度递减"
-              >
-                Dim 递减音量
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSetChineseVol(100)}
-                className="px-2.5 py-1 rounded-lg bg-white hover:bg-stone-50 text-stone-700 font-semibold text-[11px] border border-stone-300 transition cursor-pointer"
-              >
-                恢复 100%
-              </button>
-            </div>
-          </div>
-        )}
-
         {/* 2. 当前聚焦精读句大卡 (Hero Active Sentence Stage: 集成卡拉OK交互演练与逐词彩色进度线条) */}
         {!currentLine && (
           <UnmatchedSubtitleBanner
@@ -3388,162 +3295,8 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
             data-tour-id="tour-karaoke-stage"
             className="bg-gradient-to-r from-amber-50/80 via-white to-amber-50/50 rounded-2xl p-5 sm:p-6 shadow-sm border border-amber-200/90 relative"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#b58940] text-white text-xs font-bold">
-                  第 {safeLineIndex + 1} 句
-                </span>
-                <span className="text-xs font-medium text-stone-400">
-                  / 共 {activeSubtitles.length} 句
-                </span>
-                <span className="text-xs font-mono text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded font-bold">
-                  {currentLine.timeStart}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleFullscreen}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
-                  title="一键全屏沉浸学习"
-                >
-                  {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-                  <span>{isFullscreen ? '退出全屏' : '全屏'}</span>
-                </button>
-
-                {/* 🎯 视频下方固定显示的进度对齐按钮 (一键校准视频与字幕同步) */}
-                <button
-                  type="button"
-                  onClick={handleAlignCurrent}
-                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
-                  title="立即校准对齐：以视频当前实际播放进度强力对齐字幕"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>🎯 对齐进度</span>
-                </button>
-
-                <button
-                  onClick={() => handleSpeakText(currentLine.thai)}
-                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300/80 text-amber-900 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
-                >
-                  <Volume2 className="w-3.5 h-3.5 text-[#b58940]" />
-                  <span>朗读泰文</span>
-                </button>
-
-                <button
-                  onClick={() => handlePracticeTyping(currentLine.thai)}
-                  className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
-                >
-                  <span>⌨️ 键盘打卡</span>
-                </button>
-              </div>
-            </div>
-
-            {/* 🎤 卡拉OK逐词高亮与交互演练样板栏 (满足用户直接试听、点击、测试彩色线条的需求) */}
-            <div className="my-3 p-3 rounded-xl bg-amber-500/10 border border-amber-300/80 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2 flex-wrap">
-                {/* 试听演练主控按钮 */}
-                <button
-                  type="button"
-                  onClick={handleToggleKaraokeDemo}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer ${
-                    isKaraokeDemoPlaying
-                      ? 'bg-amber-600 hover:bg-amber-700 text-white ring-2 ring-amber-400 animate-pulse'
-                      : 'bg-[#b58940] hover:bg-[#9a7231] text-white'
-                  }`}
-                  title="点击立即开始当前句的逐词显示高亮演练"
-                >
-                  {isKaraokeDemoPlaying ? (
-                    <>
-                      <Pause className="w-3.5 h-3.5" />
-                      <span>暂停演练</span>
-                    </>
-                  ) : (
-                    <>
-                      <Mic className="w-3.5 h-3.5" />
-                      <span>🎤 逐词显示试听</span>
-                    </>
-                  )}
-                </button>
-
-                {/* 重置回句首 */}
-                <button
-                  type="button"
-                  onClick={handleResetKaraokeDemo}
-                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-stone-700 border border-stone-300 text-xs font-semibold flex items-center gap-1 shadow-xs transition cursor-pointer"
-                  title="重置演练进度回句首起点"
-                >
-                  <RotateCcw className="w-3.5 h-3.5 text-stone-500" />
-                  <span>重置</span>
-                </button>
-
-                {/* 上一词 / 下一词 */}
-                <div className="flex items-center rounded-lg bg-white border border-stone-300 overflow-hidden shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => handleStepKaraokeSlot(-1)}
-                    className="px-2 py-1 hover:bg-amber-50 text-stone-700 text-xs font-semibold border-r border-stone-200 transition cursor-pointer flex items-center gap-0.5"
-                    title="高亮上一词并朗读"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                    <span>上词</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStepKaraokeSlot(1)}
-                    className="px-2 py-1 hover:bg-amber-50 text-stone-700 text-xs font-semibold transition cursor-pointer flex items-center gap-0.5"
-                    title="高亮下一词并朗读"
-                  >
-                    <span>下词</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                {/* 演练倍速选择 */}
-                <div className="flex items-center bg-white rounded-lg border border-stone-300 p-0.5 shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => setKaraokeDemoSpeed(0.75)}
-                    className={`px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer ${
-                      karaokeDemoSpeed === 0.75 ? 'bg-amber-500 text-white' : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                  >
-                    0.75x 慢速
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setKaraokeDemoSpeed(1.0)}
-                    className={`px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer ${
-                      karaokeDemoSpeed === 1.0 ? 'bg-amber-500 text-white' : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                  >
-                    1.0x 标准
-                  </button>
-                </div>
-              </div>
-
-              {/* 实时状态提示 */}
-              <div className="flex items-center gap-2 text-xs">
-                {activeSlotIndex >= 0 && currentWordSlots[activeSlotIndex] ? (
-                  <span className="flex items-center gap-1.5 font-medium text-amber-900 bg-white/90 px-2.5 py-1 rounded-full border border-amber-300/80 shadow-xs">
-                    <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
-                    <span>第 {activeSlotIndex + 1}/{currentWordSlots.length} 词:</span>
-                    <span className="font-bold text-[#2d2a26]">
-                      {currentWordSlots[activeSlotIndex].word.pali || currentWordSlots[activeSlotIndex].word.thai}
-                    </span>
-                    <span className="text-[#b58940] font-mono text-[11px]">/{currentWordSlots[activeSlotIndex].word.romanization}/</span>
-                  </span>
-                ) : (
-                  <span className="text-stone-500 text-[11px]">
-                    💡 点击任意单词或按“逐词显示试听”体验逐词高亮线条
-                  </span>
-                )}
-              </div>
-            </div>
-
             {/* 泰文超大字符与句内卡拉OK高亮 */}
-            <div className="text-2xl sm:text-3xl font-extrabold text-[#2d2a26] leading-relaxed tracking-wide my-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <div className="text-2xl sm:text-3xl font-extrabold text-[#2d2a26] leading-relaxed tracking-wide mt-0 mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
               {currentWordSlots.length > 0 ? (
                 currentWordSlots.map((slot, sIdx) => {
                   const pInfo = wordProgressMap[slot.wordId] || { progress: 0, status: 'pending' };
@@ -3679,6 +3432,161 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
                 {currentLine.dhammaNote}
               </div>
             )}
+
+            {/* 句序操作栏（置于当下字幕之下） */}
+            <div className="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3.5 border-t border-amber-200/70">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#b58940] text-white text-xs font-bold">
+                  第 {safeLineIndex + 1} 句
+                </span>
+                <span className="text-xs font-medium text-stone-400">
+                  / 共 {activeSubtitles.length} 句
+                </span>
+                <span className="text-xs font-mono text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded font-bold">
+                  {currentLine.timeStart}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={toggleFullscreen}
+                  className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+                  title="一键全屏沉浸学习"
+                >
+                  {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                  <span>{isFullscreen ? '退出全屏' : '全屏'}</span>
+                </button>
+
+                {/* 🎯 视频下方固定显示的进度对齐按钮 (一键校准视频与字幕同步) */}
+                <button
+                  type="button"
+                  onClick={handleAlignCurrent}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+                  title="立即校准对齐：以视频当前实际播放进度强力对齐字幕"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>🎯 对齐进度</span>
+                </button>
+
+                <button
+                  onClick={() => handleSpeakText(currentLine.thai)}
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300/80 text-amber-900 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+                >
+                  <Volume2 className="w-3.5 h-3.5 text-[#b58940]" />
+                  <span>朗读泰文</span>
+                </button>
+
+                <button
+                  onClick={() => handlePracticeTyping(currentLine.thai)}
+                  className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+                >
+                  <span>⌨️ 键盘打卡</span>
+                </button>
+              </div>
+            </div>
+
+            {/* 🎤 卡拉OK逐词高亮与交互演练样板栏（置于当下字幕之下） */}
+            <div className="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-300/80 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                {/* 试听演练主控按钮 */}
+                <button
+                  type="button"
+                  onClick={handleToggleKaraokeDemo}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer ${
+                    isKaraokeDemoPlaying
+                      ? 'bg-amber-600 hover:bg-amber-700 text-white ring-2 ring-amber-400 animate-pulse'
+                      : 'bg-[#b58940] hover:bg-[#9a7231] text-white'
+                  }`}
+                  title="点击立即开始当前句的逐词显示高亮演练"
+                >
+                  {isKaraokeDemoPlaying ? (
+                    <>
+                      <Pause className="w-3.5 h-3.5" />
+                      <span>暂停演练</span>
+                    </>
+                  ) : (
+                    <>
+                      <Mic className="w-3.5 h-3.5" />
+                      <span>🎤 逐词显示试听</span>
+                    </>
+                  )}
+                </button>
+
+                {/* 重置回句首 */}
+                <button
+                  type="button"
+                  onClick={handleResetKaraokeDemo}
+                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-stone-700 border border-stone-300 text-xs font-semibold flex items-center gap-1 shadow-xs transition cursor-pointer"
+                  title="重置演练进度回句首起点"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-stone-500" />
+                  <span>重置</span>
+                </button>
+
+                {/* 上一词 / 下一词 */}
+                <div className="flex items-center rounded-lg bg-white border border-stone-300 overflow-hidden shadow-xs">
+                  <button
+                    type="button"
+                    onClick={() => handleStepKaraokeSlot(-1)}
+                    className="px-2 py-1 hover:bg-amber-50 text-stone-700 text-xs font-semibold border-r border-stone-200 transition cursor-pointer flex items-center gap-0.5"
+                    title="高亮上一词并朗读"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <span>上词</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleStepKaraokeSlot(1)}
+                    className="px-2 py-1 hover:bg-amber-50 text-stone-700 text-xs font-semibold transition cursor-pointer flex items-center gap-0.5"
+                    title="高亮下一词并朗读"
+                  >
+                    <span>下词</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* 演练倍速选择 */}
+                <div className="flex items-center bg-white rounded-lg border border-stone-300 p-0.5 shadow-xs">
+                  <button
+                    type="button"
+                    onClick={() => setKaraokeDemoSpeed(0.75)}
+                    className={`px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer ${
+                      karaokeDemoSpeed === 0.75 ? 'bg-amber-500 text-white' : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    0.75x 慢速
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setKaraokeDemoSpeed(1.0)}
+                    className={`px-2 py-0.5 rounded text-[11px] font-bold transition cursor-pointer ${
+                      karaokeDemoSpeed === 1.0 ? 'bg-amber-500 text-white' : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    1.0x 标准
+                  </button>
+                </div>
+              </div>
+
+              {/* 实时状态提示 */}
+              <div className="flex items-center gap-2 text-xs">
+                {activeSlotIndex >= 0 && currentWordSlots[activeSlotIndex] ? (
+                  <span className="flex items-center gap-1.5 font-medium text-amber-900 bg-white/90 px-2.5 py-1 rounded-full border border-amber-300/80 shadow-xs">
+                    <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
+                    <span>第 {activeSlotIndex + 1}/{currentWordSlots.length} 词:</span>
+                    <span className="font-bold text-[#2d2a26]">
+                      {currentWordSlots[activeSlotIndex].word.pali || currentWordSlots[activeSlotIndex].word.thai}
+                    </span>
+                    <span className="text-[#b58940] font-mono text-[11px]">/{currentWordSlots[activeSlotIndex].word.romanization}/</span>
+                  </span>
+                ) : (
+                  <span className="text-stone-500 text-[11px]">
+                    💡 点击任意单词或按“逐词显示试听”体验逐词高亮线条
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
           )
         )}

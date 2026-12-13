@@ -662,33 +662,8 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
           </button>
         </div>
 
-        {/* 右：挑课件（多维筛选） + 选音/视频 + 离线录音库 + 字幕导入 */}
+        {/* 右：选音/视频 + 离线录音库 + 字幕导入 */}
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              if (isExpanded && panelTab === 'lessons') {
-                setIsExpanded(false);
-              } else {
-                setPanelTab('lessons');
-                setIsExpanded(true);
-              }
-            }}
-            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0 border ${
-              isExpanded && panelTab === 'lessons'
-                ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-xs'
-                : 'bg-[#faf7f2] hover:bg-amber-50 text-[#5b3f1e] border-[#d9c8a9]'
-            }`}
-          >
-            <Library className="w-3.5 h-3.5" />
-            <span className="tabular-nums">挑课件 ({lessons.length})</span>
-            {isExpanded && panelTab === 'lessons' ? (
-              <ChevronUp className="w-3.5 h-3.5" />
-            ) : (
-              <ChevronDown className="w-3.5 h-3.5" />
-            )}
-          </button>
-
           <button
             type="button"
             onClick={() => {
