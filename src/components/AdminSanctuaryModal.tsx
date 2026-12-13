@@ -110,7 +110,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
 
   // 课件库校准状态
   const [curatedLessons, setCuratedLessons] = useState<CuratedLesson[]>(() => getAllCuratedLessons());
-  const [selectedLessonId, setSelectedLessonId] = useState<string>('lesson_20261017');
+  const [selectedLessonId, setSelectedLessonId] = useState<string>(() => getAllCuratedLessons()[0]?.id || 'lesson_ajahn_kay_practice_roadmap');
   const [calibratedOffset, setCalibratedOffset] = useState<number>(0.0);
   const [saveCalibrationToast, setSaveCalibrationToast] = useState(false);
 

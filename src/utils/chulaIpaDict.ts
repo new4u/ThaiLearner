@@ -141,7 +141,7 @@ export const CHULA_IPA_DICTIONARY: Record<string, ChulaDictEntry> = {
   "อิทัปปัจจยตา": { ipa: "ʔì-tʰáp-pàt-cà-jáʔ-taa", cn: "此缘性(此有故彼有)", isCore: true, root: "巴利语 Idappaccayatā" },
   "ปุญญาภิสังขาร": { ipa: "pun-jaa-pʰí-sǎŋ-kʰǎan", cn: "福行(善造作)", isCore: true },
   "อภิสังขาร": { ipa: "ʔà-pʰí-sǎŋ-kʰǎan", cn: "造作行", isCore: true },
-  "ไตรลักษณ์": { ipa: "traaj-lák", cn: "三相/三法印", isCore: true, root: "巴利语 Tilakkhaṇa" },
+  "ไตรลักษณ์": { ipa: "traj-lák", cn: "三相/三法印", isCore: true, root: "巴利语 Tilakkhaṇa" },
   "เพ่ง": { ipa: "pʰêŋ", cn: "紧盯/死盯", isCore: true },
   "จ้อง": { ipa: "cɔ̂ŋ", cn: "注视/盯视", isCore: true },
   "แน่น": { ipa: "nɛ̂n", cn: "紧绷/沉紧", isCore: true },
@@ -1095,7 +1095,7 @@ export const CHULA_IPA_DICTIONARY: Record<string, ChulaDictEntry> = {
   "ตาก": { ipa: "tàak", cn: "晾晒" },
   "พ่อแม่ครูอาจารย์": { ipa: "pʰɔ̂ɔ-mɛ̂ɛ kʰruu-ʔaa-caan", cn: "大善知识/尊师", isCore: true },
   "ครูอาจารย์": { ipa: "kʰruu-ʔaa-caan", cn: "师长", isCore: true },
-  "ทั้งปวง": { ipa: "tʰáŋ-puang", cn: "一切/全体" },
+  "ทั้งปวง": { ipa: "tʰáŋ-puaŋ", cn: "一切/全体" },
   "โทสจริต": { ipa: "tʰoo-sà-cà-rìt", cn: "嗔行者/易怒性格", isCore: true },
   "เจ้าความคิด": { ipa: "câaw kʰwaam-kʰít", cn: "好思虑/爱胡思乱想" },
   "อิน": { ipa: "ʔin", cn: "入戏/投入" },
@@ -1692,7 +1692,7 @@ export const CHULA_IPA_DICTIONARY: Record<string, ChulaDictEntry> = {
   "อนุตตรธรรม": { ipa: "ʔà-nút-tà-rá-tʰam", cn: "无上法/道统法义", root: "อนุตตร(无上)+ธรรม(法)" },
   "สมถกรรมฐาน": { ipa: "sà-má-tʰà kam-má-tʰǎan", cn: "止禅业处", isCore: true, root: "สมถะ(止)+กรรมฐาน(业处)" },
   "วิปัสสนากรรมฐาน": { ipa: "wí-pàt-sà-naa kam-má-tʰǎan", cn: "观禅业处", isCore: true, root: "วิปัสสนา(观)+กรรมฐาน(业处)" },
-  "เจ้าชายสิทธัตถะ": { ipa: "câaw-cʰaaj sìt-tʰát-tʰà", cn: "悉达多太子" },
+  "เจ้าชายสิทธัตถะ": { ipa: "câaw-cʰaaj sìt-tʰát-tʰàʔ", cn: "悉达多太子" },
   "พระโพธิสัตว์": { ipa: "pʰrá pʰoo-tʰí-sàt", cn: "菩萨", isCore: true, root: "พระ(尊称)+โพธิ(觉悟)+สัตว์(有情)" },
   "โพธิสัตว์": { ipa: "pʰoo-tʰí-sàt", cn: "菩萨", isCore: true },
   "พระทีปังกร": { ipa: "pʰrá tʰii-paŋ-kɔɔn", cn: "燃灯佛（定光佛）" },
@@ -2046,7 +2046,7 @@ export const CHULA_IPA_DICTIONARY: Record<string, ChulaDictEntry> = {
   "เฮ้ย": { ipa: "hə̂əj", cn: "喂/嘿（口语招呼）" },
   "ครับๆ": { ipa: "kʰráp-kʰráp", cn: "是是是（恭敬应诺）" },
   "ถวาย": { ipa: "tʰà-wǎaj", cn: "供养/奉献", isCore: true },
-  "สลัด": { ipa: "sà-lʌ̀t", cn: "抖落/舍还", isCore: true },
+  "สลัด": { ipa: "sà-làt", cn: "抖落/舍还", isCore: true },
   "คืนให้": { ipa: "kʰɯɯn hâj", cn: "交还给" },
   "สมบัติ": { ipa: "sǒm-bàt", cn: "财产/所有物" },
   "ดิน": { ipa: "din", cn: "地（四大之土）" },
@@ -2237,191 +2237,506 @@ export const CHULA_IPA_DICTIONARY: Record<string, ChulaDictEntry> = {
   "มีส่วน": { ipa: "mii sùan", cn: "有份 / 共同参与" },
   "ผลบุญ": { ipa: "pʰǒn-bun", cn: "功德果报", isCore: true },
   "ข้าพเจ้า": { ipa: "kʰâa-pʰá-câw", cn: "我 / 弟子（正式谦称）" },
-  "เทอญ": { ipa: "tʰəən", cn: "愿成如是（庄严回向尾词）" }
+  "เทอญ": { ipa: "tʰəən", cn: "愿成如是（庄严回向尾词）" },
+
+  // === 《佛教的实修线路图》精校增补词汇 & 高频泰巴术语 ===
+  "อสังขาริกัง": { ipa: "ʔà-sǎŋ-kʰǎa-rí-kaŋ", cn: "无行（心自然生起，无需诱导）", isCore: true, root: "巴利语 Asaṅkhārikaṃ" },
+  "สสังขาริกัง": { ipa: "sà-sǎŋ-kʰǎa-rí-kaŋ", cn: "有行（需经引导劝勉而生起之心）", isCore: true, root: "巴利语 Sasaṅkhārikaṃ" },
+  "นามรูปปริจเฉทญาณ": { ipa: "naam-máʔ-rûup pà-rít-cʰèet-tʰáʔ-jaan", cn: "名色分别智", isCore: true, root: "巴利语 Nāmarūpaparicchedañāṇa" },
+  "สังขารุเปกขาญาณ": { ipa: "sǎŋ-kʰǎa-rú-pèek-kʰǎa-jaan", cn: "行舍智", isCore: true, root: "巴利语 Saṅkhārupekkhāñāṇa" },
+  "เอโกทิภาวะ": { ipa: "ʔee-koo-tʰí-pʰaa-wáʔ", cn: "心一境性（觉知者凸显）", isCore: true, root: "巴利语 Ekodibhāva" },
+  "บริกรรมนิมิต": { ipa: "bɔɔ-rí-kam ní-mít", cn: "遍作相（最初禅修所缘）", isCore: true, root: "巴利语 Parikamma-nimitta" },
+  "อุคคหนิมิต": { ipa: "ʔùk-kʰá-hàʔ ní-mít", cn: "取相", isCore: true, root: "巴利语 Uggaha-nimitta" },
+  "ปฏิภาคนิมิต": { ipa: "pà-tì-pʰâak ní-mít", cn: "似相", isCore: true, root: "巴利语 Paṭibhāga-nimitta" },
+  "อัปปนาสมาธิ": { ipa: "ʔàp-pà-naa sà-maa-tʰí", cn: "安止定", isCore: true, root: "巴利语 Appanā-samādhi" },
+  "โลกุตรผล": { ipa: "loo-kùt-tà-ráʔ pʰǒn", cn: "出世间果", isCore: true },
+  "โลกุตตรผล": { ipa: "loo-kùt-tà-ráʔ pʰǒn", cn: "出世间果", isCore: true },
+  "โลกุตรเหตุ": { ipa: "loo-kùt-tà-ráʔ hèet", cn: "出世间因", isCore: true },
+  "โลกุตตรเหตุ": { ipa: "loo-kùt-tà-ráʔ hèet", cn: "出世间因", isCore: true },
+  "พระสกิทาคามี": { ipa: "pʰráʔ sà-kì-tʰaa-kʰaa-mii", cn: "斯陀含 / 二果圣者", isCore: true },
+  "สกิทาคามี": { ipa: "sà-kì-tʰaa-kʰaa-mii", cn: "斯陀含 / 二果", isCore: true },
+  "อินทรียสังวร": { ipa: "ʔin-tʰríi-jáʔ-sǎŋ-wɔɔn", cn: "根律仪（守护六根）", isCore: true, root: "巴利语 Indriyasaṃvara" },
+  "สัมปยุต": { ipa: "sǎm-pà-jút", cn: "相应（与心相应共生）", isCore: true, root: "巴利语 Sampayutta" },
+  "กามฉันท์": { ipa: "kaam-má-cʰǎn", cn: "欲贪盖", isCore: true, root: "巴利语 Kāmacchanda" },
+  "พยาบาท": { ipa: "pʰá-jaa-bàat", cn: "嗔恚盖", isCore: true, root: "巴利语 Byāpāda" },
+  "ถีนมิทธะ": { ipa: "tʰǐi-ná-mít-tʰáʔ", cn: "昏沉睡眠盖", isCore: true, root: "巴利语 Thīnamiddha" },
+  "อุทธัจจกุกกุจจะ": { ipa: "ʔùt-tʰát-cà-kùk-kùt-càʔ", cn: "掉举恶作盖", isCore: true },
+  "วิจิกิจฉา": { ipa: "wí-cì-kìt-cʰǎa", cn: "疑盖", isCore: true },
+  "นิวรณ์": { ipa: "ní-wɔɔn", cn: "五盖", isCore: true, root: "巴利语 Nīvaraṇa" },
+  "นิมิต": { ipa: "ní-mít", cn: "相（禅修影像）", isCore: true, root: "巴利语 Nimitta" },
+  "สันตติ": { ipa: "sǎn-tà-tì", cn: "相续（连续错觉）", isCore: true, root: "巴利语 Santati" },
+  "วิปลาส": { ipa: "wí-pà-lâat", cn: "颠倒（错谬认知）", isCore: true, root: "巴利语 Vipallāsa" },
+  "สังโยชน์": { ipa: "sǎŋ-jôot", cn: "结缚", isCore: true, root: "巴利语 Saṃyojana" },
+  "ปฏิฆะ": { ipa: "pà-tì-kʰáʔ", cn: "嗔恚/抗拒排斥", isCore: true, root: "巴利语 Paṭigha" },
+  "โทมนัส": { ipa: "tʰoo-má-nát", cn: "忧恼（心苦）", isCore: true, root: "巴利语 Domanassa" },
+  "วิราคะ": { ipa: "wí-raa-kʰáʔ", cn: "离欲/褪去贪爱", isCore: true, root: "巴利语 Virāga" },
+  "สิกขา": { ipa: "sìk-kʰǎa", cn: "学处/戒定慧三学", isCore: true, root: "巴利语 Sikkhā" },
+  "อุปาทาน": { ipa: "ʔù-paa-tʰaan", cn: "执取", isCore: true, root: "巴利语 Upādāna" },
+  "โผฏฐัพพะ": { ipa: "pʰòot-tʰàp-pʰáʔ", cn: "触尘/身体所触", isCore: true, root: "巴利语 Phoṭṭhabba" },
+  "อภิธรรม": { ipa: "ʔà-pʰí-tʰam", cn: "阿毗达摩/论藏", isCore: true, root: "巴利语 Abhidhamma" },
+  "สัตบุรุษ": { ipa: "sàt-bù-rùt", cn: "善士/圣贤", isCore: true },
+  "ศรัทธา": { ipa: "sàt-tʰaa", cn: "信心", isCore: true },
+  "วิริยะ": { ipa: "wí-rí-jáʔ", cn: "精进", isCore: true },
+  "กามคุณ": { ipa: "kaam-má-kʰun", cn: "五欲功德/欲乐", isCore: true },
+  "กาม": { ipa: "kaam", cn: "欲/感官欲望", isCore: true },
+  "อริย": { ipa: "ʔà-rí-jáʔ", cn: "圣/神圣的", isCore: true },
+  "กิริยา": { ipa: "kì-rí-jaa", cn: "唯作/纯行为（非业造作）", isCore: true },
+  "อธรรม": { ipa: "ʔà-tʰam", cn: "非法/不善法", isCore: true },
+  "ดูกร": { ipa: "duu-kɔɔn", cn: "诸位/比丘们（古呼语）" },
+  "แหละ": { ipa: "lɛ̀ʔ", cn: "正是/就是（强调助词）" },
+  "ซ้ำ": { ipa: "sám", cn: "重复/再次" },
+  "ใช่": { ipa: "cʰâj", cn: "是/对的" },
+  "น่ะ": { ipa: "nâ", cn: "呢/嘛（语气词）" },
+  "วิ่ง": { ipa: "wîŋ", cn: "跑/奔跑" },
+  "สักว่า": { ipa: "sàk-wâa", cn: "只是/唯独", isCore: true },
+  "ไปเรื่อยๆ": { ipa: "paj rɯ̂aj-rɯ̂aj", cn: "一直继续下去" },
+  "อกหัก": { ipa: "ʔòk-hàk", cn: "失恋/心碎" },
+  "อก": { ipa: "ʔòk", cn: "胸膛/内心" },
+  "การ์ตูน": { ipa: "kaa-tuun", cn: "卡通/动画片" },
+  "ภาพลวงตา": { ipa: "pʰâap-luaŋ-taa", cn: "幻象/错觉" },
+  "ภาพ": { ipa: "pʰâap", cn: "图像/画面" },
+  "กลุ้ม": { ipa: "klûm", cn: "烦闷/愁闷" },
+  "กลุ้มอกกลุ้มใจ": { ipa: "klûm-ʔòk-klûm-caj", cn: "烦闷焦虑" },
+  "เท่าๆ": { ipa: "tʰâw-tʰâw", cn: "同等/相等" },
+  "ห้องน้ำ": { ipa: "hɔ̂ŋ-náam", cn: "洗手间/厕所" },
+  "วาสนา": { ipa: "wâat-sà-nǎa", cn: "福分/习气善根" },
+  "งดงาม": { ipa: "ŋót-ŋaam", cn: "美妙庄严" },
+  "เล่นๆ": { ipa: "lên-lên", cn: "随性轻松地" },
+  "สมหวัง": { ipa: "sǒm-wǎŋ", cn: "如愿以偿" },
+  "วิเศษ": { ipa: "wí-sèet", cn: "殊胜/奇妙" },
+  "รวดเร็ว": { ipa: "rûat-rew", cn: "迅速快捷" },
+  "ซ้อน": { ipa: "sɔ́ɔn", cn: "重叠/潜伏夹杂" },
+  "ใจลอย": { ipa: "caj-lɔɔj", cn: "心散乱飘走/走神" },
+  "จ่อ": { ipa: "cɔ̀ɔ", cn: "凑近盯住" },
+  "ห่าง": { ipa: "hàaŋ", cn: "遥远/有距离" },
+  "สืบ": { ipa: "sɯ̀ɯp", cn: "延续/追寻" },
+  "ช่อง": { ipa: "cʰɔ̂ɔŋ", cn: "通道/孔隙" },
+  "ระฆัง": { ipa: "rá-kʰaŋ", cn: "钟/寺院法钟" },
+  "พอใจ": { ipa: "pʰɔɔ-caj", cn: "满意/欣喜" },
+  "เจ็ด": { ipa: "cèt", cn: "七" },
+  "ประโยชน์": { ipa: "prà-jòot", cn: "利益/益处" },
+  "แท้ๆ": { ipa: "tʰɛ́ɛ-tʰɛ́ɛ", cn: "真正的/确确实实" },
+  "ศึกษา": { ipa: "sɯ̀k-sǎa", cn: "学习/研习" },
+  "พิสูจน์": { ipa: "pʰí-sùut", cn: "验证/实证" },
+  "ใครๆ": { ipa: "kʰraj-kʰraj", cn: "任何人/大家" },
+  "หงาย": { ipa: "ŋǎaj", cn: "翻转向上/仰" },
+  "ลมๆแล้งๆ": { ipa: "lom-lom lɛ́ɛŋ-lɛ́ɛŋ", cn: "虚无缥缈/空泛" },
+  "เล็ก": { ipa: "lék", cn: "小/微小" },
+  "ภาษา": { ipa: "pʰaa-sǎa", cn: "语言" },
+  "ฆ่า": { ipa: "kʰâa", cn: "杀害/灭除" },
+  "มหา": { ipa: "má-hǎa", cn: "大/伟大" },
+  "แม่นยำ": { ipa: "mɛ̂n-jam", cn: "精准/确切" },
+  "ย่าง": { ipa: "jâaŋ", cn: "迈步/行步" },
+  "วับๆ": { ipa: "wáp-wáp", cn: "一闪一闪地" },
+  "วับ": { ipa: "wáp", cn: "一闪/瞬间" },
+  "พัด": { ipa: "pʰát", cn: "扇子/吹拂" },
+  "นึกออก": { ipa: "nɯ́k-ʔɔ̀ɔk", cn: "想起来/明白" },
+  "เกี่ยว": { ipa: "kìaw", cn: "关涉/有关" },
+  "แว้บ": { ipa: "wɛ́ɛp", cn: "一闪而过" },
+  "แว๊บ": { ipa: "wɛ́ɛp", cn: "一闪而过" },
+  "แว็บ": { ipa: "wɛ́p", cn: "一瞬间" },
+  "ชำนาญ": { ipa: "cʰam-naan", cn: "熟练/精通" },
+  "มีด": { ipa: "mîit", cn: "刀" },
+  "เลี้ยง": { ipa: "líaŋ", cn: "滋养/养育" },
+  "เที่ยงๆ": { ipa: "tʰîaŋ-tʰîaŋ", cn: "恒常地" },
+  "เงา": { ipa: "ŋaw", cn: "影子/倒影" },
+  "เพลิดเพลิน": { ipa: "pʰlə̂ət-pʰləən", cn: "沉醉/愉悦贪着" },
+  "ทีนี้": { ipa: "tʰii-níi", cn: "现在/接下来" },
+  "เด่น": { ipa: "dèn", cn: "显著/凸显" },
+  "นิ่งๆ": { ipa: "nîŋ-nîŋ", cn: "静静地/不动" },
+  "เบาๆ": { ipa: "baw-baw", cn: "轻轻地" },
+  "สะเปะสะปะ": { ipa: "sà-pèʔ-sà-pàʔ", cn: "散乱无章/东撞西撞" },
+  "คล้าย": { ipa: "kʰláaj", cn: "相似/好像" },
+  "คล้ายๆ": { ipa: "kʰláaj-kʰláaj", cn: "很像/犹如" },
+  "ลิง": { ipa: "liŋ", cn: "猴子" },
+  "พลัดพราก": { ipa: "pʰlát-pʰrâak", cn: "别离/失散" },
+  "ที่รัก": { ipa: "tʰîi-rák", cn: "所爱" },
+  "ท่อนๆ": { ipa: "tʰɔ̂n-tʰɔ̂n", cn: "一截一截地" },
+  "ดวงๆ": { ipa: "duaŋ-duaŋ", cn: "一颗一颗地" },
+  "โหวงๆ": { ipa: "wǒoŋ-wǒoŋ", cn: "空落落的" },
+  "ปึ๊บ": { ipa: "pɯ́p", cn: "骤然（停住）" },
+  "ร้าน": { ipa: "ráan", cn: "店铺/餐馆" },
+  "อาหาร": { ipa: "ʔaa-hǎan", cn: "食物" },
+  "ผู้รับ": { ipa: "pʰûu-ráp", cn: "承受者/接受者" },
+  "ทอง": { ipa: "tʰɔɔŋ", cn: "黄金" },
+  "แผ่น": { ipa: "pʰɛ̀n", cn: "片/张" },
+  "อุทาน": { ipa: "ʔù-tʰaan", cn: "感叹" },
+  "เปิด": { ipa: "pə̀ət", cn: "打开/揭开" },
+  "คว่ำ": { ipa: "kʰwâm", cn: "倒扣/覆下" },
+  "คว่ำๆ": { ipa: "kʰwâm-kʰwâm", cn: "倒扣着" },
+  "ลำดับๆ": { ipa: "lam-dàp-lam-dàp", cn: "按次第/逐步" },
+  "ตาบอด": { ipa: "taa-bɔ̀ɔt", cn: "盲/瞎眼" },
+  "กระเส็นกระสาย": { ipa: "krà-sěn-krà-sǎaj", cn: "零星点滴" },
+  "วัตถุประสงค์": { ipa: "wát-tʰù-prà-sǒŋ", cn: "目的/宗旨" },
+  "บรรดา": { ipa: "ban-daa", cn: "诸/所有" },
+  "นักเรียน": { ipa: "nák-rian", cn: "学生" },
+  "ล้น": { ipa: "lón", cn: "满溢" },
+  "วาจา": { ipa: "waa-caa", cn: "言语" },
+  "สาว": { ipa: "sǎaw", cn: "少女" },
+  "หลอก": { ipa: "lɔ̀ɔk", cn: "欺骗" },
+  "ลวง": { ipa: "luaŋ", cn: "欺诳/迷惑" },
+  "สำรวม": { ipa: "sǎm-ruam", cn: "收摄/守护" },
+  "คู้": { ipa: "kʰúu", cn: "屈曲（肢体）" },
+  "เหยียด": { ipa: "jìat", cn: "伸展（肢体）" },
+  "จูงใจ": { ipa: "cuuŋ-caj", cn: "诱导/激发" },
+  "ขวด": { ipa: "kʰùat", cn: "瓶子" },
+  "ก้อน": { ipa: "kɔ̂ɔn", cn: "块/团" },
+  "เป็นไร": { ipa: "pen raj", cn: "怎么了/有关系" },
+  "กิ๊กๆ": { ipa: "kík-kík", cn: "细碎地/一闪一闪" },
+  "กิ๊ก": { ipa: "kík", cn: "一丝/小动作" },
+  "ก๊อก": { ipa: "kɔ́k", cn: "水龙头/阶段" },
+  "กระจอก": { ipa: "krà-cɔ̀ɔk", cn: "渺小/粗浅" },
+  "ง่อย": { ipa: "ŋɔ̂j", cn: "瘫软/无力" },
+  "อัปลักษณ์": { ipa: "ʔàp-pà-lák", cn: "丑陋" },
+  "สดับ": { ipa: "sà-dàp", cn: "听闻（经典）" },
+  "วินัย": { ipa: "wí-naj", cn: "戒律/毗奈耶" },
+  "เนื่องจาก": { ipa: "nɯ̂aŋ-càak", cn: "由于/因为" },
+  "ซื่อสัตย์": { ipa: "sɯ̂ɯ-sàt", cn: "诚实正直" },
+  "วัย": { ipa: "waj", cn: "年龄/时期" },
+  "กลางๆ": { ipa: "klaaŋ-klaaŋ", cn: "中间的/平常" },
+  "แรกๆ": { ipa: "rɛ̂ɛk-rɛ̂ɛk", cn: "起初/最初" },
+  "เตรียม": { ipa: "triam", cn: "准备" },
+  "เสบียง": { ipa: "sà-biaŋ", cn: "资粮/口粮" },
+  "โผล่": { ipa: "pʰlòo", cn: "冒出/显现" },
+  "ขมวด": { ipa: "kʰà-mùat", cn: "收拢/总结" },
+  "หอม": { ipa: "hɔ̌ɔm", cn: "香/气味芬芳" },
+  "ต่างๆ": { ipa: "tàaŋ-tàaŋ", cn: "各种各样的" },
+  "บ้า": { ipa: "bâa", cn: "疯狂/痴狂" },
+  "ขีด": { ipa: "kʰìit", cn: "划/界限" },
+  "จดจ่อ": { ipa: "còt-cɔ̀ɔ", cn: "专注紧盯" },
+  "รุนแรง": { ipa: "run-rɛɛŋ", cn: "剧烈/严重" },
+  "สมมุติ": { ipa: "sǒm-mút", cn: "假设/假名概念" },
+  "ถอด": { ipa: "tʰɔ̀ɔt", cn: "抽离/脱出" },
+  "เปรอะเปื้อน": { ipa: "prə̀ʔ-pɯ̂an", cn: "沾污弄脏" },
+  "ทาซาน": { ipa: "tʰaa-saan", cn: "泰山（人物）" },
+  "ดัง": { ipa: "daŋ", cn: "响亮/如" },
+  "ข้อดี": { ipa: "kʰɔ̂ɔ-dii", cn: "好处/优点" },
+  "ฉับพลัน": { ipa: "cʰàp-pʰlan", cn: "瞬间/顿时" },
+  "ฝ่าย": { ipa: "fàaj", cn: "方面/一方" },
+  "เว้นแต่": { ipa: "wén-tɛ̀ɛ", cn: "除非" },
+  "เว้น": { ipa: "wén", cn: "除开/免除" },
+  "หลากหลาย": { ipa: "làak-lǎaj", cn: "多种多样" },
+  "สั้นๆ": { ipa: "sân-sân", cn: "短短的" },
+  "ปิติ": { ipa: "pì-tì", cn: "喜/法喜" },
+  "เคล้า": { ipa: "kʰláw", cn: "混杂" },
+  "เคลียร์": { ipa: "kʰlia", cn: "纠缠/清理" },
+  "นึกถึง": { ipa: "nɯ́k-tʰɯ̌ŋ", cn: "想起/忆念" },
+  "ตรึก": { ipa: "trɯ̀k", cn: "寻思（粗分别）" },
+  "ตรอง": { ipa: "trɔɔŋ", cn: "伺察（细思惟）" },
+  "หุ่นยนต์": { ipa: "hùn-jon", cn: "机器人" },
+  "โดเรม่อน": { ipa: "doo-ree-mɔ̂n", cn: "哆啦A梦" },
+  "อิคคิวซัง": { ipa: "ʔìk-kʰiw-saŋ", cn: "一休" },
+  "ทำท่า": { ipa: "tʰam-tʰâa", cn: "做动作/摆姿势" },
+  "ท่า": { ipa: "tʰâa", cn: "姿态/姿势" },
+  "ปลา": { ipa: "plaa", cn: "鱼" },
+  "ฉันใด": { ipa: "cʰǎn-daj", cn: "如同……那样" },
+  "ฉันนั้น": { ipa: "cʰǎn-nán", cn: "亦复如是" },
+  "ฝึกฝน": { ipa: "fɯ̀k-fǒn", cn: "训练修习" },
+  "เวิ้งว้าง": { ipa: "wə́əŋ-wáaŋ", cn: "空旷无际" },
+  "จับจิต": { ipa: "càp-cìt", cn: "彻入心脾" },
+  "จับใจ": { ipa: "càp-caj", cn: "动人心弦" },
+  "หลีกหนี": { ipa: "lìik-nǐi", cn: "逃避" },
+  "หลีก": { ipa: "lìik", cn: "避开" },
+  "สะบั้น": { ipa: "sà-bân", cn: "断裂" },
+  "ลดละ": { ipa: "lót-láʔ", cn: "减损舍离" },
+  "มรดก": { ipa: "mɔɔ-rá-dòk", cn: "遗产" },
+  "รางวัล": { ipa: "raaŋ-wan", cn: "奖赏" },
+  "อิสระ": { ipa: "ʔìt-sà-ràʔ", cn: "自由/自在" },
+  "โปร่ง": { ipa: "pròoŋ", cn: "通透轻快" },
+  "วาด": { ipa: "wâat", cn: "描绘/画" },
+  "หลับตา": { ipa: "làp-taa", cn: "闭眼" },
+  "ความเครียด": { ipa: "kʰwaam-kʰrîat", cn: "紧张压力" },
+  "เร็วๆ": { ipa: "rew-rew", cn: "快快地" },
+  "โทรศัพท์": { ipa: "tʰoo-rá-sàp", cn: "电话/手机" },
+  "พัก": { ipa: "pʰák", cn: "休息" },
+  "ตึก": { ipa: "tɯ̀k", cn: "大楼" },
+  "พิเศษ": { ipa: "pʰí-sèet", cn: "特别/特殊" },
+  "ตะกละ": { ipa: "tà-klàʔ", cn: "贪吃" },
+  "ลังเลๆ": { ipa: "laŋ-lee laŋ-lee", cn: "犹豫不定" },
+  "ลังเล": { ipa: "laŋ-lee", cn: "犹豫" },
+  "หัว": { ipa: "hǔa", cn: "头/开头" },
+  "ท้าย": { ipa: "tʰáaj", cn: "末尾/最后" },
+  "เอ๊ะ": { ipa: "ʔéʔ", cn: "咦（惊疑感叹词）" },
+  "แม่ค้า": { ipa: "mɛ̂ɛ-kʰáa", cn: "女商贩/摊贩" },
+  "พัฒนาการ": { ipa: "pʰát-tʰá-naa-kaan", cn: "发展进步" },
+  "อินโนเวชั่น": { ipa: "ʔin-noo-wee-cʰân", cn: "创新（Innovation）" },
+  "ห่วยแตก": { ipa: "hùaj-tɛ̀ɛk", cn: "糟糕透顶" },
+  "โหล่โท่ย": { ipa: "lòo-tʰôoj", cn: "落后差劲" },
+  "ฉุกเฉิน": { ipa: "cʰùk-cʰə̌ən", cn: "紧急/突发" },
+  "ด่วน": { ipa: "dùan", cn: "急迫/赶快" },
+  "พุ่งพรวด": { ipa: "pʰûŋ-pʰrûat", cn: "猛冲进去" },
+  "ทุรนทุราย": { ipa: "tʰú-ron tʰú-raaj", cn: "焦躁不安" },
+  "ประตูถ้ำ": { ipa: "prà-tuu tʰâm", cn: "洞口" },
+  "ถ้ำ": { ipa: "tʰâm", cn: "山洞/洞穴" },
+  "คงที่": { ipa: "kʰoŋ-tʰîi", cn: "稳定不变/恒常" },
+  "ร่าเริง": { ipa: "râa-rəəŋ", cn: "欢欣鼓舞" },
+  "ยอดมนุษย์": { ipa: "jɔ̂ɔt má-nút", cn: "超人" },
+  "ยอด": { ipa: "jɔ̂ɔt", cn: "顶尖/超群" },
+  "เดือดร้อน": { ipa: "dɯ̀at-rɔ́ɔn", cn: "苦恼焦灼" },
+  "คุณธรรม": { ipa: "kʰun-ná-tʰam", cn: "品德/功德" },
+  "สนับสนุน": { ipa: "sà-nàp-sà-nǔn", cn: "支持/辅助" },
+  "เกื้อกูล": { ipa: "kɯ̂a-kuun", cn: "护持助益" },
+  "ประมาท": { ipa: "prà-màat", cn: "放逸/大意", isCore: true },
+  "โสเภณี": { ipa: "sǒo-pʰee-nii", cn: "妓女（典故）" },
+  "กระจ่าง": { ipa: "krà-càaŋ", cn: "清晰/明亮" },
+  "เหรอ": { ipa: "rə̌ə", cn: "吗（口语疑问词）" },
+  "ลมๆ": { ipa: "lom-lom", cn: "空虚的/渺茫的" },
+  "แล้งๆ": { ipa: "lɛ́ɛŋ-lɛ́ɛŋ", cn: "空泛不实的" },
+  "วิสังขาร": { ipa: "wí-sǎŋ-kʰǎan", cn: "无为法（涅槃）", isCore: true, root: "巴利语 Visaṅkhāra" },
+  "อภิชชา": { ipa: "ʔà-pʰít-cʰaa", cn: "贪欲/贪婪", isCore: true, root: "巴利语 Abhijjhā" },
+  "จิตตสิกขา": { ipa: "cìt-tà-sìk-kʰǎa", cn: "心学（定学）", isCore: true, root: "巴利语 Cittasikkhā" },
+  "จิรสัญญา": { ipa: "cì-rá-sǎn-jaa", cn: "久远记忆/长时记忆", isCore: true, root: "巴利语 Cirasaññā" },
+  "อ้าว": { ipa: "ʔâaw", cn: "哎呀/咦（感叹词）" },
+  "อัปปลักษณ์": { ipa: "ʔàp-pà-lák", cn: "丑陋" },
+  "จิตตสังขาร": { ipa: "cìt-tà-sǎŋ-kʰǎan", cn: "心行（善恶心理造作）", isCore: true, root: "巴利语 Cittasaṅkhāra" },
+  "โสดาปัตติผล": { ipa: "sǒo-daa-pàt-tì-pʰǒn", cn: "须陀洹果 / 初果", isCore: true, root: "巴利语 Sotāpattiphala" },
+  "แม้แต่": { ipa: "mɛ́ɛ-tɛ̀ɛ", cn: "哪怕/甚至连" },
+  "เมื่อไหร่": { ipa: "mɯ̂a-ràj", cn: "何时/什么时候" },
+  "ไหร่": { ipa: "ràj", cn: "哪/什么（口语）" },
+  "กอง": { ipa: "kɔɔŋ", cn: "堆/聚/蕴聚" },
+  "เมื่อย": { ipa: "mɯ̂aj", cn: "酸痛/疲乏" },
+  "เขี้ยว": { ipa: "kʰîaw", cn: "獠牙/咀嚼" },
+  "แล้ง": { ipa: "lɛ́ɛŋ", cn: "干旱/枯竭" },
+  "ทั่ว": { ipa: "tʰûa", cn: "遍及/普遍" },
+  "ทั่วๆ": { ipa: "tʰûa-tʰûa", cn: "普遍地/一般的" },
+  "ท่อน": { ipa: "tʰɔ̂n", cn: "段/截" }
 };
 
-// 通用朱拉隆功音标规则推导引擎 (Algorithmic Chulalongkorn IPA System)
-export function transliterateThaiSyllableToChulaIPA(thai: string): string {
-  const rawClean = thai.trim();
-  if (!rawClean) return "";
+export function normalizeThaiSaraAm(text: string): string {
+  return text
+    .replace(/([\u0E48-\u0E4B]?)\u0E4D([\u0E48-\u0E4B]?)\u0E32/g, '$1$2\u0E33')
+    .replace(/\u0E4D/g, '\u0E4D');
+}
 
-  if (CHULA_IPA_DICTIONARY[rawClean]) return CHULA_IPA_DICTIONARY[rawClean].ipa;
+const THAI_CONSONANTS_IPA: Record<string, { sound: string; class: 'mid' | 'high' | 'low'; lowSonorant?: boolean }> = {
+  'ก': { sound: 'k', class: 'mid' },
+  'ข': { sound: 'kʰ', class: 'high' }, 'ฃ': { sound: 'kʰ', class: 'high' },
+  'ค': { sound: 'kʰ', class: 'low' }, 'ฅ': { sound: 'kʰ', class: 'low' }, 'ฆ': { sound: 'kʰ', class: 'low' },
+  'ง': { sound: 'ŋ', class: 'low', lowSonorant: true },
+  'จ': { sound: 'c', class: 'mid' },
+  'ฉ': { sound: 'cʰ', class: 'high' }, 'ช': { sound: 'cʰ', class: 'low' }, 'ฌ': { sound: 'cʰ', class: 'low' },
+  'ซ': { sound: 's', class: 'low' },
+  'ด': { sound: 'd', class: 'mid' }, 'ฎ': { sound: 'd', class: 'mid' },
+  'ต': { sound: 't', class: 'mid' }, 'ฏ': { sound: 't', class: 'mid' },
+  'ถ': { sound: 'tʰ', class: 'high' }, 'ฐ': { sound: 'tʰ', class: 'high' },
+  'ท': { sound: 'tʰ', class: 'low' }, 'ธ': { sound: 'tʰ', class: 'low' }, 'ฑ': { sound: 'tʰ', class: 'low' }, 'ฒ': { sound: 'tʰ', class: 'low' },
+  'น': { sound: 'n', class: 'low', lowSonorant: true }, 'ณ': { sound: 'n', class: 'low', lowSonorant: true },
+  'บ': { sound: 'b', class: 'mid' },
+  'ป': { sound: 'p', class: 'mid' },
+  'ผ': { sound: 'pʰ', class: 'high' }, 'พ': { sound: 'pʰ', class: 'low' }, 'ภ': { sound: 'pʰ', class: 'low' },
+  'ฝ': { sound: 'f', class: 'high' }, 'ฟ': { sound: 'f', class: 'low' },
+  'ม': { sound: 'm', class: 'low', lowSonorant: true },
+  'ย': { sound: 'j', class: 'low', lowSonorant: true }, 'ญ': { sound: 'j', class: 'low', lowSonorant: true },
+  'ร': { sound: 'r', class: 'low', lowSonorant: true },
+  'ล': { sound: 'l', class: 'low', lowSonorant: true }, 'ฬ': { sound: 'l', class: 'low', lowSonorant: true },
+  'ว': { sound: 'w', class: 'low', lowSonorant: true },
+  'ศ': { sound: 's', class: 'high' }, 'ษ': { sound: 's', class: 'high' }, 'ส': { sound: 's', class: 'high' },
+  'ห': { sound: 'h', class: 'high' }, 'ฮ': { sound: 'h', class: 'low' },
+  'อ': { sound: 'ʔ', class: 'mid' }
+};
 
-  // 处理数字与重叠号 ๆ
-  if (/^[0-9.,\-–—]+$/.test(rawClean)) return rawClean;
-  if (rawClean.endsWith('ๆ')) {
-    const base = rawClean.slice(0, -1).trim();
-    if (!base) return "";
-    const baseIpa = transliterateThaiSyllableToChulaIPA(base);
-    return baseIpa ? `${baseIpa} ${baseIpa}` : "";
-  }
+const THAI_FINALS_IPA: Record<string, string> = {
+  'ก': 'k', 'ข': 'k', 'ค': 'k', 'ฆ': 'k',
+  'ด': 't', 'ต': 't', 'ถ': 't', 'ท': 't', 'ธ': 't', 'จ': 't', 'ช': 't', 'ซ': 't', 'ศ': 't', 'ษ': 't', 'ส': 't', 'ฎ': 't', 'ฏ': 't', 'ฐ': 't', 'ฑ': 't', 'ฒ': 't',
+  'บ': 'p', 'ป': 'p', 'พ': 'p', 'ฟ': 'p', 'ภ': 'p', 'ผ': 'p', 'ฝ': 'p',
+  'ง': 'ŋ',
+  'น': 'n', 'ณ': 'n', 'ญ': 'n', 'ร': 'n', 'ล': 'n', 'ฬ': 'n',
+  'ม': 'm',
+  'ย': 'j',
+  'ว': 'w'
+};
 
-  // 剥离末尾不发音的 ์（如 คอมพ์ -> คอม）
-  const clean = rawClean
-    .replace(/[ก-ฮ][ัิีึืุู]?์/g, '')
+function stripThaiSilentTail(s: string): string {
+  return s
+    .replace(/(?:ทร์|ตร์|ษณ์|ทธ์|กษ์|[ก-ฮ][ัิีึืุู]?์)/g, '')
     .replace(/[์ฯ“”"'\(\)\[\],.!?…]/g, '')
     .trim();
-  if (!clean) return "";
-  if (CHULA_IPA_DICTIONARY[clean]) return CHULA_IPA_DICTIONARY[clean].ipa;
+}
 
-  const consonants: Record<string, { sound: string; class: 'mid' | 'high' | 'low' }> = {
-    'ก': { sound: 'k', class: 'mid' },
-    'ข': { sound: 'kʰ', class: 'high' }, 'ฃ': { sound: 'kʰ', class: 'high' },
-    'ค': { sound: 'kʰ', class: 'low' }, 'ฅ': { sound: 'kʰ', class: 'low' }, 'ฆ': { sound: 'kʰ', class: 'low' },
-    'ง': { sound: 'ŋ', class: 'low' },
-    'จ': { sound: 'c', class: 'mid' },
-    'ฉ': { sound: 'cʰ', class: 'high' }, 'ช': { sound: 'cʰ', class: 'low' }, 'ฌ': { sound: 'cʰ', class: 'low' },
-    'ซ': { sound: 's', class: 'low' },
-    'ด': { sound: 'd', class: 'mid' }, 'ฎ': { sound: 'd', class: 'mid' },
-    'ต': { sound: 't', class: 'mid' }, 'ฏ': { sound: 't', class: 'mid' },
-    'ถ': { sound: 'tʰ', class: 'high' }, 'ฐ': { sound: 'tʰ', class: 'high' },
-    'ท': { sound: 'tʰ', class: 'low' }, 'ธ': { sound: 'tʰ', class: 'low' }, 'ฑ': { sound: 'tʰ', class: 'low' }, 'ฒ': { sound: 'tʰ', class: 'low' },
-    'น': { sound: 'n', class: 'low' }, 'ณ': { sound: 'n', class: 'low' },
-    'บ': { sound: 'b', class: 'mid' },
-    'ป': { sound: 'p', class: 'mid' },
-    'ผ': { sound: 'pʰ', class: 'high' }, 'พ': { sound: 'pʰ', class: 'low' }, 'ภ': { sound: 'pʰ', class: 'low' },
-    'ฝ': { sound: 'f', class: 'high' }, 'ฟ': { sound: 'f', class: 'low' },
-    'ม': { sound: 'm', class: 'low' },
-    'ย': { sound: 'j', class: 'low' }, 'ญ': { sound: 'j', class: 'low' },
-    'ร': { sound: 'r', class: 'low' },
-    'ล': { sound: 'l', class: 'low' }, 'ฬ': { sound: 'l', class: 'low' },
-    'ว': { sound: 'w', class: 'low' },
-    'ศ': { sound: 's', class: 'high' }, 'ษ': { sound: 's', class: 'high' }, 'ส': { sound: 's', class: 'high' },
-    'ห': { sound: 'h', class: 'high' }, 'ฮ': { sound: 'h', class: 'low' },
-    'อ': { sound: 'ʔ', class: 'mid' }
-  };
+function transliterateSingleThaiSyllable(sylRaw: string): string {
+  const syl = stripThaiSilentTail(sylRaw);
+  if (!syl) return '';
+  if (CHULA_IPA_DICTIONARY[sylRaw]) return CHULA_IPA_DICTIONARY[sylRaw].ipa;
+  if (CHULA_IPA_DICTIONARY[syl]) return CHULA_IPA_DICTIONARY[syl].ipa;
 
-  const finalMap: Record<string, string> = {
-    'ก': 'k', 'ข': 'k', 'ค': 'k', 'ฆ': 'k',
-    'ด': 't', 'ต': 't', 'ถ': 't', 'ท': 't', 'ธ': 't', 'จ': 't', 'ช': 't', 'ซ': 't', 'ศ': 't', 'ษ': 't', 'ส': 't', 'ฎ': 't', 'ฏ': 't', 'ฐ': 't', 'ฑ': 't', 'ฒ': 't',
-    'บ': 'p', 'ป': 'p', 'พ': 'p', 'ฟ': 'p', 'ภ': 'p', 'ผ': 'p', 'ฝ': 'p',
-    'ง': 'ŋ',
-    'น': 'n', 'ณ': 'n', 'ญ': 'n', 'ร': 'n', 'ล': 'n', 'ฬ': 'n',
-    'ม': 'm',
-    'ย': 'j',
-    'ว': 'w'
-  };
+  // 特殊高频单音节 / 汉字读音
+  if (syl === 'ก็') return 'kɔ̂ɔ';
+  if (syl === 'ทราย') return 'saaj';
 
-  // 先跳过前置元音 เ แ โ ใ ไ 来定位声母位置
-  const leadingVowel = /^[เแโใไ]/.test(clean) ? clean[0] : '';
-  const consBody = leadingVowel ? clean.slice(1) : clean;
+  const leadingVowel = /^[เแโใไ]/.test(syl) ? syl[0] : '';
+  const consBody = leadingVowel ? syl.slice(1) : syl;
+  const consNoTone = consBody.replace(/[่้๊๋]/g, '');
 
-  let initial = "";
-  let initialClass: 'mid' | 'high' | 'low' = "mid";
-  let initialLen = 0;
+  // 判断 ห นำ + ว 是否其实为 ห + สระอัว (如 ห่วง, หวง, หวน, หวย)
+  const isHoWithUaVowel =
+    !leadingVowel &&
+    consBody[0] === 'ห' &&
+    /[่้๊๋]?ว/.test(consBody.slice(1)) &&
+    consNoTone.length >= 3 &&
+    !/^[ัิีึืุูาำะ]/.test(consNoTone.slice(2)) &&
+    Boolean(THAI_FINALS_IPA[consNoTone[2]]);
 
-  if (consBody.startsWith('ห') && consBody.length > 1 && consonants[consBody[1]] && consonants[consBody[1]].class === 'low') {
-    initial = consonants[consBody[1]].sound;
+  let initial = '';
+  let initialClass: 'mid' | 'high' | 'low' = 'mid';
+  let initialConsEndInConsBody = 0;
+
+  if (
+    !isHoWithUaVowel &&
+    consNoTone.startsWith('ห') &&
+    consNoTone.length > 1 &&
+    THAI_CONSONANTS_IPA[consNoTone[1]]?.lowSonorant
+  ) {
+    initial = THAI_CONSONANTS_IPA[consNoTone[1]].sound;
     initialClass = 'high';
-    initialLen = 2;
-  } else if (consBody.startsWith('อ') && consBody[1] === 'ย') {
+    // 找到第二个辅音在 consBody 中的结束位置
+    let seen = 0;
+    for (let i = 0; i < consBody.length; i++) {
+      if (THAI_CONSONANTS_IPA[consBody[i]]) {
+        seen++;
+        if (seen === 2) {
+          initialConsEndInConsBody = i + 1;
+          break;
+        }
+      }
+    }
+  } else if (consNoTone.startsWith('อย') && (leadingVowel || /^[่้๊๋]?[าิีึืุูัะำอ]/.test(consNoTone.slice(2)))) {
     initial = 'j';
     initialClass = 'mid';
-    initialLen = 2;
-  } else if (consBody.startsWith('ทร')) {
+    initialConsEndInConsBody = 2;
+  } else if (consNoTone.startsWith('ทร') && consNoTone.length >= 2) {
     initial = 's';
     initialClass = 'low';
-    initialLen = 2;
-  } else if (/^[สศซจ]ร/.test(consBody)) {
-    initial = consonants[consBody[0]].sound;
-    initialClass = consonants[consBody[0]].class;
-    initialLen = 2;
-  } else if (consBody.length > 0 && consonants[consBody[0]]) {
+    initialConsEndInConsBody = 2;
+  } else if (/^[สศซจ]ร/.test(consNoTone) && consNoTone.length > 2) {
+    initial = THAI_CONSONANTS_IPA[consNoTone[0]].sound;
+    initialClass = THAI_CONSONANTS_IPA[consNoTone[0]].class;
+    initialConsEndInConsBody = 2;
+  } else if (consBody.length > 0 && THAI_CONSONANTS_IPA[consBody[0]]) {
     const firstCh = consBody[0];
-    const secondCh = consBody[1];
-    const clusterOk =
-      (secondCh === 'ร' || secondCh === 'ล' || secondCh === 'ว') &&
+    const secondCh = consNoTone[1];
+    const restAfterSecond = consNoTone.slice(2);
+    const isRLCluster =
+      (secondCh === 'ร' || secondCh === 'ล') &&
       /^[กขคตปผพ]/.test(firstCh) &&
-      consBody.length > 2;
-    if (clusterOk) {
+      (Boolean(leadingVowel) || /^[ะาิีึืุูัำ็อ]/.test(restAfterSecond) || restAfterSecond.length >= 1);
+    const isWCluster =
+      secondCh === 'ว' &&
+      /^[กขค]/.test(firstCh) &&
+      (Boolean(leadingVowel) || /^[ะาิีึืุูัำ]/.test(restAfterSecond));
+
+    if (isRLCluster || isWCluster) {
       const secRoman = secondCh === 'ร' ? 'r' : secondCh === 'ล' ? 'l' : 'w';
-      initial = consonants[firstCh].sound + secRoman;
-      initialClass = consonants[firstCh].class;
-      initialLen = 2;
+      initial = THAI_CONSONANTS_IPA[firstCh].sound + secRoman;
+      initialClass = THAI_CONSONANTS_IPA[firstCh].class;
+      let seen = 0;
+      for (let i = 0; i < consBody.length; i++) {
+        if (THAI_CONSONANTS_IPA[consBody[i]]) {
+          seen++;
+          if (seen === 2) {
+            initialConsEndInConsBody = i + 1;
+            break;
+          }
+        }
+      }
     } else {
-      initial = consonants[firstCh].sound;
-      initialClass = consonants[firstCh].class;
-      initialLen = 1;
+      initial = THAI_CONSONANTS_IPA[firstCh].sound;
+      initialClass = THAI_CONSONANTS_IPA[firstCh].class;
+      initialConsEndInConsBody = 1;
     }
   }
 
   let toneMark = 0;
-  if (clean.includes('่')) toneMark = 1;
-  else if (clean.includes('้')) toneMark = 2;
-  else if (clean.includes('๊')) toneMark = 3;
-  else if (clean.includes('๋')) toneMark = 4;
+  if (syl.includes('่')) toneMark = 1;
+  else if (syl.includes('้')) toneMark = 2;
+  else if (syl.includes('๊')) toneMark = 3;
+  else if (syl.includes('๋')) toneMark = 4;
 
-  // 去掉声调符号与声母后再识别韵母和韵尾
-  const afterInitial = consBody.slice(initialLen).replace(/[่้๊๋]/g, '');
+  const afterInitial = consBody.slice(initialConsEndInConsBody).replace(/[่้๊๋]/g, '');
 
-  let vowel = "a";
+  let vowel = 'a';
   let isDead = false;
-  let finalSound = "";
+  let finalSound = '';
+  let vowelAlreadyContainsFinal = false;
 
   if (leadingVowel === 'เ') {
-    if (afterInitial.includes('ียะ')) { vowel = "iaʔ"; isDead = true; }
-    else if (afterInitial.includes('ีย')) { vowel = "ia"; }
-    else if (afterInitial.includes('ือะ')) { vowel = "ɯaʔ"; isDead = true; }
-    else if (afterInitial.includes('ือ')) { vowel = "ɯa"; }
-    else if (afterInitial.includes('าะ')) { vowel = "ɔʔ"; isDead = true; }
-    else if (afterInitial.includes('า')) { vowel = "aw"; }
-    else if (afterInitial.includes('อะ')) { vowel = "əʔ"; isDead = true; }
-    else if (afterInitial.includes('อ')) { vowel = "əə"; }
-    else if (afterInitial.includes('ิ')) { vowel = "əə"; }
-    else if (afterInitial.includes('็')) { vowel = "e"; isDead = true; }
-    else if (afterInitial.includes('ะ')) { vowel = "eʔ"; isDead = true; }
-    else { vowel = "ee"; }
+    if (afterInitial.includes('ียะ')) { vowel = 'iaʔ'; isDead = true; }
+    else if (afterInitial.includes('ียว')) { vowel = 'iaw'; vowelAlreadyContainsFinal = true; }
+    else if (afterInitial.includes('ีย')) { vowel = 'ia'; }
+    else if (afterInitial.includes('ือะ')) { vowel = 'ɯaʔ'; isDead = true; }
+    else if (afterInitial.includes('ือย')) { vowel = 'ɯaj'; vowelAlreadyContainsFinal = true; }
+    else if (afterInitial.includes('ือ')) { vowel = 'ɯa'; }
+    else if (afterInitial.includes('าะ')) { vowel = 'ɔʔ'; isDead = true; }
+    else if (afterInitial.includes('า')) { vowel = 'aw'; vowelAlreadyContainsFinal = true; }
+    else if (afterInitial.includes('อะ')) { vowel = 'əʔ'; isDead = true; }
+    else if (afterInitial.includes('อ')) { vowel = 'əə'; }
+    else if (afterInitial.includes('ิ')) { vowel = 'əə'; }
+    else if (afterInitial.includes('็')) { vowel = 'e'; isDead = true; }
+    else if (afterInitial.includes('ะ')) { vowel = 'eʔ'; isDead = true; }
+    else if (afterInitial === 'ย' || (afterInitial.endsWith('ย') && afterInitial.length === 1)) {
+      vowel = 'əəj'; vowelAlreadyContainsFinal = true;
+    } else {
+      vowel = 'ee';
+    }
   } else if (leadingVowel === 'แ') {
-    if (afterInitial.includes('็')) { vowel = "ɛ"; isDead = true; }
-    else if (afterInitial.includes('ะ')) { vowel = "ɛʔ"; isDead = true; }
-    else { vowel = "ɛɛ"; }
+    if (afterInitial.includes('็')) { vowel = 'ɛ'; isDead = true; }
+    else if (afterInitial.includes('ะ')) { vowel = 'ɛʔ'; isDead = true; }
+    else { vowel = 'ɛɛ'; }
   } else if (leadingVowel === 'โ') {
-    if (afterInitial.includes('ะ')) { vowel = "oʔ"; isDead = true; }
-    else { vowel = "oo"; }
+    if (afterInitial.includes('ะ')) { vowel = 'oʔ'; isDead = true; }
+    else { vowel = 'oo'; }
   } else if (leadingVowel === 'ใ' || leadingVowel === 'ไ') {
-    vowel = "aj";
-  } else if (afterInitial.includes('าย')) { vowel = "aaj"; }
-  else if (afterInitial.includes('า')) { vowel = "aa"; }
-  else if (afterInitial.includes('ิ')) { vowel = "i"; isDead = true; }
-  else if (afterInitial.includes('ี')) { vowel = "ii"; }
-  else if (afterInitial.includes('ึ')) { vowel = "ɯ"; isDead = true; }
-  else if (afterInitial.includes('ื')) { vowel = "ɯɯ"; }
-  else if (afterInitial.includes('ุ')) { vowel = "u"; isDead = true; }
-  else if (afterInitial.includes('ู')) { vowel = "uu"; }
-  else if (afterInitial.includes('ำ')) { vowel = "am"; }
-  else if (afterInitial.includes('ัว')) { vowel = "ua"; }
-  else if (afterInitial.includes('ั') && afterInitial.includes('ย')) { vowel = "aj"; }
-  else if (afterInitial.includes('ั')) { vowel = "a"; isDead = true; }
-  else if (afterInitial.includes('ะ')) { vowel = "aʔ"; isDead = true; }
-  else if (afterInitial.includes('็')) { vowel = "ɔ"; isDead = true; }
-  else if (afterInitial.includes('ฤๅ')) { vowel = "rɯɯ"; }
-  else if (afterInitial.includes('ฤ')) { vowel = "rɯ"; }
-  else if (afterInitial.includes('อ')) { vowel = "ɔɔ"; }
-  else if (afterInitial.includes('ว') && afterInitial.length >= 2) { vowel = "ua"; }
-  else {
-    vowel = "o";
+    vowel = 'aj';
+    vowelAlreadyContainsFinal = true;
+  } else if (afterInitial.startsWith('รร')) {
+    if (afterInitial.length === 2) {
+      vowel = 'an';
+      vowelAlreadyContainsFinal = true;
+    } else {
+      vowel = 'a';
+      isDead = true;
+    }
+  } else if (afterInitial.includes('าย')) { vowel = 'aaj'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('าว')) { vowel = 'aaw'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('า')) { vowel = 'aa'; }
+  else if (afterInitial.includes('ิว')) { vowel = 'iw'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('ิ')) { vowel = 'i'; isDead = true; }
+  else if (afterInitial.includes('ี')) { vowel = 'ii'; }
+  else if (afterInitial.includes('ึ')) { vowel = 'ɯ'; isDead = true; }
+  else if (afterInitial.includes('ื')) { vowel = 'ɯɯ'; }
+  else if (afterInitial.includes('ุย')) { vowel = 'uj'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('ุ')) { vowel = 'u'; isDead = true; }
+  else if (afterInitial.includes('ู')) { vowel = 'uu'; }
+  else if (afterInitial.includes('ำ')) { vowel = 'am'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('วย')) { vowel = 'uaj'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('ัว')) { vowel = 'ua'; }
+  else if (afterInitial.includes('ั') && afterInitial.includes('ย')) { vowel = 'aj'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('ั')) { vowel = 'a'; isDead = true; }
+  else if (afterInitial.includes('ะ')) { vowel = 'aʔ'; isDead = true; }
+  else if (afterInitial.includes('็')) { vowel = 'ɔ'; isDead = true; }
+  else if (afterInitial.includes('ฤๅ')) { vowel = 'rɯɯ'; }
+  else if (afterInitial.includes('ฤ')) { vowel = 'rɯ'; }
+  else if (afterInitial.includes('อย')) { vowel = 'ɔɔj'; vowelAlreadyContainsFinal = true; }
+  else if (afterInitial.includes('อ')) { vowel = 'ɔɔ'; }
+  else if (afterInitial.startsWith('ว') && afterInitial.length >= 2 && THAI_FINALS_IPA[afterInitial[afterInitial.length - 1]]) {
+    vowel = 'ua';
+  } else {
+    vowel = afterInitial.length === 0 ? 'aʔ' : 'o';
+    if (afterInitial.length === 0) isDead = true;
   }
 
-  const cleanNoMarks = clean.replace(/[่้๊๋]/g, '');
-  const lastCh = cleanNoMarks[cleanNoMarks.length - 1];
-  const vowelEndsWithDiphthong =
-    vowel === 'aaj' || vowel === 'aj' || vowel === 'aw' || vowel === 'am';
+  const lastCh = afterInitial[afterInitial.length - 1];
   if (
-    !vowelEndsWithDiphthong &&
+    !vowelAlreadyContainsFinal &&
     lastCh &&
     lastCh !== 'ะ' &&
     lastCh !== 'า' &&
     lastCh !== 'อ' &&
     !(lastCh === 'ย' && (vowel === 'ia' || vowel === 'iaʔ')) &&
     !(lastCh === 'ว' && vowel === 'ua') &&
-    finalMap[lastCh]
+    THAI_FINALS_IPA[lastCh]
   ) {
-    finalSound = finalMap[lastCh];
-    if (finalSound === 'k' || finalSound === 't' || finalSound === 'p') {
-      isDead = true;
-    } else {
-      isDead = false;
-    }
+    finalSound = THAI_FINALS_IPA[lastCh];
+    isDead = finalSound === 'k' || finalSound === 't' || finalSound === 'p';
   }
 
   let tone = 1;
@@ -2435,7 +2750,8 @@ export function transliterateThaiSyllableToChulaIPA(thai: string): string {
     tone = 5;
   } else {
     if (isDead) {
-      tone = initialClass === 'low' ? 4 : 2;
+      const isShort = vowel.length === 1 || vowel.endsWith('ʔ');
+      tone = initialClass === 'low' ? (isShort ? 4 : 3) : 2;
     } else {
       tone = initialClass === 'high' ? 5 : 1;
     }
@@ -2462,4 +2778,160 @@ export function transliterateThaiSyllableToChulaIPA(thai: string): string {
   }
 
   return `${initial || ''}${tonedVowel}${finalSound}`;
+}
+
+function splitThaiWordIntoSyllables(word: string): string[] {
+  const clean = stripThaiSilentTail(word);
+  if (!clean) return [];
+  const syllables: string[] = [];
+  let i = 0;
+  const n = clean.length;
+  const isCons = (c: string) => Boolean(THAI_CONSONANTS_IPA[c]);
+  const isLead = (c: string) => /^[เแโใไ]$/.test(c);
+  const isAboveBelowOrEndVowel = (c: string) => /^[ัิีึืุูำะา็]$/.test(c);
+  const isTone = (c: string) => /^[่้๊๋]$/.test(c);
+
+  while (i < n) {
+    const start = i;
+    const lead = isLead(clean[i]) ? clean[i++] : '';
+
+    // 跳过声母（最多2位辅音+声调符）
+    if (i < n && isCons(clean[i])) {
+      const c1 = clean[i++];
+      while (i < n && isTone(clean[i])) i++;
+      const c2 = clean[i];
+      const afterC2 = clean[i + 1] || '';
+      const canCluster =
+        c2 &&
+        isCons(c2) &&
+        ((c1 === 'ห' && THAI_CONSONANTS_IPA[c2]?.lowSonorant && !(c2 === 'ว' && !lead && !isAboveBelowOrEndVowel(afterC2) && THAI_FINALS_IPA[afterC2])) ||
+          (c1 === 'อ' && c2 === 'ย' && (Boolean(lead) || /^[่้๊๋]?[าิีึืุูัะำอ]/.test(clean.slice(i + 1)))) ||
+          (c1 === 'ท' && c2 === 'ร' && !isAboveBelowOrEndVowel(afterC2)) ||
+          ((c2 === 'ร' || c2 === 'ล') && /^[กขคตปผพ]/.test(c1) && (Boolean(lead) || isAboveBelowOrEndVowel(afterC2) || (isTone(afterC2) && isAboveBelowOrEndVowel(clean[i + 2] || '')))) ||
+          (c2 === 'ว' && /^[กขค]/.test(c1) && (Boolean(lead) || /^[ะาิีึืุูัำ]/.test(afterC2) || (isTone(afterC2) && /^[ะาิีึืุูัำ]/.test(clean[i + 2] || '')))));
+      if (canCluster) {
+        i++;
+        while (i < n && isTone(clean[i])) i++;
+      }
+    }
+
+    // 吸收元音符号
+    let hasExplicitVowel = Boolean(lead);
+    let absorbedVowels = '';
+    while (i < n && (isAboveBelowOrEndVowel(clean[i]) || isTone(clean[i]))) {
+      if (isAboveBelowOrEndVowel(clean[i])) {
+        hasExplicitVowel = true;
+        absorbedVowels += clean[i];
+      }
+      i++;
+    }
+
+    // 特殊复合元音 เ-ีย(ว), เ-ือ(ย), เ-า, เ-อ, -ัว, อ
+    if (lead === 'เ' && absorbedVowels.includes('ี') && clean[i] === 'ย') {
+      i++;
+      while (i < n && isTone(clean[i])) i++;
+      if (clean[i] === 'ะ') {
+        i++;
+      } else if (clean[i] === 'ว' && !isAboveBelowOrEndVowel(clean[i + 1] || '')) {
+        i++;
+      }
+    } else if (lead === 'เ' && absorbedVowels.includes('ื') && clean[i] === 'อ') {
+      i++;
+      while (i < n && isTone(clean[i])) i++;
+      if (clean[i] === 'ะ') {
+        i++;
+      } else if (clean[i] === 'ย' && !isAboveBelowOrEndVowel(clean[i + 1] || '')) {
+        i++;
+      }
+    } else if (lead === 'เ' && clean[i] === 'า') {
+      i++;
+      if (clean[i] === 'ะ') i++;
+    } else if (lead === 'เ' && clean[i] === 'อ' && (i + 1 >= n || isLead(clean[i + 1]) || !isAboveBelowOrEndVowel(clean[i + 1]))) {
+      i++;
+      if (clean[i] === 'ะ') i++;
+    } else if (!lead && clean[i] === 'อ' && !isAboveBelowOrEndVowel(clean[i + 1] || '') && !isTone(clean[i + 1] || '')) {
+      // เช่น ก่อน, บอก, พอ (unless อ starts next syllable with own vowel)
+      if (clean[i + 1] !== 'า' && clean[i + 1] !== 'ย' || i + 1 >= n || !isAboveBelowOrEndVowel(clean[i + 2] || '')) {
+        i++;
+        hasExplicitVowel = true;
+      }
+    } else if (!lead && clean[i] === 'ว' && !isAboveBelowOrEndVowel(clean[i + 1] || '') && THAI_FINALS_IPA[clean[i + 1] || '']) {
+      // เช่น ขวด, พวก, กวน, รวด
+      i++;
+      hasExplicitVowel = true;
+    }
+
+    // 吸收 รร
+    if (!hasExplicitVowel && clean.slice(i, i + 2) === 'รร') {
+      i += 2;
+      hasExplicitVowel = true;
+    }
+
+    // 判断下一辅音是否为当前音节韵尾
+    if (i < n && isCons(clean[i]) && THAI_FINALS_IPA[clean[i]] && clean[i - 1] !== 'ะ' && clean[i - 1] !== 'ำ') {
+      const nextAfterFinal = clean[i + 1] || '';
+      const nextIsVowelOrTone = isAboveBelowOrEndVowel(nextAfterFinal) || isTone(nextAfterFinal);
+      const nextCouldBeCluster =
+        clean.slice(i, i + 2) === 'กร' ||
+        clean.slice(i, i + 2) === 'ปร' ||
+        clean.slice(i, i + 2) === 'ตร' ||
+        clean.slice(i, i + 2) === 'คร' ||
+        clean.slice(i, i + 2) === 'พร';
+      if (!nextIsVowelOrTone && !nextCouldBeCluster) {
+        if (!(lead === 'เ' && (clean[i] === 'อ' || clean[i] === 'า')) && clean[i] !== 'อ') {
+          i++;
+        }
+      }
+    }
+
+    if (i === start) i++;
+    syllables.push(clean.slice(start, i));
+  }
+
+  return syllables;
+}
+
+// 通用朱拉隆功音标规则推导引擎 (Algorithmic Chulalongkorn IPA System)
+export function transliterateThaiSyllableToChulaIPA(thai: string): string {
+  const rawClean = normalizeThaiSaraAm(thai).trim();
+  if (!rawClean) return '';
+
+  if (CHULA_IPA_DICTIONARY[rawClean]) return CHULA_IPA_DICTIONARY[rawClean].ipa;
+
+  // 泰语数字与阿拉伯数字
+  const thaiDigits: Record<string, string> = {
+    '๐': 'sǔun', '๑': 'nɯ̀ŋ', '๒': 'sɔ̌ɔŋ', '๓': 'sǎam', '๔': 'sìi',
+    '๕': 'hâa', '๖': 'hòk', '๗': 'cèt', '๘': 'pɛ̀ɛt', '๙': 'kâaw'
+  };
+  if (thaiDigits[rawClean]) return thaiDigits[rawClean];
+  if (/^[0-9.,\-–—]+$/.test(rawClean)) return rawClean;
+
+  if (rawClean.includes(' ')) {
+    return rawClean
+      .split(/\s+/)
+      .map((part) => transliterateThaiSyllableToChulaIPA(part))
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  if (rawClean.endsWith('ๆ')) {
+    const base = rawClean.slice(0, -1).trim();
+    if (!base) return '';
+    const baseIpa = transliterateThaiSyllableToChulaIPA(base);
+    return baseIpa ? `${baseIpa} ${baseIpa}` : '';
+  }
+
+  const clean = stripThaiSilentTail(rawClean);
+  if (!clean) return '';
+  if (CHULA_IPA_DICTIONARY[clean]) return CHULA_IPA_DICTIONARY[clean].ipa;
+
+  const syllables = splitThaiWordIntoSyllables(clean);
+  if (syllables.length <= 1) {
+    return transliterateSingleThaiSyllable(clean);
+  }
+
+  return syllables
+    .map((s) => CHULA_IPA_DICTIONARY[s]?.ipa || transliterateSingleThaiSyllable(s))
+    .filter(Boolean)
+    .join('-');
 }

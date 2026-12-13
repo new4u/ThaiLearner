@@ -192,7 +192,8 @@ export type CuratedLessonCategory = 'dhamma_talk' | 'chanting';
 // 预制精品课件库模型
 export interface CuratedLesson {
   id: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD (无日期则留空)
+  isPinnedTop?: boolean; // 是否置顶推荐（不受日期倒序影响，始终排在法谈类首位）
   category?: CuratedLessonCategory;
   title: string;
   chineseTitle: string;

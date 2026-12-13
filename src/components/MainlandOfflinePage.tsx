@@ -132,8 +132,8 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
 
   // 1. 课件与字幕状态（与视频模式实时同步同一套数据）
   const [localLessonId, setLocalLessonId] = useState<string>(() => {
-    const exactFull = lessons.find((l) => l.id === 'lesson_20261017');
-    return exactFull?.id || lessons[0]?.id || 'lesson_20261017';
+    const pinned = lessons.find((l) => l.isPinnedTop) || lessons.find((l) => l.id === 'lesson_ajahn_kay_practice_roadmap');
+    return pinned?.id || lessons[0]?.id || 'lesson_ajahn_kay_practice_roadmap';
   });
   const currentLessonId = propLessonId ?? localLessonId;
   const setCurrentLessonId = useCallback(
@@ -1617,10 +1617,13 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
           </div>
         )}
 
-        {/* 2. 紧凑双音频视窗区（对应双视频的两个框，紧致优雅、半自动匹配） */}
+        {/* 2. 紧凑音频视窗区（有中文同传时双轨并列；纯泰原声仅保留单一泰语播放视窗） */}
+        {(() => {
+          const hasChineseAudioSlot = Boolean(chineseTrack || datePairedCandidates.some((r) => r.chinese));
+          return (
         <div
           data-tour-id="tour-ml-direct-mp3"
-          className="grid grid-cols-1 lg:grid-cols-2 gap-4"
+          className={hasChineseAudioSlot ? 'grid grid-cols-1 lg:grid-cols-2 gap-4' : 'max-w-4xl mx-auto w-full'}
         >
           {/* 左侧音频框：🇹🇭 泰语原声 */}
           <div className="bg-[#2d2a26] rounded-2xl overflow-hidden shadow-lg border border-[#d9c8a9]/30 flex flex-col">
@@ -1844,7 +1847,8 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
             </div>
           </div>
 
-          {/* 右侧音频框：🇨🇳 中文同传 */}
+          {/* 右侧音频框：🇨🇳 中文同传（仅当存在中文轨或可配对中文归档时显示） */}
+          {hasChineseAudioSlot && (
           <div className="bg-[#2d2a26] rounded-2xl overflow-hidden shadow-lg border border-[#d9c8a9]/30 flex flex-col">
             <div className="bg-[#3d3730] px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between text-xs text-amber-100 gap-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
@@ -2074,7 +2078,10 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
               )}
             </div>
           </div>
+          )}
         </div>
+          );
+        })()}
 
         {/* 3. 当前聚焦精读句大卡（与「视频学习」保持同一视觉设计与交互） */}
         {!currentLine && (

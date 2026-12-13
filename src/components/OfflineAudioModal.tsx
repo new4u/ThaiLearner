@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { CuratedLesson } from '../types';
+import { getCuratedLessonCategory } from '../data/presetLessonsLibrary';
 import {
   OfflineAudioMeta,
   OfflineTrackType,
@@ -470,14 +471,14 @@ export const OfflineAudioModal: React.FC<OfflineAudioModalProps> = ({
               className="bg-slate-950 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-400 max-w-[210px]"
             >
               {(() => {
-                const dated = lessons.filter((l) => l.category !== 'chanting' && Boolean(l.date?.trim()));
-                const chanting = lessons.filter((l) => l.category === 'chanting' || !l.date?.trim());
+                const dhammaTalks = lessons.filter((l) => getCuratedLessonCategory(l) === 'dhamma_talk');
+                const chanting = lessons.filter((l) => getCuratedLessonCategory(l) === 'chanting');
                 return (
                   <>
-                    <optgroup label="法谈开示（按日期倒序）">
-                      {dated.map((l) => (
+                    <optgroup label="法谈开示（推荐置顶 · 按日期倒序）">
+                      {dhammaTalks.map((l) => (
                         <option key={l.id} value={l.id}>
-                          {l.date} · {l.chineseTitle}
+                          {l.isPinnedTop ? '推荐置顶 · ' : l.date ? `${l.date} · ` : ''}{l.chineseTitle}
                         </option>
                       ))}
                     </optgroup>

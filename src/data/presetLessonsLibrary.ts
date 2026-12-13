@@ -232,6 +232,8 @@ export function sortCuratedLessons(lessons: CuratedLesson[]): CuratedLesson[] {
   }
 
   dated.sort((a, b) => {
+    const pinDiff = (b.isPinnedTop ? 1 : 0) - (a.isPinnedTop ? 1 : 0);
+    if (pinDiff !== 0) return pinDiff;
     const cmp = (b.date || '').localeCompare(a.date || '');
     if (cmp !== 0) return cmp;
     return a.id.localeCompare(b.id);
@@ -260,25 +262,26 @@ export function partitionCuratedLessons(lessons: CuratedLesson[]): {
   };
 }
 
-// 预设精品课件总库：时间轴法谈严格按最新日期置顶倒序；天神与常诵仪轨单独归入非时间轴分类
+// 预设精品课件总库：置顶推荐与时间轴法谈按最新日期置顶倒序；天神与常诵仪轨单独归入非时间轴分类
 export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
     id: 'lesson_ajahn_kay_practice_roadmap',
-    date: '2026-12-13',
+    date: '',
+    isPinnedTop: true,
     category: 'dhamma_talk',
     title: AJAHN_KAY_ROADMAP_TALK_TITLE,
     chineseTitle: AJAHN_KAY_ROADMAP_TALK_ZH_TITLE,
     speaker: '阿姜给尊者 (พระอาจารย์กฤช นิมฺมโล) 配音朗读 · 隆波帕默尊者实修全景动画导读',
-    source: 'Wat Suan Santidham 官方动画原版 (YouTube: iGVassFXMCQ · 775句精校双语对照 · 含朱拉隆功标准五调音标)',
+    source: 'Wat Suan Santidham 官方动画原版 (YouTube: iGVassFXMCQ · 1,309句全篇双语精校 · 含朱拉隆功标准五调音标)',
     thaiVideoUrl: 'https://www.youtube.com/watch?v=iGVassFXMCQ',
-    chineseVideoUrl: 'https://www.youtube.com/watch?v=iGVassFXMCQ',
+    chineseVideoUrl: '',
     thaiVideoId: 'iGVassFXMCQ',
-    chineseVideoId: 'iGVassFXMCQ',
+    chineseVideoId: '',
     defaultOffsetSeconds: 0.0,
-    totalSentences: 775,
+    totalSentences: 1309,
     curationType: 'official',
-    alignedBy: '官方精校 · 阿姜给尊者配音动画与官方中文经教对照',
-    tags: ['佛教的实修线路图', '阿姜给尊者原声', '775句精校双语', '生命黄金时段', '三学与四圣谛', '毗钵舍那实修'],
+    alignedBy: '官方精校 · 阿姜给尊者配音动画与官方中文经教全篇对照',
+    tags: ['佛教的实修线路图', '阿姜给尊者原声', '1309句全篇双语精校', '生命黄金时段', '三学与四圣谛', '毗钵舍那实修'],
     keyTerms: AJAHN_KAY_ROADMAP_KEY_TERMS.map(t => ({
       thai: t.thai,
       romanization: t.romanization,

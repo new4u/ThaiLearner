@@ -1,5 +1,5 @@
 import { SubtitleLine, WordToken, WordStatus } from '../types';
-import { CHULA_IPA_DICTIONARY, transliterateThaiSyllableToChulaIPA } from './chulaIpaDict';
+import { CHULA_IPA_DICTIONARY, normalizeThaiSaraAm, transliterateThaiSyllableToChulaIPA } from './chulaIpaDict';
 
 // 导出与朱拉隆功大学标准音标库完全同步的离线词典
 export const THAI_OFFLINE_DICTIONARY = CHULA_IPA_DICTIONARY;
@@ -7,211 +7,283 @@ export const THAI_OFFLINE_DICTIONARY = CHULA_IPA_DICTIONARY;
 // 缓存按长度降序排列的词条键，避免每句重复排序
 const SORTED_DICT_KEYS = Object.keys(THAI_OFFLINE_DICTIONARY).sort((a, b) => b.length - a.length);
 
+// 按首字符分桶的词典索引（加速 DP 分词匹配）
+const DICT_BY_FIRST_CHAR = new Map<string, string[]>();
+for (const key of SORTED_DICT_KEYS) {
+  if (!key) continue;
+  const first = key[0];
+  let bucket = DICT_BY_FIRST_CHAR.get(first);
+  if (!bucket) {
+    bucket = [];
+    DICT_BY_FIRST_CHAR.set(first, bucket);
+  }
+  bucket.push(key);
+}
+
 const THAI_WORD_SEGMENTER: Intl.Segmenter | null =
   typeof Intl !== 'undefined' && typeof (Intl as any).Segmenter === 'function'
     ? new (Intl as any).Segmenter('th', { granularity: 'word' })
     : null;
 
-/**
- * 离线快速对泰文分词（基于词边界对齐的最大前缀匹配算法 + Intl.Segmenter 泰语整词切分 + 动态朱拉隆功音标推导）
- * 彻底杜绝短词条切碎长词（如 "ว่าง" 切碎 "ระหว่าง"）或 2 字符强行截断。
- */
-export function offlineTokenizeThaiText(thaiText: string): WordToken[] {
-  const clean = thaiText.trim();
-  if (!clean) return [];
+const THAI_DIGIT_MAP: Record<string, { ipa: string; cn: string }> = {
+  '๐': { ipa: 'sǔun', cn: '零' },
+  '๑': { ipa: 'nɯ̀ŋ', cn: '一' },
+  '๒': { ipa: 'sɔ̌ɔŋ', cn: '二' },
+  '๓': { ipa: 'sǎam', cn: '三' },
+  '๔': { ipa: 'sìi', cn: '四' },
+  '๕': { ipa: 'hâa', cn: '五' },
+  '๖': { ipa: 'hòk', cn: '六' },
+  '๗': { ipa: 'cèt', cn: '七' },
+  '๘': { ipa: 'pɛ̀ɛt', cn: '八' },
+  '๙': { ipa: 'kâaw', cn: '九' },
+};
 
-  const tokens: WordToken[] = [];
-  let wordIndex = 0;
+function makeTokenFromWord(w: string, wordIndex: number): WordToken {
+  const dictHit = THAI_OFFLINE_DICTIONARY[w];
+  if (dictHit) {
+    return {
+      id: `tok_${wordIndex}`,
+      thai: w,
+      romanization: dictHit.ipa,
+      chinese: dictHit.cn,
+      tip: dictHit.tip || '朱拉 Adapted IPA 标音',
+      isCore: dictHit.isCore || false,
+      rootBreakdown: dictHit.root || '',
+      status: 'unmarked' as WordStatus,
+      startOffset: (wordIndex + 1) * 0.8,
+      endOffset: (wordIndex + 2) * 0.8,
+    };
+  }
+  if (/^[๐-๙]+$/.test(w)) {
+    const ipa = Array.from(w).map((ch) => THAI_DIGIT_MAP[ch]?.ipa || ch).join(' ');
+    const cn = w.length === 1 ? (THAI_DIGIT_MAP[w]?.cn || w) : Array.from(w).map((ch) => THAI_DIGIT_MAP[ch]?.cn || ch).join('');
+    return {
+      id: `tok_${wordIndex}`,
+      thai: w,
+      romanization: ipa,
+      chinese: cn,
+      tip: '泰文数字',
+      isCore: false,
+      rootBreakdown: '',
+      status: 'unmarked' as WordStatus,
+      startOffset: (wordIndex + 1) * 0.8,
+      endOffset: (wordIndex + 2) * 0.8,
+    };
+  }
+  if (/^[A-Za-z0-9\-]+$/.test(w)) {
+    const isNum = /^[0-9\-]+$/.test(w);
+    return {
+      id: `tok_${wordIndex}`,
+      thai: w,
+      romanization: w,
+      chinese: isNum ? '（数字）' : '（英文词）',
+      tip: isNum ? '数值' : '英文术语',
+      isCore: false,
+      rootBreakdown: '',
+      status: 'unmarked' as WordStatus,
+      startOffset: (wordIndex + 1) * 0.8,
+      endOffset: (wordIndex + 2) * 0.8,
+    };
+  }
+  return {
+    id: `tok_${wordIndex}`,
+    thai: w,
+    romanization: transliterateThaiSyllableToChulaIPA(w),
+    chinese: '（待校释义）',
+    tip: '朱拉 Adapted IPA 标音',
+    status: 'unmarked' as WordStatus,
+    startOffset: (wordIndex + 1) * 0.8,
+    endOffset: (wordIndex + 2) * 0.8,
+  };
+}
 
-  // 计算 Intl.Segmenter 词边界，防止短字典词抢占长词内部片段
-  const wordStarts = new Set<number>();
-  const wordEnds = new Set<number>();
+function segmentThaiRunDP(run: string): string[] {
+  const n = run.length;
+  if (n === 0) return [];
+
+  const isLegalBoundary = (pos: number): boolean => {
+    if (pos <= 0 || pos >= n) return true;
+    // 不可在后置/上下元音、声调符、ฆาฏ符前切分
+    if (/[\u0E30-\u0E3A\u0E47-\u0E4E]/.test(run[pos])) return false;
+    // 不可在前置元音 เ แ โ ใ ไ 后立即切分
+    if (/[เแโใไ]/.test(run[pos - 1])) return false;
+    // 不可在带 ์（thanthakhat）的静音辅音前切分
+    if (run[pos + 1] === '์') return false;
+    return true;
+  };
+
+  // 获取 Intl.Segmenter 对该纯泰文片段的整词跨度候选
+  const segSpans = new Map<number, number[]>();
   if (THAI_WORD_SEGMENTER) {
-    for (const seg of THAI_WORD_SEGMENTER.segment(clean)) {
-      if (seg.isWordLike) {
-        wordStarts.add(seg.index);
-        wordEnds.add(seg.index + seg.segment.length);
+    for (const seg of THAI_WORD_SEGMENTER.segment(run)) {
+      if (!seg.isWordLike) continue;
+      const start = seg.index;
+      const end = start + seg.segment.length;
+      if (isLegalBoundary(start) && isLegalBoundary(end)) {
+        const list = segSpans.get(start) || [];
+        list.push(end);
+        segSpans.set(start, list);
       }
     }
   }
 
-  let cursor = 0;
-  let unalignedBuffer = '';
+  const dp = new Array<number>(n + 1).fill(-1e9);
+  const nextPos = new Array<number>(n + 1).fill(n);
+  dp[n] = 0;
 
-  const flushUnalignedBuffer = () => {
-    const buf = unalignedBuffer.trim();
-    unalignedBuffer = '';
-    if (!buf) return;
+  for (let i = n - 1; i >= 0; i--) {
+    if (!isLegalBoundary(i)) continue;
 
-    if (THAI_WORD_SEGMENTER) {
-      for (const seg of THAI_WORD_SEGMENTER.segment(buf)) {
-        if (!seg.isWordLike) continue;
-        const w = seg.segment.trim();
-        if (!w) continue;
-        if (/^[ๆฯ]+$/.test(w)) {
-          const prev = tokens[tokens.length - 1];
-          if (prev && !prev.thai.endsWith(w)) {
-            prev.thai += w;
-            if (w.includes('ๆ') && prev.romanization) {
-              prev.romanization = `${prev.romanization} ${prev.romanization}`;
-            }
-          }
-          continue;
-        }
-        const dictHit = THAI_OFFLINE_DICTIONARY[w];
-        if (dictHit) {
-          tokens.push({
-            id: `tok_${wordIndex++}`,
-            thai: w,
-            romanization: dictHit.ipa,
-            chinese: dictHit.cn,
-            tip: dictHit.tip || '朱拉 Adapted IPA 标音',
-            isCore: dictHit.isCore || false,
-            rootBreakdown: dictHit.root || '',
-            status: 'unmarked' as WordStatus,
-            startOffset: wordIndex * 0.8,
-            endOffset: (wordIndex + 1) * 0.8,
-          });
-        } else if (/^[A-Za-z0-9\-]+$/.test(w)) {
-          const isNum = /^[0-9\-]+$/.test(w);
-          tokens.push({
-            id: `tok_${wordIndex++}`,
-            thai: w,
-            romanization: w,
-            chinese: isNum ? '（数字）' : '（英文词）',
-            tip: isNum ? '数值' : '英文术语',
-            isCore: false,
-            rootBreakdown: '',
-            status: 'unmarked' as WordStatus,
-            startOffset: wordIndex * 0.8,
-            endOffset: (wordIndex + 1) * 0.8,
-          });
-        } else {
-          tokens.push({
-            id: `tok_${wordIndex++}`,
-            thai: w,
-            romanization: transliterateThaiSyllableToChulaIPA(w),
-            chinese: '（待校释义）',
-            tip: '朱拉 Adapted IPA 标音',
-            status: 'unmarked' as WordStatus,
-            startOffset: wordIndex * 0.8,
-            endOffset: (wordIndex + 1) * 0.8,
-          });
+    let bestScore = -1e9;
+    let bestEnd = n;
+    let matchedAny = false;
+
+    // 1. 词典匹配候选（优先长复合词，避免短词抢占）
+    const bucket = DICT_BY_FIRST_CHAR.get(run[i]);
+    if (bucket) {
+      for (const key of bucket) {
+        const end = i + key.length;
+        if (end > n || !run.startsWith(key, i)) continue;
+        if (!isLegalBoundary(end)) continue;
+        const stepScore = key.length === 1 ? 2 : key.length * 10 - 6;
+        const total = stepScore + dp[end];
+        if (total > bestScore) {
+          bestScore = total;
+          bestEnd = end;
+          matchedAny = true;
         }
       }
-      return;
     }
 
-    // 极端老旧环境无 Intl.Segmenter 时的保底整段处理
-    tokens.push({
-      id: `tok_${wordIndex++}`,
-      thai: buf,
-      romanization: transliterateThaiSyllableToChulaIPA(buf),
-      chinese: '（待校释义）',
-      tip: '朱拉 Adapted IPA 标音',
-      status: 'unmarked' as WordStatus,
-      startOffset: wordIndex * 0.8,
-      endOffset: (wordIndex + 1) * 0.8,
-    });
-  };
+    // 2. Intl.Segmenter 整词跨度候选
+    const segEnds = segSpans.get(i);
+    if (segEnds) {
+      for (const end of segEnds) {
+        const len = end - i;
+        const stepScore = len * 6 - 5;
+        const total = stepScore + dp[end];
+        if (total > bestScore) {
+          bestScore = total;
+          bestEnd = end;
+          matchedAny = true;
+        }
+      }
+    }
+
+    // 3. 短未知片段跨越至邻近合法边界（解决 Intl.Segmenter 黏连词典词的问题）
+    let scanned = 0;
+    for (let end = i + 1; end <= n && scanned < 16; end++) {
+      scanned++;
+      if (!isLegalBoundary(end)) continue;
+      const len = end - i;
+      const stepScore = len * 4 - 8;
+      const total = stepScore + dp[end];
+      if (total > bestScore) {
+        bestScore = total;
+        bestEnd = end;
+        matchedAny = true;
+      }
+    }
+
+    if (!matchedAny) {
+      let fallbackEnd = i + 1;
+      while (fallbackEnd < n && !isLegalBoundary(fallbackEnd)) {
+        fallbackEnd++;
+      }
+      bestScore = (fallbackEnd - i) * 4 - 12 + dp[fallbackEnd];
+      bestEnd = fallbackEnd;
+    }
+
+    dp[i] = bestScore;
+    nextPos[i] = bestEnd;
+  }
+
+  const parts: string[] = [];
+  let cur = 0;
+  while (cur < n) {
+    let nxt = nextPos[cur];
+    if (nxt <= cur || nxt > n) {
+      nxt = cur + 1;
+      while (nxt < n && !isLegalBoundary(nxt)) nxt++;
+    }
+    parts.push(run.slice(cur, nxt));
+    cur = nxt;
+  }
+  return parts;
+}
+
+/**
+ * 离线快速对泰文分词（基于动态规划词典匹配 + Intl.Segmenter 泰语整词对齐 + 泰文数字拆分 + 朱拉隆功音标推导）
+ * 兼顾保留长复合词（如 "ระหว่าง"、"นามรูปปริจเฉทญาณ"）与拆解连写短语（如 "จิตมันจำ"、"ต้องเตรียม"）。
+ */
+export function offlineTokenizeThaiText(thaiText: string): WordToken[] {
+  const clean = normalizeThaiSaraAm(thaiText).trim();
+  if (!clean) return [];
+
+  const tokens: WordToken[] = [];
+  let wordIndex = 0;
+  let cursor = 0;
 
   while (cursor < clean.length) {
     const remaining = clean.slice(cursor);
 
     const leadSpaceMatch = remaining.match(/^[\s,，、.。!！?？:：;；\-–—()（）“”"'…]+/);
     if (leadSpaceMatch) {
-      flushUnalignedBuffer();
       cursor += leadSpaceMatch[0].length;
       continue;
     }
 
     if (/^[ๆฯ]+/.test(remaining)) {
-      flushUnalignedBuffer();
       const mark = remaining.match(/^[ๆฯ]+/)![0];
       cursor += mark.length;
       const prev = tokens[tokens.length - 1];
       if (prev && !prev.thai.endsWith(mark)) {
         prev.thai += mark;
-        if (mark.includes('ๆ') && prev.romanization) {
+        const dictCombo = THAI_OFFLINE_DICTIONARY[prev.thai];
+        if (dictCombo) {
+          prev.romanization = dictCombo.ipa;
+          prev.chinese = dictCombo.cn;
+          if (dictCombo.tip) prev.tip = dictCombo.tip;
+          if (dictCombo.root) prev.rootBreakdown = dictCombo.root;
+        } else if (mark.includes('ๆ') && prev.romanization) {
           prev.romanization = `${prev.romanization} ${prev.romanization}`;
         }
       }
       continue;
     }
 
-    const asciiMatch = remaining.match(/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/);
-    if (asciiMatch && (!THAI_WORD_SEGMENTER || wordStarts.has(cursor))) {
-      const val = asciiMatch[0];
-      flushUnalignedBuffer();
-      const isNum = /^[0-9\-]+$/.test(val);
-      tokens.push({
-        id: `tok_${wordIndex++}`,
-        thai: val,
-        romanization: val,
-        chinese: isNum ? '（数字）' : '（英文词）',
-        tip: isNum ? '数值' : '英文术语',
-        isCore: false,
-        rootBreakdown: '',
-        status: 'unmarked' as WordStatus,
-        startOffset: wordIndex * 0.8,
-        endOffset: (wordIndex + 1) * 0.8,
-      });
+    const digitMatch = remaining.match(/^[๐-๙]+/);
+    if (digitMatch) {
+      const val = digitMatch[0];
+      tokens.push(makeTokenFromWord(val, wordIndex++));
       cursor += val.length;
-      if (THAI_WORD_SEGMENTER && cursor < clean.length) {
-        wordStarts.add(cursor);
-      }
       continue;
     }
 
-    let matchedWord: string | null = null;
-    const canStartDict = !THAI_WORD_SEGMENTER || wordStarts.has(cursor);
-    if (canStartDict) {
-      for (const key of SORTED_DICT_KEYS) {
-        if (remaining.startsWith(key)) {
-          const endPos = cursor + key.length;
-          const after = remaining.slice(key.length);
-          if (after.length > 0 && /^[\u0E30-\u0E3A\u0E47-\u0E4E]/.test(after)) {
-            continue;
-          }
-          // 若存在词边界索引，要求匹配终点也是词边界（或后接标点/空白/ๆ）
-          if (
-            THAI_WORD_SEGMENTER &&
-            wordEnds.size > 0 &&
-            !wordEnds.has(endPos) &&
-            endPos < clean.length &&
-            !/^[\s,，、.。!！?？:：;；\-–—()（）“”"'…ๆฯ]/.test(after)
-          ) {
-            continue;
-          }
-          matchedWord = key;
-          break;
-        }
-      }
+    const asciiMatch = remaining.match(/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/);
+    if (asciiMatch) {
+      const val = asciiMatch[0];
+      tokens.push(makeTokenFromWord(val, wordIndex++));
+      cursor += val.length;
+      continue;
     }
 
-    if (matchedWord) {
-      flushUnalignedBuffer();
-      const info = THAI_OFFLINE_DICTIONARY[matchedWord];
-      tokens.push({
-        id: `tok_${wordIndex++}`,
-        thai: matchedWord,
-        romanization: info.ipa,
-        chinese: info.cn,
-        tip: info.tip || '朱拉 Adapted IPA 标音',
-        isCore: info.isCore || false,
-        rootBreakdown: info.root || '',
-        status: 'unmarked' as WordStatus,
-        startOffset: wordIndex * 0.8,
-        endOffset: (wordIndex + 1) * 0.8,
-      });
-      cursor += matchedWord.length;
-    } else {
-      unalignedBuffer += clean[cursor];
-      cursor += 1;
+    const thaiRunMatch = remaining.match(/^[\u0E01-\u0E2E\u0E30-\u0E3A\u0E40-\u0E45\u0E47-\u0E4E]+/);
+    if (thaiRunMatch) {
+      const run = thaiRunMatch[0];
+      const pieces = segmentThaiRunDP(run);
+      for (const piece of pieces) {
+        if (!piece) continue;
+        tokens.push(makeTokenFromWord(piece, wordIndex++));
+      }
+      cursor += run.length;
+      continue;
     }
+
+    // 跳过其他未分类单字符
+    cursor += 1;
   }
 
-  flushUnalignedBuffer();
   return tokens;
 }
 
@@ -409,7 +481,8 @@ export function parseSRTToSubtitles(rawContent: string): { subtitles: SubtitleLi
       }
     }
 
-    // 若未显式提供逐词注释（例如传统生肉 SRT），则自动调用内置 1120+ 佛学大词典与朱拉隆功音标分词引擎
+    thai = normalizeThaiSaraAm(thai);
+    // 若未显式提供逐词注释（例如传统生肉 SRT），则自动调用内置佛学大词典与朱拉隆功音标分词引擎
     if (extractedWords.length === 0 && thai) {
       extractedWords = offlineTokenizeThaiText(thai);
     }
@@ -474,7 +547,7 @@ export function parseLRExportData(rawContent: string): { subtitles: SubtitleLine
       const parsed = JSON.parse(content);
       if (Array.isArray(parsed) && parsed.length > 0) {
         const subs: SubtitleLine[] = parsed.map((item: any, idx: number) => {
-          const thai = item.thai || item.phrase || item.text || item.original || '';
+          const thai = normalizeThaiSaraAm(item.thai || item.phrase || item.text || item.original || '');
           const chinese = item.chinese || item.translation || item.cn || item.meaning || '';
           const romanization = item.romanization || item.ipa || item.pronunciation || '';
           const words: WordToken[] = Array.isArray(item.words) && item.words.length > 0
@@ -558,6 +631,7 @@ export function parseLRExportData(rawContent: string): { subtitles: SubtitleLine
     }
 
     if (!thaiCol) continue;
+    thaiCol = normalizeThaiSaraAm(thaiCol);
 
     const words = offlineTokenizeThaiText(thaiCol);
     const romanization = ipaCol || words.map(w => w.romanization).join(' ');
@@ -705,7 +779,7 @@ export const AI_SRT_CONVERSION_PROMPT = `# 任务指令：将传统双语/单语
 - สติปัฏฐาน -> 音标: sà-tì-pàt-tʰǎan | 释义: 四念处
 - สัมมาทิฏฐิ -> 音标: sǎm-maa-tʰít-tʰì | 释义: 正见
 - มิจฉาทิฏฐิ -> 音标: mít-cʰǎa-tʰít-tʰì | 释义: 邪见
-- ไตรลักษณ์ -> 音标: traaj-lák | 释义: 三法印(无常苦无我)
+- ไตรลักษณ์ -> 音标: traj-lák | 释义: 三法印(无常苦无我)
 - จิต -> 音标: cìt | 释义: 心/心识
 - ใจ -> 音标: caj | 释义: 自心/内敛
 - กาย -> 音标: kaaj | 释义: 身体/色身

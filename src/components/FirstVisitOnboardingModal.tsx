@@ -160,7 +160,7 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold text-amber-200">法语连线打字 Top 100</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    Top 10–100 分层进阶、跨 20 篇精校语料抽样与点词听音盲打
+                    Top 10–100 分层进阶、跨 21 篇精校语料抽样与点词听音盲打
                   </p>
                 </div>
               </div>

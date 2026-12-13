@@ -450,7 +450,11 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     if (lessonCategoryFilter === 'chanting') return [];
     const list = sortedDhammaTalks.filter(matchesLessonFilters);
     if (lessonSortOrder === 'date_asc') {
-      return [...list].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      return [...list].sort((a, b) => {
+        const pinDiff = (b.isPinnedTop ? 1 : 0) - (a.isPinnedTop ? 1 : 0);
+        if (pinDiff !== 0) return pinDiff;
+        return (a.date || '').localeCompare(b.date || '');
+      });
     }
     if (lessonSortOrder === 'sentences_desc') {
       return [...list].sort((a, b) => b.totalSentences - a.totalSentences);
@@ -613,10 +617,10 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                 🔒 未绑定字幕：{unmatchedMediaLabel || '自定义泰语媒体'}
               </option>
             )}
-            <optgroup label={`法谈开示（按日期倒序 · 最新置顶 · ${sortedDhammaTalks.length} 篇）`}>
+            <optgroup label={`法谈开示（推荐置顶 · 按日期倒序 · ${sortedDhammaTalks.length} 篇）`}>
               {sortedDhammaTalks.map((l) => (
                 <option key={l.id} value={l.id}>
-                  {l.date ? `${l.date} · ` : ''}{l.chineseTitle} ({l.totalSentences}句)
+                  {l.isPinnedTop ? '推荐置顶 · ' : l.date ? `${l.date} · ` : ''}{l.chineseTitle} ({l.totalSentences}句)
                 </option>
               ))}
             </optgroup>
@@ -971,8 +975,8 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <div className="text-[11px] text-[#7a6f5f] truncate flex items-center gap-1.5">
-                                  <span className="font-mono font-bold text-[#2d2a26] tabular-nums">
-                                    {lesson.date || '归档'}
+                                  <span className={`font-mono font-bold tabular-nums ${lesson.isPinnedTop ? 'text-amber-700' : 'text-[#2d2a26]'}`}>
+                                    {lesson.isPinnedTop ? '推荐置顶' : lesson.date || '精选导读'}
                                   </span>
                                   <span aria-hidden="true">·</span>
                                   <span className={isBilingual ? 'text-emerald-700 font-semibold' : ''}>

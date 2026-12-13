@@ -254,6 +254,18 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     } catch {
       // fallback
     }
+    const flagship = getFlagshipLesson();
+    if (flagship) {
+      return {
+        id: flagship.id,
+        title: `${flagship.chineseTitle} ｜ ${flagship.title}`,
+        thaiVideoUrl: flagship.thaiVideoUrl,
+        chineseVideoUrl: flagship.chineseVideoUrl,
+        offsetSeconds: flagship.defaultOffsetSeconds,
+        thaiVolume: 1.0,
+        chineseVolume: 0.85,
+      };
+    }
     return OCT_18_BENCHMARK_CONFIG;
   });
 
@@ -2645,13 +2657,15 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
             </div>
           )}
 
-        {/* 1. 视频视窗区域 (始终保持泰中双框左右并列对照，与音频模式视觉完全对称；沉浸模式下隐藏中文画面仅保留背景音频同步) */}
+        {/* 1. 视频视窗区域 (有泰中双视频时双框并列对照；纯泰单视频仅保留单一泰文视窗) */}
         <div
           data-tour-id="tour-video-stage"
           className={
             isFullscreen
               ? 'relative w-full max-w-3xl mx-auto shrink-0'
-              : 'grid grid-cols-1 lg:grid-cols-2 gap-4'
+              : hasChineseMedia
+              ? 'grid grid-cols-1 lg:grid-cols-2 gap-4'
+              : 'max-w-4xl mx-auto w-full'
           }
         >
           
@@ -2788,7 +2802,8 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
             </div>
           </div>
 
-          {/* 中文视频视窗 (始终保留节点不销毁，沉浸模式下隐身仅保留声音在后台播放) */}
+          {/* 中文视频视窗 (仅当存在中文视频或音频轨时渲染，纯泰开示保持单一泰文播放视窗) */}
+          {hasChineseMedia && (
           <div
             className={
               isFullscreen
@@ -3161,6 +3176,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
               )}
             </div>
           </div>
+          )}
         </div>
 
         {/* 🍎 苹果 iOS 设备专属温馨提示 (仅在真机 iOS/iPadOS 且有双播时展示，安卓/PC 绝不出现；沉浸全屏模式下隐藏) */}

@@ -274,16 +274,27 @@ const App: React.FC = () => {
         return savedId;
       }
     } catch {}
-    return allLessons.find((l) => l.id === 'lesson_20261017')?.id || allLessons[0]?.id || 'lesson_20261017';
+    return (
+      allLessons.find((l) => l.isPinnedTop)?.id ||
+      allLessons.find((l) => l.id === 'lesson_ajahn_kay_practice_roadmap')?.id ||
+      allLessons[0]?.id ||
+      'lesson_ajahn_kay_practice_roadmap'
+    );
   });
 
   const [subtitles, setSubtitles] = useState<SubtitleLine[]>(() => {
     try {
       const savedId = localStorage.getItem(ACTIVE_LESSON_STORAGE_KEY);
-      const target = allLessons.find((l) => l.id === (savedId || 'lesson_20261017')) || allLessons[0];
-      if (target?.subtitles?.length) return target.subtitles;
+      if (savedId) {
+        const savedTarget = allLessons.find((l) => l.id === savedId);
+        if (savedTarget?.subtitles?.length) return savedTarget.subtitles;
+      }
     } catch {}
-    return allLessons[0]?.subtitles || [];
+    const defaultTarget =
+      allLessons.find((l) => l.isPinnedTop) ||
+      allLessons.find((l) => l.id === 'lesson_ajahn_kay_practice_roadmap') ||
+      allLessons[0];
+    return defaultTarget?.subtitles || [];
   });
 
   const [sharedLineIndex, setSharedLineIndex] = useState<number>(0);
