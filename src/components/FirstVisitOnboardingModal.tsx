@@ -151,7 +151,7 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold text-sky-200">3小时共修 · 巴利常诵与直链 MP3</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    含 Wat Pacharoenrat 邀请天神/早晚课/护卫经、19 篇精校课件与时间戳直达
+                    含 Wat Pacharoenrat 邀请天神/早晚课/护卫经、21 篇精校课件与时间戳直达
                   </p>
                 </div>
               </div>
@@ -160,7 +160,7 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold text-amber-200">法语连线打字 Top 100</div>
                   <p className="text-[10px] text-slate-400 leading-snug mt-0.5">
-                    Top 10–100 分层进阶、跨 19 篇精校语料抽样与点词听音盲打
+                    Top 10–100 分层进阶、跨 20 篇精校语料抽样与点词听音盲打
                   </p>
                 </div>
               </div>
@@ -233,7 +233,7 @@ export const FirstVisitOnboardingModal: React.FC<FirstVisitOnboardingModalProps>
                 <div className="min-w-0">
                   <div className="text-sm font-bold text-white">音频学习（推荐 · 全球通用）</div>
                   <p className="text-xs text-slate-400 mt-0.5 leading-snug">
-                    海内外皆可用：听 2026/2025 官方开示与慈经/四无量心直链 MP3、19 篇逐词/巴利常诵字幕
+                    海内外皆可用：听 2026/2025 官方开示与慈经/四无量心直链 MP3、20 篇逐词/巴利常诵字幕
                   </p>
                 </div>
               </button>

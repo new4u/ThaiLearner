@@ -44,9 +44,9 @@ export const YOUTUBE_TOUR_STEPS: TourStep[] = [
   {
     id: 'yt_media_selector',
     targetSelector: '[data-tour-id="tour-yt-media-selector"]',
-    title: '统一选课栏 · 19 篇课件与 7 站极简检索',
+    title: '统一选课栏 · 20 篇课件多维筛选与 7 站检索',
     description:
-      '内置 19 篇精校课件（含《Buddhist Chants · Wat Pacharoenrat》邀请天神、早晚课与护卫经总集，以及隆波 12 月 5 日《培育正念之因》、11 月 28 日《圆满戒定慧》、阿姜宋彩尊者双篇与受持三皈五戒）；上方滑块直切「音频学习 | 视频学习」，展开目录即可去标签按日检索 99 场双频道视频、2026 年 131 场音频及 7 大官网最新动态。',
+      '内置 21 篇精校课件（14 篇法谈按时间倒序最新置顶，另有独立非时间轴「Chanting 唱诵」6 篇分类，含库巴蒙尊者 06-11《修习正念》、隆波 12-05《培育正念之因》、邀请天神与巴利早晚课）；点击「挑课件」即可多角度筛选并直切音/视频。',
   },
   {
     id: 'yt_video',
@@ -67,12 +67,12 @@ export const YOUTUBE_TOUR_STEPS: TourStep[] = [
     targetSelector: '[data-tour-id="tour-nav-keyboard"]',
     title: '高频法语「键位—词—句」连线打字 (Top 10–100)',
     description:
-      '基于全站 19 篇精校语料与官网 20 篇实录交叉筛选高频法语 Top 10–100（支持分层进阶与累计模式）！底部 Kedmanee 键位直连中层法词与顶部多场开示原句，可跨场换句演练并整句盲打。',
+      '基于全站 20 篇精校语料与官网 20 篇实录交叉筛选高频法语 Top 10–100（支持分层进阶与累计模式）！底部 Kedmanee 键位直连中层法词与顶部多场开示原句，可跨场换句演练并整句盲打。',
   },
   {
     id: 'yt_3h_schedule',
     targetSelector: '[data-tour-id="tour-nav-3h"]',
-    title: '日常 3 小时共修 · 巴利常诵仪轨与周课表',
+    title: '日常 3 小时共修 · Chanting 唱诵与周课表',
     description:
       '顶置「邀请天神（Invitation to the Devas）」前导与《Buddhist Chants · Wat Pacharoenrat》全套早晚课、五常省思与护卫经总集，支持直链 MP3 原地试听、YouTube 精准时间戳跳转及逐词课件联动；同步涵盖本周（12.07–12.13）及往期 Zoom 共修课表。',
   },
@@ -100,7 +100,7 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
     targetSelector: '[data-tour-id="tour-ml-hero"]',
     title: '泰中双音频同步对齐（默认推荐）',
     description:
-      '海内外各类网络环境皆可顺畅收听，涵盖 19 篇精校课件（含《Buddhist Chants · Wat Pacharoenrat》全套早晚课与护卫经、12 月 5 日及 11 月 28 日隆波开示、阿姜宋彩尊者双篇与受持五戒），与「视频学习」共用同一套字幕与进度。',
+      '海内外各类网络环境皆可顺畅收听，涵盖 21 篇精校课件（法谈按最新日期置顶，另设非时间轴 Chanting 唱诵分类，含库巴蒙尊者《修习正念》、12-05《培育正念之因》及巴利早晚课），与「视频学习」共用同一套字幕与进度。',
     mobileTip: '音频模式轻快稳定，打开即听。',
   },
   {
@@ -113,9 +113,9 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
   {
     id: 'ml_audio_player',
     targetSelector: '[data-tour-id="tour-ml-audio-player"]',
-    title: '统一选课栏 · 19 篇课件与 7 站目录巡检',
+    title: '统一选课栏 · 20 篇课件多维筛选与 7 站巡检',
     description:
-      '可直接切换 19 篇精校课件或通过滑块直切「音频学习 / 视频学习」；巴利唱诵课件下方附多源影音与直链 MP3 快捷切换条，展开选源面板可去标签按日检索 2026（131 场）/ 2025（135 场）官方音频、99 场双频道视频与 7 大官网动态。',
+      '快速下拉按时间倒序与非时间轴常诵分区展示；点「挑课件」可按载体语种、讲者传规与排序多角度筛选 21 篇精校课件，点「选音/视频」按日检索 2026（131 场）/ 2025（135 场）官方音频与 99 场双频道视频。',
   },
   {
     id: 'ml_direct_mp3',
@@ -136,7 +136,7 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
     targetSelector: '[data-tour-id="tour-nav-keyboard"]',
     title: '高频法语「键位—词—句」连线打字 (Top 10–100)',
     description:
-      '从全站 19 篇精校语料分层筛选高频法语 Top 10–100：底部按 Kedmanee 键位，中层亮起法词与官网交叉词频，顶部直连多场开示原句（支持切换 3 句一批或整句盲打）。',
+      '从全站 20 篇精校语料分层筛选高频法语 Top 10–100：底部按 Kedmanee 键位，中层亮起法词与官网交叉词频，顶部直连多场开示原句（支持切换 3 句一批或整句盲打）。',
   },
   {
     id: 'ml_3h_checkin',

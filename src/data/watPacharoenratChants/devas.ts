@@ -168,6 +168,7 @@ export const INVITATION_TO_DEVAS_SUBTITLES = buildChantSubtitleLines('devas', [
 export const INVITATION_TO_DEVAS_LESSON: CuratedLesson = {
   id: 'invitation_to_devas',
   date: '',
+  category: 'chanting',
   title: INVITATION_TO_DEVAS_TITLE,
   chineseTitle: INVITATION_TO_DEVAS_ZH_TITLE,
   speaker: 'Ajahn Anan Dhamma · Wat Marp Jan（泰国森林僧团传统）',

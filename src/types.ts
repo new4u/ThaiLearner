@@ -187,10 +187,13 @@ export interface ZoomMeetingInfo {
   scheduleNotice: string;
 }
 
+export type CuratedLessonCategory = 'dhamma_talk' | 'chanting';
+
 // 预制精品课件库模型
 export interface CuratedLesson {
   id: string;
   date: string; // YYYY-MM-DD
+  category?: CuratedLessonCategory;
   title: string;
   chineseTitle: string;
   speaker: string;

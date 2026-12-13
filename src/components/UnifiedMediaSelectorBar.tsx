@@ -17,6 +17,7 @@ import { SOLIDIFIED_YOUTUBE_CATALOG } from '../data/solidifiedYouTubeCatalog';
 import { SOLIDIFIED_AUDIO_CATALOG_2026 } from '../data/solidifiedAudioCatalog2026';
 import { SOLIDIFIED_AUDIO_CATALOG_2025 } from '../data/solidifiedAudioCatalog2025';
 import { SOLIDIFIED_SOURCES_DIGEST } from '../data/solidifiedSourcesDigest';
+import { getCuratedLessonCategory, getLessonProvenance, partitionCuratedLessons } from '../data/presetLessonsLibrary';
 import {
   Headphones,
   Video,
@@ -32,6 +33,8 @@ import {
   Mic,
   Library,
   FileText,
+  X,
+  RotateCcw,
 } from 'lucide-react';
 
 interface UnifiedMediaSelectorBarProps {
@@ -81,9 +84,9 @@ interface UnifiedMediaSelectorBarProps {
   hasOfflineActive?: boolean;
   onOpenSubtitleImporter?: () => void;
 
-  // 外部触发展开（例如点击播放器卡片上的「换音频 / 换链接」）
+  // 外部触发展开（例如点击播放器卡片上的「换音频 / 换链接 / 挑课件」）
   externalExpandSignal?: {
-    tab?: 'catalog' | 'link';
+    tab?: 'lessons' | 'catalog' | 'link';
     sourceKind?: 'audio' | 'video';
     focusTrack?: 'thai_audio' | 'chinese_audio';
     nonce: number;
@@ -118,8 +121,17 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
   externalExpandSignal,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [panelTab, setPanelTab] = useState<'catalog' | 'link'>('catalog');
+  const [panelTab, setPanelTab] = useState<'lessons' | 'catalog' | 'link'>('lessons');
   const [catalogSourceKind, setCatalogSourceKind] = useState<'audio' | 'video'>(mode);
+
+  // 精校课件多角度筛选与排序状态
+  const [lessonQuery, setLessonQuery] = useState('');
+  const [lessonCategoryFilter, setLessonCategoryFilter] = useState<'all' | 'dhamma_talk' | 'chanting'>('all');
+  const [lessonMediaFilter, setLessonMediaFilter] = useState<
+    'all' | 'bilingual_video' | 'single_source' | 'pali_primary' | 'has_mp3'
+  >('all');
+  const [lessonSpeakerFilter, setLessonSpeakerFilter] = useState<string>('all');
+  const [lessonSortOrder, setLessonSortOrder] = useState<'date_desc' | 'date_asc' | 'sentences_desc'>('date_desc');
 
   // 本组件内音频目录兜底状态（默认预载已固化 2026 目录，零延迟无网络依赖）
   const [localAudioYear, setLocalAudioYear] = useState<'2026' | '2025'>('2026');
@@ -365,6 +377,111 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
     return ytCatalog?.upcomingStreams || SOLIDIFIED_YOUTUBE_CATALOG.upcomingStreams || [];
   }, [ytCatalog]);
 
+  const { dhammaTalks: sortedDhammaTalks, chantingLessons: sortedChantingLessons } = useMemo(
+    () => partitionCuratedLessons(lessons),
+    [lessons]
+  );
+
+  const getSpeakerGroupLabel = useCallback((lesson: CuratedLesson): string => {
+    const sp = lesson.speaker || '';
+    if (getCuratedLessonCategory(lesson) === 'chanting') {
+      return 'Chanting 唱诵';
+    }
+    if (sp.includes('隆波帕默')) return '隆波帕默尊者';
+    if (sp.includes('库巴蒙')) return '库巴蒙尊者';
+    if (sp.includes('阿姜宋彩')) return '阿姜宋彩尊者';
+    if (lesson.curationType === 'community') return '学友贡献课件';
+    return sp.split('(')[0].split('（')[0].trim() || '其他尊者';
+  }, []);
+
+  const speakerFilterOptions = useMemo<string[]>(() => {
+    const seen = new Set<string>();
+    for (const l of lessons) {
+      seen.add(getSpeakerGroupLabel(l));
+    }
+    return Array.from(seen);
+  }, [lessons, getSpeakerGroupLabel]);
+
+  const isPaliPrimaryLesson = useCallback((lesson: CuratedLesson): boolean => {
+    return (
+      getCuratedLessonCategory(lesson) === 'chanting' ||
+      lesson.subtitles?.some((s) => Boolean(s.pali)) ||
+      false
+    );
+  }, []);
+
+  const matchesLessonFilters = useCallback(
+    (lesson: CuratedLesson): boolean => {
+      if (lessonMediaFilter === 'bilingual_video' && !lesson.chineseVideoId) return false;
+      if (lessonMediaFilter === 'single_source' && Boolean(lesson.chineseVideoId)) return false;
+      if (lessonMediaFilter === 'pali_primary' && !isPaliPrimaryLesson(lesson)) return false;
+      if (
+        lessonMediaFilter === 'has_mp3' &&
+        !lesson.mediaLinks?.some((m) => m.kind === 'mp3')
+      ) {
+        return false;
+      }
+      if (
+        lessonSpeakerFilter !== 'all' &&
+        getSpeakerGroupLabel(lesson) !== lessonSpeakerFilter
+      ) {
+        return false;
+      }
+      const q = lessonQuery.trim().toLowerCase();
+      if (q) {
+        const hay = [
+          lesson.date,
+          lesson.chineseTitle,
+          lesson.title,
+          lesson.speaker,
+          lesson.source,
+          ...(lesson.keyTerms || []).map((k) => `${k.thai} ${k.chinese}`),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    },
+    [lessonMediaFilter, lessonSpeakerFilter, lessonQuery, getSpeakerGroupLabel, isPaliPrimaryLesson]
+  );
+
+  const filteredDhammaTalks = useMemo<CuratedLesson[]>(() => {
+    if (lessonCategoryFilter === 'chanting') return [];
+    const list = sortedDhammaTalks.filter(matchesLessonFilters);
+    if (lessonSortOrder === 'date_asc') {
+      return [...list].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    }
+    if (lessonSortOrder === 'sentences_desc') {
+      return [...list].sort((a, b) => b.totalSentences - a.totalSentences);
+    }
+    return list; // default: date_desc
+  }, [sortedDhammaTalks, lessonCategoryFilter, matchesLessonFilters, lessonSortOrder]);
+
+  const filteredChantingLessons = useMemo<CuratedLesson[]>(() => {
+    if (lessonCategoryFilter === 'dhamma_talk') return [];
+    const list = sortedChantingLessons.filter(matchesLessonFilters);
+    if (lessonSortOrder === 'sentences_desc') {
+      return [...list].sort((a, b) => b.totalSentences - a.totalSentences);
+    }
+    return list; // non-timeline canonical order
+  }, [sortedChantingLessons, lessonCategoryFilter, matchesLessonFilters, lessonSortOrder]);
+
+  const hasActiveLessonFilters =
+    lessonQuery.trim().length > 0 ||
+    lessonCategoryFilter !== 'all' ||
+    lessonMediaFilter !== 'all' ||
+    lessonSpeakerFilter !== 'all' ||
+    lessonSortOrder !== 'date_desc';
+
+  const resetLessonFilters = () => {
+    setLessonQuery('');
+    setLessonCategoryFilter('all');
+    setLessonMediaFilter('all');
+    setLessonSpeakerFilter('all');
+    setLessonSortOrder('date_desc');
+  };
+
   const handleLessonSelectChange = (val: string) => {
     if (val === '__unmatched__') return;
     const target = lessons.find((l) => l.id === val);
@@ -496,11 +613,20 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                 🔒 未绑定字幕：{unmatchedMediaLabel || '自定义泰语媒体'}
               </option>
             )}
-            {lessons.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.date ? `${l.date} · ` : ''}{l.chineseTitle} ({l.totalSentences}句)
-              </option>
-            ))}
+            <optgroup label={`法谈开示（按日期倒序 · 最新置顶 · ${sortedDhammaTalks.length} 篇）`}>
+              {sortedDhammaTalks.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.date ? `${l.date} · ` : ''}{l.chineseTitle} ({l.totalSentences}句)
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={`Chanting 唱诵（非时间轴 · ${sortedChantingLessons.length} 篇）`}>
+              {sortedChantingLessons.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {l.chineseTitle} ({l.totalSentences}句)
+                </option>
+              ))}
+            </optgroup>
           </select>
         </div>
 
@@ -532,24 +658,58 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
           </button>
         </div>
 
-        {/* 右：原地展开选源抽屉 + 离线录音库 + 字幕导入 */}
+        {/* 右：挑课件（多维筛选） + 选音/视频 + 离线录音库 + 字幕导入 */}
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => {
-              setCatalogSourceKind(mode);
-              setLinkMediaType(mode);
-              setIsExpanded((v) => !v);
+              if (isExpanded && panelTab === 'lessons') {
+                setIsExpanded(false);
+              } else {
+                setPanelTab('lessons');
+                setIsExpanded(true);
+              }
             }}
             className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0 border ${
-              isExpanded
+              isExpanded && panelTab === 'lessons'
                 ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-xs'
                 : 'bg-[#faf7f2] hover:bg-amber-50 text-[#5b3f1e] border-[#d9c8a9]'
             }`}
           >
+            <Library className="w-3.5 h-3.5" />
+            <span className="tabular-nums">挑课件 ({lessons.length})</span>
+            {isExpanded && panelTab === 'lessons' ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (isExpanded && panelTab !== 'lessons') {
+                setIsExpanded(false);
+              } else {
+                setCatalogSourceKind(mode);
+                setLinkMediaType(mode);
+                setPanelTab('catalog');
+                setIsExpanded(true);
+              }
+            }}
+            className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0 border ${
+              isExpanded && panelTab !== 'lessons'
+                ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-xs'
+                : 'bg-white hover:bg-stone-50 text-[#5b3f1e] border-stone-200'
+            }`}
+          >
             <Search className="w-3.5 h-3.5" />
             <span>选音/视频 · 贴链接</span>
-            {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {isExpanded && panelTab !== 'lessons' ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
           </button>
 
           <button
@@ -580,16 +740,27 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
         </div>
       </div>
 
-      {/* 原地展开面板：合并「按日挑官方音频 / YouTube 视频」与「贴链接 / 本地文件」 */}
+      {/* 原地展开面板：整合「精校课件多维检索」「按日挑官方音频 / YouTube 视频」与「贴链接 / 本地文件」 */}
       {isExpanded && (
         <div className="border-t border-[#e6d3ac]/70 bg-[#faf7f2]/70 p-3 sm:p-4 space-y-3">
-          {/* 二级功能切换：按日目录 vs 贴链接/本地 */}
+          {/* 二级功能切换：精校课件目录 vs 按日官方源 vs 贴链接/本地 */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#e6d3ac]/80">
+            <div className="flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-[#e6d3ac]/80">
+              <button
+                type="button"
+                onClick={() => setPanelTab('lessons')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                  panelTab === 'lessons'
+                    ? 'bg-[#2d2a26] text-amber-200'
+                    : 'text-stone-600 hover:text-stone-900'
+                }`}
+              >
+                精校课件目录 ({lessons.length})
+              </button>
               <button
                 type="button"
                 onClick={() => setPanelTab('catalog')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   panelTab === 'catalog'
                     ? 'bg-[#2d2a26] text-amber-200'
                     : 'text-stone-600 hover:text-stone-900'
@@ -600,7 +771,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
               <button
                 type="button"
                 onClick={() => setPanelTab('link')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   panelTab === 'link'
                     ? 'bg-[#2d2a26] text-amber-200'
                     : 'text-stone-600 hover:text-stone-900'
@@ -640,7 +811,311 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
             )}
           </div>
 
-          {panelTab === 'catalog' ? (
+          {panelTab === 'lessons' ? (
+            <div className="space-y-2.5">
+              {/* 多角度搜索与分类条（对齐视频目录展开逻辑） */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="relative flex-1 min-w-[220px] max-w-md">
+                  <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={lessonQuery}
+                    onChange={(e) => setLessonQuery(e.target.value)}
+                    placeholder="搜索日期 (2026-12)、篇名、尊者或关键词..."
+                    className="w-full min-h-[36px] pl-8 pr-8 py-1 rounded-xl bg-white border border-stone-300 text-xs text-[#2d2a26] focus:outline-none focus:border-[#b58940]"
+                  />
+                  {lessonQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setLessonQuery('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                      aria-label="清空搜索"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                {/* 视角 1：时间轴法谈 vs 非时间轴常诵分类 */}
+                <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#e6d3ac]/80 overflow-x-auto">
+                  {(
+                    [
+                      { id: 'all', label: `全部 (${lessons.length})` },
+                      { id: 'dhamma_talk', label: `法谈 (${sortedDhammaTalks.length})` },
+                      { id: 'chanting', label: `Chanting 唱诵 (${sortedChantingLessons.length})` },
+                    ] as const
+                  ).map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setLessonCategoryFilter(cat.id)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
+                        lessonCategoryFilter === cat.id
+                          ? 'bg-amber-500 text-slate-950'
+                          : 'text-stone-600 hover:text-stone-900'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 视角 2/3/4：载体语种 × 讲者传规 × 排序方式 */}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label="按载体与语种筛选"
+                    value={lessonMediaFilter}
+                    onChange={(e) => setLessonMediaFilter(e.target.value as any)}
+                    className="min-h-[34px] px-2.5 py-1 rounded-xl bg-white border border-stone-300 text-xs font-medium text-[#2d2a26] focus:outline-none focus:border-[#b58940] cursor-pointer"
+                  >
+                    <option value="all">载体与语种：全部</option>
+                    <option value="bilingual_video">泰中双视频同步</option>
+                    <option value="single_source">纯泰原声 / 单视频</option>
+                    <option value="pali_primary">巴利原文主显</option>
+                    <option value="has_mp3">含直链 MP3</option>
+                  </select>
+
+                  <select
+                    aria-label="按讲者与传规筛选"
+                    value={lessonSpeakerFilter}
+                    onChange={(e) => setLessonSpeakerFilter(e.target.value)}
+                    className="min-h-[34px] px-2.5 py-1 rounded-xl bg-white border border-stone-300 text-xs font-medium text-[#2d2a26] focus:outline-none focus:border-[#b58940] cursor-pointer max-w-[200px]"
+                  >
+                    <option value="all">讲者 / 传规：全部</option>
+                    {speakerFilterOptions.map((sp) => (
+                      <option key={sp} value={sp}>
+                        {sp}
+                      </option>
+                    ))}
+                  </select>
+
+                  <select
+                    aria-label="排序方式"
+                    value={lessonSortOrder}
+                    onChange={(e) => setLessonSortOrder(e.target.value as any)}
+                    className="min-h-[34px] px-2.5 py-1 rounded-xl bg-white border border-stone-300 text-xs font-medium text-[#2d2a26] focus:outline-none focus:border-[#b58940] cursor-pointer"
+                  >
+                    <option value="date_desc">排序：最新日期置顶</option>
+                    <option value="sentences_desc">排序：句数由多到少</option>
+                    <option value="date_asc">排序：最早日期优先</option>
+                  </select>
+                </div>
+
+                <div className="flex items-center gap-2.5 text-[11px] text-[#7a6f5f] tabular-nums">
+                  <span>
+                    匹配 {filteredDhammaTalks.length + filteredChantingLessons.length} 篇
+                    （法谈 {filteredDhammaTalks.length} · Chanting 唱诵 {filteredChantingLessons.length}）
+                  </span>
+                  {hasActiveLessonFilters && (
+                    <button
+                      type="button"
+                      onClick={resetLessonFilters}
+                      className="inline-flex items-center gap-1 text-[#5b3f1e] hover:text-[#b58940] font-semibold cursor-pointer whitespace-nowrap"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>重置</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* 双板块双列课件卡片列表 */}
+              {filteredDhammaTalks.length === 0 && filteredChantingLessons.length === 0 ? (
+                <div className="py-8 rounded-xl border border-stone-200 bg-white text-center space-y-2">
+                  <p className="text-xs text-[#7a6f5f]">没有符合当前筛选条件的精校课件</p>
+                  <button
+                    type="button"
+                    onClick={resetLessonFilters}
+                    className="px-3 py-1.5 rounded-lg bg-[#2d2a26] text-amber-200 text-xs font-bold cursor-pointer"
+                  >
+                    查看全部 {lessons.length} 篇课件
+                  </button>
+                </div>
+              ) : (
+                <div className="max-h-80 overflow-y-auto pr-1 space-y-3">
+                  {/* 板块一：法谈开示（按日期倒序 · 最新置顶） */}
+                  {filteredDhammaTalks.length > 0 && (
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[11px] px-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-[#452b14]">法谈开示（时间轴）</span>
+                          <span className="text-[#7a6f5f]">
+                            {lessonSortOrder === 'date_desc'
+                              ? '按日期倒序 · 最新置顶'
+                              : lessonSortOrder === 'sentences_desc'
+                              ? '按句数由多到少'
+                              : '按最早日期正序'}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[#7a6f5f] tabular-nums">
+                          {filteredDhammaTalks.length} 篇
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        {filteredDhammaTalks.map((lesson) => {
+                          const isCurrent = !isUnmatchedCustomMedia && currentLessonId === lesson.id;
+                          const isBilingual = Boolean(lesson.chineseVideoId);
+                          const provenance = getLessonProvenance(lesson);
+                          const speakerShort = lesson.speaker.split('(')[0].split('（')[0].trim();
+                          return (
+                            <div
+                              key={lesson.id}
+                              className={`p-2.5 rounded-xl border bg-white space-y-1 text-xs transition ${
+                                isCurrent
+                                  ? 'border-amber-400 ring-1 ring-amber-300/60'
+                                  : 'border-stone-200 hover:border-[#d9c8a9]'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="text-[11px] text-[#7a6f5f] truncate flex items-center gap-1.5">
+                                  <span className="font-mono font-bold text-[#2d2a26] tabular-nums">
+                                    {lesson.date || '归档'}
+                                  </span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className={isBilingual ? 'text-emerald-700 font-semibold' : ''}>
+                                    {isBilingual ? '泰中双视频' : '纯泰/单源'}
+                                  </span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="tabular-nums">{lesson.totalSentences} 句</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="text-[#5b3f1e] truncate">{provenance.label}</span>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  disabled={isCurrent}
+                                  onClick={() => {
+                                    onSelectLesson(lesson);
+                                    setIsExpanded(false);
+                                  }}
+                                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap transition ${
+                                    isCurrent
+                                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default'
+                                      : 'bg-[#2d2a26] hover:bg-stone-800 text-amber-200 cursor-pointer'
+                                  }`}
+                                >
+                                  {!isCurrent && <Play className="w-3 h-3 fill-current" />}
+                                  <span>{isCurrent ? '当前学习中' : '载入课件'}</span>
+                                </button>
+                              </div>
+
+                              <div className="text-xs font-bold text-[#2d2a26] truncate" title={lesson.chineseTitle}>
+                                {lesson.chineseTitle}
+                              </div>
+
+                              <div
+                                className="text-[11px] text-[#7a6f5f] truncate"
+                                title={`${speakerShort} · ${lesson.title}`}
+                              >
+                                {speakerShort} · {lesson.title}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 板块二：Chanting 唱诵（非时间轴分类） */}
+                  {filteredChantingLessons.length > 0 && (
+                    <div
+                      className={`space-y-1.5 ${
+                        filteredDhammaTalks.length > 0 ? 'pt-2.5 border-t border-[#e6d3ac]/70' : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[11px] px-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-[#452b14]">Chanting 唱诵</span>
+                          <span className="text-[#7a6f5f]">非时间轴</span>
+                        </div>
+                        <span className="font-mono text-[#7a6f5f] tabular-nums">
+                          {filteredChantingLessons.length} 篇
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        {filteredChantingLessons.map((lesson) => {
+                          const isCurrent = !isUnmatchedCustomMedia && currentLessonId === lesson.id;
+                          const mp3Count = lesson.mediaLinks?.filter((m) => m.kind === 'mp3').length || 0;
+                          const ytLinkCount =
+                            lesson.mediaLinks?.filter((m) => m.kind === 'youtube' || m.kind === 'youtube_timestamp')
+                              .length || 0;
+                          const speakerShort = lesson.speaker.split('(')[0].split('（')[0].trim();
+                          return (
+                            <div
+                              key={lesson.id}
+                              className={`p-2.5 rounded-xl border bg-white space-y-1 text-xs transition ${
+                                isCurrent
+                                  ? 'border-amber-400 ring-1 ring-amber-300/60'
+                                  : 'border-stone-200 hover:border-[#d9c8a9]'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="text-[11px] text-[#7a6f5f] truncate flex items-center gap-1.5">
+                                  <span className="font-semibold text-[#5b3f1e]">Chanting 唱诵</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span>巴利原文主显</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="tabular-nums">{lesson.totalSentences} 句</span>
+                                  {mp3Count > 0 && (
+                                    <>
+                                      <span aria-hidden="true">·</span>
+                                      <span className="text-emerald-700 font-semibold tabular-nums">
+                                        含 {mp3Count} 组 MP3
+                                      </span>
+                                    </>
+                                  )}
+                                  {mp3Count === 0 && ytLinkCount > 0 && (
+                                    <>
+                                      <span aria-hidden="true">·</span>
+                                      <span className="text-[#b58940] font-semibold tabular-nums">
+                                        {ytLinkCount} 处多源
+                                      </span>
+                                    </>
+                                  )}
+                                </div>
+
+                                <button
+                                  type="button"
+                                  disabled={isCurrent}
+                                  onClick={() => {
+                                    onSelectLesson(lesson);
+                                    setIsExpanded(false);
+                                  }}
+                                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap transition ${
+                                    isCurrent
+                                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default'
+                                      : 'bg-[#2d2a26] hover:bg-stone-800 text-amber-200 cursor-pointer'
+                                  }`}
+                                >
+                                  {!isCurrent && <Play className="w-3 h-3 fill-current" />}
+                                  <span>{isCurrent ? '当前学习中' : '载入课件'}</span>
+                                </button>
+                              </div>
+
+                              <div className="text-xs font-bold text-[#2d2a26] truncate" title={lesson.chineseTitle}>
+                                {lesson.chineseTitle}
+                              </div>
+
+                              <div
+                                className="text-[11px] text-[#7a6f5f] truncate"
+                                title={`${speakerShort} · ${lesson.title}`}
+                              >
+                                {speakerShort} · {lesson.title}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : panelTab === 'catalog' ? (
             catalogSourceKind === 'audio' ? (
               <div className="space-y-2.5">
                 {/* 音频目录检索行 */}

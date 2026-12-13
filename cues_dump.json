@@ -1,0 +1,4652 @@
+[
+  {
+    "index": 0,
+    "time": "2:00",
+    "rom": "lakkhongkancherinwipattnakhuehaimitti",
+    "thai": "หลักของการเจริญวิปัสสนาคือให้มีสติ"
+  },
+  {
+    "index": 1,
+    "time": "2:05",
+    "rom": "ruruptamnamtamtamkwampentring",
+    "thai": "รู้รูปธรรมนามธรรมตามความเป็นจริง"
+  },
+  {
+    "index": 2,
+    "time": "2:08",
+    "rom": "duaichitthitangmanlaepenklang",
+    "thai": "ด้วยจิตที่ตั้งมั่นและเป็นกลาง"
+  },
+  {
+    "index": 3,
+    "time": "2:27",
+    "rom": "botthi 1",
+    "thai": "บทที่ 1"
+  },
+  {
+    "index": 4,
+    "time": "2:29",
+    "rom": "okatthongkhongchiwit",
+    "thai": "โอกาสทองของชีวิต"
+  },
+  {
+    "index": 5,
+    "time": "2:39",
+    "rom": "phuakraomibunwatnana",
+    "thai": "พวกเรามีบุญวาสนานะ"
+  },
+  {
+    "index": 6,
+    "time": "2:41",
+    "rom": "daikoetnaiphaendinsuengsatnaphuttyangdanngyu",
+    "thai": "ได้เกิดในแผ่นดินซึ่งศาสนาพุทธยังดํารงอยู่"
+  },
+  {
+    "index": 7,
+    "time": "2:46",
+    "rom": "laktamthae",
+    "thai": "หลักธรรมแท้ๆ"
+  },
+  {
+    "index": 8,
+    "time": "2:47",
+    "rom": "thiphraphuttchaosonyangdraiัpkanthaithotyu",
+    "thai": "ที่พระพุทธเจ้าสอนยังได้รับการถ่ายทอดอยู่"
+  },
+  {
+    "index": 9,
+    "time": "2:52",
+    "rom": "raodaikoetpenmanutthisamabun",
+    "thai": "เราได้เกิดเป็นมนุษย์ที่สมบูรณ์"
+  },
+  {
+    "index": 10,
+    "time": "2:54",
+    "rom": "daiphopsatburut",
+    "thai": "ได้พบสัตบุรุษ"
+  },
+  {
+    "index": 11,
+    "time": "2:56",
+    "rom": "laemisrattha",
+    "thai": "และมีศรัทธา"
+  },
+  {
+    "index": 12,
+    "time": "2:58",
+    "rom": "sanachaithichasueksa",
+    "thai": "สนใจที่จะศึกษา"
+  },
+  {
+    "index": 13,
+    "time": "3:00",
+    "rom": "yakmaknathichamisaphaoะyangni",
+    "thai": "ยากมากนะที่จะมีสภาวะอย่างนี้"
+  },
+  {
+    "index": 14,
+    "time": "3:06",
+    "rom": "thamakhongphraphuttchao",
+    "thai": "ธรรมะของพระพุทธเจ้า"
+  },
+  {
+    "index": 15,
+    "time": "3:08",
+    "rom": "krachang chaemchaeng phisudaiduaitanaeng",
+    "thai": "กระจ่าง แจ่มแจ้ง พิสูจน์ได้ด้วยตนเอง"
+  },
+  {
+    "index": 16,
+    "time": "3:13",
+    "rom": "laetongenpnreoduai",
+    "thai": "และต้องเห็นผลเร็วด้วย"
+  },
+  {
+    "index": 17,
+    "time": "3:16",
+    "rom": "khain pairianthamachakphraphuttchaolaeothuenguthanbok",
+    "thai": "ใครๆ ไปเรียนธรรมะจากพระพุทธเจ้าแล้วถึงอุทานบอก"
+  },
+  {
+    "index": 18,
+    "time": "3:20",
+    "rom": "\"chaemchaengnakphrachaokha\"",
+    "thai": "\"แจ่มแจ้งนักพระเจ้าข้า\""
+  },
+  {
+    "index": 19,
+    "time": "3:22",
+    "rom": "emuenpoetkhongkhwahaingai",
+    "thai": "เหมือนเปิดของคว่ําให้หงาย"
+  },
+  {
+    "index": 20,
+    "time": "3:25",
+    "rom": "ngai! khwa yu",
+    "thai": "ง่าย! คว่ําๆ อยู่"
+  },
+  {
+    "index": 21,
+    "time": "3:27",
+    "rom": "chapngai manyakero?",
+    "thai": "จับหงาย มันยากเหรอ?"
+  },
+  {
+    "index": 22,
+    "time": "3:32",
+    "rom": "thamakhongphraphuttchao",
+    "thai": "ธรรมะของพระพุทธเจ้า"
+  },
+  {
+    "index": 23,
+    "time": "3:34",
+    "rom": "ngadangamnaibueangtn",
+    "thai": "งดงามในเบื้องต้น"
+  },
+  {
+    "index": 24,
+    "time": "3:36",
+    "rom": "khuechithanghairaodoenpaidai",
+    "thai": "คือชี้ทางให้เราเดินไปได้"
+  },
+  {
+    "index": 25,
+    "time": "3:39",
+    "rom": "ngadangamnaithamklang",
+    "thai": "งดงามในท่ามกลาง"
+  },
+  {
+    "index": 26,
+    "time": "3:41",
+    "rom": "khuemihetumipnsamabun",
+    "thai": "คือมีเหตุมีผลสมบูรณ์"
+  },
+  {
+    "index": 27,
+    "time": "3:45",
+    "rom": "yangnithuk yangniphit",
+    "thai": "อย่างนี้ถูก อย่างนี้ผิด"
+  },
+  {
+    "index": 28,
+    "time": "3:47",
+    "rom": "phisudaiduaituaengyutlotwela",
+    "thai": "พิสูจน์ได้ด้วยตัวเองอยู่ตลอดเวลา"
+  },
+  {
+    "index": 29,
+    "time": "3:51",
+    "rom": "ngadangamnaithisut",
+    "thai": "งดงามในที่สุด"
+  },
+  {
+    "index": 30,
+    "time": "3:53",
+    "rom": "khueraolakiletdaichring",
+    "thai": "คือเราละกิเลสได้จริงๆ"
+  },
+  {
+    "index": 31,
+    "time": "3:56",
+    "rom": "khwamthuktakahaipaidaichring",
+    "thai": "ความทุกข์ตกหายไปได้จริงๆ"
+  },
+  {
+    "index": 32,
+    "time": "3:58",
+    "rom": "penladap pai",
+    "thai": "เป็นลําดับๆ ไป"
+  },
+  {
+    "index": 33,
+    "time": "4:06",
+    "rom": "satnaphuttsonhairaorianrutuaeng",
+    "thai": "ศาสนาพุทธสอนให้เราเรียนรู้ตัวเอง"
+  },
+  {
+    "index": 34,
+    "time": "4:10",
+    "rom": "singthiriakwatuaraokhuekaikapchai",
+    "thai": "สิ่งที่เรียกว่าตัวเราคือกายกับใจ"
+  },
+  {
+    "index": 35,
+    "time": "4:14",
+    "rom": "thansonwa",
+    "thai": "ท่านสอนว่า"
+  },
+  {
+    "index": 36,
+    "time": "4:16",
+    "rom": "tharaoraksingdai",
+    "thai": "ถ้าเรารักสิ่งใด"
+  },
+  {
+    "index": 37,
+    "time": "4:18",
+    "rom": "raochathukpheraะsingnan",
+    "thai": "เราจะทุกข์เพราะสิ่งนั้น"
+  },
+  {
+    "index": 38,
+    "time": "4:21",
+    "rom": "singthiraorakthisutkhuetuaeng",
+    "thai": "สิ่งที่เรารักที่สุดคือตัวเอง"
+  },
+  {
+    "index": 39,
+    "time": "4:23",
+    "rom": "khuekaikapchai",
+    "thai": "คือกายกับใจ"
+  },
+  {
+    "index": 40,
+    "time": "4:26",
+    "rom": "thamairak?",
+    "thai": "ทําไมรัก?"
+  },
+  {
+    "index": 41,
+    "time": "4:27",
+    "rom": "pheraะraorusuekwa",
+    "thai": "เพราะเรารู้สึกว่า"
+  },
+  {
+    "index": 42,
+    "time": "4:29",
+    "rom": "\"nakhwamsukmahai\"",
+    "thai": "\"นําความสุขมาให้\""
+  },
+  {
+    "index": 43,
+    "time": "4:31",
+    "rom": "yangchenraorakta",
+    "thai": "อย่างเช่นเรารักตา"
+  },
+  {
+    "index": 44,
+    "time": "4:33",
+    "rom": "raokluatabot",
+    "thai": "เรากลัวตาบอด"
+  },
+  {
+    "index": 45,
+    "time": "4:35",
+    "rom": "pheraะwatathahairaoenkhongsuai",
+    "thai": "เพราะว่าตาทําให้เราเห็นของสวยๆ"
+  },
+  {
+    "index": 46,
+    "time": "4:39",
+    "rom": "thataentaekhongnakelitnaklua",
+    "thai": "ถ้าตาเห็นแต่ของน่าเกลียดน่ากลัว"
+  },
+  {
+    "index": 47,
+    "time": "4:42",
+    "rom": "raokhongmaiyakmita",
+    "thai": "เราคงไม่อยากมีตา"
+  },
+  {
+    "index": 48,
+    "time": "4:45",
+    "rom": "huk็thahaidaiิnsiangdi",
+    "thai": "หูก็ทําให้ได้ยินเสียงดีๆ"
+  },
+  {
+    "index": 49,
+    "time": "4:48",
+    "rom": "thadaiิntaesiangmaiyakfang",
+    "thai": "ถ้าได้ยินแต่เสียงไม่อยากฟัง"
+  },
+  {
+    "index": 50,
+    "time": "4:50",
+    "rom": "raok็khongmaiyakmihu",
+    "thai": "เราก็คงไม่อยากมีหู"
+  },
+  {
+    "index": 51,
+    "time": "4:54",
+    "rom": "aitnathanglai",
+    "thai": "อายตนะทั้งหลาย"
+  },
+  {
+    "index": 52,
+    "time": "4:56",
+    "rom": "ta hu chamuk lin kai chai",
+    "thai": "ตา หู จมูก ลิ้น กาย ใจ"
+  },
+  {
+    "index": 53,
+    "time": "5:00",
+    "rom": "manthahairaochueamtokhaokaplokphainokdai",
+    "thai": "มันทําให้เราเชื่อมต่อเข้ากับโลกภายนอกได้"
+  },
+  {
+    "index": 54,
+    "time": "5:04",
+    "rom": "thahairusuekwamanpenkhongdi",
+    "thai": "ทําให้รู้สึกว่ามันเป็นของดี"
+  },
+  {
+    "index": 55,
+    "time": "5:07",
+    "rom": "nakhwamsukmahai",
+    "thai": "นําความสุขมาให้"
+  },
+  {
+    "index": 56,
+    "time": "5:09",
+    "rom": "taetonnakhwamthukmahai",
+    "thai": "แต่ตอนนําความทุกข์มาให้"
+  },
+  {
+    "index": 57,
+    "time": "5:11",
+    "rom": "raok็thamraiูmchaiีpai",
+    "thai": "เราก็ทําไม่รู้ไม่ชี้ไป"
+  },
+  {
+    "index": 58,
+    "time": "5:14",
+    "rom": "yangnoimank็yangmikwamsukkrasenkrasaihaiwanglen",
+    "thai": "อย่างน้อยมันก็ยังมีความสุขกระเส็นกระสายให้หวังเล่นๆ"
+  },
+  {
+    "index": 59,
+    "time": "5:19",
+    "rom": "michiwityuduaikhwamwangalom laeng",
+    "thai": "มีชีวิตอยู่ด้วยความหวังลมๆ"
+  },
+  {
+    "index": 60,
+    "time": "5:20",
+    "rom": "khwamwangalom laeng wangarai?",
+    "thai": "แล้งๆ หวังอะไร?"
+  },
+  {
+    "index": 61,
+    "time": "5:23",
+    "rom": "wangchasukthaon",
+    "thai": "หวังจะสุขถาวร"
+  },
+  {
+    "index": 62,
+    "time": "5:25",
+    "rom": "wangchadithaon",
+    "thai": "หวังจะดีถาวร"
+  },
+  {
+    "index": 63,
+    "time": "5:26",
+    "rom": "wangchasangopthaon",
+    "thai": "หวังจะสงบถาวร"
+  },
+  {
+    "index": 64,
+    "time": "5:29",
+    "rom": "taekhwamtringkhuethukoiาngchuakrao",
+    "thai": "แต่ความจริงคือทุกอย่างชั่วคราว"
+  },
+  {
+    "index": 65,
+    "time": "5:33",
+    "rom": "niraowanglom laeng",
+    "thai": "นี่เราหวังลมๆ แล้งๆ"
+  },
+  {
+    "index": 66,
+    "time": "5:35",
+    "rom": "wangsingsuengmaimichring",
+    "thai": "หวังสิ่งซึ่งไม่มีจริง"
+  },
+  {
+    "index": 67,
+    "time": "5:38",
+    "rom": "wangyangnank็nakhwamthukmahai",
+    "thai": "หวังอย่างนั้นก็นําความทุกข์มาให้"
+  },
+  {
+    "index": 68,
+    "time": "5:40",
+    "rom": "wanglaeok็maimithangsamahwang",
+    "thai": "หวังแล้วก็ไม่มีทางสมหวัง"
+  },
+  {
+    "index": 69,
+    "time": "5:45",
+    "rom": "taetharaorulongnaikainaichai",
+    "thai": "แต่ถ้าเรารู้ลงในกายในใจ"
+  },
+  {
+    "index": 70,
+    "time": "5:49",
+    "rom": "manmaichaikhongdikhongwiset",
+    "thai": "มันไม่ใช่ของดีของวิเศษ"
+  },
+  {
+    "index": 71,
+    "time": "5:52",
+    "rom": "kainichaini",
+    "thai": "กายนี้ใจนี้"
+  },
+  {
+    "index": 72,
+    "time": "5:53",
+    "rom": "pentaetuathuk",
+    "thai": "เป็นแต่ตัวทุกข์"
+  },
+  {
+    "index": 73,
+    "time": "5:55",
+    "rom": "phoenyangnichaemchaengna",
+    "thai": "พอเห็นอย่างนี้แจ่มแจ้งนะ"
+  },
+  {
+    "index": 74,
+    "time": "5:57",
+    "rom": "manchawang",
+    "thai": "มันจะวาง"
+  },
+  {
+    "index": 75,
+    "time": "5:59",
+    "rom": "maiyuetthuekai",
+    "thai": "ไม่ยึดถือกาย"
+  },
+  {
+    "index": 76,
+    "time": "6:00",
+    "rom": "maiyuetthuechai",
+    "thai": "ไม่ยึดถือใจ"
+  },
+  {
+    "index": 77,
+    "time": "6:02",
+    "rom": "mueamaiyuetthuekai",
+    "thai": "เมื่อไม่ยึดถือกาย"
+  },
+  {
+    "index": 78,
+    "time": "6:03",
+    "rom": "maiyuetthuechai",
+    "thai": "ไม่ยึดถือใจ"
+  },
+  {
+    "index": 79,
+    "time": "6:04",
+    "rom": "chayuetaraiik?",
+    "thai": "จะยึดอะไรอีก?"
+  },
+  {
+    "index": 80,
+    "time": "6:06",
+    "rom": "maimilaeo",
+    "thai": "ไม่มีแล้ว"
+  },
+  {
+    "index": 81,
+    "time": "6:08",
+    "rom": "pheraะsingthiyuetmakthisutkhuekaikapchai",
+    "thai": "เพราะสิ่งที่ยึดมากที่สุดคือกายกับใจ"
+  },
+  {
+    "index": 82,
+    "time": "6:12",
+    "rom": "rawangkaikapchaik็yuetchaimakkwakai",
+    "thai": "ระหว่างกายกับใจก็ยึดใจมากกว่ากาย"
+  },
+  {
+    "index": 83,
+    "time": "6:19",
+    "rom": "watthupratngkhongraochaophuttk็khue",
+    "thai": "วัตถุประสงค์ของเราชาวพุทธก็คือ"
+  },
+  {
+    "index": 84,
+    "time": "6:22",
+    "rom": "tongphanathuk",
+    "thai": "ต้องพ้นทุกข์"
+  },
+  {
+    "index": 85,
+    "time": "6:24",
+    "rom": "phanathukk็khuenipphannaneng",
+    "thai": "พ้นทุกข์ก็คือนิพพานนั่นเอง"
+  },
+  {
+    "index": 86,
+    "time": "6:27",
+    "rom": "khuephonchakkhwamyuetthuekai",
+    "thai": "คือพ้นจากความยึดถือกาย"
+  },
+  {
+    "index": 87,
+    "time": "6:29",
+    "rom": "yuetthuechai",
+    "thai": "ยึดถือใจ"
+  },
+  {
+    "index": 88,
+    "time": "6:31",
+    "rom": "pheraะkaikapchaikhuetuathuk",
+    "thai": "เพราะกายกับใจคือตัวทุกข์"
+  },
+  {
+    "index": 89,
+    "time": "6:35",
+    "rom": "raomipaomaiyu",
+    "thai": "เรามีเป้าหมายอยู่"
+  },
+  {
+    "index": 90,
+    "time": "6:36",
+    "rom": "4 paomai",
+    "thai": "4 เป้าหมาย"
+  },
+  {
+    "index": 91,
+    "time": "6:38",
+    "rom": "paomaithi 1 penphrasodaban",
+    "thai": "เป้าหมายที่ 1 เป็นพระโสดาบัน"
+  },
+  {
+    "index": 92,
+    "time": "6:42",
+    "rom": "khuephuthilakhwamhenphitwamituarao",
+    "thai": "คือผู้ที่ละความเห็นผิดว่ามีตัวเรา"
+  },
+  {
+    "index": 93,
+    "time": "6:45",
+    "rom": "enkhwamtringlaeowa",
+    "thai": "เห็นความจริงแล้วว่า"
+  },
+  {
+    "index": 94,
+    "time": "6:47",
+    "rom": "tuatnthithaetring",
+    "thai": "ตัวตนที่แท้จริง"
+  },
+  {
+    "index": 95,
+    "time": "6:48",
+    "rom": "tuatnthithaonnanmaimi",
+    "thai": "ตัวตนที่ถาวรนั้นไม่มี"
+  },
+  {
+    "index": 96,
+    "time": "6:51",
+    "rom": "misinbribun",
+    "thai": "มีศีลบริบูรณ์"
+  },
+  {
+    "index": 97,
+    "time": "6:53",
+    "rom": "mitmathilaepanyaleknoi",
+    "thai": "มีสมาธิและปัญญาเล็กน้อย"
+  },
+  {
+    "index": 98,
+    "time": "6:57",
+    "rom": "paomaithi 2 penphrasakithakhami",
+    "thai": "เป้าหมายที่ 2 เป็นพระสกิทาคามี"
+  },
+  {
+    "index": 99,
+    "time": "7:02",
+    "rom": "mittithiruatreonaikanrusuektua",
+    "thai": "มีสติที่รวดเร็วในการรู้สึกตัว"
+  },
+  {
+    "index": 100,
+    "time": "7:05",
+    "rom": "chonkilettanhaonkalanglongpai",
+    "thai": "จนกิเลสตัณหาอ่อนกําลังลงไป"
+  },
+  {
+    "index": 101,
+    "time": "7:08",
+    "rom": "mitmathipanklang",
+    "thai": "มีสมาธิปานกลาง"
+  },
+  {
+    "index": 102,
+    "time": "7:11",
+    "rom": "mipanyaleknoi",
+    "thai": "มีปัญญาเล็กน้อย"
+  },
+  {
+    "index": 103,
+    "time": "7:14",
+    "rom": "paomaithi 3 penphranakhami",
+    "thai": "เป้าหมายที่ 3 เป็นพระอนาคามี"
+  },
+  {
+    "index": 104,
+    "time": "7:18",
+    "rom": "samantploiwangkhwamyuetthuekaidai",
+    "thai": "สามารถปล่อยวางความยึดถือกายได้"
+  },
+  {
+    "index": 105,
+    "time": "7:21",
+    "rom": "chuengphonchakkamlaepatikha",
+    "thai": "จึงพ้นจากกามและปฏิฆะ"
+  },
+  {
+    "index": 106,
+    "time": "7:24",
+    "rom": "mitmathibribun",
+    "thai": "มีสมาธิบริบูรณ์"
+  },
+  {
+    "index": 107,
+    "time": "7:27",
+    "rom": "mipanyapanklang",
+    "thai": "มีปัญญาปานกลาง"
+  },
+  {
+    "index": 108,
+    "time": "7:30",
+    "rom": "paomaithi 4 penphranhan",
+    "thai": "เป้าหมายที่ 4 เป็นพระอรหันต์"
+  },
+  {
+    "index": 109,
+    "time": "7:35",
+    "rom": "misin samathi laepanyasamabun",
+    "thai": "มีศีล สมาธิ และปัญญาสมบูรณ์"
+  },
+  {
+    "index": 110,
+    "time": "7:38",
+    "rom": "samantploiwangkhwamyuetthuechaidai",
+    "thai": "สามารถปล่อยวางความยึดถือใจได้"
+  },
+  {
+    "index": 111,
+    "time": "7:40",
+    "rom": "k็chaphonchakthukthangpuang",
+    "thai": "ก็จะพ้นจากทุกข์ทั้งปวง"
+  },
+  {
+    "index": 112,
+    "time": "7:47",
+    "rom": "satnaphuttkhuetuasammathitthi",
+    "thai": "ศาสนาพุทธคือตัวสัมมาทิฏฐิ"
+  },
+  {
+    "index": 113,
+    "time": "7:50",
+    "rom": "khuekhwamruthuk khaochaithuknaisaphaotham",
+    "thai": "คือความรู้ถูก เข้าใจถูกในสภาวธรรม"
+  },
+  {
+    "index": 114,
+    "time": "7:54",
+    "rom": "chanakrathangploiwangkhwamyuetthuesaphaothamthangpuangdai",
+    "thai": "จนกระทั่งปล่อยวางความยึดถือสภาวธรรมทั้งปวงได้"
+  },
+  {
+    "index": 115,
+    "time": "7:58",
+    "rom": "suengk็khuekhwamruchaengrisat",
+    "thai": "ซึ่งก็คือความรู้แจ้งอริยสัจ"
+  },
+  {
+    "index": 116,
+    "time": "8:04",
+    "rom": "saphaothamnaithinimaithuengruptamlaenamtam",
+    "thai": "สภาวธรรมในที่นี้หมายถึงรูปธรรมและนามธรรม"
+  },
+  {
+    "index": 117,
+    "time": "8:10",
+    "rom": "risatmithuk",
+    "thai": "อริยสัจมีทุกข์"
+  },
+  {
+    "index": 118,
+    "time": "8:12",
+    "rom": "thukkhuekaikapchai",
+    "thai": "ทุกข์คือกายกับใจ"
+  },
+  {
+    "index": 119,
+    "time": "8:15",
+    "rom": "nathitothukkhuekanru",
+    "thai": "หน้าที่ต่อทุกข์คือการรู้"
+  },
+  {
+    "index": 120,
+    "time": "8:18",
+    "rom": "tharuthukchaemchaeng",
+    "thai": "ถ้ารู้ทุกข์แจ่มแจ้ง"
+  },
+  {
+    "index": 121,
+    "time": "8:20",
+    "rom": "k็penoัnlasamuthai",
+    "thai": "ก็เป็นอันละสมุทัย"
+  },
+  {
+    "index": 122,
+    "time": "8:22",
+    "rom": "chaengnirot",
+    "thai": "แจ้งนิโรธ"
+  },
+  {
+    "index": 123,
+    "time": "8:23",
+    "rom": "koetrimakkhuenma",
+    "thai": "เกิดอริยมรรคขึ้นมา"
+  },
+  {
+    "index": 124,
+    "time": "8:26",
+    "rom": "mueachaikhaothuengkhwamtring",
+    "thai": "เมื่อใจเข้าถึงความจริง"
+  },
+  {
+    "index": 125,
+    "time": "8:28",
+    "rom": "yomrapkhwamtringlaeo",
+    "thai": "ยอมรับความจริงแล้ว"
+  },
+  {
+    "index": 126,
+    "time": "8:30",
+    "rom": "manchamaithuk",
+    "thai": "มันจะไม่ทุกข์"
+  },
+  {
+    "index": 127,
+    "time": "8:35",
+    "rom": "risatpenthamathisakhanmakloei",
+    "thai": "อริยสัจเป็นธรรมะที่สําคัญมากเลย"
+  },
+  {
+    "index": 128,
+    "time": "8:39",
+    "rom": "lueksuengthisut",
+    "thai": "ลึกซึ้งที่สุด"
+  },
+  {
+    "index": 129,
+    "time": "8:41",
+    "rom": "thamairuchaengrisat",
+    "thai": "ถ้าไม่รู้แจ้งอริยสัจ"
+  },
+  {
+    "index": 130,
+    "time": "8:43",
+    "rom": "yangtongwianwaitaikoet",
+    "thai": "ยังต้องเวียนว่ายตายเกิด"
+  },
+  {
+    "index": 131,
+    "time": "8:45",
+    "rom": "wanwianyunaikhwamthukpairueai",
+    "thai": "วนเวียนอยู่ในความทุกข์ไปเรื่อยๆ"
+  },
+  {
+    "index": 132,
+    "time": "8:48",
+    "rom": "phonmaidairok",
+    "thai": "พ้นไม่ได้หรอก"
+  },
+  {
+    "index": 133,
+    "time": "8:51",
+    "rom": "risatpenkhwamtringkhongbadaphrariychaothanglai",
+    "thai": "อริยสัจเป็นความจริงของบรรดาพระอริยเจ้าทั้งหลาย"
+  },
+  {
+    "index": 134,
+    "time": "8:56",
+    "rom": "tangtaephrasodabankhuenpai",
+    "thai": "ตั้งแต่พระโสดาบันขึ้นไป"
+  },
+  {
+    "index": 135,
+    "time": "8:58",
+    "rom": "thanelanienkhwamtringkhonglok",
+    "thai": "ท่านเหล่านี้เห็นความจริงของโลก"
+  },
+  {
+    "index": 136,
+    "time": "9:01",
+    "rom": "khongchiwit khongchaknwan",
+    "thai": "ของชีวิต ของจักรวาล"
+  },
+  {
+    "index": 137,
+    "time": "9:07",
+    "rom": "nathikhongchaophuttkhuenathirian",
+    "thai": "หน้าที่ของชาวพุทธคือหน้าที่เรียน"
+  },
+  {
+    "index": 138,
+    "time": "9:11",
+    "rom": "chananchaophuttpennakrianna",
+    "thai": "ฉะนั้นชาวพุทธเป็นนักเรียนนะ"
+  },
+  {
+    "index": 139,
+    "time": "9:14",
+    "rom": "raotongrianthama",
+    "thai": "เราต้องเรียนธรรมะ"
+  },
+  {
+    "index": 140,
+    "time": "9:16",
+    "rom": "phueawannuengraochadairuchaengthamakhongphrariychao",
+    "thai": "เพื่อวันหนึ่งเราจะได้รู้แจ้งธรรมะของพระอริยเจ้า"
+  },
+  {
+    "index": 141,
+    "time": "9:21",
+    "rom": "raok็chapensuannuengkhongphrariychao.",
+    "thai": "เราก็จะเป็นส่วนหนึ่งของพระอริยเจ้า."
+  },
+  {
+    "index": 142,
+    "time": "9:31",
+    "rom": "risattuathi 1 chuewa \"thuk\"",
+    "thai": "อริยสัจตัวที่ 1 ชื่อว่า \"ทุกข์\""
+  },
+  {
+    "index": 143,
+    "time": "9:35",
+    "rom": "thuknairisatmaithueng",
+    "thai": "ทุกข์ในอริยสัจหมายถึง"
+  },
+  {
+    "index": 144,
+    "time": "9:37",
+    "rom": "kaikapchai",
+    "thai": "กายกับใจ"
+  },
+  {
+    "index": 145,
+    "time": "9:39",
+    "rom": "rupkapnam",
+    "thai": "รูปกับนาม"
+  },
+  {
+    "index": 146,
+    "time": "9:42",
+    "rom": "raorusuekmaiwakaipenthuk",
+    "thai": "เรารู้สึกไหมว่ากายเป็นทุกข์"
+  },
+  {
+    "index": 147,
+    "time": "9:44",
+    "rom": "chaipenthuk",
+    "thai": "ใจเป็นทุกข์"
+  },
+  {
+    "index": 148,
+    "time": "9:46",
+    "rom": "raomairusuekrok",
+    "thai": "เราไม่รู้สึกหรอก"
+  },
+  {
+    "index": 149,
+    "time": "9:48",
+    "rom": "raorusuekwakainipenthukbang",
+    "thai": "เรารู้สึกว่ากายนี้เป็นทุกข์บ้าง"
+  },
+  {
+    "index": 150,
+    "time": "9:51",
+    "rom": "pensukbang",
+    "thai": "เป็นสุขบ้าง"
+  },
+  {
+    "index": 151,
+    "time": "9:52",
+    "rom": "chitnipenthukbang pensukbang",
+    "thai": "จิตนี้เป็นทุกข์บ้าง เป็นสุขบ้าง"
+  },
+  {
+    "index": 152,
+    "time": "9:56",
+    "rom": "trapdaithiyangenwakaini",
+    "thai": "ตราบใดที่ยังเห็นว่ากายนี้"
+  },
+  {
+    "index": 153,
+    "time": "9:58",
+    "rom": "chainipenthukbang",
+    "thai": "ใจนี้เป็นทุกข์บ้าง"
+  },
+  {
+    "index": 154,
+    "time": "9:59",
+    "rom": "pensukbang",
+    "thai": "เป็นสุขบ้าง"
+  },
+  {
+    "index": 155,
+    "time": "10:02",
+    "rom": "manchamaiyomploiwangkhwamyuetthuekai",
+    "thai": "มันจะไม่ยอมปล่อยวางความยึดถือกาย"
+  },
+  {
+    "index": 156,
+    "time": "10:04",
+    "rom": "yuetthuechairok",
+    "thai": "ยึดถือใจหรอก"
+  },
+  {
+    "index": 157,
+    "time": "10:06",
+    "rom": "pheraะmanyangmithanglueakthichahaikaihaichaipensuk",
+    "thai": "เพราะมันยังมีทางเลือกที่จะให้กายให้ใจเป็นสุข"
+  },
+  {
+    "index": 158,
+    "time": "10:10",
+    "rom": "yangrakyu",
+    "thai": "ยังรักอยู่"
+  },
+  {
+    "index": 159,
+    "time": "10:11",
+    "rom": "yanguanghaenyu",
+    "thai": "ยังหวงแหนอยู่"
+  },
+  {
+    "index": 160,
+    "time": "10:13",
+    "rom": "yangathangdinnnhaikaihaichaimikwamsukyu",
+    "thai": "ยังหาทางดิ้นรนให้กายให้ใจมีความสุขอยู่"
+  },
+  {
+    "index": 161,
+    "time": "10:18",
+    "rom": "mueamairuchaengnaithamakhongphrariychao",
+    "thai": "เมื่อไม่รู้แจ้งในธรรมะของพระอริยเจ้า"
+  },
+  {
+    "index": 162,
+    "time": "10:21",
+    "rom": "maichaengrisat",
+    "thai": "ไม่แจ้งอริยสัจ"
+  },
+  {
+    "index": 163,
+    "time": "10:23",
+    "rom": "mairuwakaikapchaipentuathuk",
+    "thai": "ไม่รู้ว่ากายกับใจเป็นตัวทุกข์"
+  },
+  {
+    "index": 164,
+    "time": "10:27",
+    "rom": "chamaisamantploiwangkhwamyuetthuekai",
+    "thai": "จะไม่สามารถปล่อยวางความยึดถือกาย"
+  },
+  {
+    "index": 165,
+    "time": "10:29",
+    "rom": "yuetthuechaidai",
+    "thai": "ยึดถือใจได้"
+  },
+  {
+    "index": 166,
+    "time": "10:31",
+    "rom": "yangrakman",
+    "thai": "ยังรักมัน"
+  },
+  {
+    "index": 167,
+    "time": "10:32",
+    "rom": "yanguanghaenman",
+    "thai": "ยังหวงแหนมัน"
+  },
+  {
+    "index": 168,
+    "time": "10:35",
+    "rom": "muearakman uanghaenmanna",
+    "thai": "เมื่อรักมัน หวงแหนมันนะ"
+  },
+  {
+    "index": 169,
+    "time": "10:38",
+    "rom": "samuthaik็chakoetkhuen",
+    "thai": "สมุทัยก็จะเกิดขึ้น"
+  },
+  {
+    "index": 170,
+    "time": "10:40",
+    "rom": "samuthaikhuetanha",
+    "thai": "สมุทัยคือตัณหา"
+  },
+  {
+    "index": 171,
+    "time": "10:43",
+    "rom": "maithuengkhwamoiาk",
+    "thai": "หมายถึงความอยาก"
+  },
+  {
+    "index": 172,
+    "time": "10:45",
+    "rom": "yakarai",
+    "thai": "อยากอะไร"
+  },
+  {
+    "index": 173,
+    "time": "10:46",
+    "rom": "yakhaikaimikwamsuk",
+    "thai": "อยากให้กายมีความสุข"
+  },
+  {
+    "index": 174,
+    "time": "10:48",
+    "rom": "yakhaikaiphanathuk",
+    "thai": "อยากให้กายพ้นทุกข์"
+  },
+  {
+    "index": 175,
+    "time": "10:50",
+    "rom": "yakhaichitchaimikwamsuk",
+    "thai": "อยากให้จิตใจมีความสุข"
+  },
+  {
+    "index": 176,
+    "time": "10:52",
+    "rom": "yakhaichitchaiphanathuk",
+    "thai": "อยากให้จิตใจพ้นทุกข์"
+  },
+  {
+    "index": 177,
+    "time": "10:55",
+    "rom": "nikhwamoiาknihaelakhuetuatanha",
+    "thai": "นี่ความอยากนี้แหละคือตัวตัณหา"
+  },
+  {
+    "index": 178,
+    "time": "10:59",
+    "rom": "thatanhakoetkhuenlaeo",
+    "thai": "ถ้าตัณหาเกิดขึ้นแล้ว"
+  },
+  {
+    "index": 179,
+    "time": "11:01",
+    "rom": "araichakoetkhuenik",
+    "thai": "อะไรจะเกิดขึ้นอีก"
+  },
+  {
+    "index": 180,
+    "time": "11:03",
+    "rom": "manchakoetthuksasonkhuenma",
+    "thai": "มันจะเกิดทุกข์ซ้ําซ้อนขึ้นมา"
+  },
+  {
+    "index": 181,
+    "time": "11:06",
+    "rom": "bueangtnna",
+    "thai": "เบื้องต้นนะ"
+  },
+  {
+    "index": 182,
+    "time": "11:07",
+    "rom": "kaikapchaipentuathuk",
+    "thai": "กายกับใจเป็นตัวทุกข์"
+  },
+  {
+    "index": 183,
+    "time": "11:09",
+    "rom": "anniraomaienrok",
+    "thai": "อันนี้เราไม่เห็นหรอก"
+  },
+  {
+    "index": 184,
+    "time": "11:11",
+    "rom": "taeoาbueangplaini",
+    "thai": "แต่ว่าเบื้องปลายนี่"
+  },
+  {
+    "index": 185,
+    "time": "11:13",
+    "rom": "thanthithikoetkhwamoiาk",
+    "thai": "ทันทีที่เกิดความอยาก"
+  },
+  {
+    "index": 186,
+    "time": "11:16",
+    "rom": "yakhaikaihaichaipensuk",
+    "thai": "อยากให้กายให้ใจเป็นสุข"
+  },
+  {
+    "index": 187,
+    "time": "11:18",
+    "rom": "yakhaikaihaichaiphanathuk",
+    "thai": "อยากให้กายให้ใจพ้นทุกข์"
+  },
+  {
+    "index": 188,
+    "time": "11:21",
+    "rom": "chakoetkhwamthukkhuenma",
+    "thai": "จะเกิดความทุกข์ขึ้นมา"
+  },
+  {
+    "index": 189,
+    "time": "11:23",
+    "rom": "mueakoetkhwamoiาkkhuenmuearai",
+    "thai": "เมื่อเกิดความอยากขึ้นเมื่อไร"
+  },
+  {
+    "index": 190,
+    "time": "11:26",
+    "rom": "chitchadinnnmueanan",
+    "thai": "จิตจะดิ้นรนเมื่อนั้น"
+  },
+  {
+    "index": 191,
+    "time": "11:28",
+    "rom": "mueachitdinnnmuearai",
+    "thai": "เมื่อจิตดิ้นรนเมื่อไร"
+  },
+  {
+    "index": 192,
+    "time": "11:30",
+    "rom": "chitchamikhwamthuksasonkhuenma",
+    "thai": "จิตจะมีความทุกข์ซ้ําซ้อนขึ้นมา"
+  },
+  {
+    "index": 193,
+    "time": "11:33",
+    "rom": "kaikapchaipentuathukyulaeona",
+    "thai": "กายกับใจเป็นตัวทุกข์อยู่แล้วนะ"
+  },
+  {
+    "index": 194,
+    "time": "11:36",
+    "rom": "phokoettanha koetupathankhuekhwamyuetthue",
+    "thai": "พอเกิดตัณหา เกิดอุปาทานคือความยึดถือ"
+  },
+  {
+    "index": 195,
+    "time": "11:39",
+    "rom": "k็koetphop",
+    "thai": "ก็เกิดภพ"
+  },
+  {
+    "index": 196,
+    "time": "11:41",
+    "rom": "khuekandinnnthangankhongchit",
+    "thai": "คือการดิ้นรนทํางานของจิต"
+  },
+  {
+    "index": 197,
+    "time": "11:44",
+    "rom": "khwamthukk็chakoetsasonkhuenthichitikchannueng",
+    "thai": "ความทุกข์ก็จะเกิดซ้ําซ้อนขึ้นที่จิตอีกชั้นหนึ่ง"
+  },
+  {
+    "index": 198,
+    "time": "11:50",
+    "rom": "mueamairuthukna",
+    "thai": "เมื่อไม่รู้ทุกข์นะ"
+  },
+  {
+    "index": 199,
+    "time": "11:51",
+    "rom": "manchakoetsamuthai",
+    "thai": "มันจะเกิดสมุทัย"
+  },
+  {
+    "index": 200,
+    "time": "11:53",
+    "rom": "chitchaik็dinnnprungtaeng",
+    "thai": "จิตใจก็ดิ้นรนปรุงแต่ง"
+  },
+  {
+    "index": 201,
+    "time": "11:56",
+    "rom": "nirotk็maiprakt",
+    "thai": "นิโรธก็ไม่ปรากฏ"
+  },
+  {
+    "index": 202,
+    "time": "12:00",
+    "rom": "nirotkhuenipphan",
+    "thai": "นิโรธคือนิพพาน"
+  },
+  {
+    "index": 203,
+    "time": "12:03",
+    "rom": "nipphankhuesaphaoะsuengphonchakkhwamprungtaeng",
+    "thai": "นิพพานคือสภาวะซึ่งพ้นจากความปรุงแต่ง"
+  },
+  {
+    "index": 204,
+    "time": "12:07",
+    "rom": "saphaoะsuengphonchaktanha",
+    "thai": "สภาวะซึ่งพ้นจากตัณหา"
+  },
+  {
+    "index": 205,
+    "time": "12:10",
+    "rom": "saphaoะthiphonchakkhwamprungtaeng",
+    "thai": "สภาวะที่พ้นจากความปรุงแต่ง"
+  },
+  {
+    "index": 206,
+    "time": "12:13",
+    "rom": "michuepenphasakhaekwa",
+    "thai": "มีชื่อเป็นภาษาแขกว่า"
+  },
+  {
+    "index": 207,
+    "time": "12:15",
+    "rom": "\"wisangkhan\"",
+    "thai": "\"วิสังขาร\""
+  },
+  {
+    "index": 208,
+    "time": "12:17",
+    "rom": "saphaoะthiphonchaktanha",
+    "thai": "สภาวะที่พ้นจากตัณหา"
+  },
+  {
+    "index": 209,
+    "time": "12:20",
+    "rom": "michuewa \"wirakha\"",
+    "thai": "มีชื่อว่า \"วิราคะ\""
+  },
+  {
+    "index": 210,
+    "time": "12:23",
+    "rom": "annipenchuekhongnipphanthangsinloeina",
+    "thai": "อันนี้เป็นชื่อของนิพพานทั้งสิ้นเลยนะ"
+  },
+  {
+    "index": 211,
+    "time": "12:26",
+    "rom": "mueachityangdinnnkhanakhwa",
+    "thai": "เมื่อจิตยังดิ้นรนค้นคว้า"
+  },
+  {
+    "index": 212,
+    "time": "12:28",
+    "rom": "chityangmikhwamoiาk",
+    "thai": "จิตยังมีความอยาก"
+  },
+  {
+    "index": 213,
+    "time": "12:30",
+    "rom": "mikhwamyuetthueyu",
+    "thai": "มีความยึดถืออยู่"
+  },
+  {
+    "index": 214,
+    "time": "12:32",
+    "rom": "nipphanmaiprakt",
+    "thai": "นิพพานไม่ปรากฏ"
+  },
+  {
+    "index": 215,
+    "time": "12:34",
+    "rom": "khwamphanathukmaimi",
+    "thai": "ความพ้นทุกข์ไม่มี"
+  },
+  {
+    "index": 216,
+    "time": "12:37",
+    "rom": "pheraะyangwanwianyuetthuekhanyu",
+    "thai": "เพราะยังวนเวียนยึดถือขันธ์อยู่"
+  },
+  {
+    "index": 217,
+    "time": "12:41",
+    "rom": "tomuearairuthukchaemchaeng",
+    "thai": "ต่อเมื่อไรรู้ทุกข์แจ่มแจ้ง"
+  },
+  {
+    "index": 218,
+    "time": "12:44",
+    "rom": "samuthaithuklaatnomati",
+    "thai": "สมุทัยถูกละอัตโนมัติ"
+  },
+  {
+    "index": 219,
+    "time": "12:47",
+    "rom": "nirotchaengatnomati",
+    "thai": "นิโรธแจ้งอัตโนมัติ"
+  },
+  {
+    "index": 220,
+    "time": "12:50",
+    "rom": "rimakk็koetatnomatiloei",
+    "thai": "อริยมรรคก็เกิดอัตโนมัติเลย"
+  },
+  {
+    "index": 221,
+    "time": "12:54",
+    "rom": "phraphuttchaomaidaiphiangbokwahairaoruchaengrisatthaonan",
+    "thai": "พระพุทธเจ้าไม่ได้เพียงบอกว่าให้เรารู้แจ้งอริยสัจเท่านั้น"
+  },
+  {
+    "index": 222,
+    "time": "12:59",
+    "rom": "taethanbokwithithichathahairaoruchaengrisatduai",
+    "thai": "แต่ท่านบอกวิธีที่จะทําให้เรารู้แจ้งอริยสัจด้วย"
+  },
+  {
+    "index": 223,
+    "time": "13:04",
+    "rom": "khuehairuthuk",
+    "thai": "คือให้รู้ทุกข์"
+  },
+  {
+    "index": 224,
+    "time": "13:06",
+    "rom": "thukkhuekaikapchai",
+    "thai": "ทุกข์คือกายกับใจ"
+  },
+  {
+    "index": 225,
+    "time": "13:09",
+    "rom": "tharuthukchaemchaengna",
+    "thai": "ถ้ารู้ทุกข์แจ่มแจ้งนะ"
+  },
+  {
+    "index": 226,
+    "time": "13:10",
+    "rom": "samuthaidapeng",
+    "thai": "สมุทัยดับเอง"
+  },
+  {
+    "index": 227,
+    "time": "13:13",
+    "rom": "nirotprakteng",
+    "thai": "นิโรธปรากฏเอง"
+  },
+  {
+    "index": 228,
+    "time": "13:15",
+    "rom": "rimakkoetkhueneng",
+    "thai": "อริยมรรคเกิดขึ้นเอง"
+  },
+  {
+    "index": 229,
+    "time": "13:18",
+    "rom": "akruthukchaemchaeng",
+    "thai": "หากรู้ทุกข์แจ่มแจ้ง"
+  },
+  {
+    "index": 230,
+    "time": "13:20",
+    "rom": "k็penoัnthakitkhongrisatthang",
+    "thai": "ก็เป็นอันทํากิจของอริยสัจทั้ง"
+  },
+  {
+    "index": 231,
+    "time": "13:22",
+    "rom": "4 ser็tsinnaiknadiaokan",
+    "thai": "4 เสร็จสิ้นในขณะเดียวกัน"
+  },
+  {
+    "index": 232,
+    "time": "13:38",
+    "rom": "withiruthukthithansonk็khue",
+    "thai": "วิธีรู้ทุกข์ที่ท่านสอนก็คือ"
+  },
+  {
+    "index": 233,
+    "time": "13:41",
+    "rom": "kancherinwipattnakamthan",
+    "thai": "การเจริญวิปัสสนากรรมฐาน"
+  },
+  {
+    "index": 234,
+    "time": "13:44",
+    "rom": "khuekanenyangwiset",
+    "thai": "คือการเห็นอย่างวิเศษ"
+  },
+  {
+    "index": 235,
+    "time": "13:46",
+    "rom": "khueenkhwamtringkhongkaikhongchaiwapentrailakt",
+    "thai": "คือเห็นความจริงของกายของใจว่าเป็นไตรลักษณ์"
+  },
+  {
+    "index": 236,
+    "time": "13:51",
+    "rom": "maithiang",
+    "thai": "ไม่เที่ยง"
+  },
+  {
+    "index": 237,
+    "time": "13:52",
+    "rom": "thonyumaidai",
+    "thai": "ทนอยู่ไม่ได้"
+  },
+  {
+    "index": 238,
+    "time": "13:54",
+    "rom": "maichaituarao",
+    "thai": "ไม่ใช่ตัวเรา"
+  },
+  {
+    "index": 239,
+    "time": "13:55",
+    "rom": "bangkhapmaidai",
+    "thai": "บังคับไม่ได้"
+  },
+  {
+    "index": 240,
+    "time": "14:19",
+    "rom": "botthi 2",
+    "thai": "บทที่ 2"
+  },
+  {
+    "index": 241,
+    "time": "14:22",
+    "rom": "phraphuttchaosonarai",
+    "thai": "พระพุทธเจ้าสอนอะไร"
+  },
+  {
+    "index": 242,
+    "time": "14:29",
+    "rom": "bathrianthiphraphuttchaosonhaiphuakraosueksanan",
+    "thai": "บทเรียนที่พระพุทธเจ้าสอนให้พวกเราศึกษานั้น"
+  },
+  {
+    "index": 243,
+    "time": "14:32",
+    "rom": "mi 3 bot khue",
+    "thai": "มี 3 บท คือ"
+  },
+  {
+    "index": 244,
+    "time": "14:36",
+    "rom": "bathrianthi 1 chuewa \"sinsikkha\"",
+    "thai": "บทเรียนที่ 1 ชื่อว่า \"ศีลสิกขา\""
+  },
+  {
+    "index": 245,
+    "time": "14:40",
+    "rom": "khuerianrueangsin",
+    "thai": "คือเรียนเรื่องศีล"
+  },
+  {
+    "index": 246,
+    "time": "14:43",
+    "rom": "maithuengwathayangraichitkhongraochapenthamda",
+    "thai": "หมายถึงว่าทําอย่างไรจิตของเราจะเป็นธรรมดาๆ"
+  },
+  {
+    "index": 247,
+    "time": "14:48",
+    "rom": "chitchaikhongraochamaithukkiletchuayapkhropnga",
+    "thai": "จิตใจของเราจะไม่ถูกกิเลสชั่วหยาบครอบงํา"
+  },
+  {
+    "index": 248,
+    "time": "14:52",
+    "rom": "chanakrathangthakhwamphit",
+    "thai": "จนกระทั่งทําความผิด"
+  },
+  {
+    "index": 249,
+    "time": "14:54",
+    "rom": "lonokmathangkai",
+    "thai": "ล้นออกมาทางกาย"
+  },
+  {
+    "index": 250,
+    "time": "14:56",
+    "rom": "thangwacha",
+    "thai": "ทางวาจา"
+  },
+  {
+    "index": 251,
+    "time": "14:59",
+    "rom": "tharaomittikhoiruthanchitchaikhongraoyurueai",
+    "thai": "ถ้าเรามีสติคอยรู้ทันจิตใจของเราอยู่เรื่อยๆ"
+  },
+  {
+    "index": 252,
+    "time": "15:03",
+    "rom": "kiletkhropngachitchaimaidai",
+    "thai": "กิเลสครอบงําจิตใจไม่ได้"
+  },
+  {
+    "index": 253,
+    "time": "15:05",
+    "rom": "maiphitsinrok",
+    "thai": "ไม่ผิดศีลหรอก"
+  },
+  {
+    "index": 254,
+    "time": "15:07",
+    "rom": "chen tharaomittirueai na",
+    "thai": "เช่น ถ้าเรามีสติเรื่อยๆ นะ"
+  },
+  {
+    "index": 255,
+    "time": "15:10",
+    "rom": "tamonghenrup",
+    "thai": "ตามองเห็นรูป"
+  },
+  {
+    "index": 256,
+    "time": "15:12",
+    "rom": "chitraoyindiyinraikhuenma",
+    "thai": "จิตเรายินดียินร้ายขึ้นมา"
+  },
+  {
+    "index": 257,
+    "time": "15:14",
+    "rom": "raoruthan",
+    "thai": "เรารู้ทัน"
+  },
+  {
+    "index": 258,
+    "time": "15:16",
+    "rom": "khwamyindiyinraik็khuephichchathomnat",
+    "thai": "ความยินดียินร้ายก็คืออภิชชาโทมนัส"
+  },
+  {
+    "index": 259,
+    "time": "15:20",
+    "rom": "ruerakhathosananeng",
+    "thai": "หรือราคะโทสะนั่นเอง"
+  },
+  {
+    "index": 260,
+    "time": "15:22",
+    "rom": "k็khropngachitmaidai",
+    "thai": "ก็ครอบงําจิตไม่ได้"
+  },
+  {
+    "index": 261,
+    "time": "15:24",
+    "rom": "chitk็maithaphitsin",
+    "thai": "จิตก็ไม่ทําผิดศีล"
+  },
+  {
+    "index": 262,
+    "time": "15:28",
+    "rom": "yangensaosuaina",
+    "thai": "อย่างเห็นสาวสวยนะ"
+  },
+  {
+    "index": 263,
+    "time": "15:30",
+    "rom": "chopkhao rakkhao",
+    "thai": "ชอบเขา รักเขา"
+  },
+  {
+    "index": 264,
+    "time": "15:32",
+    "rom": "mittiruthanchitkhongtuaengwanimirakhakoetkhuen",
+    "thai": "มีสติรู้ทันจิตของตัวเองว่านี่มีราคะเกิดขึ้น"
+  },
+  {
+    "index": 265,
+    "time": "15:37",
+    "rom": "rakhachadappai",
+    "thai": "ราคะจะดับไป"
+  },
+  {
+    "index": 266,
+    "time": "15:39",
+    "rom": "k็maipailokpailuangaraikhaolaeo",
+    "thai": "ก็ไม่ไปหลอกไปลวงอะไรเขาแล้ว"
+  },
+  {
+    "index": 267,
+    "time": "15:42",
+    "rom": "maithaphitsin",
+    "thai": "ไม่ทําผิดศีล"
+  },
+  {
+    "index": 268,
+    "time": "15:45",
+    "rom": "kontkhaokhuenma",
+    "thai": "โกรธเขาขึ้นมา"
+  },
+  {
+    "index": 269,
+    "time": "15:46",
+    "rom": "yakkhakhao",
+    "thai": "อยากฆ่าเขา"
+  },
+  {
+    "index": 270,
+    "time": "15:48",
+    "rom": "mittiruthanlongpaithichaikhongtuaengthikalangkontyu",
+    "thai": "มีสติรู้ทันลงไปที่ใจของตัวเองที่กําลังโกรธอยู่"
+  },
+  {
+    "index": 271,
+    "time": "15:52",
+    "rom": "phomittiruthanna",
+    "thai": "พอมีสติรู้ทันนะ"
+  },
+  {
+    "index": 272,
+    "time": "15:54",
+    "rom": "khwamkontk็khropngachitchaimaidai",
+    "thai": "ความโกรธก็ครอบงําจิตใจไม่ได้"
+  },
+  {
+    "index": 273,
+    "time": "15:57",
+    "rom": "mank็maikhakhain",
+    "thai": "มันก็ไม่ฆ่าใคร"
+  },
+  {
+    "index": 274,
+    "time": "15:59",
+    "rom": "maitikhain maidakhain",
+    "thai": "ไม่ตีใคร ไม่ด่าใคร"
+  },
+  {
+    "index": 275,
+    "time": "16:02",
+    "rom": "tharaomittiyu",
+    "thai": "ถ้าเรามีสติอยู่"
+  },
+  {
+    "index": 276,
+    "time": "16:04",
+    "rom": "sinchakoetkhuen",
+    "thai": "ศีลจะเกิดขึ้น"
+  },
+  {
+    "index": 277,
+    "time": "16:06",
+    "rom": "chitchairaochapenpakatitamda",
+    "thai": "จิตใจเราจะเป็นปกติธรรมดา"
+  },
+  {
+    "index": 278,
+    "time": "16:09",
+    "rom": "taethayangmaimisinthikoetchakkarotาruamintri",
+    "thai": "แต่ถ้ายังไม่มีศีลที่เกิดจากการสํารวมอินทรีย์"
+  },
+  {
+    "index": 279,
+    "time": "16:12",
+    "rom": "thiriakwaintrisanguansin",
+    "thai": "ที่เรียกว่าอินทรียสังวรศีล"
+  },
+  {
+    "index": 280,
+    "time": "16:16",
+    "rom": "yangnik็misinthamdapaikon",
+    "thai": "อย่างนี้ก็มีศีลธรรมดาไปก่อน"
+  },
+  {
+    "index": 281,
+    "time": "16:18",
+    "rom": "haitangchairaksasin 5 sin 8 tamokatna",
+    "thai": "ให้ตั้งใจรักษาศีล 5 ศีล 8 ตามโอกาสนะ"
+  },
+  {
+    "index": 282,
+    "time": "16:23",
+    "rom": "chanansinthuepenpatchaikhongsamathi",
+    "thai": "ฉะนั้นศีลถือเป็นปัจจัยของสมาธิ"
+  },
+  {
+    "index": 283,
+    "time": "16:27",
+    "rom": "penphuenthanthahaithasamathidaingai",
+    "thai": "เป็นพื้นฐานทําให้ทําสมาธิได้ง่าย"
+  },
+  {
+    "index": 284,
+    "time": "16:37",
+    "rom": "bathrianthi 2 chuewa \"chittsikkha\"",
+    "thai": "บทเรียนที่ 2 ชื่อว่า \"จิตตสิกขา\""
+  },
+  {
+    "index": 285,
+    "time": "16:42",
+    "rom": "chuemank็boklaeowarianrueangchit",
+    "thai": "ชื่อมันก็บอกแล้วว่าเรียนเรื่องจิต"
+  },
+  {
+    "index": 286,
+    "time": "16:45",
+    "rom": "raocharianhairukhwamtringwachitchanitnaipenkutn",
+    "thai": "เราจะเรียนให้รู้ความจริงว่าจิตชนิดไหนเป็นกุศล"
+  },
+  {
+    "index": 287,
+    "time": "16:49",
+    "rom": "chitchanitnaipenkutn",
+    "thai": "จิตชนิดไหนเป็นอกุศล"
+  },
+  {
+    "index": 288,
+    "time": "16:52",
+    "rom": "chitthipenkutnk็milaibaep",
+    "thai": "จิตที่เป็นกุศลก็มีหลายแบบ"
+  },
+  {
+    "index": 289,
+    "time": "16:55",
+    "rom": "penkutnthua paithiyukaplok",
+    "thai": "เป็นกุศลทั่วๆ ไปที่อยู่กับโลก"
+  },
+  {
+    "index": 290,
+    "time": "16:58",
+    "rom": "ruepenchitthipenkutnthichaithasamatha",
+    "thai": "หรือเป็นจิตที่เป็นกุศลที่ใช้ทําสมถะ"
+  },
+  {
+    "index": 291,
+    "time": "17:02",
+    "rom": "ruepenchitthipenkutnthichachaithawipattna",
+    "thai": "หรือเป็นจิตที่เป็นกุศลที่จะใช้ทําวิปัสสนา"
+  },
+  {
+    "index": 292,
+    "time": "17:06",
+    "rom": "raotongrianpaichanakrathangraorukhwamtring",
+    "thai": "เราต้องเรียนไปจนกระทั่งเรารู้ความจริง"
+  },
+  {
+    "index": 293,
+    "time": "17:09",
+    "rom": "chitthipenmahakutn",
+    "thai": "จิตที่เป็นมหากุศล"
+  },
+  {
+    "index": 294,
+    "time": "17:12",
+    "rom": "chitthichaithawipattnachring",
+    "thai": "จิตที่ใช้ทําวิปัสสนาจริงๆ"
+  },
+  {
+    "index": 295,
+    "time": "17:14",
+    "rom": "manchapenmahakutnyansampyut",
+    "thai": "มันจะเป็นมหากุศลญาณสัมปยุต"
+  },
+  {
+    "index": 296,
+    "time": "17:17",
+    "rom": "khueprakopduaipanya",
+    "thai": "คือประกอบด้วยปัญญา"
+  },
+  {
+    "index": 297,
+    "time": "17:19",
+    "rom": "sangkharikang khuekoetkhueneng",
+    "thai": "อสังขาริกัง คือเกิดขึ้นเอง"
+  },
+  {
+    "index": 298,
+    "time": "17:22",
+    "rom": "tongpenchitthikoetengthuengchamikalangkla",
+    "thai": "ต้องเป็นจิตที่เกิดเองถึงจะมีกําลังกล้า"
+  },
+  {
+    "index": 299,
+    "time": "17:29",
+    "rom": "chananraotongrupaina",
+    "thai": "ฉะนั้นเราต้องรู้ไปนะ"
+  },
+  {
+    "index": 300,
+    "time": "17:32",
+    "rom": "tongrianwa",
+    "thai": "ต้องเรียนว่า"
+  },
+  {
+    "index": 301,
+    "time": "17:34",
+    "rom": "thayangrairaochakoetchitsuengmikalangkutnkaekla",
+    "thai": "ทําอย่างไรเราจะเกิดจิตซึ่งมีกําลังกุศลแก่กล้า"
+  },
+  {
+    "index": 302,
+    "time": "17:38",
+    "rom": "thayangraisatichakoetdaieng",
+    "thai": "ทําอย่างไรสติจะเกิดได้เอง"
+  },
+  {
+    "index": 303,
+    "time": "17:41",
+    "rom": "raotongruwasatikoetchakarai",
+    "thai": "เราต้องรู้ว่าสติเกิดจากอะไร"
+  },
+  {
+    "index": 304,
+    "time": "17:45",
+    "rom": "satikoetchakchinsanya",
+    "thai": "สติเกิดจากจิรสัญญา"
+  },
+  {
+    "index": 305,
+    "time": "17:49",
+    "rom": "paenwa",
+    "thai": "แปลว่า"
+  },
+  {
+    "index": 306,
+    "time": "17:51",
+    "rom": "kanthichitotาsaphaothamdaimaenoา",
+    "thai": "การที่จิตจําสภาวธรรมได้แม่นยํา"
+  },
+  {
+    "index": 307,
+    "time": "17:56",
+    "rom": "naiphraphitamchabokwa",
+    "thai": "ในพระอภิธรรมจะบอกว่า"
+  },
+  {
+    "index": 308,
+    "time": "17:59",
+    "rom": "kanthichitotาsaphaotham",
+    "thai": "การที่จิตจําสภาวธรรม"
+  },
+  {
+    "index": 309,
+    "time": "18:01",
+    "rom": "khueruptamlaenamtamdaimaenoา",
+    "thai": "คือรูปธรรมและนามธรรมได้แม่นยํา"
+  },
+  {
+    "index": 310,
+    "time": "18:04",
+    "rom": "penetukainhaikoetsati",
+    "thai": "เป็นเหตุใกล้ให้เกิดสติ"
+  },
+  {
+    "index": 311,
+    "time": "18:09",
+    "rom": "luangphochasonhaiatdusaphaoะ",
+    "thai": "หลวงพ่อจะสอนให้หัดดูสภาวะ"
+  },
+  {
+    "index": 312,
+    "time": "18:11",
+    "rom": "chen",
+    "thai": "เช่น"
+  },
+  {
+    "index": 313,
+    "time": "18:13",
+    "rom": "rangkaikheluenwai",
+    "thai": "ร่างกายเคลื่อนไหว"
+  },
+  {
+    "index": 314,
+    "time": "18:15",
+    "rom": "khoirusuek;",
+    "thai": "คอยรู้สึก;"
+  },
+  {
+    "index": 315,
+    "time": "18:17",
+    "rom": "aichaiok rusuek;",
+    "thai": "หายใจออก รู้สึก;"
+  },
+  {
+    "index": 316,
+    "time": "18:20",
+    "rom": "aichaikhao rusuek;",
+    "thai": "หายใจเข้า รู้สึก;"
+  },
+  {
+    "index": 317,
+    "time": "18:23",
+    "rom": "khu rusuek;",
+    "thai": "คู้ รู้สึก;"
+  },
+  {
+    "index": 318,
+    "time": "18:25",
+    "rom": "oeiีt rusuek;",
+    "thai": "เหยียด รู้สึก;"
+  },
+  {
+    "index": 319,
+    "time": "18:28",
+    "rom": "phong rusuek;",
+    "thai": "พอง รู้สึก;"
+  },
+  {
+    "index": 320,
+    "time": "18:30",
+    "rom": "yup rusuek.",
+    "thai": "ยุบ รู้สึก."
+  },
+  {
+    "index": 321,
+    "time": "18:33",
+    "rom": "pensukpenthuk",
+    "thai": "เป็นสุขเป็นทุกข์"
+  },
+  {
+    "index": 322,
+    "time": "18:34",
+    "rom": "rusuek.",
+    "thai": "รู้สึก."
+  },
+  {
+    "index": 323,
+    "time": "18:36",
+    "rom": "lop kont long khuenma;",
+    "thai": "โลภ โกรธ หลง ขึ้นมา;"
+  },
+  {
+    "index": 324,
+    "time": "18:38",
+    "rom": "mailop maikont mailong khuenma;",
+    "thai": "ไม่โลภ ไม่โกรธ ไม่หลง ขึ้นมา;"
+  },
+  {
+    "index": 325,
+    "time": "18:41",
+    "rom": "khoirusuek.",
+    "thai": "คอยรู้สึก."
+  },
+  {
+    "index": 326,
+    "time": "18:43",
+    "rom": "rusuekyunaikai",
+    "thai": "รู้สึกอยู่ในกาย"
+  },
+  {
+    "index": 327,
+    "time": "18:44",
+    "rom": "rusuekyunaichai",
+    "thai": "รู้สึกอยู่ในใจ"
+  },
+  {
+    "index": 328,
+    "time": "18:46",
+    "rom": "rusuekpairueai.",
+    "thai": "รู้สึกไปเรื่อยๆ."
+  },
+  {
+    "index": 329,
+    "time": "18:49",
+    "rom": "thiraekyangmaimittirok",
+    "thai": "ทีแรกยังไม่มีสติหรอก"
+  },
+  {
+    "index": 330,
+    "time": "18:51",
+    "rom": "khoitamrusuekpairueai",
+    "thai": "คอยตามรู้สึกไปเรื่อยๆ"
+  },
+  {
+    "index": 331,
+    "time": "18:53",
+    "rom": "tamrupairueai.",
+    "thai": "ตามรู้ไปเรื่อย."
+  },
+  {
+    "index": 332,
+    "time": "18:55",
+    "rom": "rangkaikheluenwaina",
+    "thai": "ร่างกายเคลื่อนไหวนะ"
+  },
+  {
+    "index": 333,
+    "time": "18:58",
+    "rom": "phelokheluenwaipaikon",
+    "thai": "เผลอเคลื่อนไหวไปก่อน"
+  },
+  {
+    "index": 334,
+    "time": "19:00",
+    "rom": "laeorusuektua",
+    "thai": "แล้วรู้สึกตัว"
+  },
+  {
+    "index": 335,
+    "time": "19:02",
+    "rom": "ao",
+    "thai": "อ้าว"
+  },
+  {
+    "index": 336,
+    "time": "19:03",
+    "rom": "mueakiphelopaikheluenwai.",
+    "thai": "เมื่อกี้เผลอไปเคลื่อนไหว."
+  },
+  {
+    "index": 337,
+    "time": "19:06",
+    "rom": "loppaikon",
+    "thai": "โลภไปก่อน"
+  },
+  {
+    "index": 338,
+    "time": "19:07",
+    "rom": "laeorusuektua",
+    "thai": "แล้วรู้สึกตัว"
+  },
+  {
+    "index": 339,
+    "time": "19:09",
+    "rom": "ao mueakiphelopailop.",
+    "thai": "อ้าว เมื่อกี้เผลอไปโลภ."
+  },
+  {
+    "index": 340,
+    "time": "19:12",
+    "rom": "chailoipaikhitkon",
+    "thai": "ใจลอยไปคิดก่อน"
+  },
+  {
+    "index": 341,
+    "time": "19:14",
+    "rom": "laeorusuektua",
+    "thai": "แล้วรู้สึกตัว"
+  },
+  {
+    "index": 342,
+    "time": "19:15",
+    "rom": "ruwa oe mueakilongpaikhitlaeo.",
+    "thai": "รู้ว่า เออ เมื่อกี้หลงไปคิดแล้ว."
+  },
+  {
+    "index": 343,
+    "time": "19:21",
+    "rom": "kanthichitmanensalaeosaik",
+    "thai": "การที่จิตมันเห็นซ้ําแล้วซ้ําอีก"
+  },
+  {
+    "index": 344,
+    "time": "19:24",
+    "rom": "naithisutmanchachasaphaoะdai.",
+    "thai": "ในที่สุดมันจะจําสภาวะได้."
+  },
+  {
+    "index": 345,
+    "time": "19:28",
+    "rom": "phomanchasaphaoะdaina",
+    "thai": "พอมันจําสภาวะได้นะ"
+  },
+  {
+    "index": 346,
+    "time": "19:30",
+    "rom": "topaisatichakoeteng",
+    "thai": "ต่อไปสติจะเกิดเอง"
+  },
+  {
+    "index": 347,
+    "time": "19:33",
+    "rom": "doimataingchungchaihaikoet.",
+    "thai": "โดยไม่ต้องจูงใจให้เกิด."
+  },
+  {
+    "index": 348,
+    "time": "19:36",
+    "rom": "satikhuekhwamraluekdaithuengkhwammiyukhongkai",
+    "thai": "สติคือความระลึกได้ถึงความมีอยู่ของกาย"
+  },
+  {
+    "index": 349,
+    "time": "19:40",
+    "rom": "raluekdaithuengkhwammiyukhongchai.",
+    "thai": "ระลึกได้ถึงความมีอยู่ของใจ."
+  },
+  {
+    "index": 350,
+    "time": "19:49",
+    "rom": "satithikoetchakkanchangachaithahaikoet",
+    "thai": "สติที่เกิดจากการจงใจทําให้เกิด"
+  },
+  {
+    "index": 351,
+    "time": "19:52",
+    "rom": "satiyangnichaimaidaichringnaikarotาwipattna",
+    "thai": "สติอย่างนี้ใช้ไม่ได้จริงในการทําวิปัสสนา"
+  },
+  {
+    "index": 352,
+    "time": "19:56",
+    "rom": "taechaithasamathadai",
+    "thai": "แต่ใช้ทําสมถะได้"
+  },
+  {
+    "index": 353,
+    "time": "19:59",
+    "rom": "chen",
+    "thai": "เช่น"
+  },
+  {
+    "index": 354,
+    "time": "20:00",
+    "rom": "raocharulamahaichai",
+    "thai": "เราจะรู้ลมหายใจ"
+  },
+  {
+    "index": 355,
+    "time": "20:03",
+    "rom": "raok็kantchiteaoaikaplamahaichai",
+    "thai": "เราก็กําหนดจิตเอาไว้กับลมหายใจ"
+  },
+  {
+    "index": 356,
+    "time": "20:06",
+    "rom": "maihailuemlamahaichailoei.",
+    "thai": "ไม่ให้ลืมลมหายใจเลย."
+  },
+  {
+    "index": 357,
+    "time": "20:09",
+    "rom": "raochaduthongphongyup",
+    "thai": "เราจะดูท้องพองยุบ"
+  },
+  {
+    "index": 358,
+    "time": "20:11",
+    "rom": "raokantchitcholongpaithithong",
+    "thai": "เรากําหนดจิตจ่อลงไปที่ท้อง"
+  },
+  {
+    "index": 359,
+    "time": "20:14",
+    "rom": "maihailuemthongloei.",
+    "thai": "ไม่ให้ลืมท้องเลย."
+  },
+  {
+    "index": 360,
+    "time": "20:16",
+    "rom": "raochadoenchangakrom",
+    "thai": "เราจะเดินจงกรม"
+  },
+  {
+    "index": 361,
+    "time": "20:17",
+    "rom": "yokthaoyangthao",
+    "thai": "ยกเท้าย่างเท้า"
+  },
+  {
+    "index": 362,
+    "time": "20:19",
+    "rom": "raoaosaticholongpaithithao",
+    "thai": "เราเอาสติจ่อลงไปที่เท้า"
+  },
+  {
+    "index": 363,
+    "time": "20:22",
+    "rom": "maikhatttiloei.",
+    "thai": "ไม่ขาดสติเลย."
+  },
+  {
+    "index": 364,
+    "time": "20:24",
+    "rom": "thaokradik kik kik rumot.",
+    "thai": "เท้ากระดิก กิ๊กๆ กิ๊กๆ รู้หมด."
+  },
+  {
+    "index": 365,
+    "time": "20:27",
+    "rom": "chayipkhuatnani",
+    "thai": "จะหยิบขวดน้ํานี่"
+  },
+  {
+    "index": 366,
+    "time": "20:29",
+    "rom": "kik kik",
+    "thai": "กิ๊กๆ กิ๊กๆ"
+  },
+  {
+    "index": 367,
+    "time": "20:31",
+    "rom": "enemuenrupkatunna",
+    "thai": "เห็นเหมือนรูปการ์ตูนนะ"
+  },
+  {
+    "index": 368,
+    "time": "20:33",
+    "rom": "enrupmandapwap",
+    "thai": "เห็นรูปมันดับวับๆ"
+  },
+  {
+    "index": 369,
+    "time": "20:34",
+    "rom": "wap pai chaimanchoyuthirupni.",
+    "thai": "วับๆ ไป ใจมันจ่ออยู่ที่รูปนี่."
+  },
+  {
+    "index": 370,
+    "time": "20:38",
+    "rom": "satiyangnicharusuekwakoetdaithangwan.",
+    "thai": "สติอย่างนี้จะรู้สึกว่าเกิดได้ทั้งวัน."
+  },
+  {
+    "index": 371,
+    "time": "20:42",
+    "rom": "phuakraoluempaiyangnuengwa",
+    "thai": "พวกเราลืมไปอย่างหนึ่งว่า"
+  },
+  {
+    "index": 372,
+    "time": "20:45",
+    "rom": "satiruekutnthikoetsa",
+    "thai": "สติหรือกุศลที่เกิดซ้ําๆ"
+  },
+  {
+    "index": 373,
+    "time": "20:47",
+    "rom": "sa dainan",
+    "thai": "ซ้ําๆ ได้นานๆ"
+  },
+  {
+    "index": 374,
+    "time": "20:49",
+    "rom": "chakoetnaichanchit",
+    "thai": "จะเกิดในฌานจิต"
+  },
+  {
+    "index": 375,
+    "time": "20:51",
+    "rom": "khuekoetkapchitthiphengthaonan",
+    "thai": "คือเกิดกับจิตที่เพ่งเท่านั้น"
+  },
+  {
+    "index": 376,
+    "time": "20:53",
+    "rom": "maichaisatithichachaithawipattnaarairok.",
+    "thai": "ไม่ใช่สติที่จะใช้ทําวิปัสสนาอะไรหรอก."
+  },
+  {
+    "index": 377,
+    "time": "21:01",
+    "rom": "satithikoetchakkankาnt",
+    "thai": "สติที่เกิดจากการกําหนด"
+  },
+  {
+    "index": 378,
+    "time": "21:03",
+    "rom": "maichaiwipattna.",
+    "thai": "ไม่ใช่วิปัสสนา."
+  },
+  {
+    "index": 379,
+    "time": "21:05",
+    "rom": "tharaokantsaituaankhuesingthithukrumuearai",
+    "thai": "ถ้าเรากําหนดใส่ตัวอารมณ์คือสิ่งที่ถูกรู้เมื่อไร"
+  },
+  {
+    "index": 380,
+    "time": "21:09",
+    "rom": "chapensamatha",
+    "thai": "จะเป็นสมถะ"
+  },
+  {
+    "index": 381,
+    "time": "21:11",
+    "rom": "riakwa arammanupnitchan",
+    "thai": "เรียกว่า อารัมมณูปนิชฌาน"
+  },
+  {
+    "index": 382,
+    "time": "21:15",
+    "rom": "thamuearairaomittiphengsaituaan",
+    "thai": "ถ้าเมื่อไรเรามีสติเพ่งใส่ตัวอารมณ์"
+  },
+  {
+    "index": 383,
+    "time": "21:18",
+    "rom": "mueananpensamotkamthan",
+    "thai": "เมื่อนั้นเป็นสมถกรรมฐาน"
+  },
+  {
+    "index": 384,
+    "time": "21:21",
+    "rom": "chaeaoaina",
+    "thai": "จําเอาไว้นะ"
+  },
+  {
+    "index": 385,
+    "time": "21:23",
+    "rom": "krathangkanphengrupphengnamk็pensamotkamthan",
+    "thai": "กระทั่งการเพ่งรูปเพ่งนามก็เป็นสมถกรรมฐาน"
+  },
+  {
+    "index": 386,
+    "time": "21:28",
+    "rom": "tongentrailaktkhongrupnam",
+    "thai": "ต้องเห็นไตรลักษณ์ของรูปนาม"
+  },
+  {
+    "index": 387,
+    "time": "21:30",
+    "rom": "thuengchapenwipattna",
+    "thai": "ถึงจะเป็นวิปัสสนา"
+  },
+  {
+    "index": 388,
+    "time": "21:34",
+    "rom": "kanchaentrailaktkhongrupnamdai",
+    "thai": "การจะเห็นไตรลักษณ์ของรูปนามได้"
+  },
+  {
+    "index": 389,
+    "time": "21:37",
+    "rom": "chitchatongtangman",
+    "thai": "จิตจะต้องตั้งมั่น"
+  },
+  {
+    "index": 390,
+    "time": "21:39",
+    "rom": "tuanihaelakhuetuasammatmathi",
+    "thai": "ตัวนี้แหละคือตัวสัมมาสมาธิ"
+  },
+  {
+    "index": 391,
+    "time": "21:43",
+    "rom": "chittangmanpenphuruphudu",
+    "thai": "จิตตั้งมั่นเป็นผู้รู้ผู้ดู"
+  },
+  {
+    "index": 392,
+    "time": "21:45",
+    "rom": "thaonaneng",
+    "thai": "เท่านั้นเอง"
+  },
+  {
+    "index": 393,
+    "time": "21:48",
+    "rom": "withithahaikoetsammatmathi",
+    "thai": "วิธีทําให้เกิดสัมมาสมาธิ"
+  },
+  {
+    "index": 394,
+    "time": "21:50",
+    "rom": "thadailaioiาng",
+    "thai": "ทําได้หลายอย่าง"
+  },
+  {
+    "index": 395,
+    "time": "21:53",
+    "rom": "withithi 1 thachanchanathuengchanthi",
+    "thai": "วิธีที่ 1 ทําฌานจนถึงฌานที่"
+  },
+  {
+    "index": 396,
+    "time": "21:56",
+    "rom": "2",
+    "thai": "2"
+  },
+  {
+    "index": 397,
+    "time": "21:58",
+    "rom": "phothuengchanthi 2 chitmanchatangmanokmapenphuruphudu",
+    "thai": "พอถึงฌานที่ 2 จิตมันจะตั้งมั่นออกมาเป็นผู้รู้ผู้ดู"
+  },
+  {
+    "index": 398,
+    "time": "22:03",
+    "rom": "naithangtarachariakwa",
+    "thai": "ในทางตําราจะเรียกว่า"
+  },
+  {
+    "index": 399,
+    "time": "22:05",
+    "rom": "miekothiphaoะ",
+    "thai": "มีเอโกทิภาวะ"
+  },
+  {
+    "index": 400,
+    "time": "22:08",
+    "rom": "khuephaoะaengkhwampennueng",
+    "thai": "คือภาวะแห่งความเป็นหนึ่ง"
+  },
+  {
+    "index": 401,
+    "time": "22:10",
+    "rom": "khuephaoะkhongchitphurunaneng",
+    "thai": "คือภาวะของจิตผู้รู้นั่นเอง"
+  },
+  {
+    "index": 402,
+    "time": "22:13",
+    "rom": "chitchatangtuarukhuenma",
+    "thai": "จิตจะตั้งตัวรู้ขึ้นมา"
+  },
+  {
+    "index": 403,
+    "time": "22:15",
+    "rom": "phoraookchakchanlaeona",
+    "thai": "พอเราออกจากฌานแล้วนะ"
+  },
+  {
+    "index": 404,
+    "time": "22:17",
+    "rom": "tuaruniyangthrongyu",
+    "thai": "ตัวรู้นี้ยังทรงอยู่"
+  },
+  {
+    "index": 405,
+    "time": "22:19",
+    "rom": "manchaenthanthiloeiwa",
+    "thai": "มันจะเห็นทันทีเลยว่า"
+  },
+  {
+    "index": 406,
+    "time": "22:21",
+    "rom": "rangkaithiyuendoennangnonni",
+    "thai": "ร่างกายที่ยืนเดินนั่งนอนนี้"
+  },
+  {
+    "index": 407,
+    "time": "22:23",
+    "rom": "maichaituarao",
+    "thai": "ไม่ใช่ตัวเรา"
+  },
+  {
+    "index": 408,
+    "time": "22:25",
+    "rom": "enthanthi",
+    "thai": "เห็นทันที"
+  },
+  {
+    "index": 409,
+    "time": "22:26",
+    "rom": "enmai",
+    "thai": "เห็นไหม"
+  },
+  {
+    "index": 410,
+    "time": "22:27",
+    "rom": "koetpanyathanthi",
+    "thai": "เกิดปัญญาทันที"
+  },
+  {
+    "index": 411,
+    "time": "22:29",
+    "rom": "entrailaktthanthiloei",
+    "thai": "เห็นไตรลักษณ์ทันทีเลย"
+  },
+  {
+    "index": 412,
+    "time": "22:32",
+    "rom": "rangkaithikheluenwaiyuni",
+    "thai": "ร่างกายที่เคลื่อนไหวอยู่นี่"
+  },
+  {
+    "index": 413,
+    "time": "22:34",
+    "rom": "manmaichairaorok",
+    "thai": "มันไม่ใช่เราหรอก"
+  },
+  {
+    "index": 414,
+    "time": "22:36",
+    "rom": "manpensingthithukru",
+    "thai": "มันเป็นสิ่งที่ถูกรู้"
+  },
+  {
+    "index": 415,
+    "time": "22:37",
+    "rom": "thukdu",
+    "thai": "ถูกดู"
+  },
+  {
+    "index": 416,
+    "time": "22:39",
+    "rom": "mikhainrusuekwa \"phatni\" pentuaraomai",
+    "thai": "มีใครรู้สึกว่า \"พัดนี้\" เป็นตัวเราไหม"
+  },
+  {
+    "index": 417,
+    "time": "22:42",
+    "rom": "maimi",
+    "thai": "ไม่มี"
+  },
+  {
+    "index": 418,
+    "time": "22:44",
+    "rom": "pheraะarai",
+    "thai": "เพราะอะไร"
+  },
+  {
+    "index": 419,
+    "time": "22:46",
+    "rom": "pheraะmanpenkhongthukru",
+    "thai": "เพราะมันเป็นของถูกรู้"
+  },
+  {
+    "index": 420,
+    "time": "22:48",
+    "rom": "thukdu",
+    "thai": "ถูกดู"
+  },
+  {
+    "index": 421,
+    "time": "22:49",
+    "rom": "manyuhang",
+    "thai": "มันอยู่ห่างๆ"
+  },
+  {
+    "index": 422,
+    "time": "22:51",
+    "rom": "nuekokmai",
+    "thai": "นึกออกไหม"
+  },
+  {
+    "index": 423,
+    "time": "22:54",
+    "rom": "suanrangkairaoni",
+    "thai": "ส่วนร่างกายเรานี่"
+  },
+  {
+    "index": 424,
+    "time": "22:56",
+    "rom": "thachitkhongraotangmankhuenma",
+    "thai": "ถ้าจิตของเราตั้งมั่นขึ้นมา"
+  },
+  {
+    "index": 425,
+    "time": "22:58",
+    "rom": "raocharusuekthanthiwa",
+    "thai": "เราจะรู้สึกทันทีว่า"
+  },
+  {
+    "index": 426,
+    "time": "23:01",
+    "rom": "rangkaiyuhang",
+    "thai": "ร่างกายอยู่ห่างๆ"
+  },
+  {
+    "index": 427,
+    "time": "23:04",
+    "rom": "chitmanyaekokma",
+    "thai": "จิตมันแยกออกมา"
+  },
+  {
+    "index": 428,
+    "time": "23:06",
+    "rom": "riakwa yaekrupkapnamokchakkan",
+    "thai": "เรียกว่า แยกรูปกับนามออกจากกัน"
+  },
+  {
+    "index": 429,
+    "time": "23:12",
+    "rom": "kanyaekrupkapnamokchakkanni",
+    "thai": "การแยกรูปกับนามออกจากกันนี่"
+  },
+  {
+    "index": 430,
+    "time": "23:15",
+    "rom": "misapchephaะriakwa",
+    "thai": "มีศัพท์เฉพาะเรียกว่า"
+  },
+  {
+    "index": 431,
+    "time": "23:17",
+    "rom": "namrupprichchetyan",
+    "thai": "นามรูปปริจเฉทญาณ"
+  },
+  {
+    "index": 432,
+    "time": "23:21",
+    "rom": "thanthithiyaekokpai",
+    "thai": "ทันทีที่แยกออกไป"
+  },
+  {
+    "index": 433,
+    "time": "23:23",
+    "rom": "chaitangmanpenphuruphudu",
+    "thai": "ใจตั้งมั่นเป็นผู้รู้ผู้ดู"
+  },
+  {
+    "index": 434,
+    "time": "23:26",
+    "rom": "enyuthanthiloeiwa",
+    "thai": "เห็นอยู่ทันทีเลยว่า"
+  },
+  {
+    "index": 435,
+    "time": "23:28",
+    "rom": "rangkaiaichai",
+    "thai": "ร่างกายหายใจ"
+  },
+  {
+    "index": 436,
+    "time": "23:30",
+    "rom": "chitpenkhonru",
+    "thai": "จิตเป็นคนรู้"
+  },
+  {
+    "index": 437,
+    "time": "23:32",
+    "rom": "rangkaiphongyup",
+    "thai": "ร่างกายพองยุบ"
+  },
+  {
+    "index": 438,
+    "time": "23:34",
+    "rom": "chitpenkhonru",
+    "thai": "จิตเป็นคนรู้"
+  },
+  {
+    "index": 439,
+    "time": "23:36",
+    "rom": "rangkaiyuendoennangnon",
+    "thai": "ร่างกายยืนเดินนั่งนอน"
+  },
+  {
+    "index": 440,
+    "time": "23:38",
+    "rom": "chitpenkhonru",
+    "thai": "จิตเป็นคนรู้"
+  },
+  {
+    "index": 441,
+    "time": "23:40",
+    "rom": "rangkaikheluenwai",
+    "thai": "ร่างกายเคลื่อนไหว"
+  },
+  {
+    "index": 442,
+    "time": "23:42",
+    "rom": "rangkaiyutning",
+    "thai": "ร่างกายหยุดนิ่ง"
+  },
+  {
+    "index": 443,
+    "time": "23:43",
+    "rom": "chitpenkhonru",
+    "thai": "จิตเป็นคนรู้"
+  },
+  {
+    "index": 444,
+    "time": "23:45",
+    "rom": "manyaekokmatanghak",
+    "thai": "มันแยกออกมาต่างหาก"
+  },
+  {
+    "index": 445,
+    "time": "23:47",
+    "rom": "manchakoetpanyathanthiloei",
+    "thai": "มันจะเกิดปัญญาทันทีเลย"
+  },
+  {
+    "index": 446,
+    "time": "23:50",
+    "rom": "enloeiwa rangkainimaichaituarao",
+    "thai": "เห็นเลยว่า ร่างกายนี้ไม่ใช่ตัวเรา"
+  },
+  {
+    "index": 447,
+    "time": "23:54",
+    "rom": "rangkainipenkhaewatthu",
+    "thai": "ร่างกายนี้เป็นแค่วัตถุ"
+  },
+  {
+    "index": 448,
+    "time": "23:56",
+    "rom": "penkhaekonthatuthaonan",
+    "thai": "เป็นแค่ก้อนธาตุเท่านั้น"
+  },
+  {
+    "index": 449,
+    "time": "23:58",
+    "rom": "nikhuekancherinpanya",
+    "thai": "นี่คือการเจริญปัญญา"
+  },
+  {
+    "index": 450,
+    "time": "24:00",
+    "rom": "riakwa panyasikkha",
+    "thai": "เรียกว่า ปัญญาสิกขา"
+  },
+  {
+    "index": 451,
+    "time": "24:04",
+    "rom": "khuebathrianthi 3",
+    "thai": "คือบทเรียนที่ 3"
+  },
+  {
+    "index": 452,
+    "time": "24:07",
+    "rom": "suanchitk็sakwaru",
+    "thai": "ส่วนจิตก็สักว่ารู้"
+  },
+  {
+    "index": 453,
+    "time": "24:09",
+    "rom": "sakwaen",
+    "thai": "สักว่าเห็น"
+  },
+  {
+    "index": 454,
+    "time": "24:10",
+    "rom": "chaenloeiwa",
+    "thai": "จะเห็นเลยว่า"
+  },
+  {
+    "index": 455,
+    "time": "24:12",
+    "rom": "kiletmanphanmaphanpai",
+    "thai": "กิเลสมันผ่านมาผ่านไป"
+  },
+  {
+    "index": 456,
+    "time": "24:14",
+    "rom": "emuenkhondoenphannabanpaithaonaneng",
+    "thai": "เหมือนคนเดินผ่านหน้าบ้านไปเท่านั้นเอง"
+  },
+  {
+    "index": 457,
+    "time": "24:17",
+    "rom": "maikiaokaprao",
+    "thai": "ไม่เกี่ยวกับเรา"
+  },
+  {
+    "index": 458,
+    "time": "24:20",
+    "rom": "yangnimanphanmawaep",
+    "thai": "อย่างนี้มันผ่านมาแว้บ"
+  },
+  {
+    "index": 459,
+    "time": "24:22",
+    "rom": "laeohaipailoei",
+    "thai": "แล้วหายไปเลย"
+  },
+  {
+    "index": 460,
+    "time": "24:23",
+    "rom": "phanmalaeok็phanpai",
+    "thai": "ผ่านมาแล้วก็ผ่านไป"
+  },
+  {
+    "index": 461,
+    "time": "24:25",
+    "rom": "maikiaoaraikaprao",
+    "thai": "ไม่เกี่ยวอะไรกับเรา"
+  },
+  {
+    "index": 462,
+    "time": "24:31",
+    "rom": "withithi 2",
+    "thai": "วิธีที่ 2"
+  },
+  {
+    "index": 463,
+    "time": "24:33",
+    "rom": "sarapkhonthithachanmaidai",
+    "thai": "สําหรับคนที่ทําฌานไม่ได้"
+  },
+  {
+    "index": 464,
+    "time": "24:36",
+    "rom": "maipenrai",
+    "thai": "ไม่เป็นไร"
+  },
+  {
+    "index": 465,
+    "time": "24:37",
+    "rom": "atrusuektuapairueai",
+    "thai": "หัดรู้สึกตัวไปเรื่อยๆ"
+  },
+  {
+    "index": 466,
+    "time": "24:40",
+    "rom": "laeodiaowannuengmanchakoetsamathikhuenma",
+    "thai": "แล้วเดี๋ยววันหนึ่งมันจะเกิดสมาธิขึ้นมา"
+  },
+  {
+    "index": 467,
+    "time": "24:43",
+    "rom": "samathichanitnichue",
+    "thai": "สมาธิชนิดนี้ชื่อ"
+  },
+  {
+    "index": 468,
+    "time": "24:45",
+    "rom": "khaniksamathi",
+    "thai": "ขณิกสมาธิ"
+  },
+  {
+    "index": 469,
+    "time": "24:47",
+    "rom": "khaniksamathikhuesamathichuakna",
+    "thai": "ขณิกสมาธิคือสมาธิชั่วขณะ"
+  },
+  {
+    "index": 470,
+    "time": "24:50",
+    "rom": "fangdulaeokikkokna",
+    "thai": "ฟังดูแล้วกิ๊กก๊อกนะ"
+  },
+  {
+    "index": 471,
+    "time": "24:52",
+    "rom": "krachokngokngoi",
+    "thai": "กระจอกงอกง่อย"
+  },
+  {
+    "index": 472,
+    "time": "24:54",
+    "rom": "aem khain k็yakdaiappnasamathi",
+    "thai": "แหม ใครๆ ก็อยากได้อัปปนาสมาธิ"
+  },
+  {
+    "index": 473,
+    "time": "24:57",
+    "rom": "taesuanmakmaithuengappnasamathirok",
+    "thai": "แต่ส่วนมากไม่ถึงอัปปนาสมาธิหรอก"
+  },
+  {
+    "index": 474,
+    "time": "25:01",
+    "rom": "chanantharaothaappnasamathimaidai",
+    "thai": "ฉะนั้นถ้าเราทําอัปปนาสมาธิไม่ได้"
+  },
+  {
+    "index": 475,
+    "time": "25:04",
+    "rom": "k็hairaomittiduchitduchaikhongraopairueai",
+    "thai": "ก็ให้เรามีสติดูจิตดูใจของเราไปเรื่อย"
+  },
+  {
+    "index": 476,
+    "time": "25:08",
+    "rom": "chitlaipaikhitk็ru",
+    "thai": "จิตไหลไปคิดก็รู้"
+  },
+  {
+    "index": 477,
+    "time": "25:10",
+    "rom": "chitpaiphengk็ru",
+    "thai": "จิตไปเพ่งก็รู้"
+  },
+  {
+    "index": 478,
+    "time": "25:12",
+    "rom": "chitmanchatangmankhuenma",
+    "thai": "จิตมันจะตั้งมั่นขึ้นมา"
+  },
+  {
+    "index": 479,
+    "time": "25:15",
+    "rom": "manchakhoi yaektuaokchakan",
+    "thai": "มันจะค่อยๆ แยกตัวออกจากอารมณ์"
+  },
+  {
+    "index": 480,
+    "time": "25:18",
+    "rom": "chen chitmanchailoi",
+    "thai": "เช่น จิตมันใจลอย"
+  },
+  {
+    "index": 481,
+    "time": "25:20",
+    "rom": "chitmanpaikhit",
+    "thai": "จิตมันไปคิด"
+  },
+  {
+    "index": 482,
+    "time": "25:22",
+    "rom": "phoraoruthanna",
+    "thai": "พอเรารู้ทันนะ"
+  },
+  {
+    "index": 483,
+    "time": "25:24",
+    "rom": "chitmank็tuenkhuenmawaepnueng",
+    "thai": "จิตมันก็ตื่นขึ้นมาแว้บหนึ่ง"
+  },
+  {
+    "index": 484,
+    "time": "25:26",
+    "rom": "raochaenloeiwa",
+    "thai": "เราจะเห็นเลยว่า"
+  },
+  {
+    "index": 485,
+    "time": "25:28",
+    "rom": "khwamkhitnanpeniksingnueng",
+    "thai": "ความคิดนั้นเป็นอีกสิ่งหนึ่ง"
+  },
+  {
+    "index": 486,
+    "time": "25:30",
+    "rom": "maichaichit",
+    "thai": "ไม่ใช่จิต"
+  },
+  {
+    "index": 487,
+    "time": "25:32",
+    "rom": "chitmanlopkhuenma",
+    "thai": "จิตมันโลภขึ้นมา"
+  },
+  {
+    "index": 488,
+    "time": "25:34",
+    "rom": "phoraomittiruwachitlop",
+    "thai": "พอเรามีสติรู้ว่าจิตโลภ"
+  },
+  {
+    "index": 489,
+    "time": "25:37",
+    "rom": "raochaenloeiwa khwamloppeniksingnueng",
+    "thai": "เราจะเห็นเลยว่า ความโลภเป็นอีกสิ่งหนึ่ง"
+  },
+  {
+    "index": 490,
+    "time": "25:40",
+    "rom": "maichaichit",
+    "thai": "ไม่ใช่จิต"
+  },
+  {
+    "index": 491,
+    "time": "25:42",
+    "rom": "yaekokchakkanna",
+    "thai": "แยกออกจากกันนะ"
+  },
+  {
+    "index": 492,
+    "time": "25:44",
+    "rom": "raokontkhuenma",
+    "thai": "เราโกรธขึ้นมา"
+  },
+  {
+    "index": 493,
+    "time": "25:45",
+    "rom": "phoraomittiruthanpap",
+    "thai": "พอเรามีสติรู้ทันปั๊บ"
+  },
+  {
+    "index": 494,
+    "time": "25:48",
+    "rom": "raochaenloeiwa",
+    "thai": "เราจะเห็นเลยว่า"
+  },
+  {
+    "index": 495,
+    "time": "25:49",
+    "rom": "khwamkontpeniksingnueng",
+    "thai": "ความโกรธเป็นอีกสิ่งหนึ่ง"
+  },
+  {
+    "index": 496,
+    "time": "25:51",
+    "rom": "suengmaichaichit",
+    "thai": "ซึ่งไม่ใช่จิต"
+  },
+  {
+    "index": 497,
+    "time": "25:53",
+    "rom": "nimanyaekokma",
+    "thai": "นี่มันแยกออกมา"
+  },
+  {
+    "index": 498,
+    "time": "25:55",
+    "rom": "chitsuengpenphuruan",
+    "thai": "จิตซึ่งเป็นผู้รู้อารมณ์"
+  },
+  {
+    "index": 499,
+    "time": "25:58",
+    "rom": "manchatangkhuenma",
+    "thai": "มันจะตั้งขึ้นมา"
+  },
+  {
+    "index": 500,
+    "time": "26:00",
+    "rom": "taemanyuchuaknana",
+    "thai": "แต่มันอยู่ชั่วขณะนะ"
+  },
+  {
+    "index": 501,
+    "time": "26:02",
+    "rom": "diaomank็laipaiik",
+    "thai": "เดี๋ยวมันก็ไหลไปอีก"
+  },
+  {
+    "index": 502,
+    "time": "26:04",
+    "rom": "maiemuenkhonthithrongchan",
+    "thai": "ไม่เหมือนคนที่ทรงฌาน"
+  },
+  {
+    "index": 503,
+    "time": "26:06",
+    "rom": "chayunan",
+    "thai": "จะอยู่นาน"
+  },
+  {
+    "index": 504,
+    "time": "26:08",
+    "rom": "niraomitmathichanitnihaelapholaeo",
+    "thai": "นี่เรามีสมาธิชนิดนี้แหละพอแล้ว"
+  },
+  {
+    "index": 505,
+    "time": "26:12",
+    "rom": "taethakhainmibunwatna",
+    "thai": "แต่ถ้าใครมีบุญวาสนา"
+  },
+  {
+    "index": 506,
+    "time": "26:14",
+    "rom": "thaappnasamathidaik็tha",
+    "thai": "ทําอัปปนาสมาธิได้ก็ทํา"
+  },
+  {
+    "index": 507,
+    "time": "26:17",
+    "rom": "thathamaidaik็yafuen",
+    "thai": "ถ้าทําไม่ได้ก็อย่าฝืน"
+  },
+  {
+    "index": 508,
+    "time": "26:19",
+    "rom": "manchaklaipen",
+    "thai": "มันจะกลายเป็น"
+  },
+  {
+    "index": 509,
+    "time": "26:21",
+    "rom": "applaktsamathi",
+    "thai": "อัปปลักษณ์สมาธิ"
+  },
+  {
+    "index": 510,
+    "time": "26:29",
+    "rom": "phraphuttchaothansonwa",
+    "thai": "พระพุทธเจ้าท่านสอนว่า"
+  },
+  {
+    "index": 511,
+    "time": "26:31",
+    "rom": "\"duknphiksuthanglai",
+    "thai": "\"ดูกรภิกษุทั้งหลาย"
+  },
+  {
+    "index": 512,
+    "time": "26:34",
+    "rom": "puthutnthimaidaisadap\"",
+    "thai": "ปุถุชนที่ไม่ได้สดับ\""
+  },
+  {
+    "index": 513,
+    "time": "26:37",
+    "rom": "maithuengkhonthimaidaifangthamkhongthanruekhongphrariychao",
+    "thai": "หมายถึงคนที่ไม่ได้ฟังธรรมของท่านหรือของพระอริยเจ้า"
+  },
+  {
+    "index": 514,
+    "time": "26:41",
+    "rom": "samantenwakaimaichaituarao",
+    "thai": "สามารถเห็นว่ากายไม่ใช่ตัวเรา"
+  },
+  {
+    "index": 515,
+    "time": "26:45",
+    "rom": "taemaisamantenwachitmaichaituarao",
+    "thai": "แต่ไม่สามารถเห็นว่าจิตไม่ใช่ตัวเรา"
+  },
+  {
+    "index": 516,
+    "time": "26:49",
+    "rom": "mitaekhasonnairiywinai",
+    "thai": "มีแต่คําสอนในอริยวินัย"
+  },
+  {
+    "index": 517,
+    "time": "26:51",
+    "rom": "naithamakhongthannithaonan",
+    "thai": "ในธรรมะของท่านนี้เท่านั้น"
+  },
+  {
+    "index": 518,
+    "time": "26:53",
+    "rom": "thithahaienwachitmaichaituaraodai",
+    "thai": "ที่ทําให้เห็นว่าจิตไม่ใช่ตัวเราได้"
+  },
+  {
+    "index": 519,
+    "time": "26:58",
+    "rom": "pheraะkanthienwachitmaichaituaraoni",
+    "thai": "เพราะการที่เห็นว่าจิตไม่ใช่ตัวเรานี่"
+  },
+  {
+    "index": 520,
+    "time": "27:00",
+    "rom": "yak",
+    "thai": "ยาก"
+  },
+  {
+    "index": 521,
+    "time": "27:01",
+    "rom": "nueangchakraoyuetthuemanan",
+    "thai": "เนื่องจากเรายึดถือมานาน"
+  },
+  {
+    "index": 522,
+    "time": "27:04",
+    "rom": "raosakhanmanmaimananwachitpentuarao",
+    "thai": "เราสําคัญมั่นหมายมานานว่าจิตเป็นตัวเรา"
+  },
+  {
+    "index": 523,
+    "time": "27:09",
+    "rom": "phuakraolongwatchaituaengyangsuesatna",
+    "thai": "พวกเราลองวัดใจตัวเองอย่างซื่อสัตย์นะ"
+  },
+  {
+    "index": 524,
+    "time": "27:12",
+    "rom": "longwatchaituaengdu",
+    "thai": "ลองวัดใจตัวเองดู"
+  },
+  {
+    "index": 525,
+    "time": "27:15",
+    "rom": "raorusuekmaiwarangkainimanpelinpaenngpairueai",
+    "thai": "เรารู้สึกไหมว่าร่างกายนี้มันเปลี่ยนแปลงไปเรื่อยๆ"
+  },
+  {
+    "index": 526,
+    "time": "27:21",
+    "rom": "rangkaikhongraodiaonikaprangkaikhongraotondek",
+    "thai": "ร่างกายของเราเดี๋ยวนี้กับร่างกายของเราตอนเด็กๆ"
+  },
+  {
+    "index": 527,
+    "time": "27:24",
+    "rom": "nikhanlakhonkan",
+    "thai": "นี่คนละคนกัน"
+  },
+  {
+    "index": 528,
+    "time": "27:26",
+    "rom": "rusuekmai",
+    "thai": "รู้สึกไหม"
+  },
+  {
+    "index": 529,
+    "time": "27:28",
+    "rom": "manmaiemuendoemna",
+    "thai": "มันไม่เหมือนเดิมนะ"
+  },
+  {
+    "index": 530,
+    "time": "27:30",
+    "rom": "rangkaikhongraodiaonikaptonwairunk็maiemuenkanchaimai",
+    "thai": "ร่างกายของเราเดี๋ยวนี้กับตอนวัยรุ่นก็ไม่เหมือนกันใช่ไหม"
+  },
+  {
+    "index": 531,
+    "time": "27:35",
+    "rom": "thaaiุkhanatluangpho",
+    "thai": "ถ้าอายุขนาดหลวงพ่อ"
+  },
+  {
+    "index": 532,
+    "time": "27:37",
+    "rom": "rangkaisamaiklang khonkaptonnimaiemuenkanlaeo",
+    "thai": "ร่างกายสมัยกลางๆ คนกับตอนนี้ไม่เหมือนกันแล้ว"
+  },
+  {
+    "index": 533,
+    "time": "27:43",
+    "rom": "niraorudai",
+    "thai": "นี่เรารู้ได้"
+  },
+  {
+    "index": 534,
+    "time": "27:45",
+    "rom": "rangkaimanmaiemuendoem",
+    "thai": "ร่างกายมันไม่เหมือนเดิม"
+  },
+  {
+    "index": 535,
+    "time": "27:49",
+    "rom": "taeraorusuekmaiwanairangkaithipaenpruanni",
+    "thai": "แต่เรารู้สึกไหมว่าในร่างกายที่แปรปรวนนี้"
+  },
+  {
+    "index": 536,
+    "time": "27:53",
+    "rom": "mikwamrusuekwamiraoyukhonnueng",
+    "thai": "มีความรู้สึกว่ามีเราอยู่คนหนึ่ง"
+  },
+  {
+    "index": 537,
+    "time": "27:57",
+    "rom": "raokhonnikapraotondek",
+    "thai": "เราคนนี้กับเราตอนเด็กๆ"
+  },
+  {
+    "index": 538,
+    "time": "27:59",
+    "rom": "yangpenraokhondoem",
+    "thai": "ยังเป็นเราคนเดิม"
+  },
+  {
+    "index": 539,
+    "time": "28:01",
+    "rom": "niraochasakhanmanmaiwamiraoyukhonnueng",
+    "thai": "นี่เราจะสําคัญมั่นหมายว่ามีเราอยู่คนหนึ่ง"
+  },
+  {
+    "index": 540,
+    "time": "28:05",
+    "rom": "nankhueraosakhanwachitkhuetuarao",
+    "thai": "นั่นคือเราสําคัญว่าจิตคือตัวเรา"
+  },
+  {
+    "index": 541,
+    "time": "28:09",
+    "rom": "annihaelachitpenraoyu",
+    "thai": "อันนี้แหละจิตเป็นเราอยู่"
+  },
+  {
+    "index": 542,
+    "time": "28:13",
+    "rom": "yakmakthichaenwachitnimaichairao",
+    "thai": "ยากมากที่จะเห็นว่าจิตนี้ไม่ใช่เรา"
+  },
+  {
+    "index": 543,
+    "time": "28:18",
+    "rom": "thamueadaienlaeyomrapduaipanyawachitmaichairao",
+    "thai": "ถ้าเมื่อใดเห็นและยอมรับด้วยปัญญาว่าจิตไม่ใช่เรา"
+  },
+  {
+    "index": 544,
+    "time": "28:23",
+    "rom": "wannanchadaiphrasodaban",
+    "thai": "วันนั้นจะได้พระโสดาบัน"
+  },
+  {
+    "index": 545,
+    "time": "28:26",
+    "rom": "chaeaoaina",
+    "thai": "จําเอาไว้นะ"
+  },
+  {
+    "index": 546,
+    "time": "28:33",
+    "rom": "withithichahaienwachitmaichairaona",
+    "thai": "วิธีที่จะให้เห็นว่าจิตไม่ใช่เรานะ"
+  },
+  {
+    "index": 547,
+    "time": "28:36",
+    "rom": "rusuektuarueai",
+    "thai": "รู้สึกตัวเรื่อยๆ"
+  },
+  {
+    "index": 548,
+    "time": "28:38",
+    "rom": "kon",
+    "thai": "ก่อน"
+  },
+  {
+    "index": 549,
+    "time": "28:39",
+    "rom": "enkaimaichairao",
+    "thai": "เห็นกายไม่ใช่เรา"
+  },
+  {
+    "index": 550,
+    "time": "28:41",
+    "rom": "enwetnakhuekhwamsukkhwamthukkhwamchoei",
+    "thai": "เห็นเวทนาคือความสุขความทุกข์ความเฉยๆ"
+  },
+  {
+    "index": 551,
+    "time": "28:44",
+    "rom": "maichairao",
+    "thai": "ไม่ใช่เรา"
+  },
+  {
+    "index": 552,
+    "time": "28:46",
+    "rom": "enchittsangkhankhuekutnlaekutnthanglaimaichaituarao",
+    "thai": "เห็นจิตตสังขารคือกุศลและอกุศลทั้งหลายไม่ใช่ตัวเรา"
+  },
+  {
+    "index": 553,
+    "time": "28:52",
+    "rom": "penkhongthukruthukduthangmtloei",
+    "thai": "เป็นของถูกรู้ถูกดูทั้งหมดเลย"
+  },
+  {
+    "index": 554,
+    "time": "28:55",
+    "rom": "tomasangketchitchai",
+    "thai": "ต่อมาสังเกตจิตใจ"
+  },
+  {
+    "index": 555,
+    "time": "28:57",
+    "rom": "mataingripsangketna",
+    "thai": "ไม่ต้องรีบสังเกตนะ"
+  },
+  {
+    "index": 556,
+    "time": "28:59",
+    "rom": "fangluangphophut",
+    "thai": "ฟังหลวงพ่อพูด"
+  },
+  {
+    "index": 557,
+    "time": "29:01",
+    "rom": "laeowannuengchitmanchapaisangketeng",
+    "thai": "แล้ววันหนึ่งจิตมันจะไปสังเกตเอง"
+  },
+  {
+    "index": 558,
+    "time": "29:05",
+    "rom": "yapaichangachaisangket",
+    "thai": "อย่าไปจงใจสังเกต"
+  },
+  {
+    "index": 559,
+    "time": "29:07",
+    "rom": "thachangachaiduchamaichoe",
+    "thai": "ถ้าจงใจดูจะไม่เจอ"
+  },
+  {
+    "index": 560,
+    "time": "29:10",
+    "rom": "khoi rusuekpai",
+    "thai": "ค่อยๆ รู้สึกไป"
+  },
+  {
+    "index": 561,
+    "time": "29:12",
+    "rom": "diaochitk็penphuruchaimai",
+    "thai": "เดี๋ยวจิตก็เป็นผู้รู้ใช่ไหม"
+  },
+  {
+    "index": 562,
+    "time": "29:15",
+    "rom": "diaochitk็penphukhit",
+    "thai": "เดี๋ยวจิตก็เป็นผู้คิด"
+  },
+  {
+    "index": 563,
+    "time": "29:17",
+    "rom": "rusuekmai",
+    "thai": "รู้สึกไหม"
+  },
+  {
+    "index": 564,
+    "time": "29:18",
+    "rom": "tongatrutuachonchanayna",
+    "thai": "ต้องหัดรู้ตัวจนชํานาญนะ"
+  },
+  {
+    "index": 565,
+    "time": "29:21",
+    "rom": "charuchakwa",
+    "thai": "จะรู้จักว่า"
+  },
+  {
+    "index": 566,
+    "time": "29:22",
+    "rom": "o nichitmanrukhuenmalaeo",
+    "thai": "อ้อ นี่จิตมันรู้ขึ้นมาแล้ว"
+  },
+  {
+    "index": 567,
+    "time": "29:26",
+    "rom": "diaochitmank็longpaikhit",
+    "thai": "เดี๋ยวจิตมันก็หลงไปคิด"
+  },
+  {
+    "index": 568,
+    "time": "29:27",
+    "rom": "diaochitmank็ru",
+    "thai": "เดี๋ยวจิตมันก็รู้"
+  },
+  {
+    "index": 569,
+    "time": "29:29",
+    "rom": "diaochitmank็longpaikhit",
+    "thai": "เดี๋ยวจิตมันก็หลงไปคิด"
+  },
+  {
+    "index": 570,
+    "time": "29:31",
+    "rom": "nifuekyangniboi",
+    "thai": "นี่ฝึกอย่างนี้บ่อยๆ"
+  },
+  {
+    "index": 571,
+    "time": "29:34",
+    "rom": "topairaochaenwachitnimanmaithiang",
+    "thai": "ต่อไปเราจะเห็นว่าจิตนี้มันไม่เที่ยง"
+  },
+  {
+    "index": 572,
+    "time": "29:43",
+    "rom": "raek k็khaerusuektuaeaoai",
+    "thai": "แรกๆ ก็แค่รู้สึกตัวเอาไว้"
+  },
+  {
+    "index": 573,
+    "time": "29:46",
+    "rom": "rangkaikheluenwaikhoirusuek",
+    "thai": "ร่างกายเคลื่อนไหวคอยรู้สึก"
+  },
+  {
+    "index": 574,
+    "time": "29:49",
+    "rom": "chitchaikheluenwaikhoirusuek",
+    "thai": "จิตใจเคลื่อนไหวคอยรู้สึก"
+  },
+  {
+    "index": 575,
+    "time": "29:53",
+    "rom": "annichathahaikoetsatiatnomati",
+    "thai": "อันนี้จะทําให้เกิดสติอัตโนมัติ"
+  },
+  {
+    "index": 576,
+    "time": "29:56",
+    "rom": "chitmanchasaphaoะkhongrangkaikhongchitchaidailaeo",
+    "thai": "จิตมันจําสภาวะของร่างกายของจิตใจได้แล้ว"
+  },
+  {
+    "index": 577,
+    "time": "30:00",
+    "rom": "satikoeteng",
+    "thai": "สติเกิดเอง"
+  },
+  {
+    "index": 578,
+    "time": "30:02",
+    "rom": "pheraะchanan",
+    "thai": "เพราะฉะนั้น"
+  },
+  {
+    "index": 579,
+    "time": "30:03",
+    "rom": "rangkaikheluenwaikhoirusuek",
+    "thai": "ร่างกายเคลื่อนไหวคอยรู้สึก"
+  },
+  {
+    "index": 580,
+    "time": "30:07",
+    "rom": "chitchaikheluenwaikhoirusuek",
+    "thai": "จิตใจเคลื่อนไหวคอยรู้สึก"
+  },
+  {
+    "index": 581,
+    "time": "30:10",
+    "rom": "phosatichring koetkhuenmaengni",
+    "thai": "พอสติจริงๆ เกิดขึ้นมาเองนี่"
+  },
+  {
+    "index": 582,
+    "time": "30:13",
+    "rom": "chitmanchatangmanatnomati",
+    "thai": "จิตมันจะตั้งมั่นอัตโนมัติ"
+  },
+  {
+    "index": 583,
+    "time": "30:15",
+    "rom": "tangmankhuenmachuakna",
+    "thai": "ตั้งมั่นขึ้นมาชั่วขณะ"
+  },
+  {
+    "index": 584,
+    "time": "30:18",
+    "rom": "phochitmantangmanchuakna",
+    "thai": "พอจิตมันตั้งมั่นชั่วขณะ"
+  },
+  {
+    "index": 585,
+    "time": "30:20",
+    "rom": "manchamikwamrusuekwa",
+    "thai": "มันจะมีความรู้สึกว่า"
+  },
+  {
+    "index": 586,
+    "time": "30:22",
+    "rom": "rangkaiyuhang",
+    "thai": "ร่างกายอยู่ห่างๆ"
+  },
+  {
+    "index": 587,
+    "time": "30:25",
+    "rom": "chityuhang",
+    "thai": "จิตอยู่ห่างๆ"
+  },
+  {
+    "index": 588,
+    "time": "30:27",
+    "rom": "chitkaprangkaiangkan",
+    "thai": "จิตกับร่างกายห่างกัน"
+  },
+  {
+    "index": 589,
+    "time": "30:30",
+    "rom": "chitkapwetnayuhang",
+    "thai": "จิตกับเวทนาอยู่ห่างๆ"
+  },
+  {
+    "index": 590,
+    "time": "30:32",
+    "rom": "kan",
+    "thai": "กัน"
+  },
+  {
+    "index": 591,
+    "time": "30:34",
+    "rom": "chitkapsangkhan",
+    "thai": "จิตกับสังขาร"
+  },
+  {
+    "index": 592,
+    "time": "30:35",
+    "rom": "chen khwamlop khwamkont khwamnng yuhang kan",
+    "thai": "เช่น ความโลภ ความโกรธ ความหลง อยู่ห่างๆ กัน"
+  },
+  {
+    "index": 593,
+    "time": "30:41",
+    "rom": "raoyapaikhitwachitmiduangdiaothiaowingpaiwingma",
+    "thai": "เราอย่าไปคิดว่าจิตมีดวงเดียวเที่ยววิ่งไปวิ่งมา"
+  },
+  {
+    "index": 594,
+    "time": "30:46",
+    "rom": "thitringchitkoetdapsuepnueangkanyangruatreo",
+    "thai": "ที่จริงจิตเกิดดับสืบเนื่องกันอย่างรวดเร็ว"
+  },
+  {
+    "index": 595,
+    "time": "30:49",
+    "rom": "chonkoetphapluangtawachitmiduangdiaothiaowingpaiwingmaemuenphapkatun",
+    "thai": "จนเกิดภาพลวงตาว่าจิตมีดวงเดียวเที่ยววิ่งไปวิ่งมาเหมือนภาพการ์ตูน"
+  },
+  {
+    "index": 596,
+    "time": "30:55",
+    "rom": "suengtaelaphapmaimikhwamkheluenwai",
+    "thai": "ซึ่งแต่ละภาพไม่มีความเคลื่อนไหว"
+  },
+  {
+    "index": 597,
+    "time": "30:58",
+    "rom": "taephophapkoetdapsuepnueangkanyangruatreo",
+    "thai": "แต่พอภาพเกิดดับสืบเนื่องกันอย่างรวดเร็ว"
+  },
+  {
+    "index": 598,
+    "time": "31:01",
+    "rom": "chuengkoetphapluangtawatuakatunkheluenwaidai",
+    "thai": "จึงเกิดภาพลวงตาว่าตัวการ์ตูนเคลื่อนไหวได้"
+  },
+  {
+    "index": 599,
+    "time": "31:07",
+    "rom": "khwamtringchitnankoetdaptlotwela",
+    "thai": "ความจริงจิตนั้นเกิดดับตลอดเวลา"
+  },
+  {
+    "index": 600,
+    "time": "31:10",
+    "rom": "chitmaidaithiangna",
+    "thai": "จิตไม่ได้เที่ยงนะ"
+  },
+  {
+    "index": 601,
+    "time": "31:12",
+    "rom": "naiknathiphuakraoenwachitthiang",
+    "thai": "ในขณะที่พวกเราเห็นว่าจิตเที่ยง"
+  },
+  {
+    "index": 602,
+    "time": "31:16",
+    "rom": "chitkhongraowannikapchitkhongraotondek",
+    "thai": "จิตของเราวันนี้กับจิตของเราตอนเด็กๆ"
+  },
+  {
+    "index": 603,
+    "time": "31:19",
+    "rom": "yangpenkhondoemyuloei",
+    "thai": "ยังเป็นคนเดิมอยู่เลย"
+  },
+  {
+    "index": 604,
+    "time": "31:21",
+    "rom": "chitkhongraowannikapchitpinak็khondoemik",
+    "thai": "จิตของเราวันนี้กับจิตปีหน้าก็คนเดิมอีก"
+  },
+  {
+    "index": 605,
+    "time": "31:25",
+    "rom": "chitkhongraodiaonikapchatinak็khondoemik",
+    "thai": "จิตของเราเดี๋ยวนี้กับชาติหน้าก็คนเดิมอีก"
+  },
+  {
+    "index": 606,
+    "time": "31:29",
+    "rom": "chananbangknloeitongterimsebingwailiangtua",
+    "thai": "ฉะนั้นบางคนเลยต้องเตรียมเสบียงไว้เลี้ยงตัว"
+  },
+  {
+    "index": 607,
+    "time": "31:33",
+    "rom": "pheraะwamanpenkhondoem",
+    "thai": "เพราะว่ามันเป็นคนเดิม"
+  },
+  {
+    "index": 608,
+    "time": "31:37",
+    "rom": "taek็tongliangna",
+    "thai": "แต่ก็ต้องเลี้ยงนะ"
+  },
+  {
+    "index": 609,
+    "time": "31:38",
+    "rom": "maichaibokwamataingthakhwamdi",
+    "thai": "ไม่ใช่บอกว่าไม่ต้องทําความดี"
+  },
+  {
+    "index": 610,
+    "time": "31:45",
+    "rom": "khoifuekpaina",
+    "thai": "คอยฝึกไปนะ"
+  },
+  {
+    "index": 611,
+    "time": "31:47",
+    "rom": "wannuengk็chaenloeiwarangkainimaichaituarao",
+    "thai": "วันหนึ่งก็จะเห็นเลยว่าร่างกายนี้ไม่ใช่ตัวเรา"
+  },
+  {
+    "index": 612,
+    "time": "31:52",
+    "rom": "wetnakhuekhwamsukkhwamthukmaichairao",
+    "thai": "เวทนาคือความสุขความทุกข์ไม่ใช่เรา"
+  },
+  {
+    "index": 613,
+    "time": "31:55",
+    "rom": "chittsangkhanmaichairao",
+    "thai": "จิตตสังขารไม่ใช่เรา"
+  },
+  {
+    "index": 614,
+    "time": "31:59",
+    "rom": "tuachitthae thipenphuruna",
+    "thai": "ตัวจิตแท้ๆ ที่เป็นผู้รู้นะ"
+  },
+  {
+    "index": 615,
+    "time": "32:01",
+    "rom": "diaok็penphuru",
+    "thai": "เดี๋ยวก็เป็นผู้รู้"
+  },
+  {
+    "index": 616,
+    "time": "32:03",
+    "rom": "diaok็penphulong",
+    "thai": "เดี๋ยวก็เป็นผู้หลง"
+  },
+  {
+    "index": 617,
+    "time": "32:05",
+    "rom": "koetdappelinpaenngpai",
+    "thai": "เกิดดับเปลี่ยนแปลงไป"
+  },
+  {
+    "index": 618,
+    "time": "32:08",
+    "rom": "maichaituaraothithiang",
+    "thai": "ไม่ใช่ตัวเราที่เที่ยงๆ"
+  },
+  {
+    "index": 619,
+    "time": "32:10",
+    "rom": "rok tuaraothithiang maimi",
+    "thai": "หรอก ตัวเราที่เที่ยงๆ ไม่มี"
+  },
+  {
+    "index": 620,
+    "time": "32:14",
+    "rom": "wandaithichitmandoenpanyakaeropthuengknatnilaeo",
+    "thai": "วันใดที่จิตมันเดินปัญญาแก่รอบถึงขนาดนี้แล้ว"
+  },
+  {
+    "index": 621,
+    "time": "32:18",
+    "rom": "chitmancharuamkhaoappnasamathi",
+    "thai": "จิตมันจะรวมเข้าอัปปนาสมาธิ"
+  },
+  {
+    "index": 622,
+    "time": "32:21",
+    "rom": "ruamengna",
+    "thai": "รวมเองนะ"
+  },
+  {
+    "index": 623,
+    "time": "32:22",
+    "rom": "laeokoetrimakkhuen",
+    "thai": "แล้วเกิดอริยมรรคขึ้น"
+  },
+  {
+    "index": 624,
+    "time": "32:25",
+    "rom": "sodapattimakchatatkhwamhenphitwamituaraookpai",
+    "thai": "โสดาปัตติมรรคจะตัดความเห็นผิดว่ามีตัวเราออกไป"
+  },
+  {
+    "index": 625,
+    "time": "32:30",
+    "rom": "phothoiokmachaksodapattimak",
+    "thai": "พอถอยออกมาจากโสดาปัตติมรรค"
+  },
+  {
+    "index": 626,
+    "time": "32:32",
+    "rom": "sodapattipn",
+    "thai": "โสดาปัตติผล"
+  },
+  {
+    "index": 627,
+    "time": "32:34",
+    "rom": "laeoklapmasulokmanutni",
+    "thai": "แล้วกลับมาสู่โลกมนุษย์นี่"
+  },
+  {
+    "index": 628,
+    "time": "32:37",
+    "rom": "welaraodukhaomanaichitchaituaeng",
+    "thai": "เวลาเราดูเข้ามาในจิตใจตัวเอง"
+  },
+  {
+    "index": 629,
+    "time": "32:40",
+    "rom": "chamaimimaetaengaokhongkhwamrusuekwamituarao",
+    "thai": "จะไม่มีแม้แต่เงาของความรู้สึกว่ามีตัวเรา"
+  },
+  {
+    "index": 630,
+    "time": "32:44",
+    "rom": "ngaok็maimina",
+    "thai": "เงาก็ไม่มีนะ"
+  },
+  {
+    "index": 631,
+    "time": "32:46",
+    "rom": "thakhatduairimaklaeo",
+    "thai": "ถ้าขาดด้วยอริยมรรคแล้ว"
+  },
+  {
+    "index": 632,
+    "time": "32:48",
+    "rom": "chamaimikwamrusuekpentuaraophonkhuenmaikloei",
+    "thai": "จะไม่มีความรู้สึกเป็นตัวเราโผล่ขึ้นมาอีกเลย"
+  },
+  {
+    "index": 633,
+    "time": "32:52",
+    "rom": "phudaienwa kaimaichairao",
+    "thai": "ผู้ใดเห็นว่า กายไม่ใช่เรา"
+  },
+  {
+    "index": 634,
+    "time": "32:55",
+    "rom": "chitchaimaichairao",
+    "thai": "จิตใจไม่ใช่เรา"
+  },
+  {
+    "index": 635,
+    "time": "32:57",
+    "rom": "tuaraomaimi",
+    "thai": "ตัวเราไม่มี"
+  },
+  {
+    "index": 636,
+    "time": "32:59",
+    "rom": "nanhaelakhuephumitamkhongphrasodaban",
+    "thai": "นั่นแหละคือภูมิธรรมของพระโสดาบัน"
+  },
+  {
+    "index": 637,
+    "time": "33:03",
+    "rom": "thatchaknank็marukairuchaitopaiik",
+    "thai": "ถัดจากนั้นก็มารู้กายรู้ใจต่อไปอีก"
+  },
+  {
+    "index": 638,
+    "time": "33:08",
+    "rom": "phrasodabankapputhutnk็phaonayangdiaokannanhaela",
+    "thai": "พระโสดาบันกับปุถุชนก็ภาวนาอย่างเดียวกันนั่นแหละ"
+  },
+  {
+    "index": 639,
+    "time": "33:12",
+    "rom": "khuerukairuchairueai",
+    "thai": "คือรู้กายรู้ใจเรื่อยๆ"
+  },
+  {
+    "index": 640,
+    "time": "33:14",
+    "rom": "pai rupaiik",
+    "thai": "ไป รู้ไปอีก"
+  },
+  {
+    "index": 641,
+    "time": "33:16",
+    "rom": "rusalaeosaik",
+    "thai": "รู้ซ้ําแล้วซ้ําอีก"
+  },
+  {
+    "index": 642,
+    "time": "33:19",
+    "rom": "chonwannuengmanruchaenglueksuengkhuenmaik",
+    "thai": "จนวันหนึ่งมันรู้แจ้งลึกซึ้งขึ้นมาอีก"
+  },
+  {
+    "index": 643,
+    "time": "33:22",
+    "rom": "kilettanhak็onkalanglongpai",
+    "thai": "กิเลสตัณหาก็อ่อนกําลังลงไป"
+  },
+  {
+    "index": 644,
+    "time": "33:25",
+    "rom": "riakwaphrasakithakhami",
+    "thai": "เรียกว่าพระสกิทาคามี"
+  },
+  {
+    "index": 645,
+    "time": "33:35",
+    "rom": "rulongpaiiknaikainaichaina",
+    "thai": "รู้ลงไปอีกในกายในใจนะ"
+  },
+  {
+    "index": 646,
+    "time": "33:38",
+    "rom": "satipanyamanchakhamuatkhaomarianrukaipenlakloei",
+    "thai": "สติปัญญามันจะขมวดเข้ามาเรียนรู้กายเป็นหลักเลย"
+  },
+  {
+    "index": 647,
+    "time": "33:42",
+    "rom": "rulongpai rulongpai",
+    "thai": "รู้ลงไป รู้ลงไป"
+  },
+  {
+    "index": 648,
+    "time": "33:45",
+    "rom": "kaimankhongyap",
+    "thai": "กายมันของหยาบ"
+  },
+  {
+    "index": 649,
+    "time": "33:46",
+    "rom": "mandungai",
+    "thai": "มันดูง่าย"
+  },
+  {
+    "index": 650,
+    "time": "33:48",
+    "rom": "dupadaiูpailaeok็langai",
+    "thai": "ดูไปดูไปแล้วก็ละง่าย"
+  },
+  {
+    "index": 651,
+    "time": "33:50",
+    "rom": "chaenloeiwakainimanpentuathukluan",
+    "thai": "จะเห็นเลยว่ากายนี้มันเป็นตัวทุกข์ล้วนๆ"
+  },
+  {
+    "index": 652,
+    "time": "33:55",
+    "rom": "wandaithienwakaipentuathukluan",
+    "thai": "วันใดที่เห็นว่ากายเป็นตัวทุกข์ล้วนๆ"
+  },
+  {
+    "index": 653,
+    "time": "33:58",
+    "rom": "k็motkhwamyuetthuekai",
+    "thai": "ก็หมดความยึดถือกาย"
+  },
+  {
+    "index": 654,
+    "time": "34:00",
+    "rom": "k็motkhwamklumchaipheraะtongkratpanthangkai",
+    "thai": "ก็หมดความกลุ้มใจเพราะต้องกระทบอารมณ์ทางกาย"
+  },
+  {
+    "index": 655,
+    "time": "34:04",
+    "rom": "krathangkairaoyangmaiyuetthueloei",
+    "thai": "กระทั่งกายเรายังไม่ยึดถือเลย"
+  },
+  {
+    "index": 656,
+    "time": "34:07",
+    "rom": "raochapaiyuetthueanthikratpthangkaithamai",
+    "thai": "เราจะไปยึดถืออารมณ์ที่กระทบทางกายทําไม"
+  },
+  {
+    "index": 657,
+    "time": "34:10",
+    "rom": "thiraoyuetthuerangkaiyu",
+    "thai": "ที่เรายึดถือร่างกายอยู่"
+  },
+  {
+    "index": 658,
+    "time": "34:13",
+    "rom": "pheraะwarangkainipenchongthanghairaokratpanthinaphelitphelin",
+    "thai": "เพราะว่าร่างกายนี้เป็นช่องทางให้เรากระทบอารมณ์ที่น่าเพลิดเพลิน"
+  },
+  {
+    "index": 659,
+    "time": "34:18",
+    "rom": "yangraomitayuchaimai",
+    "thai": "อย่างเรามีตาอยู่ใช่ไหม"
+  },
+  {
+    "index": 660,
+    "time": "34:21",
+    "rom": "raok็daidurupsuai",
+    "thai": "เราก็ได้ดูรูปสวยๆ"
+  },
+  {
+    "index": 661,
+    "time": "34:24",
+    "rom": "yangmihuk็daifangsiangphairo",
+    "thai": "อย่างมีหูก็ได้ฟังเสียงไพเราะ"
+  },
+  {
+    "index": 662,
+    "time": "34:26",
+    "rom": "phairo siangdi",
+    "thai": "ไพเราะ เสียงดีๆ"
+  },
+  {
+    "index": 663,
+    "time": "34:28",
+    "rom": "yangmichamukdaiklinhomyu",
+    "thai": "อย่างมีจมูกได้กลิ่นหอมอยู่"
+  },
+  {
+    "index": 664,
+    "time": "34:32",
+    "rom": "niraorakrangkai",
+    "thai": "นี่เรารักร่างกาย"
+  },
+  {
+    "index": 665,
+    "time": "34:34",
+    "rom": "pheraะmanaokhongdimahairao",
+    "thai": "เพราะมันเอาของดีมาให้เรา"
+  },
+  {
+    "index": 666,
+    "time": "34:37",
+    "rom": "raorusuekwamandi",
+    "thai": "เรารู้สึกว่ามันดี"
+  },
+  {
+    "index": 667,
+    "time": "34:39",
+    "rom": "taethawannuengraoenkainithukluan",
+    "thai": "แต่ถ้าวันหนึ่งเราเห็นกายนี้ทุกข์ล้วนๆ"
+  },
+  {
+    "index": 668,
+    "time": "34:42",
+    "rom": "loei",
+    "thai": "เลย"
+  },
+  {
+    "index": 669,
+    "time": "34:43",
+    "rom": "raok็chamailongpainairupsiangklinrotphotthapphathimakratptahuchamuklinkaini",
+    "thai": "เราก็จะไม่หลงไปในรูปเสียงกลิ่นรสโผฏฐัพพะที่มากระทบตาหูจมูกลิ้นกายนี่"
+  },
+  {
+    "index": 670,
+    "time": "34:51",
+    "rom": "chitmanchamaimikwamyindi",
+    "thai": "จิตมันจะไม่มีความยินดี"
+  },
+  {
+    "index": 671,
+    "time": "34:52",
+    "rom": "maimikhwamyinrai",
+    "thai": "ไม่มีความยินร้าย"
+  },
+  {
+    "index": 672,
+    "time": "34:55",
+    "rom": "manphonchakkhwamyindiyinrainairupsiangklinrotphotthappha",
+    "thai": "มันพ้นจากความยินดียินร้ายในรูปเสียงกลิ่นรสโผฏฐัพพะ"
+  },
+  {
+    "index": 673,
+    "time": "35:00",
+    "rom": "riakwamanphonchakkamlaepatikha",
+    "thai": "เรียกว่ามันพ้นจากกามและปฏิฆะ"
+  },
+  {
+    "index": 674,
+    "time": "35:04",
+    "rom": "phranakhamilakamlaepatikhadai",
+    "thai": "พระอนาคามีละกามและปฏิฆะได้"
+  },
+  {
+    "index": 675,
+    "time": "35:07",
+    "rom": "pheraะmaiyuetkai",
+    "thai": "เพราะไม่ยึดกาย"
+  },
+  {
+    "index": 676,
+    "time": "35:09",
+    "rom": "motkhwamyuetkaipheraะenkhwamtringwakainithukluan",
+    "thai": "หมดความยึดกายเพราะเห็นความจริงว่ากายนี้ทุกข์ล้วนๆ"
+  },
+  {
+    "index": 677,
+    "time": "35:15",
+    "rom": "enyangni",
+    "thai": "เห็นอย่างนี้"
+  },
+  {
+    "index": 678,
+    "time": "35:18",
+    "rom": "yangnkai็tam",
+    "thai": "อย่างไรก็ตาม"
+  },
+  {
+    "index": 679,
+    "time": "35:20",
+    "rom": "nakpatibatithichanaynaikanduchit",
+    "thai": "นักปฏิบัติที่ชํานาญในการดูจิต"
+  },
+  {
+    "index": 680,
+    "time": "35:23",
+    "rom": "samantmittitamruchitchonenkhwamtringwa",
+    "thai": "สามารถมีสติตามรู้จิตจนเห็นความจริงว่า"
+  },
+  {
+    "index": 681,
+    "time": "35:27",
+    "rom": "mueadaichitmikhwamoiาk",
+    "thai": "เมื่อใดจิตมีความอยาก"
+  },
+  {
+    "index": 682,
+    "time": "35:30",
+    "rom": "mueadaichitmikhwamyuetthueantang",
+    "thai": "เมื่อใดจิตมีความยึดถืออารมณ์ต่างๆ"
+  },
+  {
+    "index": 683,
+    "time": "35:33",
+    "rom": "mueananchitchathuk",
+    "thai": "เมื่อนั้นจิตจะทุกข์"
+  },
+  {
+    "index": 684,
+    "time": "35:37",
+    "rom": "mueadaichitphonchakkhwamoiาklaekhwamyuetthuean",
+    "thai": "เมื่อใดจิตพ้นจากความอยากและความยึดถืออารมณ์"
+  },
+  {
+    "index": 685,
+    "time": "35:40",
+    "rom": "chitchamaithuk",
+    "thai": "จิตจะไม่ทุกข์"
+  },
+  {
+    "index": 686,
+    "time": "35:42",
+    "rom": "phoenchaengyangni",
+    "thai": "พอเห็นแจ้งอย่างนี้"
+  },
+  {
+    "index": 687,
+    "time": "35:45",
+    "rom": "chitk็maiyuetthuenaikailaekamkhunan",
+    "thai": "จิตก็ไม่ยึดถือในกายและกามคุณอารมณ์"
+  },
+  {
+    "index": 688,
+    "time": "35:49",
+    "rom": "chitphonchakkamlaepatikha",
+    "thai": "จิตพ้นจากกามและปฏิฆะ"
+  },
+  {
+    "index": 689,
+    "time": "35:52",
+    "rom": "penphranakhamidaichenkan",
+    "thai": "เป็นพระอนาคามีได้เช่นกัน"
+  },
+  {
+    "index": 690,
+    "time": "35:58",
+    "rom": "thiniphofuekthuengkhanphranakhami",
+    "thai": "ทีนี้พอฝึกถึงขั้นพระอนาคามี"
+  },
+  {
+    "index": 691,
+    "time": "36:02",
+    "rom": "samathichabribun",
+    "thai": "สมาธิจะบริบูรณ์"
+  },
+  {
+    "index": 692,
+    "time": "36:05",
+    "rom": "chittangmandenduangyuthangwanloei",
+    "thai": "จิตตั้งมั่นเด่นดวงอยู่ทั้งวันเลย"
+  },
+  {
+    "index": 693,
+    "time": "36:08",
+    "rom": "charusuekwatuaphurunihaelapenkhongdi",
+    "thai": "จะรู้สึกว่าตัวผู้รู้นี่แหละเป็นของดี"
+  },
+  {
+    "index": 694,
+    "time": "36:11",
+    "rom": "khongwiset",
+    "thai": "ของวิเศษ"
+  },
+  {
+    "index": 695,
+    "time": "36:12",
+    "rom": "penthiphuengthiasai",
+    "thai": "เป็นที่พึ่งที่อาศัย"
+  },
+  {
+    "index": 696,
+    "time": "36:15",
+    "rom": "tharaoyukaptuaphuruni",
+    "thai": "ถ้าเราอยู่กับตัวผู้รู้นี่"
+  },
+  {
+    "index": 697,
+    "time": "36:17",
+    "rom": "raomaithuk",
+    "thai": "เราไม่ทุกข์"
+  },
+  {
+    "index": 698,
+    "time": "36:19",
+    "rom": "tharaopentuaphulongmuearai",
+    "thai": "ถ้าเราเป็นตัวผู้หลงเมื่อไร"
+  },
+  {
+    "index": 699,
+    "time": "36:21",
+    "rom": "thuengchathuk",
+    "thai": "ถึงจะทุกข์"
+  },
+  {
+    "index": 700,
+    "time": "36:22",
+    "rom": "chananchitnidina",
+    "thai": "ฉะนั้นจิตนี้ดีนะ"
+  },
+  {
+    "index": 701,
+    "time": "36:25",
+    "rom": "chittuaphurunidi",
+    "thai": "จิตตัวผู้รู้นี่ดี"
+  },
+  {
+    "index": 702,
+    "time": "36:27",
+    "rom": "chaimanchayuettuadiniwai",
+    "thai": "ใจมันจะยึดตัวดีนี้ไว้"
+  },
+  {
+    "index": 703,
+    "time": "36:29",
+    "rom": "maiploiwangchit",
+    "thai": "ไม่ปล่อยวางจิต"
+  },
+  {
+    "index": 704,
+    "time": "36:31",
+    "rom": "tomueawandaimittipanyakaeropchring",
+    "thai": "ต่อเมื่อวันใดมีสติปัญญาแก่รอบจริงๆ"
+  },
+  {
+    "index": 705,
+    "time": "36:35",
+    "rom": "enwatuachitnanhaelaklaipentuathukhairaodu",
+    "thai": "เห็นว่าตัวจิตนั้นแหละกลายเป็นตัวทุกข์ให้เราดู"
+  },
+  {
+    "index": 706,
+    "time": "36:40",
+    "rom": "manphlikkhongmanengna",
+    "thai": "มันพลิกของมันเองนะ"
+  },
+  {
+    "index": 707,
+    "time": "36:42",
+    "rom": "manphlikhairaodueng",
+    "thai": "มันพลิกให้เราดูเอง"
+  },
+  {
+    "index": 708,
+    "time": "36:44",
+    "rom": "yu chapainuekaowatuachitphurupentuathuk",
+    "thai": "อยู่ๆ จะไปนึกเอาว่าตัวจิตผู้รู้เป็นตัวทุกข์"
+  },
+  {
+    "index": 709,
+    "time": "36:49",
+    "rom": "mannuekmoaikrok",
+    "thai": "มันนึกไม่ออกหรอก"
+  },
+  {
+    "index": 710,
+    "time": "36:51",
+    "rom": "pheraะmanmaikhoeien",
+    "thai": "เพราะมันไม่เคยเห็น"
+  },
+  {
+    "index": 711,
+    "time": "36:53",
+    "rom": "tongmittimipanyakaeklapho",
+    "thai": "ต้องมีสติมีปัญญาแก่กล้าพอ"
+  },
+  {
+    "index": 712,
+    "time": "36:56",
+    "rom": "manchaphliktuahaiduwamanthukluan",
+    "thai": "มันจะพลิกตัวให้ดูว่ามันทุกข์ล้วนๆ"
+  },
+  {
+    "index": 713,
+    "time": "37:00",
+    "rom": "maimiaraithukthaoniiklaeo",
+    "thai": "ไม่มีอะไรทุกข์เท่านี้อีกแล้ว"
+  },
+  {
+    "index": 714,
+    "time": "37:03",
+    "rom": "yangbangknbokwakahakthukmak",
+    "thai": "อย่างบางคนบอกว่าอกหักทุกข์มาก"
+  },
+  {
+    "index": 715,
+    "time": "37:06",
+    "rom": "tuachitphurunithuengmaikahakmank็thuk",
+    "thai": "ตัวจิตผู้รู้นี่ถึงไม่อกหักมันก็ทุกข์"
+  },
+  {
+    "index": 716,
+    "time": "37:10",
+    "rom": "manthukyingkwananik",
+    "thai": "มันทุกข์ยิ่งกว่านั้นอีก"
+  },
+  {
+    "index": 717,
+    "time": "37:12",
+    "rom": "manthukchonraomikwamrusuekwa",
+    "thai": "มันทุกข์จนเรามีความรู้สึกว่า"
+  },
+  {
+    "index": 718,
+    "time": "37:15",
+    "rom": "tharaorumantopai",
+    "thai": "ถ้าเรารู้มันต่อไป"
+  },
+  {
+    "index": 719,
+    "time": "37:17",
+    "rom": "raochatailaeo",
+    "thai": "เราจะตายแล้ว"
+  },
+  {
+    "index": 720,
+    "time": "37:20",
+    "rom": "kahakchoei",
+    "thai": "อกหักเฉยๆ"
+  },
+  {
+    "index": 721,
+    "time": "37:21",
+    "rom": "raoruwakahakmaitaina",
+    "thai": "เรารู้ว่าอกหักไม่ตายนะ"
+  },
+  {
+    "index": 722,
+    "time": "37:24",
+    "rom": "kahaklaewokาlangklumchaiyu",
+    "thai": "อกหักแล้วกําลังกลุ้มใจอยู่"
+  },
+  {
+    "index": 723,
+    "time": "37:27",
+    "rom": "siaoksiachaiyu",
+    "thai": "เสียอกเสียใจอยู่"
+  },
+  {
+    "index": 724,
+    "time": "37:29",
+    "rom": "tharaoruwasiaoksiachaiyu",
+    "thai": "ถ้าเรารู้ว่าเสียอกเสียใจอยู่"
+  },
+  {
+    "index": 725,
+    "time": "37:31",
+    "rom": "hailoei",
+    "thai": "หายเลย"
+  },
+  {
+    "index": 726,
+    "time": "37:33",
+    "rom": "taetuaphuruwelamanklaipentuathukhaiduni",
+    "thai": "แต่ตัวผู้รู้เวลามันกลายเป็นตัวทุกข์ให้ดูนี่"
+  },
+  {
+    "index": 727,
+    "time": "37:37",
+    "rom": "yingrumanyingthuk",
+    "thai": "ยิ่งรู้มันยิ่งทุกข์"
+  },
+  {
+    "index": 728,
+    "time": "37:39",
+    "rom": "yingrumanyingthuk",
+    "thai": "ยิ่งรู้มันยิ่งทุกข์"
+  },
+  {
+    "index": 729,
+    "time": "37:40",
+    "rom": "thukmakkhuenrueai",
+    "thai": "ทุกข์มากขึ้นเรื่อยๆ"
+  },
+  {
+    "index": 730,
+    "time": "37:43",
+    "rom": "thukemuenchatailoei",
+    "thai": "ทุกข์เหมือนจะตายเลย"
+  },
+  {
+    "index": 731,
+    "time": "37:45",
+    "rom": "thukemuenmaitaik็ba",
+    "thai": "ทุกข์เหมือนไม่ตายก็บ้า"
+  },
+  {
+    "index": 732,
+    "time": "37:47",
+    "rom": "nichaimantongenthukna",
+    "thai": "นี่ใจมันต้องเห็นทุกข์นะ"
+  },
+  {
+    "index": 733,
+    "time": "37:50",
+    "rom": "thuengchayomwang",
+    "thai": "ถึงจะยอมวาง"
+  },
+  {
+    "index": 734,
+    "time": "37:52",
+    "rom": "phuthiploiwangchitdai",
+    "thai": "ผู้ที่ปล่อยวางจิตได้"
+  },
+  {
+    "index": 735,
+    "time": "37:54",
+    "rom": "riakwaphranhan",
+    "thai": "เรียกว่าพระอรหันต์"
+  },
+  {
+    "index": 736,
+    "time": "37:57",
+    "rom": "khrubaachanthuengbokwanipphanyufaktai",
+    "thai": "ครูบาอาจารย์ถึงบอกว่านิพพานอยู่ฟากตาย"
+  },
+  {
+    "index": 737,
+    "time": "38:02",
+    "rom": "maiphaonakanchanathuengkhitsutchring",
+    "thai": "ไม่ภาวนากันจนถึงขีดสุดจริงๆ"
+  },
+  {
+    "index": 738,
+    "time": "38:05",
+    "rom": "maiyomploiwangchitrok",
+    "thai": "ไม่ยอมปล่อยวางจิตหรอก"
+  },
+  {
+    "index": 739,
+    "time": "38:07",
+    "rom": "pheraะraouang",
+    "thai": "เพราะเราหวง"
+  },
+  {
+    "index": 740,
+    "time": "38:27",
+    "rom": "botthi 3",
+    "thai": "บทที่ 3"
+  },
+  {
+    "index": 741,
+    "time": "38:29",
+    "rom": "withicherinwipattna",
+    "thai": "วิธีเจริญวิปัสสนา"
+  },
+  {
+    "index": 742,
+    "time": "38:38",
+    "rom": "tharaochathawipattnahaithuktong",
+    "thai": "ถ้าเราจะทําวิปัสสนาให้ถูกต้อง"
+  },
+  {
+    "index": 743,
+    "time": "38:41",
+    "rom": "khanraekraotongrusuekkai",
+    "thai": "ขั้นแรกเราต้องรู้สึกกาย"
+  },
+  {
+    "index": 744,
+    "time": "38:44",
+    "rom": "rusuekchaiaidaikon",
+    "thai": "รู้สึกใจให้ได้ก่อน"
+  },
+  {
+    "index": 745,
+    "time": "38:46",
+    "rom": "pheraะwipattnakhuekanmittirukairuchaitamkwampentringlongpenpatchuban",
+    "thai": "เพราะวิปัสสนาคือการมีสติรู้กายรู้ใจตามความเป็นจริงลงเป็นปัจจุบัน"
+  },
+  {
+    "index": 746,
+    "time": "38:53",
+    "rom": "tongrusuekkairusuekchaihaipen",
+    "thai": "ต้องรู้สึกกายรู้สึกใจให้เป็น"
+  },
+  {
+    "index": 747,
+    "time": "38:57",
+    "rom": "khanthi 2 tongsamantploihaikaihaichaikhaothangan",
+    "thai": "ขั้นที่ 2 ต้องสามารถปล่อยให้กายให้ใจเขาทํางาน"
+  },
+  {
+    "index": 748,
+    "time": "39:01",
+    "rom": "saetngtrailaktdai",
+    "thai": "แสดงไตรลักษณ์ได้"
+  },
+  {
+    "index": 749,
+    "time": "39:04",
+    "rom": "kanathaimittik็khueatrusuektua",
+    "thai": "การหัดให้มีสติก็คือหัดรู้สึกตัว"
+  },
+  {
+    "index": 750,
+    "time": "39:09",
+    "rom": "satrukhongkhwamrusuektuak็khuekhwamnng",
+    "thai": "ศัตรูของความรู้สึกตัวก็คือความหลง"
+  },
+  {
+    "index": 751,
+    "time": "39:11",
+    "rom": "khwamphelonanhaela",
+    "thai": "ความเผลอนั่นแหละ"
+  },
+  {
+    "index": 752,
+    "time": "39:13",
+    "rom": "phelopairu phelopaifang",
+    "thai": "เผลอไปรู้ เผลอไปฟัง"
+  },
+  {
+    "index": 753,
+    "time": "39:16",
+    "rom": "phelopaikhit khuekhattti",
+    "thai": "เผลอไปคิด คือขาดสติ"
+  },
+  {
+    "index": 754,
+    "time": "39:19",
+    "rom": "satruikyangnuengk็khuekanphengrangkai",
+    "thai": "ศัตรูอีกอย่างหนึ่งก็คือการเพ่งร่างกาย"
+  },
+  {
+    "index": 755,
+    "time": "39:22",
+    "rom": "phengchitchai",
+    "thai": "เพ่งจิตใจ"
+  },
+  {
+    "index": 756,
+    "time": "39:24",
+    "rom": "khuebangkhapkaibangkhapchai",
+    "thai": "คือบังคับกายบังคับใจ"
+  },
+  {
+    "index": 757,
+    "time": "39:27",
+    "rom": "suengthahaikaichaithukthaenksaeng",
+    "thai": "ซึ่งทําให้กายใจถูกแทรกแซง"
+  },
+  {
+    "index": 758,
+    "time": "39:29",
+    "rom": "laesaetngtrailakthaiendaiyak",
+    "thai": "และแสดงไตรลักษณ์ให้เห็นได้ยาก"
+  },
+  {
+    "index": 759,
+    "time": "39:33",
+    "rom": "thamuearairaoruthanchitchaikhongtuaeng",
+    "thai": "ถ้าเมื่อไรเรารู้ทันจิตใจของตัวเอง"
+  },
+  {
+    "index": 760,
+    "time": "39:37",
+    "rom": "raok็chamailongpaiyunailokkhongkhwamkhit",
+    "thai": "เราก็จะไม่หลงไปอยู่ในโลกของความคิด"
+  },
+  {
+    "index": 761,
+    "time": "39:40",
+    "rom": "raochatuenkhuenma",
+    "thai": "เราจะตื่นขึ้นมา"
+  },
+  {
+    "index": 762,
+    "time": "39:43",
+    "rom": "suengpentanathangthichathahairaodoenwipattnadai",
+    "thai": "ซึ่งเป็นต้นทางที่จะทําให้เราเดินวิปัสสนาได้"
+  },
+  {
+    "index": 763,
+    "time": "39:47",
+    "rom": "photuenkhuenmalaeok็mingueankhaiikyangdiaothaonaneng",
+    "thai": "พอตื่นขึ้นมาแล้วก็มีเงื่อนไขอีกอย่างเดียวเท่านั้นเอง"
+  },
+  {
+    "index": 764,
+    "time": "39:51",
+    "rom": "khuemichitthitangmanpensammatmathikhuenma",
+    "thai": "คือมีจิตที่ตั้งมั่นเป็นสัมมาสมาธิขึ้นมา"
+  },
+  {
+    "index": 765,
+    "time": "39:55",
+    "rom": "raochaenkaitamkwampentring",
+    "thai": "เราจะเห็นกายตามความเป็นจริง"
+  },
+  {
+    "index": 766,
+    "time": "39:58",
+    "rom": "enchitchaitamkwampentring",
+    "thai": "เห็นจิตใจตามความเป็นจริง"
+  },
+  {
+    "index": 767,
+    "time": "40:00",
+    "rom": "khueentrailaktdai",
+    "thai": "คือเห็นไตรลักษณ์ได้"
+  },
+  {
+    "index": 768,
+    "time": "40:02",
+    "rom": "thawipattnaruecherinpanyadai",
+    "thai": "ทําวิปัสสนาหรือเจริญปัญญาได้"
+  },
+  {
+    "index": 769,
+    "time": "40:07",
+    "rom": "khwamtuen",
+    "thai": "ความตื่น"
+  },
+  {
+    "index": 770,
+    "time": "40:09",
+    "rom": "suengthahairaolutokchaklokkhongkhwamkhit",
+    "thai": "ซึ่งทําให้เราหลุดออกจากโลกของความคิด"
+  },
+  {
+    "index": 771,
+    "time": "40:12",
+    "rom": "raolutokchaklokkhongkhwamfan",
+    "thai": "เราหลุดออกจากโลกของความฝัน"
+  },
+  {
+    "index": 772,
+    "time": "40:15",
+    "rom": "laeomayunailokkhongkhwampentringdai",
+    "thai": "แล้วมาอยู่ในโลกของความเป็นจริงได้"
+  },
+  {
+    "index": 773,
+    "time": "40:18",
+    "rom": "nichuengpentanathangkhongkancherinpanya",
+    "thai": "นี่จึงเป็นต้นทางของการเจริญปัญญา"
+  },
+  {
+    "index": 774,
+    "time": "40:24",
+    "rom": "singthiphut",
+    "thai": "สิ่งที่พูด"
+  }
+]

@@ -328,7 +328,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
   const [showConfigDrawer, setShowConfigDrawer] = useState(false);
   const [showPasteModal, setShowPasteModal] = useState(false);
   const [videoSelectorExpandSignal, setVideoSelectorExpandSignal] = useState<{
-    tab?: 'catalog' | 'link';
+    tab?: 'lessons' | 'catalog' | 'link';
     sourceKind?: 'audio' | 'video';
     nonce: number;
   } | null>(null);

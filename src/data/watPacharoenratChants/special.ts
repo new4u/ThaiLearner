@@ -309,6 +309,7 @@ export const WAT_SPECIAL_CHANT_SUBTITLES = buildChantSubtitleLines('wat_special'
 export const WAT_SPECIAL_CHANT_LESSON: CuratedLesson = {
   id: 'lesson_wat_pacharoenrat_special',
   date: '',
+  category: 'chanting',
   title: WAT_SPECIAL_CHANT_TITLE,
   chineseTitle: WAT_SPECIAL_CHANT_ZH_TITLE,
   speaker: 'Wat Pacharoenrat《Buddhist Chants (Pali-Thai-English)》· 护卫经与特别省思全集',

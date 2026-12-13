@@ -1,4 +1,10 @@
-import { CuratedLesson, SubtitleLine } from '../types';
+import {
+  AJAHN_KAY_ROADMAP_TALK_TITLE,
+  AJAHN_KAY_ROADMAP_TALK_ZH_TITLE,
+  AJAHN_KAY_ROADMAP_KEY_TERMS,
+  AJAHN_KAY_ROADMAP_SUBTITLES
+} from './ajahnKayPracticeRoadmap';
+import { CuratedLesson, CuratedLessonCategory, SubtitleLine } from '../types';
 import { 
   LUANGPOR_OCT_18_SUBTITLES, 
   LUANGPOR_OCT_18_TALK_TITLE, 
@@ -187,68 +193,106 @@ export const FLAGSHIP_20261018_KEY_TERMS = [
   }
 ];
 
-// 预设精品课件总库：含 10月10日单视频原声、10月31日最新双播、10月17日与10月18日经典课件
+export const CHANTING_LESSON_CANONICAL_ORDER: string[] = [
+  'invitation_to_devas',
+  'lesson_pali_five_precepts',
+  'lesson_wat_pacharoenrat_morning',
+  'lesson_wat_pacharoenrat_evening',
+  'lesson_wat_pacharoenrat_special',
+  'lesson_pali_morning_chanting',
+];
+
+export function getCuratedLessonCategory(lesson?: Partial<CuratedLesson> | null): CuratedLessonCategory {
+  if (!lesson) return 'dhamma_talk';
+  if (lesson.category === 'chanting' || lesson.category === 'dhamma_talk') {
+    return lesson.category;
+  }
+  const id = lesson.id || '';
+  if (
+    id === 'invitation_to_devas' ||
+    id.startsWith('lesson_pali_') ||
+    id.startsWith('lesson_wat_pacharoenrat_') ||
+    !lesson.date?.trim()
+  ) {
+    return 'chanting';
+  }
+  return 'dhamma_talk';
+}
+
+export function sortCuratedLessons(lessons: CuratedLesson[]): CuratedLesson[] {
+  const dated: CuratedLesson[] = [];
+  const chanting: CuratedLesson[] = [];
+
+  for (const lesson of lessons) {
+    if (getCuratedLessonCategory(lesson) === 'chanting') {
+      chanting.push(lesson);
+    } else {
+      dated.push(lesson);
+    }
+  }
+
+  dated.sort((a, b) => {
+    const cmp = (b.date || '').localeCompare(a.date || '');
+    if (cmp !== 0) return cmp;
+    return a.id.localeCompare(b.id);
+  });
+
+  chanting.sort((a, b) => {
+    const idxA = CHANTING_LESSON_CANONICAL_ORDER.indexOf(a.id);
+    const idxB = CHANTING_LESSON_CANONICAL_ORDER.indexOf(b.id);
+    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+    if (idxA !== -1) return -1;
+    if (idxB !== -1) return 1;
+    return a.chineseTitle.localeCompare(b.chineseTitle, 'zh-Hans-CN');
+  });
+
+  return [...dated, ...chanting];
+}
+
+export function partitionCuratedLessons(lessons: CuratedLesson[]): {
+  dhammaTalks: CuratedLesson[];
+  chantingLessons: CuratedLesson[];
+} {
+  const sorted = sortCuratedLessons(lessons);
+  return {
+    dhammaTalks: sorted.filter((l) => getCuratedLessonCategory(l) === 'dhamma_talk'),
+    chantingLessons: sorted.filter((l) => getCuratedLessonCategory(l) === 'chanting'),
+  };
+}
+
+// 预设精品课件总库：时间轴法谈严格按最新日期置顶倒序；天神与常诵仪轨单独归入非时间轴分类
 export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
-    id: 'lesson_20261010',
-    date: '2026-10-10',
-    title: TALK_10OCT_TITLE,
-    chineseTitle: TALK_10OCT_ZH_TITLE,
-    speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
-    source: 'Wat Suan Santidham 官方原版开示 (朱拉隆功标准五调音标 · 单播精研)',
-    thaiVideoUrl: 'https://www.youtube.com/watch?v=xEKmQRulTgg',
-    chineseVideoUrl: '',
-    thaiVideoId: 'xEKmQRulTgg',
-    chineseVideoId: '',
+    id: 'lesson_ajahn_kay_practice_roadmap',
+    date: '2026-12-13',
+    category: 'dhamma_talk',
+    title: AJAHN_KAY_ROADMAP_TALK_TITLE,
+    chineseTitle: AJAHN_KAY_ROADMAP_TALK_ZH_TITLE,
+    speaker: '阿姜给尊者 (พระอาจารย์กฤช นิมฺมโล) 配音朗读 · 隆波帕默尊者实修全景动画导读',
+    source: 'Wat Suan Santidham 官方动画原版 (YouTube: iGVassFXMCQ · 775句精校双语对照 · 含朱拉隆功标准五调音标)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=iGVassFXMCQ',
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=iGVassFXMCQ',
+    thaiVideoId: 'iGVassFXMCQ',
+    chineseVideoId: 'iGVassFXMCQ',
     defaultOffsetSeconds: 0.0,
-    totalSentences: 29,
+    totalSentences: 775,
     curationType: 'official',
-    alignedBy: '官方周度精校',
-    tags: ['10月10日官方开示', '29句精研对照', '纯泰原声', '朱拉隆功五调音标'],
-    keyTerms: TALK_10OCT_KEY_TERMS,
-    subtitles: LUANGPOR_OCT_10_SUBTITLES
+    alignedBy: '官方精校 · 阿姜给尊者配音动画与官方中文经教对照',
+    tags: ['佛教的实修线路图', '阿姜给尊者原声', '775句精校双语', '生命黄金时段', '三学与四圣谛', '毗钵舍那实修'],
+    keyTerms: AJAHN_KAY_ROADMAP_KEY_TERMS.map(t => ({
+      thai: t.thai,
+      romanization: t.romanization,
+      chinese: t.chinese,
+      explanation: t.explanation,
+      shortcutKey: t.shortcutKey
+    })),
+    subtitles: AJAHN_KAY_ROADMAP_SUBTITLES
   },
-  {
-    id: 'lesson_20180507',
-    date: '2018-05-07',
-    title: AJAHN_SOMCHAI_20180507_TALK_TITLE,
-    chineseTitle: AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE,
-    speaker: '阿姜宋彩尊者 (พระอาจารย์สมชาย)',
-    source: 'dhamma.cn 公开归档 & 靜慮林 YouTube 泰中交替现场翻译 (339句跨语料库纠偏精校)',
-    thaiVideoUrl: 'https://www.youtube.com/watch?v=oJElr-oU8R8',
-    chineseVideoUrl: '',
-    thaiVideoId: 'oJElr-oU8R8',
-    chineseVideoId: '',
-    defaultOffsetSeconds: 0.0,
-    totalSentences: 339,
-    curationType: 'official',
-    alignedBy: '跨语料库自动纠错精校',
-    tags: ['T9.13陷入还是安住', '阿姜宋彩尊者', '339句全篇对齐', '朱拉隆功五调音标'],
-    keyTerms: AJAHN_SOMCHAI_20180507_KEY_TERMS,
-    subtitles: AJAHN_SOMCHAI_20180507_SUBTITLES
-  },
-  {
-    id: 'lesson_20221005',
-    date: '2022-10-05',
-    title: AJAHN_SOMCHAI_20221005_TALK_TITLE,
-    chineseTitle: AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE,
-    speaker: '阿姜宋彩尊者 (พระอาจารย์สมชาย)',
-    source: 'dhamma.cn 公开归档 & 解脱园 YouTube 现场中文同传 (234句跨语料库纠偏对齐)',
-    thaiVideoUrl: 'https://www.youtube.com/watch?v=BglViFrK8WY',
-    chineseVideoUrl: '',
-    thaiVideoId: 'BglViFrK8WY',
-    chineseVideoId: '',
-    defaultOffsetSeconds: 0.0,
-    totalSentences: 234,
-    curationType: 'official',
-    alignedBy: '跨语料库自动纠错精校',
-    tags: ['E5.8与业处在一起', '阿姜宋彩尊者', '234句全篇对齐', '朱拉隆功五调音标'],
-    keyTerms: AJAHN_SOMCHAI_20221005_KEY_TERMS,
-    subtitles: AJAHN_SOMCHAI_20221005_SUBTITLES
-  },
+
   {
     id: 'lesson_20261205',
     date: '2026-12-05',
+    category: 'dhamma_talk',
     title: LUANGPOR_DEC_05_TALK_TITLE,
     chineseTitle: LUANGPOR_DEC_05_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -266,66 +310,9 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     subtitles: LUANGPOR_DEC_05_SUBTITLES
   },
   {
-    id: 'lesson_20260611',
-    date: '2026-06-11',
-    title: KRUBA_MON_20260611_TALK_TITLE,
-    chineseTitle: KRUBA_MON_20260611_TALK_ZH_TITLE,
-    speaker: '库巴蒙尊者 (พระธนุสรณ์ จิรสรโณ / ครูบาม่อน)',
-    source: '拉玛九医院专题开示 · YouTube 原声全篇 (376句精校对齐 · 含巴利词根拆解)',
-    thaiVideoUrl: 'https://www.youtube.com/watch?v=a_U4YqEyo5A',
-    chineseVideoUrl: '',
-    thaiVideoId: 'a_U4YqEyo5A',
-    chineseVideoId: '',
-    defaultOffsetSeconds: 0.0,
-    totalSentences: KRUBA_MON_20260611_SUBTITLES.length,
-    curationType: 'official',
-    alignedBy: '官方精校 · 巴利词根与朱拉隆功五调音标',
-    tags: ['06月11日专题开示', '库巴蒙尊者', '376句全篇对齐', '巴利词根拆解'],
-    keyTerms: KRUBA_MON_20260611_KEY_TERMS,
-    subtitles: KRUBA_MON_20260611_SUBTITLES
-  },
-  {
-    id: 'lesson_pali_morning_chanting',
-    date: '',
-    title: PALI_MORNING_CHANTING_TITLE,
-    chineseTitle: PALI_MORNING_CHANTING_ZH_TITLE,
-    speaker: '上座部早晚课诵 · 五思法与慈悲喜舍（台湾四念处学会辑）',
-    source: 'YouTube 巴利诵经精校影音（屏幕画面翻页逐词卡拉OK · 罗马巴利原文为主，泰语注音为辅）',
-    thaiVideoUrl: 'https://www.youtube.com/watch?v=VkSSG7ZUxV0',
-    chineseVideoUrl: '',
-    thaiVideoId: 'VkSSG7ZUxV0',
-    chineseVideoId: '',
-    defaultOffsetSeconds: 0.0,
-    totalSentences: PALI_MORNING_CHANTING_SUBTITLES.length,
-    curationType: 'official',
-    alignedBy: '严格按屏幕画面翻页切分 · 巴利真词根拆解与纯现代大白话',
-    tags: [],
-    keyTerms: PALI_MORNING_CHANTING_KEY_TERMS,
-    subtitles: PALI_MORNING_CHANTING_SUBTITLES
-  },
-  {
-    id: 'lesson_pali_five_precepts',
-    date: '',
-    title: PALI_FIVE_PRECEPTS_TITLE,
-    chineseTitle: PALI_FIVE_PRECEPTS_ZH_TITLE,
-    speaker: '泰国法宗派僧团（香积林寺辑 · 巴利三皈五戒）',
-    source: '上座部佛教 香積林寺 YouTube 仪轨音影（40句巴利原文精校 · 泰语为辅）',
-    thaiVideoUrl: 'https://www.youtube.com/watch?v=lbn1tiqO9Hs',
-    chineseVideoUrl: '',
-    thaiVideoId: 'lbn1tiqO9Hs',
-    chineseVideoId: '',
-    defaultOffsetSeconds: 0.0,
-    totalSentences: 40,
-    curationType: 'official',
-    alignedBy: '巴利原文与泰音精校',
-    tags: [],
-    keyTerms: PALI_FIVE_PRECEPTS_KEY_TERMS,
-    subtitles: PALI_FIVE_PRECEPTS_SUBTITLES
-  },
-  ...WAT_PACHAROENRAT_CHANT_LESSONS,
-  {
     id: 'lesson_20261128',
     date: '2026-11-28',
+    category: 'dhamma_talk',
     title: LUANGPOR_NOV_28_TALK_TITLE,
     chineseTitle: LUANGPOR_NOV_28_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -345,6 +332,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
     id: 'lesson_20261122',
     date: '2026-11-22',
+    category: 'dhamma_talk',
     title: LUANGPOR_NOV_22_TALK_TITLE,
     chineseTitle: LUANGPOR_NOV_22_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -364,6 +352,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
     id: 'lesson_20261121',
     date: '2026-11-21',
+    category: 'dhamma_talk',
     title: LUANGPOR_NOV_21_TALK_TITLE,
     chineseTitle: LUANGPOR_NOV_21_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -383,6 +372,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
     id: 'lesson_20261108',
     date: '2026-11-08',
+    category: 'dhamma_talk',
     title: LUANGPOR_NOV_08_TALK_TITLE,
     chineseTitle: LUANGPOR_NOV_08_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -402,6 +392,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
     id: 'lesson_20261107',
     date: '2026-11-07',
+    category: 'dhamma_talk',
     title: LUANGPOR_NOV_07_TALK_TITLE,
     chineseTitle: LUANGPOR_NOV_07_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -421,6 +412,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
     id: 'lesson_20261101',
     date: '2026-11-01',
+    category: 'dhamma_talk',
     title: LUANGPOR_NOV_01_TALK_TITLE,
     chineseTitle: LUANGPOR_NOV_01_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -440,6 +432,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
   {
     id: 'lesson_20261031',
     date: '2026-10-31',
+    category: 'dhamma_talk',
     title: LUANGPOR_OCT_31_TALK_TITLE,
     chineseTitle: LUANGPOR_OCT_31_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -457,8 +450,29 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     subtitles: LUANGPOR_OCT_31_SUBTITLES
   },
   {
+    id: 'lesson_20261018',
+    date: '2026-10-18',
+    category: 'dhamma_talk',
+    title: LUANGPOR_OCT_18_TALK_TITLE,
+    chineseTitle: LUANGPOR_OCT_18_TALK_ZH_TITLE,
+    speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
+    source: 'Wat Suan Santidham 官方原版直播 & 解脱园中文同传 (746句全篇精准对齐)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=F4-tJNYDpss',
+    chineseVideoUrl: 'https://www.youtube.com/watch?v=HR-O2XYifbI',
+    thaiVideoId: 'F4-tJNYDpss',
+    chineseVideoId: 'HR-O2XYifbI',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 746,
+    curationType: 'official',
+    alignedBy: '官方周度精校',
+    tags: ['10月18日官方开示', '746句全篇精准对齐', '双视频实测校准', '逐词泰中释义'],
+    keyTerms: FLAGSHIP_20261018_KEY_TERMS,
+    subtitles: LUANGPOR_OCT_18_SUBTITLES
+  },
+  {
     id: 'lesson_20261017',
     date: '2026-10-17',
+    category: 'dhamma_talk',
     title: DAILY_PRACTICE_TALK_TITLE,
     chineseTitle: DAILY_PRACTICE_TALK_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
@@ -476,23 +490,127 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     subtitles: DAILY_PRACTICE_SUBTITLES
   },
   {
-    id: 'lesson_20261018',
-    date: '2026-10-18',
-    title: LUANGPOR_OCT_18_TALK_TITLE,
-    chineseTitle: LUANGPOR_OCT_18_TALK_ZH_TITLE,
+    id: 'lesson_20261010',
+    date: '2026-10-10',
+    category: 'dhamma_talk',
+    title: TALK_10OCT_TITLE,
+    chineseTitle: TALK_10OCT_ZH_TITLE,
     speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
-    source: 'Wat Suan Santidham 官方原版直播 & 解脱园中文同传 (746句全篇精准对齐)',
-    thaiVideoUrl: 'https://www.youtube.com/watch?v=F4-tJNYDpss',
-    chineseVideoUrl: 'https://www.youtube.com/watch?v=HR-O2XYifbI',
-    thaiVideoId: 'F4-tJNYDpss',
-    chineseVideoId: 'HR-O2XYifbI',
+    source: 'Wat Suan Santidham 官方原版开示 (朱拉隆功标准五调音标 · 单播精研)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=xEKmQRulTgg',
+    chineseVideoUrl: '',
+    thaiVideoId: 'xEKmQRulTgg',
+    chineseVideoId: '',
     defaultOffsetSeconds: 0.0,
-    totalSentences: 746,
+    totalSentences: 29,
     curationType: 'official',
     alignedBy: '官方周度精校',
-    tags: ['10月18日官方开示', '746句全篇精准对齐', '双视频实测校准', '逐词泰中释义'],
-    keyTerms: FLAGSHIP_20261018_KEY_TERMS,
-    subtitles: LUANGPOR_OCT_18_SUBTITLES
+    tags: ['10月10日官方开示', '29句精研对照', '纯泰原声', '朱拉隆功五调音标'],
+    keyTerms: TALK_10OCT_KEY_TERMS,
+    subtitles: LUANGPOR_OCT_10_SUBTITLES
+  },
+  {
+    id: 'lesson_20260611',
+    date: '2026-06-11',
+    category: 'dhamma_talk',
+    title: KRUBA_MON_20260611_TALK_TITLE,
+    chineseTitle: KRUBA_MON_20260611_TALK_ZH_TITLE,
+    speaker: '库巴蒙尊者 (พระธนุสรณ์ จิรสรโณ / ครูบาม่อน)',
+    source: '拉玛九医院专题开示 · YouTube 原声全篇 (376句精校对齐 · 含巴利词根拆解)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=a_U4YqEyo5A',
+    chineseVideoUrl: '',
+    thaiVideoId: 'a_U4YqEyo5A',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: KRUBA_MON_20260611_SUBTITLES.length,
+    curationType: 'official',
+    alignedBy: '官方精校 · 巴利词根与朱拉隆功五调音标',
+    tags: ['06月11日专题开示', '库巴蒙尊者', '376句全篇对齐', '巴利词根拆解'],
+    keyTerms: KRUBA_MON_20260611_KEY_TERMS,
+    subtitles: KRUBA_MON_20260611_SUBTITLES
+  },
+  {
+    id: 'lesson_20221005',
+    date: '2022-10-05',
+    category: 'dhamma_talk',
+    title: AJAHN_SOMCHAI_20221005_TALK_TITLE,
+    chineseTitle: AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE,
+    speaker: '阿姜宋彩尊者 (พระอาจารย์สมชาย)',
+    source: 'dhamma.cn 公开归档 & 解脱园 YouTube 现场中文同传 (234句跨语料库纠偏对齐)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=BglViFrK8WY',
+    chineseVideoUrl: '',
+    thaiVideoId: 'BglViFrK8WY',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 234,
+    curationType: 'official',
+    alignedBy: '跨语料库自动纠错精校',
+    tags: ['E5.8与业处在一起', '阿姜宋彩尊者', '234句全篇对齐', '朱拉隆功五调音标'],
+    keyTerms: AJAHN_SOMCHAI_20221005_KEY_TERMS,
+    subtitles: AJAHN_SOMCHAI_20221005_SUBTITLES
+  },
+  {
+    id: 'lesson_20180507',
+    date: '2018-05-07',
+    category: 'dhamma_talk',
+    title: AJAHN_SOMCHAI_20180507_TALK_TITLE,
+    chineseTitle: AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE,
+    speaker: '阿姜宋彩尊者 (พระอาจารย์สมชาย)',
+    source: 'dhamma.cn 公开归档 & 靜慮林 YouTube 泰中交替现场翻译 (339句跨语料库纠偏精校)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=oJElr-oU8R8',
+    chineseVideoUrl: '',
+    thaiVideoId: 'oJElr-oU8R8',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 339,
+    curationType: 'official',
+    alignedBy: '跨语料库自动纠错精校',
+    tags: ['T9.13陷入还是安住', '阿姜宋彩尊者', '339句全篇对齐', '朱拉隆功五调音标'],
+    keyTerms: AJAHN_SOMCHAI_20180507_KEY_TERMS,
+    subtitles: AJAHN_SOMCHAI_20180507_SUBTITLES
+  },
+  // 非时间轴专类：天神邀请与巴利常诵仪轨
+  WAT_PACHAROENRAT_CHANT_LESSONS[0], // invitation_to_devas
+  {
+    id: 'lesson_pali_five_precepts',
+    date: '',
+    category: 'chanting',
+    title: PALI_FIVE_PRECEPTS_TITLE,
+    chineseTitle: PALI_FIVE_PRECEPTS_ZH_TITLE,
+    speaker: '泰国法宗派僧团（香积林寺辑 · 巴利三皈五戒）',
+    source: '上座部佛教 香積林寺 YouTube 仪轨音影（40句巴利原文精校 · 泰语为辅）',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=lbn1tiqO9Hs',
+    chineseVideoUrl: '',
+    thaiVideoId: 'lbn1tiqO9Hs',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: 40,
+    curationType: 'official',
+    alignedBy: '巴利原文与泰音精校',
+    tags: [],
+    keyTerms: PALI_FIVE_PRECEPTS_KEY_TERMS,
+    subtitles: PALI_FIVE_PRECEPTS_SUBTITLES
+  },
+  ...WAT_PACHAROENRAT_CHANT_LESSONS.slice(1), // morning, evening, special
+  {
+    id: 'lesson_pali_morning_chanting',
+    date: '',
+    category: 'chanting',
+    title: PALI_MORNING_CHANTING_TITLE,
+    chineseTitle: PALI_MORNING_CHANTING_ZH_TITLE,
+    speaker: '上座部早晚课诵 · 五思法与慈悲喜舍（台湾四念处学会辑）',
+    source: 'YouTube 巴利诵经精校影音（屏幕画面翻页逐词卡拉OK · 罗马巴利原文为主，泰语注音为辅）',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=VkSSG7ZUxV0',
+    chineseVideoUrl: '',
+    thaiVideoId: 'VkSSG7ZUxV0',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: PALI_MORNING_CHANTING_SUBTITLES.length,
+    curationType: 'official',
+    alignedBy: '严格按屏幕画面翻页切分 · 巴利真词根拆解与纯现代大白话',
+    tags: [],
+    keyTerms: PALI_MORNING_CHANTING_KEY_TERMS,
+    subtitles: PALI_MORNING_CHANTING_SUBTITLES
   }
 ];
 
@@ -667,22 +785,22 @@ export function getAllCuratedLessons(): CuratedLesson[] {
         });
       }
 
-      // 追加所有经管理员批准上线的社区课件
+      // 追加所有经管理员批准上线的社区课件，并统一按时间轴倒序 + 非时间轴常诵分类排序
       const approvedCommunity = getAllCommunityLessons().filter(l => l.status === 'approved');
       if (approvedCommunity.length > 0) {
-        return [...basePresets, ...approvedCommunity];
+        return sortCuratedLessons([...basePresets, ...approvedCommunity]);
       }
     }
   } catch (e) {
     console.error('Failed to load calibrated presets from storage', e);
   }
-  return basePresets;
+  return sortCuratedLessons(basePresets);
 }
 
 // 获取旗舰课件
 export function getFlagshipLesson(): CuratedLesson {
   const all = getAllCuratedLessons();
-  return all.find(l => l.id === 'lesson_20261010') || all.find(l => l.id === 'lesson_20261031') || all.find(l => l.id === 'lesson_20261017') || all[0];
+  return all.find(l => l.id === 'lesson_ajahn_kay_practice_roadmap') || all.find(l => l.id === 'lesson_20261010') || all[0];
 }
 
 // 管理员校准更新课件配置（保存时间轴偏移量、视频链接）

@@ -705,7 +705,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                           <div>
                             <div className="flex items-center justify-between mb-1 text-[11px] text-slate-400 tabular-nums">
                               <span className="text-amber-400 font-mono font-bold">
-                                {lesson.date || '常诵仪轨'}
+                                {lesson.date || 'Chanting 唱诵'}
                               </span>
                               <span className="text-emerald-300 font-medium">
                                 {lesson.totalSentences} 句全篇
@@ -1637,7 +1637,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
                             }`}
                           >
                             <div className="flex items-center justify-between text-xs mb-1">
-                              <span className="font-mono text-slate-400">{lesson.date || '常诵仪轨'}</span>
+                              <span className="font-mono text-slate-400">{lesson.date || 'Chanting 唱诵'}</span>
                               <span className="font-bold text-amber-400 font-mono">{lesson.totalSentences} 句全篇对齐</span>
                             </div>
                             <div className="text-xs font-bold text-white line-clamp-1">{lesson.chineseTitle}</div>

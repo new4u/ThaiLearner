@@ -409,7 +409,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
             <div className="flex items-center gap-2.5">
               <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
               <h2 className="text-sm sm:text-base font-bold text-white">
-                共修常诵仪轨（巴利原文 · 泰语为辅）
+                Chanting 唱诵（巴利原文 · 泰语为辅）
               </h2>
             </div>
             <span className="text-xs text-slate-400">

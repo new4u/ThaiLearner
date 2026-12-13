@@ -445,6 +445,7 @@ export const WAT_MORNING_CHANT_SUBTITLES = buildChantSubtitleLines('wat_morning'
 export const WAT_MORNING_CHANT_LESSON: CuratedLesson = {
   id: 'lesson_wat_pacharoenrat_morning',
   date: '',
+  category: 'chanting',
   title: WAT_MORNING_CHANT_TITLE,
   chineseTitle: WAT_MORNING_CHANT_ZH_TITLE,
   speaker: 'Wat Pacharoenrat《Buddhist Chants (Pali-Thai-English)》· 泰国巴蓬寺标准早课',

@@ -469,11 +469,28 @@ export const OfflineAudioModal: React.FC<OfflineAudioModalProps> = ({
               onChange={(e) => setTargetLessonId(e.target.value)}
               className="bg-slate-950 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-400 max-w-[210px]"
             >
-              {lessons.map(l => (
-                <option key={l.id} value={l.id}>
-                  {l.date ? `${l.date} · ` : ''}{l.chineseTitle}
-                </option>
-              ))}
+              {(() => {
+                const dated = lessons.filter((l) => l.category !== 'chanting' && Boolean(l.date?.trim()));
+                const chanting = lessons.filter((l) => l.category === 'chanting' || !l.date?.trim());
+                return (
+                  <>
+                    <optgroup label="法谈开示（按日期倒序）">
+                      {dated.map((l) => (
+                        <option key={l.id} value={l.id}>
+                          {l.date} · {l.chineseTitle}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Chanting 唱诵（非时间轴）">
+                      {chanting.map((l) => (
+                        <option key={l.id} value={l.id}>
+                          {l.chineseTitle}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </>
+                );
+              })()}
             </select>
 
             <select

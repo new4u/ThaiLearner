@@ -288,7 +288,7 @@ export const MainlandOfflinePage: React.FC<MainlandOfflinePageProps> = ({
   // 页面内联合选源条展开信号（保持主界面清爽无多层弹窗）
   const [audioPickerFocusTrack, setAudioPickerFocusTrack] = useState<'thai_audio' | 'chinese_audio'>('thai_audio');
   const [externalExpandSignal, setExternalExpandSignal] = useState<{
-    tab?: 'catalog' | 'link';
+    tab?: 'lessons' | 'catalog' | 'link';
     sourceKind?: 'audio' | 'video';
     focusTrack?: 'thai_audio' | 'chinese_audio';
     nonce: number;
