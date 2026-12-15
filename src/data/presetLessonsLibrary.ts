@@ -99,7 +99,10 @@ import {
   PALI_MORNING_CHANTING_KEY_TERMS,
   PALI_MORNING_CHANTING_SUBTITLES
 } from './paliMorningChanting';
-import { WAT_PACHAROENRAT_CHANT_LESSONS } from './watPacharoenratChants';
+import {
+  WAT_PACHAROENRAT_CHANT_LESSONS,
+  MON_PHITHI_EVENING_CHANT_LESSON,
+} from './watPacharoenratChants';
 
 // 2026年10月17日官方开示 6 大核心巴利法词
 export const DAILY_PRACTICE_KEY_TERMS = [
@@ -197,6 +200,7 @@ export const CHANTING_LESSON_CANONICAL_ORDER: string[] = [
   'invitation_to_devas',
   'lesson_pali_five_precepts',
   'lesson_wat_pacharoenrat_morning',
+  'lesson_mon_phithi_evening',
   'lesson_wat_pacharoenrat_evening',
   'lesson_wat_pacharoenrat_special',
   'lesson_pali_morning_chanting',
@@ -212,6 +216,7 @@ export function getCuratedLessonCategory(lesson?: Partial<CuratedLesson> | null)
     id === 'invitation_to_devas' ||
     id.startsWith('lesson_pali_') ||
     id.startsWith('lesson_wat_pacharoenrat_') ||
+    id.startsWith('lesson_mon_phithi_') ||
     !lesson.date?.trim()
   ) {
     return 'chanting';
@@ -595,6 +600,7 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     subtitles: PALI_FIVE_PRECEPTS_SUBTITLES
   },
   ...WAT_PACHAROENRAT_CHANT_LESSONS.slice(1), // morning, evening, special
+  MON_PHITHI_EVENING_CHANT_LESSON,
   {
     id: 'lesson_pali_morning_chanting',
     date: '',

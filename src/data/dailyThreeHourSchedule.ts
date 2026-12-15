@@ -52,6 +52,246 @@ export interface ResolvedSessionResources {
   };
 }
 
+export const SCHEDULE_2026_12_14_TO_12_20: WeeklyPracticeSchedule = {
+  weekId: '2026-12-14_12-20',
+  title: '日常 3 小时共修 · Zoom 播放课表',
+  weekRangeLabel: '2026.12.14 – 12.20',
+  zoomId: '8337654321',
+  zoomPasscode: '123456',
+  zoomJoinUrl: 'https://zoom.us/j/8337654321',
+  posterImageUrl: '/assets/aistudio/mmexport1797258334273_d8398b3c.jpg',
+  days: [
+    {
+      dayIndex: 1977,
+      date: '2026-12-14',
+      dateDisplay: '12月14日',
+      weekdayLabel: '星期一',
+      sessions: [
+        {
+          id: 'd1977_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜给尊者开示（下）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜给尊者 2026.05.08 开示',
+        },
+        {
+          id: 'd1977_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《菩提直通车》——隆波帕默尊者',
+          dateStr: '2022-10-08',
+          talkDateDisplay: '2022/10/8',
+          searchQueryHint: '菩提直通车 2022年10月8日 隆波帕默',
+        },
+        {
+          id: 'd1977_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《配药与服药：修行中的知行合一》——隆波帕默尊者',
+          dateStr: '2025-08-30',
+          talkDateDisplay: '2025年08月30日',
+          searchQueryHint: '配药与服药 修行中的知行合一 2025年8月30日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1978,
+      date: '2026-12-15',
+      dateDisplay: '12月15日',
+      weekdayLabel: '星期二',
+      sessions: [
+        {
+          id: 'd1978_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜妮开示（上）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜妮 2026.05.08 开示',
+        },
+        {
+          id: 'd1978_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《直取涅槃的法》——隆波帕默尊者',
+          dateStr: '2025-03-26',
+          talkDateDisplay: '2025/3/26',
+          searchQueryHint: '直取涅槃的法 2025年3月26日 隆波帕默',
+        },
+        {
+          id: 'd1978_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《先在固定形式中训练，然后再应用到生活中》——隆波帕默尊者',
+          dateStr: '2025-08-31',
+          talkDateDisplay: '2025年08月31日',
+          searchQueryHint: '先在固定形式中训练 然后再应用到生活中 2025年8月31日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1979,
+      date: '2026-12-16',
+      dateDisplay: '12月16日',
+      weekdayLabel: '星期三',
+      sessions: [
+        {
+          id: 'd1979_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜妮开示（下）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜妮 2026.05.08 开示',
+        },
+        {
+          id: 'd1979_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《在日常生活之中发展觉性》——隆波帕默尊者',
+          dateStr: '2009-04-29',
+          talkDateDisplay: '2009/4/29',
+          searchQueryHint: '在日常生活之中发展觉性 2009年4月29日 隆波帕默',
+        },
+        {
+          id: 'd1979_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《一旦执取，苦就会抵达心》——隆波帕默尊者',
+          dateStr: '2025-09-06',
+          talkDateDisplay: '2025年09月06日',
+          searchQueryHint: '一旦执取 苦就会抵达心 2025年9月6日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1980,
+      date: '2026-12-17',
+      dateDisplay: '12月17日',
+      weekdayLabel: '星期四',
+      sessions: [
+        {
+          id: 'd1980_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜松开示（上）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜松 2026.05.08 开示',
+        },
+        {
+          id: 'd1980_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《修行要趁早》——隆波帕默尊者',
+          dateStr: '2013-01-24',
+          talkDateDisplay: '2013/1/24',
+          searchQueryHint: '修行要趁早 2013年1月24日 隆波帕默',
+        },
+        {
+          id: 'd1980_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《戒定慧是修行的基石》——隆波帕默尊者',
+          dateStr: '2025-09-07',
+          talkDateDisplay: '2025年09月07日',
+          searchQueryHint: '戒定慧是修行的基石 2025年9月7日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1981,
+      date: '2026-12-18',
+      dateDisplay: '12月18日',
+      weekdayLabel: '星期五',
+      sessions: [
+        {
+          id: 'd1981_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.08阿姜松开示（下）',
+          dateStr: '2026-05-08',
+          talkDateDisplay: '2026.05.08',
+          searchQueryHint: '阿姜松 2026.05.08 开示',
+        },
+        {
+          id: 'd1981_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《从凡夫步入圣者》——隆波帕默尊者',
+          dateStr: '2013-02-24',
+          talkDateDisplay: '2013/2/24',
+          searchQueryHint: '从凡夫步入圣者 2013年2月24日 隆波帕默',
+        },
+        {
+          id: 'd1981_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《临终前的准备》——隆波帕默尊者',
+          dateStr: '2025-09-13',
+          talkDateDisplay: '2025年09月13日',
+          searchQueryHint: '临终前的准备 2025年9月13日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1982,
+      date: '2026-12-19',
+      dateDisplay: '12月19日',
+      weekdayLabel: '星期六',
+      sessions: [
+        {
+          id: 'd1982_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '隆波帕默尊者开示直播',
+          dateStr: '2026-12-19',
+          talkDateDisplay: '2026年12月19日 实时直播',
+          isLiveBroadcast: true,
+          searchQueryHint: '隆波帕默尊者 2026年12月19日 直播',
+        },
+        {
+          id: 'd1982_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《训练正确的界定》——隆波帕默尊者',
+          dateStr: '2025-09-14',
+          talkDateDisplay: '2025年09月14日',
+          searchQueryHint: '训练正确的界定 2025年9月14日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1983,
+      date: '2026-12-20',
+      dateDisplay: '12月20日',
+      weekdayLabel: '星期日',
+      sessions: [
+        {
+          id: 'd1983_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《佛教与众不同之处：开发智慧》——隆波帕默尊者',
+          dateStr: '2013-03-12',
+          talkDateDisplay: '2013/3/12',
+          searchQueryHint: '佛教与众不同之处 开发智慧 2013年3月12日 隆波帕默',
+        },
+        {
+          id: 'd1983_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《空，并非空无》——隆波帕默尊者',
+          dateStr: '2025-09-20',
+          talkDateDisplay: '2025年09月20日',
+          searchQueryHint: '空 并非空无 2025年9月20日 隆波帕默',
+        },
+      ],
+    },
+  ],
+};
+
 export const SCHEDULE_2026_12_07_TO_12_13: WeeklyPracticeSchedule = {
   weekId: '2026-12-07_12-13',
   title: '日常 3 小时共修 · Zoom 播放课表',
@@ -538,7 +778,7 @@ export const SCHEDULE_2026_11_23_TO_11_29: WeeklyPracticeSchedule = {
   ],
 };
 
-export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = SCHEDULE_2026_12_07_TO_12_13;
+export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = SCHEDULE_2026_12_14_TO_12_20;
 
 export const THREE_HOUR_COMMON_CHANTING_SESSIONS: DailyPracticeSession[] = [
   {
@@ -582,6 +822,16 @@ export const THREE_HOUR_COMMON_CHANTING_SESSIONS: DailyPracticeSession[] = [
     searchQueryHint: 'Wat Pacharoenrat 晚课 Evening Chants 随念三宝 Buddhānussati 巴利语',
   },
   {
+    id: 'common_mon_phithi_evening',
+    timeSlot: '全国标准晚课',
+    periodLabel: '《มนต์พิธี》晚课',
+    rawTitle: '《มนต์พิธี》泰国全国标准晚课（ทำวัตรเย็น · 完整十节 72 句 · 含三宝忏悔·四资具省思·回向·慈心）',
+    dateStr: '',
+    talkDateDisplay: 'Chanting 唱诵 · 72 句 · 18:57 · 含直链 MP3',
+    lessonId: 'lesson_mon_phithi_evening',
+    searchQueryHint: 'มนต์พิธี 做晚课 ทำวัตรเย็น 泰国标准晚课 佛法僧忏悔 四资具省思 อิมินา แผ่เมตตา MP3',
+  },
+  {
     id: 'common_wat_special',
     timeSlot: '护卫省思',
     periodLabel: 'MP3 & 护卫经',
@@ -604,6 +854,7 @@ export const THREE_HOUR_COMMON_CHANTING_SESSIONS: DailyPracticeSession[] = [
 ];
 
 export const ALL_THREE_HOUR_SCHEDULES: WeeklyPracticeSchedule[] = [
+  SCHEDULE_2026_12_14_TO_12_20,
   SCHEDULE_2026_12_07_TO_12_13,
   SCHEDULE_2026_11_23_TO_11_29,
 ];
@@ -621,7 +872,9 @@ function cleanKeywordForSearch(rawTitle: string): string {
 }
 
 const DHAMMA_COM_BE_ARCHIVE: Record<string, string> = {
+  '2009': 'https://www.dhamma.com/download/2552/',
   '2012': 'https://www.dhamma.com/download/2555/',
+  '2013': 'https://www.dhamma.com/download/2556/',
   '2018': 'https://www.dhamma.com/download/2561/',
   '2019': 'https://www.dhamma.com/download/2562/',
   '2020': 'https://www.dhamma.com/download/2563/',

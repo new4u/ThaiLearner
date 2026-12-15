@@ -44,9 +44,9 @@ export const YOUTUBE_TOUR_STEPS: TourStep[] = [
   {
     id: 'yt_media_selector',
     targetSelector: '[data-tour-id="tour-yt-media-selector"]',
-    title: '统一选课栏 · 21 篇课件多维筛选与 7 站检索',
+    title: '统一选课栏 · 22 篇课件多维筛选与 7 站检索',
     description:
-      '内置 21 篇精校课件（含置顶推荐《佛教的实修线路图》1,309 句全篇精校，其余法谈按时间倒序最新置顶，另有独立非时间轴「Chanting 唱诵」6 篇分类）；点击「挑课件」即可多角度筛选并直切音/视频。',
+      '内置 22 篇精校课件（含置顶推荐《佛教的实修线路图》1,309 句全篇精校，其余法谈按时间倒序最新置顶，另有独立非时间轴「Chanting 唱诵」7 篇分类，含泰国全国标准《มนต์พิธี》完整晚课）；点击「挑课件」即可多角度筛选并直切音/视频。',
   },
   {
     id: 'yt_video',
@@ -67,14 +67,14 @@ export const YOUTUBE_TOUR_STEPS: TourStep[] = [
     targetSelector: '[data-tour-id="tour-nav-keyboard"]',
     title: '高频法语「键位—词—句」连线打字 (Top 10–100)',
     description:
-      '基于全站 21 篇精校语料与官网 20 篇实录交叉筛选高频法语 Top 10–100（支持分层进阶与累计模式）！底部 Kedmanee 键位直连中层法词与顶部多场开示原句，可跨场换句演练并整句盲打。',
+      '基于全站 22 篇精校语料与官网 20 篇实录交叉筛选高频法语 Top 10–100（支持分层进阶与累计模式）！底部 Kedmanee 键位直连中层法词与顶部多场开示原句，可跨场换句演练并整句盲打。',
   },
   {
     id: 'yt_3h_schedule',
     targetSelector: '[data-tour-id="tour-nav-3h"]',
     title: '日常 3 小时共修 · Chanting 唱诵与周课表',
     description:
-      '顶置「邀请天神（Invitation to the Devas）」前导与《Buddhist Chants · Wat Pacharoenrat》全套早晚课、五常省思与护卫经总集，支持直链 MP3 原地试听、YouTube 精准时间戳跳转及逐词课件联动；同步涵盖本周（12.07–12.13）及往期 Zoom 共修课表。',
+      '顶置「邀请天神（Invitation to the Devas）」前导与《Buddhist Chants · Wat Pacharoenrat》全套早晚课、五常省思与护卫经总集，支持直链 MP3 原地试听、YouTube 精准时间戳跳转及逐词课件联动；同步涵盖本周（12.14–12.20）及往期 Zoom 共修课表。',
   },
   {
     id: 'yt_dock',
@@ -100,7 +100,7 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
     targetSelector: '[data-tour-id="tour-ml-hero"]',
     title: '泰中双音频同步对齐（默认推荐）',
     description:
-      '海内外各类网络环境皆可顺畅收听，涵盖 21 篇精校课件（置顶推荐《佛教的实修线路图》1,309 句，法谈按最新日期置顶，另设非时间轴 Chanting 唱诵分类），与「视频学习」共用同一套字幕与进度。',
+      '海内外各类网络环境皆可顺畅收听，涵盖 22 篇精校课件（置顶推荐《佛教的实修线路图》1,309 句，法谈按最新日期置顶，另设非时间轴 Chanting 唱诵 7 篇分类），与「视频学习」共用同一套字幕与进度。',
     mobileTip: '音频模式轻快稳定，打开即听。',
   },
   {
@@ -113,9 +113,9 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
   {
     id: 'ml_audio_player',
     targetSelector: '[data-tour-id="tour-ml-audio-player"]',
-    title: '统一选课栏 · 21 篇课件多维筛选与 7 站巡检',
+    title: '统一选课栏 · 22 篇课件多维筛选与 7 站巡检',
     description:
-      '快速下拉按推荐置顶、时间倒序与非时间轴常诵分区展示；点「挑课件」可按载体语种、讲者传规与排序多角度筛选 21 篇精校课件，点「选音/视频」按日检索 2026（131 场）/ 2025（135 场）官方音频与 99 场双频道视频。',
+      '快速下拉按推荐置顶、时间倒序与非时间轴常诵分区展示；点「挑课件」可按载体语种、讲者传规与排序多角度筛选 22 篇精校课件，点「选音/视频」按日检索 2026（131 场）/ 2025（135 场）官方音频与 99 场双频道视频。',
   },
   {
     id: 'ml_direct_mp3',
@@ -143,7 +143,7 @@ export const MAINLAND_TOUR_STEPS: TourStep[] = [
     targetSelector: '[data-tour-id="tour-nav-3h"]',
     title: '日常 3 小时共修 · 巴利常诵与周课表',
     description:
-      '在「日常 3 小时共修」顶置「邀请天神」与《Buddhist Chants · Wat Pacharoenrat》早晚课及护卫经总集，支持直链 MP3 原地试听、YouTube 精准时间戳跳转，并完整收录本周（12.07–12.13）及往期 Zoom 课表。',
+      '在「日常 3 小时共修」顶置「邀请天神」与《Buddhist Chants · Wat Pacharoenrat》早晚课及护卫经总集，支持直链 MP3 原地试听、YouTube 精准时间戳跳转，并完整收录本周（12.14–12.20）及往期 Zoom 课表。',
   },
   {
     id: 'ml_dock',

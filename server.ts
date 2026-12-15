@@ -34,6 +34,8 @@ const ALLOWED_AUDIO_HOSTS = new Set([
   'jietuoyuan.com',
   'www.ganluyu.net',
   'ganluyu.net',
+  'www.dhammatalks.org',
+  'dhammatalks.org',
 ]);
 
 function isSafePublicAudioUrl(rawUrl: string): URL | null {
@@ -1723,18 +1725,35 @@ async function createAppServer() {
   let viteInstance: any = null;
 
   if (!IS_PROD) {
-    const { createServer: createViteServer } = await import('vite');
-    viteInstance = await createViteServer({
-      server: {
-        middlewareMode: true,
-        hmr: false,
-        watch: {
-          ignored: ['**/node_modules/**', '**/dist/**', '**/.aistudio/**', '**/scripts/**'],
+    const viteReadyPromise = (async () => {
+      const { createServer: createViteServer } = await import('vite');
+      const instance = await createViteServer({
+        server: {
+          middlewareMode: true,
+          hmr: false,
+          ws: false,
+          watch: {
+            ignored: ['**/node_modules/**', '**/dist/**', '**/.aistudio/**', '**/scripts/**', '**/public/**'],
+          },
         },
-      },
-      appType: 'spa',
+        appType: 'spa',
+      });
+      viteInstance = instance;
+      return instance;
+    })();
+
+    viteReadyPromise.catch((err) => {
+      console.error('Failed to initialize Vite middleware:', err);
     });
-    app.use(viteInstance.middlewares);
+
+    app.use(async (req: Request, res: Response, next) => {
+      try {
+        const instance = await viteReadyPromise;
+        return instance.middlewares(req, res, next);
+      } catch (err) {
+        return next(err);
+      }
+    });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));

@@ -1302,7 +1302,8 @@ function approximatePaliIpa(paliToken: string): string {
 
 export function buildChantSubtitleLines(
   prefix: string,
-  cues: RawChantCue[]
+  cues: RawChantCue[],
+  extraDict: Record<string, ChantGlossaryEntry> = {}
 ): SubtitleLine[] {
   return cues.map((cue, idx) => {
     const id = idx + 1;
@@ -1316,6 +1317,8 @@ export function buildChantSubtitleLines(
       const strippedPali = paliRaw.replace(/[,.;:!?]/g, '').replace(/\(\×?\d+\)/g, '');
       const cleanKey = cleanPaliWordKey(paliRaw);
       const entry =
+        extraDict[cleanKey] ||
+        extraDict[strippedPali.toLowerCase()] ||
         PALI_CHANT_GLOSS_DICT[cleanKey] ||
         PALI_CHANT_GLOSS_DICT[strippedPali.toLowerCase()];
 
