@@ -17916,7 +17916,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 862,
     "thai": "บทที่ 2",
     "romanization": "bòt tʰîi 2",
-    "chinese": "第二篇",
+    "chinese": "第二篇：",
     "dhammaNote": "第二篇：佛陀教导什么（三学总纲：戒学 Sīlasikkhā、心学 Cittasikkhā、慧学 Paññāsikkhā）",
     "words": [
       {
@@ -17965,7 +17965,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 869,
     "thai": "พระพุทธเจ้าสอนอะไร",
     "romanization": "pʰráʔ-pʰút-tʰáʔ-câaw sɔ̌ɔn ʔà-raj",
-    "chinese": "佛陀教导什么",
+    "chinese": "佛陀教导了什么？",
     "words": [
       {
         "id": "tok_1250",
@@ -18013,7 +18013,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 872,
     "thai": "บทเรียนที่พระพุทธเจ้าสอนให้พวกเราศึกษานั้น",
     "romanization": "bòt rian tʰîi pʰráʔ-pʰút-tʰáʔ-câaw sɔ̌ɔn hâj pʰûak-raw sɯ̀k-sǎa nán",
-    "chinese": "佛陀教导我们修学的课程，",
+    "chinese": "佛陀教导我们要学的功课",
     "words": [
       {
         "id": "tok_1253",
@@ -18133,7 +18133,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 876,
     "thai": "มี 3 บท คือ",
     "romanization": "mii 3 bòt kʰɯɯ",
-    "chinese": "共有三门，即：",
+    "chinese": "有三门，即：",
     "words": [
       {
         "id": "tok_1262",
@@ -18193,7 +18193,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 880,
     "thai": "บทเรียนที่ 1 ชื่อว่า \"ศีลสิกขา\"",
     "romanization": "bòt rian tʰîi 1 cʰɯ̂ɯ wâa sǐin sìk-kʰǎa",
-    "chinese": "第一门课称为“戒学”（Sīlasikkhā），",
+    "chinese": "第一门功课名叫“戒学”，",
     "words": [
       {
         "id": "tok_1266",
@@ -18301,7 +18301,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 883,
     "thai": "คือเรียนเรื่องศีล",
     "romanization": "kʰɯɯ rian rɯ̂aŋ sǐin",
-    "chinese": "即学习持戒的事宜，",
+    "chinese": "也就是探究“戒”，",
     "words": [
       {
         "id": "tok_1274",
@@ -18361,7 +18361,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 888,
     "thai": "หมายถึงว่าทำอย่างไรจิตของเราจะเป็นธรรมดาๆ",
     "romanization": "mǎaj tʰɯ̌ŋ wâa tʰam jàaŋ raj cìt kʰɔ̌ɔŋ raw càʔ pen tʰam-máʔ-daa tʰam-máʔ-daa",
-    "chinese": "意思是怎样让我们的心保持平常普通，",
+    "chinese": "即：怎么做我们的心才会是平平常常的，",
     "words": [
       {
         "id": "tok_1278",
@@ -18493,7 +18493,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 892,
     "thai": "จิตใจของเราจะไม่ถูกกิเลสชั่วหยาบครอบงำ",
     "romanization": "cìt-caj kʰɔ̌ɔŋ raw càʔ mâj tʰùuk kì-lèet cʰûa jàap kʰrɔ̂ɔp-ŋam",
-    "chinese": "我们的心不被粗重的恶劣烦恼所侵袭掌控，",
+    "chinese": "我们的心才不会被粗糙的烦恼杂染控制，",
     "words": [
       {
         "id": "tok_1288",
@@ -18625,7 +18625,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 894,
     "thai": "จนกระทั่งทำความผิด",
     "romanization": "con-krà-tʰâŋ tʰam kʰwaam pʰìt",
-    "chinese": "以致于做出恶行，",
+    "chinese": "以至于",
     "words": [
       {
         "id": "tok_1298",
@@ -18673,7 +18673,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 896,
     "thai": "ล้นออกมาทางกาย",
     "romanization": "lón ʔɔ̀ɔk maa tʰaaŋ kaaj",
-    "chinese": "溢出在身体上，",
+    "chinese": "在身上、",
     "words": [
       {
         "id": "tok_1301",
@@ -18745,7 +18745,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 899,
     "thai": "ทางวาจา",
     "romanization": "tʰaaŋ waa-caa",
-    "chinese": "溢出在言语上。",
+    "chinese": "口上犯错？",
     "words": [
       {
         "id": "tok_1306",
@@ -18781,7 +18781,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 903,
     "thai": "ถ้าเรามีสติคอยรู้ทันจิตใจของเราอยู่เรื่อยๆ",
     "romanization": "tʰâa raw mii sà-tì kʰɔɔj rúu tʰan cìt-caj kʰɔ̌ɔŋ raw jùu rɯ̂aj-rɯ̂aj",
-    "chinese": "如果我们常常有觉性及时知道自己的心，",
+    "chinese": "如果我们有觉性不断及时知道自己的心，",
     "dhammaNote": "以觉性守护戒律：常有觉性及时知道自心，烦恼不溢于身口，即是根律仪戒（Indriyasaṃvarasīla）",
     "words": [
       {
@@ -18914,7 +18914,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 905,
     "thai": "กิเลสครอบงำจิตใจไม่ได้",
     "romanization": "kì-lèet kʰrɔ̂ɔp-ŋam cìt-caj mâj dâaj",
-    "chinese": "烦恼就无法主宰控制心灵，",
+    "chinese": "烦恼杂染控制不了心，",
     "words": [
       {
         "id": "tok_1318",
@@ -18986,7 +18986,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 907,
     "thai": "ไม่ผิดศีลหรอก",
     "romanization": "mâj pʰìt sǐin rɔ̀ɔk",
-    "chinese": "也就不会破戒了。",
+    "chinese": "不会破戒的。",
     "words": [
       {
         "id": "tok_1323",
@@ -19046,7 +19046,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 910,
     "thai": "เช่น ถ้าเรามีสติเรื่อยๆ นะ",
     "romanization": "cʰên tʰâa raw mii sà-tì rɯ̂aj-rɯ̂aj náʔ",
-    "chinese": "例如，如果我们常常有觉性：",
+    "chinese": "比如，如果我们不断有觉性：",
     "words": [
       {
         "id": "tok_1327",
@@ -19130,7 +19130,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 912,
     "thai": "ตามองเห็นรูป",
     "romanization": "taa mɔɔŋ hěn rûup",
-    "chinese": "眼睛看见形色，",
+    "chinese": "眼睛看到画面，",
     "words": [
       {
         "id": "tok_1333",
@@ -19190,7 +19190,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 914,
     "thai": "จิตเรายินดียินร้ายขึ้นมา",
     "romanization": "cìt raw jin-dii jin-ráaj kʰɯ̂n maa",
-    "chinese": "我们的心生起喜欢或讨厌，",
+    "chinese": "心生起满意与不满意，",
     "words": [
       {
         "id": "tok_1337",
@@ -19262,7 +19262,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 916,
     "thai": "เรารู้ทัน",
     "romanization": "raw rúu tʰan",
-    "chinese": "我们及时觉知，",
+    "chinese": "我们及时意识到。",
     "words": [
       {
         "id": "tok_1342",
@@ -19298,7 +19298,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 920,
     "thai": "ความยินดียินร้ายก็คืออภิชชาโทมนัส",
     "romanization": "kʰwaam jin-dii jin-ráaj kɔ̂ɔ kʰɯɯ ʔà-pʰít-cʰaa tʰoo-má-nát",
-    "chinese": "喜欢与讨厌其实就是贪与嗔（Abhijjhā与Domanassa），",
+    "chinese": "满意与不满意",
     "words": [
       {
         "id": "tok_1344",
@@ -19370,7 +19370,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 922,
     "thai": "หรือราคะโทสะนั่นเอง",
     "romanization": "rɯ̌ɯ raa-kʰáʔ tʰoo-sàʔ nân ʔeeŋ",
-    "chinese": "也就是贪欲与嗔恚本身，",
+    "chinese": "其实就是贪与嗔，",
     "words": [
       {
         "id": "tok_1349",
@@ -19430,7 +19430,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 924,
     "thai": "ก็ครอบงำจิตไม่ได้",
     "romanization": "kɔ̂ɔ kʰrɔ̂ɔp-ŋam cìt mâj dâaj",
-    "chinese": "它们就无法掌控心灵，",
+    "chinese": "那么它们就控制不了心，",
     "words": [
       {
         "id": "tok_1353",
@@ -19502,7 +19502,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 928,
     "thai": "จิตก็ไม่ทำผิดศีล",
     "romanization": "cìt kɔ̂ɔ mâj tʰam pʰìt sǐin",
-    "chinese": "心也就不会去犯戒。",
+    "chinese": "于是就不会破戒。",
     "words": [
       {
         "id": "tok_1358",
@@ -19586,7 +19586,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 930,
     "thai": "อย่างเห็นสาวสวยนะ",
     "romanization": "jàaŋ hěn sǎaw sǔaj náʔ",
-    "chinese": "比如看见美丽的女子，",
+    "chinese": "比如看见美女，",
     "words": [
       {
         "id": "tok_1364",
@@ -19658,7 +19658,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 932,
     "thai": "ชอบเขา รักเขา",
     "romanization": "cʰɔ̂ɔp kʰǎw rák kʰǎw",
-    "chinese": "喜欢她、爱慕她，",
+    "chinese": "喜欢她迷恋她，",
     "words": [
       {
         "id": "tok_1369",
@@ -19718,7 +19718,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 937,
     "thai": "มีสติรู้ทันจิตของตัวเองว่านี่มีราคะเกิดขึ้น",
     "romanization": "mii sà-tì rúu tʰan cìt kʰɔ̌ɔŋ tua ʔeeŋ wâa nîi mii raa-kʰáʔ kə̀ət kʰɯ̂n",
-    "chinese": "有觉性及时觉察到自心生起了贪欲，",
+    "chinese": "有觉性及时知道自己的心，知道这是贪心生起了，",
     "words": [
       {
         "id": "tok_1373",
@@ -19874,7 +19874,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 939,
     "thai": "ราคะจะดับไป",
     "romanization": "raa-kʰáʔ càʔ dàp paj",
-    "chinese": "贪欲便会熄灭，",
+    "chinese": "贪心就会灭去，",
     "words": [
       {
         "id": "tok_1385",
@@ -19934,7 +19934,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 942,
     "thai": "ก็ไม่ไปหลอกไปลวงอะไรเขาแล้ว",
     "romanization": "kɔ̂ɔ mâj paj lɔ̀ɔk paj luaŋ ʔà-raj kʰǎw lɛ́ɛw",
-    "chinese": "也就不再去欺骗或调戏对方，",
+    "chinese": "就不会去欺骗或者诱惑对方，",
     "words": [
       {
         "id": "tok_1389",
@@ -20054,7 +20054,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 945,
     "thai": "ไม่ทำผิดศีล",
     "romanization": "mâj tʰam pʰìt sǐin",
-    "chinese": "不会去犯戒。",
+    "chinese": "于是不会破戒；",
     "words": [
       {
         "id": "tok_1398",
@@ -20114,7 +20114,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 946,
     "thai": "โกรธเขาขึ้นมา",
     "romanization": "kròot kʰǎw kʰɯ̂n maa",
-    "chinese": "对别人生起愤怒，",
+    "chinese": "生起气来，",
     "words": [
       {
         "id": "tok_1402",
@@ -20174,7 +20174,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 948,
     "thai": "อยากฆ่าเขา",
     "romanization": "jàak kʰâa kʰǎw",
-    "chinese": "想要杀死对方，",
+    "chinese": "想要杀人，",
     "words": [
       {
         "id": "tok_1406",
@@ -20222,7 +20222,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 952,
     "thai": "มีสติรู้ทันลงไปที่ใจของตัวเองที่กำลังโกรธอยู่",
     "romanization": "mii sà-tì rúu tʰan loŋ paj tʰîi caj kʰɔ̌ɔŋ tua ʔeeŋ tʰîi kam-laŋ kròot jùu",
-    "chinese": "带着觉性及时照见自心正在生气，",
+    "chinese": "有觉性及时知道自己的心正在生气，",
     "words": [
       {
         "id": "tok_1409",
@@ -20390,7 +20390,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 954,
     "thai": "พอมีสติรู้ทันนะ",
     "romanization": "pʰɔɔ mii sà-tì rúu tʰan náʔ",
-    "chinese": "一旦及时觉察到，",
+    "chinese": "一旦有觉性及时知道，",
     "words": [
       {
         "id": "tok_1422",
@@ -20450,7 +20450,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 957,
     "thai": "ความโกรธก็ครอบงำจิตใจไม่ได้",
     "romanization": "kʰwaam kròot kɔ̂ɔ kʰrɔ̂ɔp-ŋam cìt-caj mâj dâaj",
-    "chinese": "嗔怒就无法掌控内心，",
+    "chinese": "生气则控制不了心，",
     "words": [
       {
         "id": "tok_1426",
@@ -20546,7 +20546,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 959,
     "thai": "มันก็ไม่ฆ่าใคร",
     "romanization": "man kɔ̂ɔ mâj kʰâa kʰraj",
-    "chinese": "它也就不会去杀生害命，",
+    "chinese": "就不会杀人、",
     "words": [
       {
         "id": "tok_1433",
@@ -20618,7 +20618,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 962,
     "thai": "ไม่ตีใคร ไม่ด่าใคร",
     "romanization": "mâj tii kʰraj mâj dàa kʰraj",
-    "chinese": "不去殴打他人，不辱骂任何人。",
+    "chinese": "打人、骂人。",
     "words": [
       {
         "id": "tok_1438",
@@ -20702,7 +20702,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 964,
     "thai": "ถ้าเรามีสติอยู่",
     "romanization": "tʰâa raw mii sà-tì jùu",
-    "chinese": "只要我们常常保有觉性，",
+    "chinese": "如果我们有觉性在，",
     "words": [
       {
         "id": "tok_1444",
@@ -20762,7 +20762,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 966,
     "thai": "ศีลจะเกิดขึ้น",
     "romanization": "sǐin càʔ kə̀ət kʰɯ̂n",
-    "chinese": "戒德便会自然生起，",
+    "chinese": "就会生起戒，",
     "words": [
       {
         "id": "tok_1448",
@@ -20822,7 +20822,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 969,
     "thai": "จิตใจเราจะเป็นปกติธรรมดา",
     "romanization": "cìt-caj raw càʔ pen pà-kà-tì tʰam-máʔ-daa",
-    "chinese": "我们的心就会安住于平常正常。",
+    "chinese": "我们的心就会是正常的、自然的，",
     "words": [
       {
         "id": "tok_1452",
@@ -20906,7 +20906,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 972,
     "thai": "แต่ถ้ายังไม่มีศีลที่เกิดจากการสำรวมอินทรีย์",
     "romanization": "tɛ̀ɛ tʰâa jaŋ mâj mii sǐin tʰîi kə̀ət càak kaan sǎm-ruam ʔin-sii",
-    "chinese": "但若还没有由守护诸根而生的戒，",
+    "chinese": "但若没有这种",
     "words": [
       {
         "id": "tok_1458",
@@ -21050,7 +21050,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 976,
     "thai": "ที่เรียกว่าอินทรียสังวรศีล",
     "romanization": "tʰîi rîak wâa ʔin-tʰríi-jáʔ-sǎŋ-wɔɔn sǐin",
-    "chinese": "即所谓的“根律仪戒”（Indriyasaṃvarasīla），",
+    "chinese": "称之为“根律仪戒”的戒，",
     "words": [
       {
         "id": "tok_1469",
@@ -21122,7 +21122,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 978,
     "thai": "อย่างนี้ก็มีศีลธรรมดาไปก่อน",
     "romanization": "jàaŋ níi kɔ̂ɔ mii sǐin tʰam-máʔ-daa paj kɔ̀ɔn",
-    "chinese": "那就先持守通常的规矩戒律，",
+    "chinese": "那就先去培养普通戒，",
     "words": [
       {
         "id": "tok_1474",
@@ -21206,7 +21206,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 983,
     "thai": "ให้ตั้งใจรักษาศีล 5 ศีล 8 ตามโอกาสนะ",
     "romanization": "hâj tâŋ-caj rák-sǎa sǐin 5 sǐin 8 taam ʔoo-kàat náʔ",
-    "chinese": "随缘下定决心持守五戒或八戒。",
+    "chinese": "要用心持五戒，适时持持八戒。",
     "words": [
       {
         "id": "tok_1480",
@@ -21338,7 +21338,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 987,
     "thai": "ฉะนั้นศีลถือเป็นปัจจัยของสมาธิ",
     "romanization": "cʰàʔ-nán sǐin tʰɯ̌ɯ pen pàt-caj kʰɔ̌ɔŋ sà-maa-tʰí",
-    "chinese": "因此戒是得定的近因与助缘，",
+    "chinese": "因此，戒是禅定的资粮，",
     "words": [
       {
         "id": "tok_1490",
@@ -21434,7 +21434,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 997,
     "thai": "เป็นพื้นฐานทำให้ทำสมาธิได้ง่าย",
     "romanization": "pen pʰɯ́ɯn-tʰǎan tʰam hâj tʰam sà-maa-tʰí dâaj ŋâaj",
-    "chinese": "是让修习禅定变得容易的基础。",
+    "chinese": "有戒作为基础会让禅定的训练更容易。",
     "words": [
       {
         "id": "tok_1497",
@@ -21530,7 +21530,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1002,
     "thai": "บทเรียนที่ 2 ชื่อว่า \"จิตตสิกขา\"",
     "romanization": "bòt rian tʰîi 2 cʰɯ̂ɯ wâa cìt-tà-sìk-kʰǎa",
-    "chinese": "第二门课称为“心学”（Cittasikkhā），",
+    "chinese": "第二门功课，称之为“心学”，",
     "dhammaNote": "心学（Cittasikkhā）：分辨世间善心、奢摩他善心与毗钵舍那大善智相应心",
     "words": [
       {
@@ -21627,7 +21627,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1005,
     "thai": "ชื่อมันก็บอกแล้วว่าเรียนเรื่องจิต",
     "romanization": "cʰɯ̂ɯ man kɔ̂ɔ bɔ̀ɔk lɛ́ɛw wâa rian rɯ̂aŋ cìt",
-    "chinese": "顾名思义就是学习关于心的功课。",
+    "chinese": "字面上就已经清楚地表达了“探究的对象是心”。",
     "words": [
       {
         "id": "tok_1511",
@@ -21747,7 +21747,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1009,
     "thai": "เราจะเรียนให้รู้ความจริงว่าจิตชนิดไหนเป็นกุศล",
     "romanization": "raw càʔ rian hâj rúu kʰwaam ciŋ wâa cìt cʰá-nít nǎj pen kù-sǒn",
-    "chinese": "我们要学习知道何种心是善心，",
+    "chinese": "我们要探究直到了解事实：哪类心是善的，",
     "words": [
       {
         "id": "tok_1520",
@@ -21891,7 +21891,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1012,
     "thai": "จิตชนิดไหนเป็นอกุศล",
     "romanization": "cìt cʰá-nít nǎj pen ʔà-kù-sǒn",
-    "chinese": "何种心是不善心。",
+    "chinese": "哪类心是不善的。",
     "words": [
       {
         "id": "tok_1531",
@@ -21963,7 +21963,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1015,
     "thai": "จิตที่เป็นกุศลก็มีหลายแบบ",
     "romanization": "cìt tʰîi pen kù-sǒn kɔ̂ɔ mii lǎaj bɛ̀ɛp",
-    "chinese": "善心也有很多种：",
+    "chinese": "善心还分好几种情况，",
     "words": [
       {
         "id": "tok_1536",
@@ -22059,7 +22059,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1018,
     "thai": "เป็นกุศลทั่วๆ ไปที่อยู่กับโลก",
     "romanization": "pen kù-sǒn tʰûa-tʰûa paj tʰîi jùu kàp lôok",
-    "chinese": "有与世间打交道的世间普通善心，",
+    "chinese": "属于普通的世间善心，",
     "words": [
       {
         "id": "tok_1543",
@@ -22167,7 +22167,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1022,
     "thai": "หรือเป็นจิตที่เป็นกุศลที่ใช้ทำสมถะ",
     "romanization": "rɯ̌ɯ pen cìt tʰîi pen kù-sǒn tʰîi cʰáj tʰam sà-mà-tʰàʔ",
-    "chinese": "或是用来修习奢摩他（止禅）的善心，",
+    "chinese": "还是用于修习奢摩他的善心，",
     "words": [
       {
         "id": "tok_1551",
@@ -22299,7 +22299,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1026,
     "thai": "หรือเป็นจิตที่เป็นกุศลที่จะใช้ทำวิปัสสนา",
     "romanization": "rɯ̌ɯ pen cìt tʰîi pen kù-sǒn tʰîi càʔ cʰáj tʰam wí-pàt-sà-naa",
-    "chinese": "或是用来修习毗钵舍那（内观）的善心。",
+    "chinese": "还是用于修习毗钵舍那的善心。",
     "words": [
       {
         "id": "tok_1561",
@@ -22425,7 +22425,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_1571",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -22443,7 +22443,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1029,
     "thai": "เราต้องเรียนไปจนกระทั่งเรารู้ความจริง",
     "romanization": "raw tɔ̂ŋ rian paj con-krà-tʰâŋ raw rúu kʰwaam ciŋ",
-    "chinese": "我们必须持续修学直到通达实相。",
+    "chinese": "我们必须去探究，直到了解事实。",
     "words": [
       {
         "id": "tok_1572",
@@ -22551,7 +22551,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1032,
     "thai": "จิตที่เป็นมหากุศล",
     "romanization": "cìt tʰîi pen má-hǎa kù-sǒn",
-    "chinese": "真正的大善心（Mahā-kusala-citta），",
+    "chinese": "真正的大善心，",
     "words": [
       {
         "id": "tok_1580",
@@ -22623,7 +22623,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1034,
     "thai": "จิตที่ใช้ทำวิปัสสนาจริงๆ",
     "romanization": "cìt tʰîi cʰáj tʰam wí-pàt-sà-naa ciŋ ciŋ",
-    "chinese": "真正用来修习毗钵舍那的心，",
+    "chinese": "用于修习毗钵舍那的大善心，",
     "words": [
       {
         "id": "tok_1585",
@@ -22677,7 +22677,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_1589",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -22707,7 +22707,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1037,
     "thai": "มันจะเป็นมหากุศลญาณสัมปยุต",
     "romanization": "man càʔ pen má-hǎa kù-sǒn jaan sǎm-pà-jút",
-    "chinese": "必然是“大善智相应心”（Mahā-kusala ñāṇa-sampayutta），",
+    "chinese": "必须是与智相应、",
     "words": [
       {
         "id": "tok_1591",
@@ -22803,7 +22803,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1039,
     "thai": "คือประกอบด้วยปัญญา",
     "romanization": "kʰɯɯ prà-kɔ̀ɔp dûaj pan-jaa",
-    "chinese": "即与智慧俱起的心，",
+    "chinese": "即带有智慧、",
     "words": [
       {
         "id": "tok_1598",
@@ -22863,7 +22863,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1042,
     "thai": "อสังขาริกัง คือเกิดขึ้นเอง",
     "romanization": "ʔà-sǎŋ-kʰǎa-rí-kaŋ kʰɯɯ kə̀ət kʰɯ̂n ʔeeŋ",
-    "chinese": "“无行”（Asaṅkhārikaṃ），即自发独立生起。",
+    "chinese": "无行的大善心，即自行生起的大善心，",
     "words": [
       {
         "id": "tok_1602",
@@ -22935,7 +22935,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1049,
     "thai": "ต้องเป็นจิตที่เกิดเองถึงจะมีกำลังกล้า",
     "romanization": "tɔ̂ŋ pen cìt tʰîi kə̀ət ʔeeŋ tʰɯ̌ŋ càʔ mii kam-laŋ klâa",
-    "chinese": "必须是自然自发生起的心才有强健的力量，",
+    "chinese": "必须是自行生起的，力道才会强劲。",
     "words": [
       {
         "id": "tok_1607",
@@ -23079,7 +23079,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1052,
     "thai": "ฉะนั้นเราต้องรู้ไปนะ",
     "romanization": "cʰàʔ-nán raw tɔ̂ŋ rúu paj náʔ",
-    "chinese": "所以我们必须深入了知。",
+    "chinese": "因此，我们必须去了解、",
     "words": [
       {
         "id": "tok_1618",
@@ -23163,7 +23163,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1054,
     "thai": "ต้องเรียนว่า",
     "romanization": "tɔ̂ŋ rian wâa",
-    "chinese": "必须学习的是：",
+    "chinese": "去探究：",
     "words": [
       {
         "id": "tok_1624",
@@ -23211,7 +23211,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1058,
     "thai": "ทำอย่างไรเราจะเกิดจิตซึ่งมีกำลังกุศลแก่กล้า",
     "romanization": "tʰam jàaŋ raj raw càʔ kə̀ət cìt sɯ̂ŋ mii kam-laŋ kù-sǒn kɛ̀ɛ-klâa",
-    "chinese": "怎样才能生起力量刚健的善心？",
+    "chinese": "怎么做我们才能生起力道强劲的善心？",
     "words": [
       {
         "id": "tok_1627",
@@ -23355,7 +23355,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1061,
     "thai": "ทำอย่างไรสติจะเกิดได้เอง",
     "romanization": "tʰam jàaŋ raj sà-tì càʔ kə̀ət dâaj ʔeeŋ",
-    "chinese": "怎样觉性才能自动自发生起？",
+    "chinese": "怎么做觉性会自行生起？",
     "words": [
       {
         "id": "tok_1638",
@@ -23451,7 +23451,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1065,
     "thai": "เราต้องรู้ว่าสติเกิดจากอะไร",
     "romanization": "raw tɔ̂ŋ rúu wâa sà-tì kə̀ət càak ʔà-raj",
-    "chinese": "我们必须知道觉性从何而来。",
+    "chinese": "我们必须了解：觉性源自于什么？",
     "words": [
       {
         "id": "tok_1645",
@@ -23559,7 +23559,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1069,
     "thai": "สติเกิดจากจิรสัญญา",
     "romanization": "sà-tì kə̀ət càak cì-rá-sǎn-jaa",
-    "chinese": "觉性生于“稳固的想”（Cira-saññā），",
+    "chinese": "觉性源自于牢固的想蕴，",
     "dhammaNote": "觉性的近因：稳固的想（Cira-saññā），心能准确牢记身心现象的实相状态，觉性自会独立自发生起",
     "words": [
       {
@@ -23620,7 +23620,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1071,
     "thai": "แปลว่า",
     "romanization": "plɛɛ wâa",
-    "chinese": "意思是：",
+    "chinese": "意思是",
     "words": [
       {
         "id": "tok_1657",
@@ -23656,7 +23656,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1076,
     "thai": "การที่จิตจำสภาวธรรมได้แม่นยำ",
     "romanization": "kaan tʰîi cìt cam sà-pʰaa-wáʔ-tʰam dâaj mɛ̂n-jam",
-    "chinese": "心能准确牢记各自身心实相状态。",
+    "chinese": "心能够牢记境界。",
     "words": [
       {
         "id": "tok_1659",
@@ -23752,7 +23752,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1079,
     "thai": "ในพระอภิธรรมจะบอกว่า",
     "romanization": "naj pʰrá ʔà-pʰí-tʰam càʔ bɔ̀ɔk wâa",
-    "chinese": "阿毗达摩中指出：",
+    "chinese": "据阿毗达摩记载：",
     "words": [
       {
         "id": "tok_1666",
@@ -23824,7 +23824,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1081,
     "thai": "การที่จิตจำสภาวธรรม",
     "romanization": "kaan tʰîi cìt cam sà-pʰaa-wáʔ-tʰam",
-    "chinese": "心能够准确忆持实相状态，",
+    "chinese": "心能够牢记",
     "words": [
       {
         "id": "tok_1671",
@@ -23896,7 +23896,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1084,
     "thai": "คือรูปธรรมและนามธรรมได้แม่นยำ",
     "romanization": "kʰɯɯ rûup-páʔ-tʰam lɛ́ naam-máʔ-tʰam dâaj mɛ̂n-jam",
-    "chinese": "即色法与名法的实相，",
+    "chinese": "名色的境界",
     "words": [
       {
         "id": "tok_1676",
@@ -23980,7 +23980,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1089,
     "thai": "เป็นเหตุใกล้ให้เกิดสติ",
     "romanization": "pen hèet klâj hâj kə̀ət sà-tì",
-    "chinese": "这正是生起觉性的近因（Padaṭṭhāna）。",
+    "chinese": "是生起觉性的近因。",
     "words": [
       {
         "id": "tok_1682",
@@ -24064,7 +24064,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1091,
     "thai": "หลวงพ่อจะสอนให้หัดดูสภาวะ",
     "romanization": "lǔaŋ-pʰɔ̂ɔ càʔ sɔ̌ɔn hâj hàt duu sà-pʰaa-wáʔ",
-    "chinese": "隆波教导我们要练习观察实相状态：",
+    "chinese": "隆波会教导我们要去练习观察境界，",
     "words": [
       {
         "id": "tok_1688",
@@ -24184,7 +24184,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1095,
     "thai": "ร่างกายเคลื่อนไหว",
     "romanization": "râaŋ-kaaj kʰlɯ̂an-wǎj",
-    "chinese": "身体动，",
+    "chinese": "身体运动，",
     "words": [
       {
         "id": "tok_1696",
@@ -24220,7 +24220,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1097,
     "thai": "คอยรู้สึก;",
     "romanization": "kʰɔɔj rúu-sɯ̀k",
-    "chinese": "常常觉知；",
+    "chinese": "要感觉；",
     "words": [
       {
         "id": "tok_1698",
@@ -24256,7 +24256,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1100,
     "thai": "หายใจออก รู้สึก;",
     "romanization": "hǎaj-caj ʔɔ̀ɔk rúu-sɯ̀k",
-    "chinese": "呼气，觉知；",
+    "chinese": "呼气，感觉；",
     "words": [
       {
         "id": "tok_1700",
@@ -24304,7 +24304,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1103,
     "thai": "หายใจเข้า รู้สึก;",
     "romanization": "hǎaj-caj kʰâw rúu-sɯ̀k",
-    "chinese": "吸气，觉知；",
+    "chinese": "吸气，感觉；",
     "words": [
       {
         "id": "tok_1703",
@@ -24352,7 +24352,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1105,
     "thai": "คู้ รู้สึก;",
     "romanization": "kʰúu rúu-sɯ̀k",
-    "chinese": "屈曲，觉知；",
+    "chinese": "屈，感觉；",
     "words": [
       {
         "id": "tok_1706",
@@ -24388,7 +24388,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1108,
     "thai": "เหยียด รู้สึก;",
     "romanization": "jìat rúu-sɯ̀k",
-    "chinese": "伸展，觉知；",
+    "chinese": "伸，感觉；",
     "words": [
       {
         "id": "tok_1708",
@@ -24424,7 +24424,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1110,
     "thai": "พอง รู้สึก;",
     "romanization": "pʰɔɔŋ rúu-sɯ̀k",
-    "chinese": "腹部隆起，觉知；",
+    "chinese": "膨胀，感觉；",
     "words": [
       {
         "id": "tok_1710",
@@ -24460,7 +24460,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1113,
     "thai": "ยุบ รู้สึก.",
     "romanization": "jùp rúu-sɯ̀k",
-    "chinese": "腹部收缩，觉知；",
+    "chinese": "收缩，感觉；",
     "words": [
       {
         "id": "tok_1712",
@@ -24496,7 +24496,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1114,
     "thai": "เป็นสุขเป็นทุกข์",
     "romanization": "pen sùk pen tʰúk",
-    "chinese": "乐或苦，",
+    "chinese": "是苦是乐，",
     "words": [
       {
         "id": "tok_1714",
@@ -24544,7 +24544,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1116,
     "thai": "รู้สึก.",
     "romanization": "rúu-sɯ̀k",
-    "chinese": "去觉知；",
+    "chinese": "感觉；",
     "words": [
       {
         "id": "tok_1717",
@@ -24568,7 +24568,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1118,
     "thai": "โลภ โกรธ หลง ขึ้นมา;",
     "romanization": "lôop kròot lǒŋ kʰɯ̂n maa",
-    "chinese": "贪、嗔、痴生起，",
+    "chinese": "贪嗔痴起来了，感觉；",
     "words": [
       {
         "id": "tok_1718",
@@ -24640,7 +24640,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1121,
     "thai": "ไม่โลภ ไม่โกรธ ไม่หลง ขึ้นมา;",
     "romanization": "mâj lôop mâj kròot mâj lǒŋ kʰɯ̂n maa",
-    "chinese": "无贪、无嗔、无痴生起，",
+    "chinese": "不贪不嗔不痴起来了，",
     "words": [
       {
         "id": "tok_1723",
@@ -24748,7 +24748,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1123,
     "thai": "คอยรู้สึก.",
     "romanization": "kʰɔɔj rúu-sɯ̀k",
-    "chinese": "常常去觉知。",
+    "chinese": "感觉；",
     "words": [
       {
         "id": "tok_1731",
@@ -24784,7 +24784,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1124,
     "thai": "รู้สึกอยู่ในกาย",
     "romanization": "rúu-sɯ̀k jùu naj kaaj",
-    "chinese": "觉知在身体里，",
+    "chinese": "感觉身，",
     "words": [
       {
         "id": "tok_1733",
@@ -24844,7 +24844,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1126,
     "thai": "รู้สึกอยู่ในใจ",
     "romanization": "rúu-sɯ̀k jùu naj caj",
-    "chinese": "觉知在心灵里，",
+    "chinese": "感觉心，",
     "words": [
       {
         "id": "tok_1737",
@@ -24904,7 +24904,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1129,
     "thai": "รู้สึกไปเรื่อยๆ.",
     "romanization": "rúu-sɯ̀k paj rɯ̂aj-rɯ̂aj",
-    "chinese": "持续不断地去觉知。",
+    "chinese": "不断地感觉。",
     "words": [
       {
         "id": "tok_1741",
@@ -24940,7 +24940,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1131,
     "thai": "ทีแรกยังไม่มีสติหรอก",
     "romanization": "tʰii rɛ̂ɛk jaŋ mâj mii sà-tì rɔ̀ɔk",
-    "chinese": "起初觉性还不会自己生起，",
+    "chinese": "起先还不会有觉性的，",
     "words": [
       {
         "id": "tok_1743",
@@ -25012,7 +25012,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1133,
     "thai": "คอยตามรู้สึกไปเรื่อยๆ",
     "romanization": "kʰɔɔj taam rúu-sɯ̀k paj rɯ̂aj-rɯ̂aj",
-    "chinese": "只是常常跟随着去觉知，",
+    "chinese": "但不断地紧随着去觉知，",
     "words": [
       {
         "id": "tok_1748",
@@ -25072,7 +25072,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1135,
     "thai": "ตามรู้ไปเรื่อย.",
     "romanization": "taam rúu paj rɯ̂aj",
-    "chinese": "持续尾随觉知。",
+    "chinese": "紧随着去知道；",
     "words": [
       {
         "id": "tok_1752",
@@ -25120,7 +25120,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1138,
     "thai": "ร่างกายเคลื่อนไหวนะ",
     "romanization": "râaŋ-kaaj kʰlɯ̂an-wǎj náʔ",
-    "chinese": "身体动弹，",
+    "chinese": "身体移动，",
     "words": [
       {
         "id": "tok_1755",
@@ -25168,7 +25168,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1140,
     "thai": "เผลอเคลื่อนไหวไปก่อน",
     "romanization": "pʰlə̌ə kʰlɯ̂an-wǎj paj kɔ̀ɔn",
-    "chinese": "先是不自觉地动了，",
+    "chinese": "先无意识地移动，",
     "words": [
       {
         "id": "tok_1758",
@@ -25228,7 +25228,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1142,
     "thai": "แล้วรู้สึกตัว",
     "romanization": "lɛ́ɛw rúu-sɯ̀k-tua",
-    "chinese": "然后觉知到了：",
+    "chinese": "然后觉知自己：",
     "words": [
       {
         "id": "tok_1762",
@@ -25264,7 +25264,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1143,
     "thai": "อ้าว",
     "romanization": "ʔâaw",
-    "chinese": "啊！",
+    "chinese": "嗷，",
     "words": [
       {
         "id": "tok_1764",
@@ -25288,7 +25288,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1146,
     "thai": "เมื่อกี้เผลอไปเคลื่อนไหว.",
     "romanization": "mɯ̂a-kîi pʰlə̌ə paj kʰlɯ̂an-wǎj",
-    "chinese": "刚才无意中动了。",
+    "chinese": "刚才走神去移动了；",
     "words": [
       {
         "id": "tok_1765",
@@ -25348,7 +25348,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1147,
     "thai": "โลภไปก่อน",
     "romanization": "lôop paj kɔ̀ɔn",
-    "chinese": "先起贪了，",
+    "chinese": "先贪了，",
     "words": [
       {
         "id": "tok_1769",
@@ -25396,7 +25396,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1149,
     "thai": "แล้วรู้สึกตัว",
     "romanization": "lɛ́ɛw rúu-sɯ̀k-tua",
-    "chinese": "然后觉知到了：",
+    "chinese": "然后觉知自己：",
     "words": [
       {
         "id": "tok_1772",
@@ -25432,7 +25432,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1152,
     "thai": "อ้าว เมื่อกี้เผลอไปโลภ.",
     "romanization": "ʔâaw mɯ̂a-kîi pʰlə̌ə paj lôop",
-    "chinese": "哎呀，刚才无意中起贪了。",
+    "chinese": "嗷，刚才走神去贪了；",
     "words": [
       {
         "id": "tok_1774",
@@ -25504,7 +25504,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1154,
     "thai": "ใจลอยไปคิดก่อน",
     "romanization": "caj-lɔɔj paj kʰít kɔ̀ɔn",
-    "chinese": "先是走神去想了，",
+    "chinese": "心先走神去想了，",
     "words": [
       {
         "id": "tok_1779",
@@ -25564,7 +25564,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1155,
     "thai": "แล้วรู้สึกตัว",
     "romanization": "lɛ́ɛw rúu-sɯ̀k-tua",
-    "chinese": "然后觉知到了：",
+    "chinese": "然后觉知自己，",
     "words": [
       {
         "id": "tok_1783",
@@ -25600,7 +25600,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1161,
     "thai": "รู้ว่า เออ เมื่อกี้หลงไปคิดแล้ว.",
     "romanization": "rúu wâa ʔəə mɯ̂a-kîi lǒŋ paj kʰít lɛ́ɛw",
-    "chinese": "知道“哦，刚才走神去想了”。",
+    "chinese": "意识到刚才迷失去想了。",
     "words": [
       {
         "id": "tok_1785",
@@ -25708,7 +25708,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1164,
     "thai": "การที่จิตมันเห็นซ้ำแล้วซ้ำอีก",
     "romanization": "kaan tʰîi cìt man hěn sám lɛ́ɛw sám ʔìik",
-    "chinese": "心如此一遍又一遍地重复照见，",
+    "chinese": "随着心一而再再而三地看见，",
     "words": [
       {
         "id": "tok_1793",
@@ -25828,7 +25828,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1168,
     "thai": "ในที่สุดมันจะจำสภาวะได้.",
     "romanization": "naj tʰîi sùt man càʔ cam sà-pʰaa-wáʔ dâaj",
-    "chinese": "最终心就能准确记住那种实相状态。",
+    "chinese": "最终能够记得境界；",
     "words": [
       {
         "id": "tok_1802",
@@ -25912,7 +25912,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1170,
     "thai": "พอมันจำสภาวะได้นะ",
     "romanization": "pʰɔɔ man cam sà-pʰaa-wáʔ dâaj náʔ",
-    "chinese": "一旦心记住了那种状态，",
+    "chinese": "一旦能够记得境界，",
     "words": [
       {
         "id": "tok_1808",
@@ -25984,7 +25984,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1173,
     "thai": "ต่อไปสติจะเกิดเอง",
     "romanization": "tɔ̀ɔ paj sà-tì càʔ kə̀ət ʔeeŋ",
-    "chinese": "接下来觉性就会自动自发生起，",
+    "chinese": "接下来觉性就会",
     "words": [
       {
         "id": "tok_1813",
@@ -26068,7 +26068,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1176,
     "thai": "โดยไม่ต้องจูงใจให้เกิด.",
     "romanization": "dooj mâj tɔ̂ŋ cuuŋ-caj hâj kə̀ət",
-    "chinese": "无须再去刻意造作诱导。",
+    "chinese": "不请自来。",
     "words": [
       {
         "id": "tok_1819",
@@ -26152,7 +26152,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1180,
     "thai": "สติคือความระลึกได้ถึงความมีอยู่ของกาย",
     "romanization": "sà-tì kʰɯɯ kʰwaam rá-lɯ́k dâaj tʰɯ̌ŋ kʰwaam mii jùu kʰɔ̌ɔŋ kaaj",
-    "chinese": "觉性即是对身体存在的忆念省察，",
+    "chinese": "觉性，即能够感觉到身的存在，",
     "words": [
       {
         "id": "tok_1825",
@@ -26272,7 +26272,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1189,
     "thai": "ระลึกได้ถึงความมีอยู่ของใจ.",
     "romanization": "rá-lɯ́k dâaj tʰɯ̌ŋ kʰwaam mii jùu kʰɔ̌ɔŋ caj",
-    "chinese": "对心灵存在的忆念省察。",
+    "chinese": "能够感觉到心的存在。",
     "words": [
       {
         "id": "tok_1834",
@@ -26380,7 +26380,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1192,
     "thai": "สติที่เกิดจากการจงใจทำให้เกิด",
     "romanization": "sà-tì tʰîi kə̀ət càak kaan coŋ-caj tʰam hâj kə̀ət",
-    "chinese": "刻意造作出来的觉性，",
+    "chinese": "源自于刻意而生起的觉性，",
     "dhammaNote": "刻意造作之觉知属于奢摩他：长时聚焦锁定所缘为禅那与定境，内观需自然自发之觉性",
     "words": [
       {
@@ -26489,7 +26489,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1196,
     "thai": "สติอย่างนี้ใช้ไม่ได้จริงในการทำวิปัสสนา",
     "romanization": "sà-tì jàaŋ níi cʰáj mâj dâaj ciŋ naj kaan tʰam wí-pàt-sà-naa",
-    "chinese": "这样的觉性在修习毗钵舍那中无法真正派上用场，",
+    "chinese": "无法用于毗钵舍那的修行，",
     "words": [
       {
         "id": "tok_1850",
@@ -26603,7 +26603,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_1859",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -26621,7 +26621,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1199,
     "thai": "แต่ใช้ทำสมถะได้",
     "romanization": "tɛ̀ɛ cʰáj tʰam sà-mà-tʰàʔ dâaj",
-    "chinese": "但却可以用来修习奢摩他（止禅），",
+    "chinese": "但是可用于奢摩他的修行。",
     "words": [
       {
         "id": "tok_1860",
@@ -26693,7 +26693,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1200,
     "thai": "เช่น",
     "romanization": "cʰên",
-    "chinese": "例如：",
+    "chinese": "比如：",
     "words": [
       {
         "id": "tok_1865",
@@ -26717,7 +26717,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1203,
     "thai": "เราจะรู้ลมหายใจ",
     "romanization": "raw càʔ rúu lom hǎaj-caj",
-    "chinese": "我们要觉知呼吸，",
+    "chinese": "我们要观呼吸，",
     "words": [
       {
         "id": "tok_1866",
@@ -26789,7 +26789,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1206,
     "thai": "เราก็กำหนดจิตเอาไว้กับลมหายใจ",
     "romanization": "raw kɔ̂ɔ kam-nòt cìt ʔaw wáj kàp lom hǎaj-caj",
-    "chinese": "我们就把心紧系在呼吸上，",
+    "chinese": "心专注在呼吸上，",
     "words": [
       {
         "id": "tok_1871",
@@ -26909,7 +26909,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1209,
     "thai": "ไม่ให้ลืมลมหายใจเลย.",
     "romanization": "mâj hâj lɯɯm lom hǎaj-caj ləəj",
-    "chinese": "绝不忘失呼吸；",
+    "chinese": "不让忘记呼吸；",
     "words": [
       {
         "id": "tok_1880",
@@ -26993,7 +26993,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1211,
     "thai": "เราจะดูท้องพองยุบ",
     "romanization": "raw càʔ duu tʰɔ́ɔŋ pʰɔɔŋ jùp",
-    "chinese": "我们要观照腹部起伏，",
+    "chinese": "观腹部升降，",
     "words": [
       {
         "id": "tok_1886",
@@ -27077,7 +27077,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1214,
     "thai": "เรากำหนดจิตจ่อลงไปที่ท้อง",
     "romanization": "raw kam-nòt cìt cɔ̀ɔ loŋ paj tʰîi tʰɔ́ɔŋ",
-    "chinese": "我们就把心紧紧锁定在肚子上，",
+    "chinese": "心紧盯着腹部，",
     "words": [
       {
         "id": "tok_1892",
@@ -27185,7 +27185,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1216,
     "thai": "ไม่ให้ลืมท้องเลย.",
     "romanization": "mâj hâj lɯɯm tʰɔ́ɔŋ ləəj",
-    "chinese": "绝不忘失肚子。",
+    "chinese": "不让忘记腹部；",
     "words": [
       {
         "id": "tok_1900",
@@ -27257,7 +27257,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1217,
     "thai": "เราจะเดินจงกรม",
     "romanization": "raw càʔ dəən coŋ-krom",
-    "chinese": "我们要去经行行禅，",
+    "chinese": "经行时，",
     "words": [
       {
         "id": "tok_1905",
@@ -27305,7 +27305,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1219,
     "thai": "ยกเท้าย่างเท้า",
     "romanization": "jók tʰáaw jâaŋ tʰáaw",
-    "chinese": "抬脚迈步，",
+    "chinese": "抬脚迈步，我们以觉性",
     "words": [
       {
         "id": "tok_1908",
@@ -27365,7 +27365,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1222,
     "thai": "เราเอาสติจ่อลงไปที่เท้า",
     "romanization": "raw ʔaw sà-tì cɔ̀ɔ loŋ paj tʰîi tʰáaw",
-    "chinese": "我们把觉知死死盯在脚上，",
+    "chinese": "盯着脚，觉知不断，",
     "words": [
       {
         "id": "tok_1912",
@@ -27473,7 +27473,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1224,
     "thai": "ไม่ขาดสติเลย.",
     "romanization": "mâj kʰàat sà-tì ləəj",
-    "chinese": "觉知丝毫没有断开；",
+    "chinese": "一直处在觉知之中；",
     "words": [
       {
         "id": "tok_1920",
@@ -27521,7 +27521,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1227,
     "thai": "เท้ากระดิก กิ๊กๆ กิ๊กๆ รู้หมด.",
     "romanization": "tʰáaw krà-dìk kík-kík kík-kík rúu mòt",
-    "chinese": "脚微微动弹，每一个微细动作全都知晓。",
+    "chinese": "脚微微动一下也全都知道。",
     "words": [
       {
         "id": "tok_1923",
@@ -27605,7 +27605,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1229,
     "thai": "จะหยิบขวดน้ำนี่",
     "romanization": "càʔ jìp kʰùat náam nîi",
-    "chinese": "拿水瓶的时候，",
+    "chinese": "要去取这个水杯，",
     "words": [
       {
         "id": "tok_1929",
@@ -27677,7 +27677,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1231,
     "thai": "กิ๊กๆ กิ๊กๆ",
     "romanization": "kík-kík kík-kík",
-    "chinese": "一点一点动，",
+    "chinese": "一点点动，",
     "words": [
       {
         "id": "tok_1934",
@@ -27713,7 +27713,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1233,
     "thai": "เห็นเหมือนรูปการ์ตูนนะ",
     "romanization": "hěn mɯ̌an rûup kaa-tuun náʔ",
-    "chinese": "看到就像卡通动画一格一格一样，",
+    "chinese": "像看着动画片，",
     "words": [
       {
         "id": "tok_1936",
@@ -27785,7 +27785,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1234,
     "thai": "เห็นรูปมันดับวับๆ",
     "romanization": "hěn rûup man dàp wáp-wáp",
-    "chinese": "看到形色一闪一灭，",
+    "chinese": "看见画面啪啪啪地",
     "words": [
       {
         "id": "tok_1941",
@@ -27857,7 +27857,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1238,
     "thai": "วับๆ ไป ใจมันจ่ออยู่ที่รูปนี่.",
     "romanization": "wáp-wáp paj caj man cɔ̀ɔ jùu tʰîi rûup nîi",
-    "chinese": "心死死盯在所缘形色上。",
+    "chinese": "灭去，心一直盯着画面，",
     "words": [
       {
         "id": "tok_1946",
@@ -27977,7 +27977,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1242,
     "thai": "สติอย่างนี้จะรู้สึกว่าเกิดได้ทั้งวัน.",
     "romanization": "sà-tì jàaŋ níi càʔ rúu-sɯ̀k wâa kə̀ət dâaj tʰáŋ wan",
-    "chinese": "这样的觉知会让人感觉整天都在生起。",
+    "chinese": "这样的觉性会感觉可以维持一整天。",
     "words": [
       {
         "id": "tok_1955",
@@ -28085,7 +28085,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1245,
     "thai": "พวกเราลืมไปอย่างหนึ่งว่า",
     "romanization": "pʰûak-raw lɯɯm paj jàaŋ nɯ̀ŋ wâa",
-    "chinese": "大家忘了一点：",
+    "chinese": "但是，我们忘记了一点：",
     "words": [
       {
         "id": "tok_1963",
@@ -28169,7 +28169,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1247,
     "thai": "สติหรือกุศลที่เกิดซ้ำๆ",
     "romanization": "sà-tì rɯ̌ɯ kù-sǒn tʰîi kə̀ət sám-sám",
-    "chinese": "能长时间接连不断、",
+    "chinese": "反反复复生起",
     "words": [
       {
         "id": "tok_1969",
@@ -28253,7 +28253,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1249,
     "thai": "ซ้ำๆ ได้นานๆ",
     "romanization": "sám-sám dâaj naan-naan",
-    "chinese": "反复持续生起的善心与觉知，",
+    "chinese": "能够持续很久的觉性或善法",
     "words": [
       {
         "id": "tok_1975",
@@ -28301,7 +28301,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1251,
     "thai": "จะเกิดในฌานจิต",
     "romanization": "càʔ kə̀ət naj cʰaan cìt",
-    "chinese": "只会存在于禅定心（Jhāna-citta）中，",
+    "chinese": "只能生起于禅心，",
     "words": [
       {
         "id": "tok_1978",
@@ -28373,7 +28373,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1253,
     "thai": "คือเกิดกับจิตที่เพ่งเท่านั้น",
     "romanization": "kʰɯɯ kə̀ət kàp cìt tʰîi pʰêŋ tʰâw-nán",
-    "chinese": "即只与紧盯聚焦的心相伴，",
+    "chinese": "即只能生起于紧盯状态下的心，",
     "words": [
       {
         "id": "tok_1983",
@@ -28469,7 +28469,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1261,
     "thai": "ไม่ใช่สติที่จะใช้ทำวิปัสสนาอะไรหรอก.",
     "romanization": "mâj cʰâj sà-tì tʰîi càʔ cʰáj tʰam wí-pàt-sà-naa ʔà-raj rɔ̀ɔk",
-    "chinese": "并不是修习毗钵舍那所用的觉性。",
+    "chinese": "并不是可以用于修毗钵舍那的觉性。",
     "words": [
       {
         "id": "tok_1990",
@@ -28547,7 +28547,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_1996",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -28589,7 +28589,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1263,
     "thai": "สติที่เกิดจากการกำหนด",
     "romanization": "sà-tì tʰîi kə̀ət càak kaan kam-nòt",
-    "chinese": "源于刻意锁定的觉性，",
+    "chinese": "源自于专注产生的觉性",
     "words": [
       {
         "id": "tok_1999",
@@ -28673,7 +28673,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1265,
     "thai": "ไม่ใช่วิปัสสนา.",
     "romanization": "mâj cʰâj wí-pàt-sà-naa",
-    "chinese": "并不是毗钵舍那。",
+    "chinese": "无法修毗钵舍那。",
     "words": [
       {
         "id": "tok_2005",
@@ -28691,7 +28691,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_2006",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -28709,7 +28709,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1269,
     "thai": "ถ้าเรากำหนดใส่ตัวอารมณ์คือสิ่งที่ถูกรู้เมื่อไร",
     "romanization": "tʰâa raw kam-nòt sài tua ʔaa-rom kʰɯɯ sìŋ tʰîi tʰùuk rúu mɯ̂a-raj",
-    "chinese": "无论何时若锁定在所缘（被觉知的对象）上，",
+    "chinese": "什么时候专注在所缘（所观）上，",
     "dhammaNote": "奢摩他（止禅）与毗钵舍那（内观）之分野：紧盯所缘为奢摩他；安住知者观照名色三法印为毗钵舍那",
     "words": [
       {
@@ -28830,7 +28830,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1271,
     "thai": "จะเป็นสมถะ",
     "romanization": "càʔ pen sà-mà-tʰàʔ",
-    "chinese": "那便是奢摩他（止禅），",
+    "chinese": "就会变成奢摩他，",
     "words": [
       {
         "id": "tok_2016",
@@ -28878,7 +28878,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1275,
     "thai": "เรียกว่า อารัมมณูปนิชฌาน",
     "romanization": "rîak wâa ʔaa-ram-má-nú-pà-nít-cʰaan",
-    "chinese": "称为“观察所缘之禅 / 缘虑定”（Ārammaṇūpanijjhāna）。",
+    "chinese": "称之为“止禅”。",
     "words": [
       {
         "id": "tok_2019",
@@ -28926,7 +28926,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1278,
     "thai": "ถ้าเมื่อไรเรามีสติเพ่งใส่ตัวอารมณ์",
     "romanization": "tʰâa mɯ̂a-raj raw mii sà-tì pʰêŋ sài tua ʔaa-rom",
-    "chinese": "无论何时我们带着觉知死盯着所缘，",
+    "chinese": "什么时候我们以觉性紧盯所缘，",
     "words": [
       {
         "id": "tok_2022",
@@ -29034,7 +29034,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1281,
     "thai": "เมื่อนั้นเป็นสมถกรรมฐาน",
     "romanization": "mɯ̂a nán pen sà-má-tʰà kam-má-tʰǎan",
-    "chinese": "那时就是奢摩他业处。",
+    "chinese": "什么时候就变成奢摩他，",
     "words": [
       {
         "id": "tok_2030",
@@ -29094,7 +29094,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1283,
     "thai": "จำเอาไว้นะ",
     "romanization": "cam ʔaw wáj náʔ",
-    "chinese": "务必牢记：",
+    "chinese": "要记住这个。",
     "words": [
       {
         "id": "tok_2034",
@@ -29154,7 +29154,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1288,
     "thai": "กระทั่งการเพ่งรูปเพ่งนามก็เป็นสมถกรรมฐาน",
     "romanization": "krà-tʰâŋ kaan pʰêŋ rûup pʰêŋ naam kɔ̂ɔ pen sà-má-tʰà kam-má-tʰǎan",
-    "chinese": "就连紧盯色法、紧盯名法，也属于奢摩他业处！",
+    "chinese": "无论是紧盯色法，还是紧盯名法，全都是奢摩他；",
     "words": [
       {
         "id": "tok_2038",
@@ -29274,7 +29274,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1290,
     "thai": "ต้องเห็นไตรลักษณ์ของรูปนาม",
     "romanization": "tɔ̂ŋ hěn traj-lák kʰɔ̌ɔŋ rûup naam",
-    "chinese": "必须照见名色身心的三法印，",
+    "chinese": "必须照见名色的三法印",
     "words": [
       {
         "id": "tok_2047",
@@ -29358,7 +29358,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1294,
     "thai": "ถึงจะเป็นวิปัสสนา",
     "romanization": "tʰɯ̌ŋ càʔ pen wí-pàt-sà-naa",
-    "chinese": "才是毗钵舍那！",
+    "chinese": "才是毗钵舍那。",
     "words": [
       {
         "id": "tok_2053",
@@ -29400,7 +29400,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_2056",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -29418,7 +29418,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1297,
     "thai": "การจะเห็นไตรลักษณ์ของรูปนามได้",
     "romanization": "kaan càʔ hěn traj-lák kʰɔ̌ɔŋ rûup naam dâaj",
-    "chinese": "要想照见名色的三法印，",
+    "chinese": "想要能够照见名色的三法印，",
     "words": [
       {
         "id": "tok_2057",
@@ -29526,7 +29526,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1299,
     "thai": "จิตจะต้องตั้งมั่น",
     "romanization": "cìt càʔ tɔ̂ŋ tâŋ-mân",
-    "chinese": "心必须安住挺拔！",
+    "chinese": "心必须安住，",
     "words": [
       {
         "id": "tok_2065",
@@ -29586,7 +29586,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1303,
     "thai": "ตัวนี้แหละคือตัวสัมมาสมาธิ",
     "romanization": "tua níi lɛ̀ʔ kʰɯɯ tua sǎm-maa-sà-maa-tʰí",
-    "chinese": "这才是真正的“正定”（Sammā-samādhi）！",
+    "chinese": "这个即正定，",
     "dhammaNote": "正定（Sammā-samādhi）：心安住挺拔成为知者、观者（ผู้รู้ ผู้ดู），不与所缘粘连",
     "words": [
       {
@@ -29671,7 +29671,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1305,
     "thai": "จิตตั้งมั่นเป็นผู้รู้ผู้ดู",
     "romanization": "cìt tâŋ-mân pen pʰûu-rúu pʰûu duu",
-    "chinese": "心安住成为“知者、观者”（Phū-rū Phū-dū），",
+    "chinese": "也就是心安住成为知者、观者",
     "words": [
       {
         "id": "tok_2075",
@@ -29743,7 +29743,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1308,
     "thai": "เท่านั้นเอง",
     "romanization": "tʰâw-nán ʔeeŋ",
-    "chinese": "仅此而已。",
+    "chinese": "而已。",
     "words": [
       {
         "id": "tok_2080",
@@ -29779,7 +29779,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1310,
     "thai": "วิธีทำให้เกิดสัมมาสมาธิ",
     "romanization": "wí-tʰii tʰam hâj kə̀ət sǎm-maa-sà-maa-tʰí",
-    "chinese": "培育正定的方法，",
+    "chinese": "训练获得正定的方法",
     "words": [
       {
         "id": "tok_2082",
@@ -29839,7 +29839,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1313,
     "thai": "ทำได้หลายอย่าง",
     "romanization": "tʰam dâaj lǎaj jàaŋ",
-    "chinese": "有多种途径：",
+    "chinese": "有好几种：",
     "words": [
       {
         "id": "tok_2086",
@@ -29887,7 +29887,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1316,
     "thai": "วิธีที่ 1 ทำฌานจนถึงฌานที่",
     "romanization": "wí-tʰii tʰîi 1 tʰam cʰaan con-tʰɯ̌ŋ cʰaan tʰîi",
-    "chinese": "第一种方法：修习禅定直至进入二禅，",
+    "chinese": "方法一：修习禅那到",
     "words": [
       {
         "id": "tok_2089",
@@ -29995,7 +29995,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1318,
     "thai": "2",
     "romanization": "2",
-    "chinese": "第二禅，",
+    "chinese": "二禅，",
     "words": [
       {
         "id": "tok_2097",
@@ -30019,7 +30019,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1323,
     "thai": "พอถึงฌานที่ 2 จิตมันจะตั้งมั่นออกมาเป็นผู้รู้ผู้ดู",
     "romanization": "pʰɔɔ tʰɯ̌ŋ cʰaan tʰîi 2 cìt man càʔ tâŋ-mân ʔɔ̀ɔk maa pen pʰûu-rúu pʰûu duu",
-    "chinese": "一旦进入第二禅，心就会挺拔独立出来成为知者与观者，",
+    "chinese": "一旦来到二禅，心会安住抽身出来成为知者、观者，",
     "words": [
       {
         "id": "tok_2098",
@@ -30211,7 +30211,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1325,
     "thai": "ในทางตำราจะเรียกว่า",
     "romanization": "naj tʰaaŋ tam-raa càʔ rîak wâa",
-    "chinese": "经教中称之为：",
+    "chinese": "经典称之为",
     "words": [
       {
         "id": "tok_2113",
@@ -30295,7 +30295,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1328,
     "thai": "มีเอโกทิภาวะ",
     "romanization": "mii ʔee-koo-tʰí-pʰaa-wáʔ",
-    "chinese": "具足“心一境性”（Ekodibhāva，定根现前），",
+    "chinese": "“一境性”，",
     "words": [
       {
         "id": "tok_2119",
@@ -30331,7 +30331,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1330,
     "thai": "คือภาวะแห่งความเป็นหนึ่ง",
     "romanization": "kʰɯɯ pʰaa-wá hɛ̀ŋ kʰwaam pen nɯ̀ŋ",
-    "chinese": "即心归一挺拔的境界，",
+    "chinese": "即成为“一”的状态，",
     "words": [
       {
         "id": "tok_2121",
@@ -30415,7 +30415,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1333,
     "thai": "คือภาวะของจิตผู้รู้นั่นเอง",
     "romanization": "kʰɯɯ pʰaa-wá kʰɔ̌ɔŋ cìt pʰûu-rúu nân ʔeeŋ",
-    "chinese": "也就是“知者之心”的本然状态。",
+    "chinese": "也就是知者的心的状态，",
     "words": [
       {
         "id": "tok_2127",
@@ -30499,7 +30499,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1335,
     "thai": "จิตจะตั้งตัวรู้ขึ้นมา",
     "romanization": "cìt càʔ tâŋ tua rúu kʰɯ̂n maa",
-    "chinese": "心立起了独立的知者。",
+    "chinese": "心会树起知者。",
     "words": [
       {
         "id": "tok_2133",
@@ -30595,7 +30595,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1337,
     "thai": "พอเราออกจากฌานแล้วนะ",
     "romanization": "pʰɔɔ raw ʔɔ̀ɔk càak cʰaan lɛ́ɛw náʔ",
-    "chinese": "当我们出定之后，",
+    "chinese": "一旦我们出定后，",
     "words": [
       {
         "id": "tok_2140",
@@ -30691,7 +30691,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1339,
     "thai": "ตัวรู้นี้ยังทรงอยู่",
     "romanization": "tua rúu níi jaŋ soŋ jùu",
-    "chinese": "这个“知者”依然独立伫立，",
+    "chinese": "这个知者依然会保持，",
     "words": [
       {
         "id": "tok_2147",
@@ -30775,7 +30775,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1341,
     "thai": "มันจะเห็นทันทีเลยว่า",
     "romanization": "man càʔ hěn tʰan tʰii ləəj wâa",
-    "chinese": "它立刻就能照见：",
+    "chinese": "会立马看到——",
     "words": [
       {
         "id": "tok_2153",
@@ -30859,7 +30859,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1343,
     "thai": "ร่างกายที่ยืนเดินนั่งนอนนี้",
     "romanization": "râaŋ-kaaj tʰîi jɯɯn dəən nâŋ nɔɔn níi",
-    "chinese": "正在站立、行进、坐卧的这个身体，",
+    "chinese": "行住坐卧的身体",
     "words": [
       {
         "id": "tok_2159",
@@ -30955,7 +30955,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1345,
     "thai": "ไม่ใช่ตัวเรา",
     "romanization": "mâj cʰâj tua raw",
-    "chinese": "绝不是“我”！",
+    "chinese": "不是我，",
     "words": [
       {
         "id": "tok_2166",
@@ -30991,7 +30991,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1346,
     "thai": "เห็นทันที",
     "romanization": "hěn tʰan tʰii",
-    "chinese": "当下立见！",
+    "chinese": "立马看见。",
     "words": [
       {
         "id": "tok_2168",
@@ -31027,7 +31027,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1347,
     "thai": "เห็นไหม",
     "romanization": "hěn mǎj",
-    "chinese": "看见了吗？",
+    "chinese": "看到了吗？",
     "words": [
       {
         "id": "tok_2170",
@@ -31063,7 +31063,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1349,
     "thai": "เกิดปัญญาทันที",
     "romanization": "kə̀ət pan-jaa tʰan tʰii",
-    "chinese": "智慧当下生起！",
+    "chinese": "立即生起智慧，",
     "words": [
       {
         "id": "tok_2172",
@@ -31111,7 +31111,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1352,
     "thai": "เห็นไตรลักษณ์ทันทีเลย",
     "romanization": "hěn traj-lák tʰan tʰii ləəj",
-    "chinese": "立刻照见三法印！",
+    "chinese": "立刻看到三法印——",
     "words": [
       {
         "id": "tok_2175",
@@ -31171,7 +31171,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1354,
     "thai": "ร่างกายที่เคลื่อนไหวอยู่นี่",
     "romanization": "râaŋ-kaaj tʰîi kʰlɯ̂an-wǎj jùu nîi",
-    "chinese": "这个正在动弹的身体，",
+    "chinese": "移动的身体",
     "words": [
       {
         "id": "tok_2179",
@@ -31243,7 +31243,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1356,
     "thai": "มันไม่ใช่เราหรอก",
     "romanization": "man mâj cʰâj raw rɔ̀ɔk",
-    "chinese": "根本就不是我们，",
+    "chinese": "不是我，",
     "words": [
       {
         "id": "tok_2184",
@@ -31303,7 +31303,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1357,
     "thai": "มันเป็นสิ่งที่ถูกรู้",
     "romanization": "man pen sìŋ tʰîi tʰùuk rúu",
-    "chinese": "它仅仅是一个被觉知、",
+    "chinese": "是被觉知、",
     "words": [
       {
         "id": "tok_2188",
@@ -31351,7 +31351,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1359,
     "thai": "ถูกดู",
     "romanization": "tʰùuk duu",
-    "chinese": "被观照的对象！",
+    "chinese": "被观察的对象。",
     "words": [
       {
         "id": "tok_2191",
@@ -31387,7 +31387,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1362,
     "thai": "มีใครรู้สึกว่า \"พัดนี้\" เป็นตัวเราไหม",
     "romanization": "mii kʰraj rúu-sɯ̀k wâa pʰát níi pen tua raw mǎj",
-    "chinese": "有谁会觉得“这把扇子”是我们自己吗？",
+    "chinese": "有谁感觉到这把扇子是自己吗？（隆波举起一把扇子）",
     "words": [
       {
         "id": "tok_2193",
@@ -31507,7 +31507,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1364,
     "thai": "ไม่มี",
     "romanization": "mâj mii",
-    "chinese": "没有人会这样觉得。",
+    "chinese": "没有。",
     "words": [
       {
         "id": "tok_2202",
@@ -31531,7 +31531,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1366,
     "thai": "เพราะอะไร",
     "romanization": "pʰrɔ́ʔ ʔà-raj",
-    "chinese": "为什么？",
+    "chinese": "因为什么？",
     "words": [
       {
         "id": "tok_2203",
@@ -31639,7 +31639,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1369,
     "thai": "ถูกดู",
     "romanization": "tʰùuk duu",
-    "chinese": "被观照的外物，",
+    "chinese": "被观察的事物，",
     "words": [
       {
         "id": "tok_2210",
@@ -31675,7 +31675,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1371,
     "thai": "มันอยู่ห่างๆ",
     "romanization": "man jùu hàaŋ hàaŋ",
-    "chinese": "它与我们保持着距离，",
+    "chinese": "它和我们之间有一段距离。",
     "words": [
       {
         "id": "tok_2212",
@@ -31723,7 +31723,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1374,
     "thai": "นึกออกไหม",
     "romanization": "nɯ́k-ʔɔ̀ɔk mǎj",
-    "chinese": "想明白了吗？",
+    "chinese": "意识到了吗？",
     "words": [
       {
         "id": "tok_2215",
@@ -31759,7 +31759,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1376,
     "thai": "ส่วนร่างกายเรานี่",
     "romanization": "sùan râaŋ-kaaj raw nîi",
-    "chinese": "至于我们的身体，",
+    "chinese": "至于这个身体，",
     "words": [
       {
         "id": "tok_2217",
@@ -31819,7 +31819,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1378,
     "thai": "ถ้าจิตของเราตั้งมั่นขึ้นมา",
     "romanization": "tʰâa cìt kʰɔ̌ɔŋ raw tâŋ-mân kʰɯ̂n maa",
-    "chinese": "如果我们的心真正安住挺拔起来，",
+    "chinese": "如果我们的心安住起来，",
     "words": [
       {
         "id": "tok_2221",
@@ -31915,7 +31915,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1381,
     "thai": "เราจะรู้สึกทันทีว่า",
     "romanization": "raw càʔ rúu-sɯ̀k tʰan tʰii wâa",
-    "chinese": "我们立刻就会体会到：",
+    "chinese": "我们就会立刻感觉到",
     "words": [
       {
         "id": "tok_2228",
@@ -31987,7 +31987,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1384,
     "thai": "ร่างกายอยู่ห่างๆ",
     "romanization": "râaŋ-kaaj jùu hàaŋ hàaŋ",
-    "chinese": "身体其实在远远的外侧，",
+    "chinese": "身体和我们之间是有距离的，",
     "words": [
       {
         "id": "tok_2233",
@@ -32035,7 +32035,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1386,
     "thai": "จิตมันแยกออกมา",
     "romanization": "cìt man jɛ̂ɛk ʔɔ̀ɔk maa",
-    "chinese": "心从身体中剥离独立了出来，",
+    "chinese": "心从里面抽身出来。",
     "words": [
       {
         "id": "tok_2236",
@@ -32095,7 +32095,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1392,
     "thai": "เรียกว่า แยกรูปกับนามออกจากกัน",
     "romanization": "rîak wâa jɛ̂ɛk rûup kàp naam ʔɔ̀ɔk càak kan",
-    "chinese": "这称为“把名法与色法分离开来”。",
+    "chinese": "称之为名法与色法分离。",
     "words": [
       {
         "id": "tok_2240",
@@ -32215,7 +32215,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1395,
     "thai": "การแยกรูปกับนามออกจากกันนี่",
     "romanization": "kaan jɛ̂ɛk rûup kàp naam ʔɔ̀ɔk càak kan nîi",
-    "chinese": "将名法与色法分离辨识开来的智慧，",
+    "chinese": "分离名色",
     "words": [
       {
         "id": "tok_2249",
@@ -32335,7 +32335,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1397,
     "thai": "มีศัพท์เฉพาะเรียกว่า",
     "romanization": "mii sàp cʰà-pʰɔ́ rîak wâa",
-    "chinese": "有一个专门的佛学术语，称为：",
+    "chinese": "在专业术语上称之为",
     "words": [
       {
         "id": "tok_2258",
@@ -32407,7 +32407,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1401,
     "thai": "นามรูปปริจเฉทญาณ",
     "romanization": "naam-máʔ-rûup pà-rít-cʰèet-tʰáʔ-jaan",
-    "chinese": "“名色分别智”（Nāmarūpapariccheda-ñāṇa）。",
+    "chinese": "名色分别智，",
     "dhammaNote": "名色分别智（Nāmarūpapariccheda-ñāṇa）：身心名色各自独立分离，身如外物，心如知者，非单一的我",
     "words": [
       {
@@ -32432,7 +32432,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1403,
     "thai": "ทันทีที่แยกออกไป",
     "romanization": "tʰan tʰii tʰîi jɛ̂ɛk ʔɔ̀ɔk paj",
-    "chinese": "一旦剥离分开，",
+    "chinese": "在分离的一瞬间，",
     "words": [
       {
         "id": "tok_2264",
@@ -32576,7 +32576,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1408,
     "thai": "เห็นอยู่ทันทีเลยว่า",
     "romanization": "hěn jùu tʰan tʰii ləəj wâa",
-    "chinese": "立刻就能看清：",
+    "chinese": "立马会照见",
     "words": [
       {
         "id": "tok_2274",
@@ -32648,7 +32648,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1410,
     "thai": "ร่างกายหายใจ",
     "romanization": "râaŋ-kaaj hǎaj-caj",
-    "chinese": "身体在呼吸，",
+    "chinese": "身体呼吸，",
     "words": [
       {
         "id": "tok_2279",
@@ -32684,7 +32684,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1412,
     "thai": "จิตเป็นคนรู้",
     "romanization": "cìt pen kʰon rúu",
-    "chinese": "心是知者；",
+    "chinese": "心是观者；",
     "words": [
       {
         "id": "tok_2281",
@@ -32744,7 +32744,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1414,
     "thai": "ร่างกายพองยุบ",
     "romanization": "râaŋ-kaaj pʰɔɔŋ jùp",
-    "chinese": "身体在起伏，",
+    "chinese": "身体膨胀收缩，",
     "words": [
       {
         "id": "tok_2285",
@@ -32792,7 +32792,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1416,
     "thai": "จิตเป็นคนรู้",
     "romanization": "cìt pen kʰon rúu",
-    "chinese": "心是知者；",
+    "chinese": "心是观者；",
     "words": [
       {
         "id": "tok_2288",
@@ -32852,7 +32852,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1418,
     "thai": "ร่างกายยืนเดินนั่งนอน",
     "romanization": "râaŋ-kaaj jɯɯn dəən nâŋ nɔɔn",
-    "chinese": "身体在行住坐卧，",
+    "chinese": "身体行住坐卧，",
     "words": [
       {
         "id": "tok_2292",
@@ -32924,7 +32924,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1420,
     "thai": "จิตเป็นคนรู้",
     "romanization": "cìt pen kʰon rúu",
-    "chinese": "心是知者；",
+    "chinese": "心是观者；",
     "words": [
       {
         "id": "tok_2297",
@@ -32984,7 +32984,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1422,
     "thai": "ร่างกายเคลื่อนไหว",
     "romanization": "râaŋ-kaaj kʰlɯ̂an-wǎj",
-    "chinese": "身体在动，",
+    "chinese": "身体动、",
     "words": [
       {
         "id": "tok_2301",
@@ -33020,7 +33020,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1423,
     "thai": "ร่างกายหยุดนิ่ง",
     "romanization": "râaŋ-kaaj jùt nîŋ",
-    "chinese": "身体在静止，",
+    "chinese": "身体停，",
     "words": [
       {
         "id": "tok_2303",
@@ -33068,7 +33068,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1425,
     "thai": "จิตเป็นคนรู้",
     "romanization": "cìt pen kʰon rúu",
-    "chinese": "心是知者！",
+    "chinese": "心是观者，",
     "words": [
       {
         "id": "tok_2306",
@@ -33128,7 +33128,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1427,
     "thai": "มันแยกออกมาต่างหาก",
     "romanization": "man jɛ̂ɛk ʔɔ̀ɔk maa tàaŋ hàak",
-    "chinese": "两者截然分明、各自独立。",
+    "chinese": "会完全抽身出来，",
     "words": [
       {
         "id": "tok_2310",
@@ -33200,7 +33200,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1430,
     "thai": "มันจะเกิดปัญญาทันทีเลย",
     "romanization": "man càʔ kə̀ət pan-jaa tʰan tʰii ləəj",
-    "chinese": "智慧当下便会生起，",
+    "chinese": "于是会立即产生智慧，",
     "words": [
       {
         "id": "tok_2315",
@@ -33284,7 +33284,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1434,
     "thai": "เห็นเลยว่า ร่างกายนี้ไม่ใช่ตัวเรา",
     "romanization": "hěn ləəj wâa râaŋ-kaaj níi mâj cʰâj tua raw",
-    "chinese": "彻底看清：这个身体绝不是自我，",
+    "chinese": "照见身体不是我，",
     "words": [
       {
         "id": "tok_2321",
@@ -33380,7 +33380,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1436,
     "thai": "ร่างกายนี้เป็นแค่วัตถุ",
     "romanization": "râaŋ-kaaj níi pen kʰɛ̂ɛ wát-tʰù",
-    "chinese": "这个身体仅仅是一团物质，",
+    "chinese": "身体仅仅是",
     "words": [
       {
         "id": "tok_2328",
@@ -33452,7 +33452,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1438,
     "thai": "เป็นแค่ก้อนธาตุเท่านั้น",
     "romanization": "pen kʰɛ̂ɛ kɔ̂ɔn tʰâat tʰâw-nán",
-    "chinese": "仅仅是一堆地水火风的元素组合而已。",
+    "chinese": "一团物质，",
     "words": [
       {
         "id": "tok_2333",
@@ -33524,7 +33524,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1440,
     "thai": "นี่คือการเจริญปัญญา",
     "romanization": "nîi kʰɯɯ kaan cà-rəən pan-jaa",
-    "chinese": "这就是智慧的修习培育，",
+    "chinese": "这就是开发智慧，",
     "words": [
       {
         "id": "tok_2338",
@@ -33596,7 +33596,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1444,
     "thai": "เรียกว่า ปัญญาสิกขา",
     "romanization": "rîak wâa pan-jaa sìk-kʰǎa",
-    "chinese": "称为“慧学”（Paññāsikkhā），",
+    "chinese": "称之为“慧学”，",
     "words": [
       {
         "id": "tok_2343",
@@ -33656,7 +33656,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1447,
     "thai": "คือบทเรียนที่ 3",
     "romanization": "kʰɯɯ bòt rian tʰîi 3",
-    "chinese": "这正是第三门课程。",
+    "chinese": "即第三门学科。",
     "words": [
       {
         "id": "tok_2347",
@@ -33728,7 +33728,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1449,
     "thai": "ส่วนจิตก็สักว่ารู้",
     "romanization": "sùan cìt kɔ̂ɔ sàk-wâa rúu",
-    "chinese": "至于心，只是纯然地觉知，",
+    "chinese": "而心就只是知道、",
     "words": [
       {
         "id": "tok_2352",
@@ -33800,7 +33800,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1450,
     "thai": "สักว่าเห็น",
     "romanization": "sàk-wâa hěn",
-    "chinese": "纯然地观照。",
+    "chinese": "只是看见，",
     "words": [
       {
         "id": "tok_2357",
@@ -33836,7 +33836,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1452,
     "thai": "จะเห็นเลยว่า",
     "romanization": "càʔ hěn ləəj wâa",
-    "chinese": "会清晰照见：",
+    "chinese": "会看到",
     "words": [
       {
         "id": "tok_2359",
@@ -33896,7 +33896,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1454,
     "thai": "กิเลสมันผ่านมาผ่านไป",
     "romanization": "kì-lèet man pʰàan maa pʰàan paj",
-    "chinese": "各种烦恼来了又去，",
+    "chinese": "烦恼杂染来来去去的，",
     "words": [
       {
         "id": "tok_2363",
@@ -33968,7 +33968,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1457,
     "thai": "เหมือนคนเดินผ่านหน้าบ้านไปเท่านั้นเอง",
     "romanization": "mɯ̌an kʰon dəən pʰàan nâa bâan paj tʰâw-nán ʔeeŋ",
-    "chinese": "就像路人从门前走过一般，",
+    "chinese": "就像一个过路人从我们的家门口走过，",
     "words": [
       {
         "id": "tok_2368",
@@ -34088,7 +34088,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1460,
     "thai": "ไม่เกี่ยวกับเรา",
     "romanization": "mâj kìaw kàp raw",
-    "chinese": "与我们毫无干系。",
+    "chinese": "和我们毫无关系，",
     "words": [
       {
         "id": "tok_2377",
@@ -34148,7 +34148,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1462,
     "thai": "อย่างนี้มันผ่านมาแว้บ",
     "romanization": "jàaŋ níi man pʰàan maa wɛ́ɛp",
-    "chinese": "它们闪现一下，",
+    "chinese": "它们走过来一下",
     "words": [
       {
         "id": "tok_2381",
@@ -34220,7 +34220,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1463,
     "thai": "แล้วหายไปเลย",
     "romanization": "lɛ́ɛw hǎaj paj ləəj",
-    "chinese": "旋即消失湮灭，",
+    "chinese": "很快就会消失，",
     "words": [
       {
         "id": "tok_2386",
@@ -34280,7 +34280,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1465,
     "thai": "ผ่านมาแล้วก็ผ่านไป",
     "romanization": "pʰàan maa lɛ́ɛw kɔ̂ɔ pʰàan paj",
-    "chinese": "来来往往，",
+    "chinese": "就这样来来往往，",
     "words": [
       {
         "id": "tok_2390",
@@ -34340,7 +34340,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1471,
     "thai": "ไม่เกี่ยวอะไรกับเรา",
     "romanization": "mâj kìaw ʔà-raj kàp raw",
-    "chinese": "跟我们全无瓜葛。",
+    "chinese": "和我们毫无关系。",
     "words": [
       {
         "id": "tok_2394",
@@ -34412,7 +34412,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1473,
     "thai": "วิธีที่ 2",
     "romanization": "wí-tʰii tʰîi 2",
-    "chinese": "第二种方法：",
+    "chinese": "方法二",
     "words": [
       {
         "id": "tok_2399",
@@ -34460,7 +34460,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1476,
     "thai": "สำหรับคนที่ทำฌานไม่ได้",
     "romanization": "sǎm-ràp kʰon tʰîi tʰam cʰaan mâj dâaj",
-    "chinese": "对于修不出深定禅那的人，",
+    "chinese": "对于那些修不了禅那的人，",
     "words": [
       {
         "id": "tok_2402",
@@ -34556,7 +34556,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1477,
     "thai": "ไม่เป็นไร",
     "romanization": "mâj pen raj",
-    "chinese": "完全没有关系！",
+    "chinese": "也没有关系。",
     "words": [
       {
         "id": "tok_2409",
@@ -34592,7 +34592,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1480,
     "thai": "หัดรู้สึกตัวไปเรื่อยๆ",
     "romanization": "hàt rúu-sɯ̀k-tua paj rɯ̂aj-rɯ̂aj",
-    "chinese": "只管不断训练自我觉知，",
+    "chinese": "训练不断地觉知自己，",
     "words": [
       {
         "id": "tok_2411",
@@ -34640,7 +34640,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1483,
     "thai": "แล้วเดี๋ยววันหนึ่งมันจะเกิดสมาธิขึ้นมา",
     "romanization": "lɛ́ɛw dǐaw wan nɯ̀ŋ man càʔ kə̀ət sà-maa-tʰí kʰɯ̂n maa",
-    "chinese": "然后假以时日定力自会生起，",
+    "chinese": "然后有一天会产生禅定，",
     "words": [
       {
         "id": "tok_2414",
@@ -34772,7 +34772,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1485,
     "thai": "สมาธิชนิดนี้ชื่อ",
     "romanization": "sà-maa-tʰí cʰá-nít níi cʰɯ̂ɯ",
-    "chinese": "这种定力名为：",
+    "chinese": "这种禅定名叫",
     "words": [
       {
         "id": "tok_2424",
@@ -34832,7 +34832,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1487,
     "thai": "ขณิกสมาธิ",
     "romanization": "kʰà-nì-kàʔ-sà-maa-tʰí",
-    "chinese": "“刹那定”（Khaṇika-samādhi）。",
+    "chinese": "“刹那定”。",
     "dhammaNote": "刹那定（Khaṇika-samādhi）：未得二禅安止定者，通过及时觉知心走神或紧盯，刹那安住即可修习观慧",
     "words": [
       {
@@ -34857,7 +34857,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1490,
     "thai": "ขณิกสมาธิคือสมาธิชั่วขณะ",
     "romanization": "kʰà-nì-kàʔ-sà-maa-tʰí kʰɯɯ sà-maa-tʰí cʰûa-kʰà-nàʔ",
-    "chinese": "刹那定就是片刻刹那的定力。",
+    "chinese": "刹那定也就是一刹那的禅定，",
     "words": [
       {
         "id": "tok_2429",
@@ -34917,7 +34917,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1492,
     "thai": "ฟังดูแล้วกิ๊กก๊อกนะ",
     "romanization": "faŋ duu lɛ́ɛw kík kɔ́k náʔ",
-    "chinese": "听起来好像很简陋微小、",
+    "chinese": "听起来好像",
     "words": [
       {
         "id": "tok_2433",
@@ -35001,7 +35001,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1494,
     "thai": "กระจอกงอกง่อย",
     "romanization": "krà-cɔ̀ɔk ŋɔ̂ɔk ŋɔ̂j",
-    "chinese": "很不起眼，",
+    "chinese": "微不足道，",
     "words": [
       {
         "id": "tok_2439",
@@ -35049,7 +35049,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1497,
     "thai": "แหม ใครๆ ก็อยากได้อัปปนาสมาธิ",
     "romanization": "mɛ̌ɛ kʰraj-kʰraj kɔ̂ɔ jàak dâaj ʔàp-pà-naa sà-maa-tʰí",
-    "chinese": "哎呀，每个人都想证得安止定（Appanā-samādhi），",
+    "chinese": "谁都希望获得安止定，",
     "words": [
       {
         "id": "tok_2442",
@@ -35133,7 +35133,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1501,
     "thai": "แต่ส่วนมากไม่ถึงอัปปนาสมาธิหรอก",
     "romanization": "tɛ̀ɛ sùan mâak mâj tʰɯ̌ŋ ʔàp-pà-naa sà-maa-tʰí rɔ̀ɔk",
-    "chinese": "但绝大多数人是修不到安止定的。",
+    "chinese": "但是绝大部分到不了安止定，",
     "words": [
       {
         "id": "tok_2448",
@@ -35229,7 +35229,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1504,
     "thai": "ฉะนั้นถ้าเราทำอัปปนาสมาธิไม่ได้",
     "romanization": "cʰàʔ-nán tʰâa raw tʰam ʔàp-pà-naa sà-maa-tʰí mâj dâaj",
-    "chinese": "所以如果我们入不了安止定，",
+    "chinese": "因此如果我们修不了安止定，",
     "words": [
       {
         "id": "tok_2455",
@@ -35325,7 +35325,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1508,
     "thai": "ก็ให้เรามีสติดูจิตดูใจของเราไปเรื่อย",
     "romanization": "kɔ̂ɔ hâj raw mii sà-tì duu cìt duu caj kʰɔ̌ɔŋ raw paj rɯ̂aj",
-    "chinese": "就带着觉性不断观察自己的身心：",
+    "chinese": "那么我们就要有觉性不断观察自己的心。",
     "words": [
       {
         "id": "tok_2462",
@@ -35457,7 +35457,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1510,
     "thai": "จิตไหลไปคิดก็รู้",
     "romanization": "cìt lǎj paj kʰít kɔ̂ɔ rúu",
-    "chinese": "心溜去胡思乱想了，知道；",
+    "chinese": "心跑去想，知道，",
     "words": [
       {
         "id": "tok_2472",
@@ -35541,7 +35541,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1512,
     "thai": "จิตไปเพ่งก็รู้",
     "romanization": "cìt paj pʰêŋ kɔ̂ɔ rúu",
-    "chinese": "心跑去紧盯聚焦了，知道；",
+    "chinese": "心跑去紧盯，也知道，",
     "words": [
       {
         "id": "tok_2478",
@@ -35613,7 +35613,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1515,
     "thai": "จิตมันจะตั้งมั่นขึ้นมา",
     "romanization": "cìt man càʔ tâŋ-mân kʰɯ̂n maa",
-    "chinese": "心就会自然挺拔安住起来，",
+    "chinese": "心就会安住起来，",
     "words": [
       {
         "id": "tok_2483",
@@ -35697,7 +35697,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1518,
     "thai": "มันจะค่อยๆ แยกตัวออกจากอารมณ์",
     "romanization": "man càʔ kʰɔ̂j-kʰɔ̂j jɛ̂ɛk tua ʔɔ̀ɔk càak ʔaa-rom",
-    "chinese": "它会渐渐从所缘境相中剥离脱落出来。",
+    "chinese": "它就会慢慢从所缘里面抽身出来。",
     "words": [
       {
         "id": "tok_2489",
@@ -35805,7 +35805,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1520,
     "thai": "เช่น จิตมันใจลอย",
     "romanization": "cʰên cìt man caj-lɔɔj",
-    "chinese": "比如：心走神漫游了，",
+    "chinese": "比如，心走神",
     "words": [
       {
         "id": "tok_2497",
@@ -35865,7 +35865,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1522,
     "thai": "จิตมันไปคิด",
     "romanization": "cìt man paj kʰít",
-    "chinese": "心溜去思考了，",
+    "chinese": "跑去想了，",
     "words": [
       {
         "id": "tok_2501",
@@ -35925,7 +35925,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1524,
     "thai": "พอเรารู้ทันนะ",
     "romanization": "pʰɔɔ raw rúu tʰan náʔ",
-    "chinese": "一旦我们及时觉察，",
+    "chinese": "一旦我们及时意识到，",
     "words": [
       {
         "id": "tok_2505",
@@ -35985,7 +35985,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1526,
     "thai": "จิตมันก็ตื่นขึ้นมาแว้บหนึ่ง",
     "romanization": "cìt man kɔ̂ɔ tɯ̀ɯn kʰɯ̂n maa wɛ́ɛp nɯ̀ŋ",
-    "chinese": "心便会在那一瞬间蓦然苏醒！",
+    "chinese": "心就会醒来一瞬间，",
     "words": [
       {
         "id": "tok_2509",
@@ -36093,7 +36093,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1528,
     "thai": "เราจะเห็นเลยว่า",
     "romanization": "raw càʔ hěn ləəj wâa",
-    "chinese": "我们就会立即看清：",
+    "chinese": "我们就会看到",
     "words": [
       {
         "id": "tok_2517",
@@ -36165,7 +36165,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1530,
     "thai": "ความคิดนั้นเป็นอีกสิ่งหนึ่ง",
     "romanization": "kʰwaam kʰít nán pen ʔìik sìŋ nɯ̀ŋ",
-    "chinese": "那些念头是另一回事，",
+    "chinese": "念头是另外一个事物，",
     "words": [
       {
         "id": "tok_2522",
@@ -36261,7 +36261,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1532,
     "thai": "ไม่ใช่จิต",
     "romanization": "mâj cʰâj cìt",
-    "chinese": "并不是心！",
+    "chinese": "不是心。",
     "words": [
       {
         "id": "tok_2529",
@@ -36297,7 +36297,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1534,
     "thai": "จิตมันโลภขึ้นมา",
     "romanization": "cìt man lôop kʰɯ̂n maa",
-    "chinese": "心生起了贪欲，",
+    "chinese": "心贪了起来，",
     "words": [
       {
         "id": "tok_2531",
@@ -36369,7 +36369,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1537,
     "thai": "พอเรามีสติรู้ว่าจิตโลภ",
     "romanization": "pʰɔɔ raw mii sà-tì rúu wâa cìt lôop",
-    "chinese": "一旦我们有觉性知道心起贪了，",
+    "chinese": "一旦我们有觉性知道心贪，",
     "words": [
       {
         "id": "tok_2536",
@@ -36465,7 +36465,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1540,
     "thai": "เราจะเห็นเลยว่า ความโลภเป็นอีกสิ่งหนึ่ง",
     "romanization": "raw càʔ hěn ləəj wâa kʰwaam lôop pen ʔìik sìŋ nɯ̀ŋ",
-    "chinese": "我们就会照见：贪欲是另一回事，",
+    "chinese": "我们就会看到贪是另外一个事物，",
     "words": [
       {
         "id": "tok_2543",
@@ -36609,7 +36609,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1542,
     "thai": "ไม่ใช่จิต",
     "romanization": "mâj cʰâj cìt",
-    "chinese": "并不是心！",
+    "chinese": "不是心，",
     "words": [
       {
         "id": "tok_2554",
@@ -36645,7 +36645,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1544,
     "thai": "แยกออกจากกันนะ",
     "romanization": "jɛ̂ɛk ʔɔ̀ɔk càak kan náʔ",
-    "chinese": "两者完全分开了。",
+    "chinese": "它们分离开来。",
     "words": [
       {
         "id": "tok_2556",
@@ -36705,7 +36705,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1545,
     "thai": "เราโกรธขึ้นมา",
     "romanization": "raw kròot kʰɯ̂n maa",
-    "chinese": "心生起了嗔怒，",
+    "chinese": "在生气的时候，",
     "words": [
       {
         "id": "tok_2560",
@@ -36765,7 +36765,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1548,
     "thai": "พอเรามีสติรู้ทันปั๊บ",
     "romanization": "pʰɔɔ raw mii sà-tì rúu tʰan páp",
-    "chinese": "一旦觉性及时觉照，",
+    "chinese": "我们有觉性意识到的一瞬间，",
     "words": [
       {
         "id": "tok_2564",
@@ -36837,7 +36837,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1549,
     "thai": "เราจะเห็นเลยว่า",
     "romanization": "raw càʔ hěn ləəj wâa",
-    "chinese": "我们就会照见：",
+    "chinese": "我们就会看到",
     "words": [
       {
         "id": "tok_2569",
@@ -36909,7 +36909,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1551,
     "thai": "ความโกรธเป็นอีกสิ่งหนึ่ง",
     "romanization": "kʰwaam kròot pen ʔìik sìŋ nɯ̀ŋ",
-    "chinese": "嗔怒是另一回事，",
+    "chinese": "生气是另外一个",
     "words": [
       {
         "id": "tok_2574",
@@ -36993,7 +36993,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1553,
     "thai": "ซึ่งไม่ใช่จิต",
     "romanization": "sɯ̂ŋ mâj cʰâj cìt",
-    "chinese": "它并不是心！",
+    "chinese": "不是心的事物，",
     "words": [
       {
         "id": "tok_2580",
@@ -37041,7 +37041,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1555,
     "thai": "นี่มันแยกออกมา",
     "romanization": "nîi man jɛ̂ɛk ʔɔ̀ɔk maa",
-    "chinese": "这就彻底剥离开来了。",
+    "chinese": "它们于是分离开来。",
     "words": [
       {
         "id": "tok_2583",
@@ -37101,7 +37101,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1558,
     "thai": "จิตซึ่งเป็นผู้รู้อารมณ์",
     "romanization": "cìt sɯ̂ŋ pen pʰûu-rúu ʔaa-rom",
-    "chinese": "那颗作为知晓所缘的心，",
+    "chinese": "感知所缘的心，",
     "words": [
       {
         "id": "tok_2587",
@@ -37173,7 +37173,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1560,
     "thai": "มันจะตั้งขึ้นมา",
     "romanization": "man càʔ tâŋ kʰɯ̂n maa",
-    "chinese": "就会独立安住挺拔起来！",
+    "chinese": "它会“立”起来，",
     "words": [
       {
         "id": "tok_2592",
@@ -37245,7 +37245,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1562,
     "thai": "แต่มันอยู่ชั่วขณะนะ",
     "romanization": "tɛ̀ɛ man jùu cʰûa-kʰà-nàʔ náʔ",
-    "chinese": "但它只停留片刻刹那，",
+    "chinese": "但是仅仅维持一瞬间，",
     "words": [
       {
         "id": "tok_2597",
@@ -37317,7 +37317,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1564,
     "thai": "เดี๋ยวมันก็ไหลไปอีก",
     "romanization": "dǐaw man kɔ̂ɔ lǎj paj ʔìik",
-    "chinese": "转眼它又会溜走；",
+    "chinese": "很快又会再次跑掉。",
     "words": [
       {
         "id": "tok_2602",
@@ -37401,7 +37401,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1566,
     "thai": "ไม่เหมือนคนที่ทรงฌาน",
     "romanization": "mâj mɯ̌an kʰon tʰîi soŋ cʰaan",
-    "chinese": "不像安住禅定的人",
+    "chinese": "跟进入禅那的人不一样，",
     "words": [
       {
         "id": "tok_2608",
@@ -37461,7 +37461,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1568,
     "thai": "จะอยู่นาน",
     "romanization": "càʔ jùu naan",
-    "chinese": "能安住很长时间。",
+    "chinese": "可以维持很久。",
     "words": [
       {
         "id": "tok_2612",
@@ -37509,7 +37509,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1572,
     "thai": "นี่เรามีสมาธิชนิดนี้แหละพอแล้ว",
     "romanization": "nîi raw mii sà-maa-tʰí cʰá-nít níi lɛ̀ʔ pʰɔɔ lɛ́ɛw",
-    "chinese": "但我们有这种刹那定就已经足够了！",
+    "chinese": "即便如此，我们有这样的禅定也够了。",
     "words": [
       {
         "id": "tok_2615",
@@ -37617,7 +37617,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1574,
     "thai": "แต่ถ้าใครมีบุญวาสนา",
     "romanization": "tɛ̀ɛ tʰâa kʰraj mii bun wâat-sà-nǎa",
-    "chinese": "当然若有人福德深厚",
+    "chinese": "但是谁有福报和波罗蜜，",
     "words": [
       {
         "id": "tok_2623",
@@ -37701,7 +37701,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1577,
     "thai": "ทำอัปปนาสมาธิได้ก็ทำ",
     "romanization": "tʰam ʔàp-pà-naa sà-maa-tʰí dâaj kɔ̂ɔ tʰam",
-    "chinese": "能修得安止定，那便去修；",
+    "chinese": "能修安止定，那就去修。",
     "words": [
       {
         "id": "tok_2629",
@@ -37773,7 +37773,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1579,
     "thai": "ถ้าทำไม่ได้ก็อย่าฝืน",
     "romanization": "tʰâa tʰam mâj dâaj kɔ̂ɔ jàa fɯ̌ɯn",
-    "chinese": "若做不到也切莫强求，",
+    "chinese": "但是如果修不了，就别硬撑着，",
     "words": [
       {
         "id": "tok_2634",
@@ -37869,7 +37869,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1581,
     "thai": "มันจะกลายเป็น",
     "romanization": "man càʔ klaaj pen",
-    "chinese": "否则强求出来的就会变成",
+    "chinese": "否则就变成",
     "words": [
       {
         "id": "tok_2641",
@@ -37929,7 +37929,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1589,
     "thai": "อัปปลักษณ์สมาธิ",
     "romanization": "ʔàp-pà-lák sà-maa-tʰí",
-    "chinese": "丑陋怪异的假禅定。",
+    "chinese": "“怎么都不定“。",
     "words": [
       {
         "id": "tok_2645",
@@ -37965,7 +37965,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1591,
     "thai": "พระพุทธเจ้าท่านสอนว่า",
     "romanization": "pʰráʔ-pʰút-tʰáʔ-câaw tʰâan sɔ̌ɔn wâa",
-    "chinese": "佛陀曾经开示道：",
+    "chinese": "佛陀教导道：",
     "dhammaNote": "佛陀经教：未闻正法凡夫或能照见身非我，唯依圣道方能照见心非我",
     "words": [
       {
@@ -38026,7 +38026,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1594,
     "thai": "\"ดูกรภิกษุทั้งหลาย",
     "romanization": "duu-kɔɔn pʰík-sù tʰáŋ-lǎaj",
-    "chinese": "“诸比丘，",
+    "chinese": "各位比丘，",
     "words": [
       {
         "id": "tok_2651",
@@ -38074,7 +38074,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1597,
     "thai": "ปุถุชนที่ไม่ได้สดับ\"",
     "romanization": "pù-tʰù-cʰon tʰîi mâj dâaj sà-dàp",
-    "chinese": "未曾闻法的凡夫”，",
+    "chinese": "没有聆听过",
     "words": [
       {
         "id": "tok_2654",
@@ -38146,7 +38146,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1601,
     "thai": "หมายถึงคนที่ไม่ได้ฟังธรรมของท่านหรือของพระอริยเจ้า",
     "romanization": "mǎaj tʰɯ̌ŋ kʰon tʰîi mâj dâaj faŋ tʰam kʰɔ̌ɔŋ tʰâan rɯ̌ɯ kʰɔ̌ɔŋ pʰrá ʔà-rí-jáʔ câaw",
-    "chinese": "意思是没有听闻过佛陀或圣者正法的人，",
+    "chinese": "佛陀法的凡夫，",
     "words": [
       {
         "id": "tok_2659",
@@ -38338,7 +38338,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1605,
     "thai": "สามารถเห็นว่ากายไม่ใช่ตัวเรา",
     "romanization": "sǎa-mâat hěn wâa kaaj mâj cʰâj tua raw",
-    "chinese": "或许能够照见身体不是自我，",
+    "chinese": "能看到身体不是我，",
     "words": [
       {
         "id": "tok_2674",
@@ -38422,7 +38422,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1609,
     "thai": "แต่ไม่สามารถเห็นว่าจิตไม่ใช่ตัวเรา",
     "romanization": "tɛ̀ɛ mâj sǎa-mâat hěn wâa cìt mâj cʰâj tua raw",
-    "chinese": "却绝无法照见心灵不是自我。",
+    "chinese": "却看不到心不是我。",
     "words": [
       {
         "id": "tok_2680",
@@ -38530,7 +38530,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1611,
     "thai": "มีแต่คำสอนในอริยวินัย",
     "romanization": "mii tɛ̀ɛ kʰam sɔ̌ɔn naj ʔà-rí-jáʔ wí-naj",
-    "chinese": "唯有在圣者的律法之中，",
+    "chinese": "只有在",
     "words": [
       {
         "id": "tok_2688",
@@ -38626,7 +38626,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1613,
     "thai": "ในธรรมะของท่านนี้เท่านั้น",
     "romanization": "naj tʰam-máʔ kʰɔ̌ɔŋ tʰâan níi tʰâw-nán",
-    "chinese": "在佛陀的这份殊胜教导里，",
+    "chinese": "佛陀的教导里面，",
     "words": [
       {
         "id": "tok_2695",
@@ -38710,7 +38710,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1618,
     "thai": "ที่ทำให้เห็นว่าจิตไม่ใช่ตัวเราได้",
     "romanization": "tʰîi tʰam hâj hěn wâa cìt mâj cʰâj tua raw dâaj",
-    "chinese": "方能彻底照见心灵不是我！",
+    "chinese": "才可能看到心不是我。",
     "words": [
       {
         "id": "tok_2701",
@@ -38818,7 +38818,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1620,
     "thai": "เพราะการที่เห็นว่าจิตไม่ใช่ตัวเรานี่",
     "romanization": "pʰrɔ́ʔ kaan tʰîi hěn wâa cìt mâj cʰâj tua raw nîi",
-    "chinese": "因为要照见心灵不是我，",
+    "chinese": "因为看到心不是我，",
     "words": [
       {
         "id": "tok_2709",
@@ -38938,7 +38938,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1621,
     "thai": "ยาก",
     "romanization": "jâak",
-    "chinese": "极其困难！",
+    "chinese": "是很难的。",
     "words": [
       {
         "id": "tok_2718",
@@ -38962,7 +38962,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1624,
     "thai": "เนื่องจากเรายึดถือมานาน",
     "romanization": "nɯ̂aŋ-càak raw jɯ́t-tʰɯ̌ɯ maa naan",
-    "chinese": "因为我们执著了太久太久，",
+    "chinese": "难是因为我们执著抓取了很长的时间，",
     "words": [
       {
         "id": "tok_2719",
@@ -39034,7 +39034,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1629,
     "thai": "เราสำคัญมั่นหมายมานานว่าจิตเป็นตัวเรา",
     "romanization": "raw sǎm-kʰan mân mǎaj maa naan wâa cìt pen tua raw",
-    "chinese": "旷劫以来始终坚固认定心就是我。",
+    "chinese": "很久很久以来我们一直固执地以为心就是自己。",
     "words": [
       {
         "id": "tok_2724",
@@ -39166,7 +39166,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1632,
     "thai": "พวกเราลองวัดใจตัวเองอย่างซื่อสัตย์นะ",
     "romanization": "pʰûak-raw lɔɔŋ wát caj tua ʔeeŋ jàaŋ sɯ̂ɯ-sàt náʔ",
-    "chinese": "大家不妨坦诚检视一下自己的内心，",
+    "chinese": "我们试着扪心自问，",
     "words": [
       {
         "id": "tok_2734",
@@ -39286,7 +39286,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1635,
     "thai": "ลองวัดใจตัวเองดู",
     "romanization": "lɔɔŋ wát caj tua ʔeeŋ duu",
-    "chinese": "扪心自问试着感受一下：",
+    "chinese": "试着感受一下：",
     "words": [
       {
         "id": "tok_2743",
@@ -39370,7 +39370,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1641,
     "thai": "เรารู้สึกไหมว่าร่างกายนี้มันเปลี่ยนแปลงไปเรื่อยๆ",
     "romanization": "raw rúu-sɯ̀k mǎj wâa râaŋ-kaaj níi man plìan-plɛɛŋ paj rɯ̂aj-rɯ̂aj",
-    "chinese": "我们能感受到身体在不断变迁吗？",
+    "chinese": "我们感觉到了吗？身体在不停地变化，",
     "words": [
       {
         "id": "tok_2749",
@@ -39490,7 +39490,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1644,
     "thai": "ร่างกายของเราเดี๋ยวนี้กับร่างกายของเราตอนเด็กๆ",
     "romanization": "râaŋ-kaaj kʰɔ̌ɔŋ raw dǐaw níi kàp râaŋ-kaaj kʰɔ̌ɔŋ raw tɔɔn dèk dèk",
-    "chinese": "现在的身体和我们孩提时代的身体，",
+    "chinese": "我们现在的身体和小时候的身体",
     "words": [
       {
         "id": "tok_2758",
@@ -39634,7 +39634,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1646,
     "thai": "นี่คนละคนกัน",
     "romanization": "nîi kʰon-lá kʰon kan",
-    "chinese": "简直判若两人，",
+    "chinese": "完全是两回事，",
     "words": [
       {
         "id": "tok_2769",
@@ -39694,7 +39694,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1648,
     "thai": "รู้สึกไหม",
     "romanization": "rúu-sɯ̀k mǎj",
-    "chinese": "能感受到吗？",
+    "chinese": "能感觉到吗？",
     "words": [
       {
         "id": "tok_2773",
@@ -39730,7 +39730,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1650,
     "thai": "มันไม่เหมือนเดิมนะ",
     "romanization": "man mâj mɯ̌an dəəm náʔ",
-    "chinese": "它早已不是原来的模样；",
+    "chinese": "它们不一样，",
     "words": [
       {
         "id": "tok_2775",
@@ -39790,7 +39790,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1655,
     "thai": "ร่างกายของเราเดี๋ยวนี้กับตอนวัยรุ่นก็ไม่เหมือนกันใช่ไหม",
     "romanization": "râaŋ-kaaj kʰɔ̌ɔŋ raw dǐaw níi kàp tɔɔn waj rûn kɔ̂ɔ mâj mɯ̌an kan cʰâj mǎj",
-    "chinese": "现在的身体和青春年少时也完全不一样，对吧？",
+    "chinese": "我们现在的身体跟青少年时期也不一样，对吗？",
     "words": [
       {
         "id": "tok_2779",
@@ -39970,7 +39970,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1657,
     "thai": "ถ้าอายุขนาดหลวงพ่อ",
     "romanization": "tʰâa ʔaa-jú kʰà-nàat lǔaŋ-pʰɔ̂ɔ",
-    "chinese": "到了隆波这个年纪，",
+    "chinese": "如果到了隆波这个岁数，",
     "words": [
       {
         "id": "tok_2793",
@@ -40030,7 +40030,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1663,
     "thai": "ร่างกายสมัยกลางๆ คนกับตอนนี้ไม่เหมือนกันแล้ว",
     "romanization": "râaŋ-kaaj sà-mǎj klaaŋ-klaaŋ kʰon kàp tɔɔn níi mâj mɯ̌an kan lɛ́ɛw",
-    "chinese": "中年时的身体和现在的身体也截然不同了，",
+    "chinese": "中年时期的身体和现在的身体也不一样的，",
     "words": [
       {
         "id": "tok_2797",
@@ -40150,7 +40150,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1665,
     "thai": "นี่เรารู้ได้",
     "romanization": "nîi raw rúu dâaj",
-    "chinese": "这一点我们都能明了——",
+    "chinese": "这个我们能感觉得到：",
     "words": [
       {
         "id": "tok_2806",
@@ -40210,7 +40210,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1669,
     "thai": "ร่างกายมันไม่เหมือนเดิม",
     "romanization": "râaŋ-kaaj man mâj mɯ̌an dəəm",
-    "chinese": "身体早已面目全非。",
+    "chinese": "身体和以前不一样。",
     "words": [
       {
         "id": "tok_2810",
@@ -40270,7 +40270,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1673,
     "thai": "แต่เรารู้สึกไหมว่าในร่างกายที่แปรปรวนนี้",
     "romanization": "tɛ̀ɛ raw rúu-sɯ̀k mǎj wâa naj râaŋ-kaaj tʰîi prɛɛ-pruan níi",
-    "chinese": "但我们是否隐隐觉得，在这变迁不居的肉躯之中，",
+    "chinese": "但是我们感觉到了吗？在这充满了变化的身体里面，",
     "words": [
       {
         "id": "tok_2814",
@@ -40402,7 +40402,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1677,
     "thai": "มีความรู้สึกว่ามีเราอยู่คนหนึ่ง",
     "romanization": "mii kʰwaam rúu-sɯ̀k wâa mii raw jùu kʰon nɯ̀ŋ",
-    "chinese": "始终感觉有一个“我”在？",
+    "chinese": "我们感觉有个我在。",
     "words": [
       {
         "id": "tok_2824",
@@ -40510,7 +40510,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1679,
     "thai": "เราคนนี้กับเราตอนเด็กๆ",
     "romanization": "raw kʰon níi kàp raw tɔɔn dèk dèk",
-    "chinese": "现在的这个“我”和幼年时的“我”，",
+    "chinese": "这个我和小时候的我",
     "words": [
       {
         "id": "tok_2832",
@@ -40606,7 +40606,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1681,
     "thai": "ยังเป็นเราคนเดิม",
     "romanization": "jaŋ pen raw kʰon dəəm",
-    "chinese": "仿佛依旧是同一个“我”！",
+    "chinese": "还是同一个我，",
     "words": [
       {
         "id": "tok_2839",
@@ -40678,7 +40678,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1685,
     "thai": "นี่เราจะสำคัญมั่นหมายว่ามีเราอยู่คนหนึ่ง",
     "romanization": "nîi raw càʔ sǎm-kʰan mân mǎaj wâa mii raw jùu kʰon nɯ̀ŋ",
-    "chinese": "我们会下意识地认定有一个永恒不变的自己在，",
+    "chinese": "我们误以为有个我在。",
     "words": [
       {
         "id": "tok_2844",
@@ -40834,7 +40834,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1689,
     "thai": "นั่นคือเราสำคัญว่าจิตคือตัวเรา",
     "romanization": "nân kʰɯɯ raw sǎm-kʰan wâa cìt kʰɯɯ tua raw",
-    "chinese": "那就是我们深层误认了心即是自我！",
+    "chinese": "我们误以为那个心就是我，",
     "words": [
       {
         "id": "tok_2856",
@@ -40942,7 +40942,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1693,
     "thai": "อันนี้แหละจิตเป็นเราอยู่",
     "romanization": "ʔan níi lɛ̀ʔ cìt pen raw jùu",
-    "chinese": "这就是把心当成了我。",
+    "chinese": "就是这心是我，",
     "words": [
       {
         "id": "tok_2864",
@@ -41026,7 +41026,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1698,
     "thai": "ยากมากที่จะเห็นว่าจิตนี้ไม่ใช่เรา",
     "romanization": "jâak mâak tʰîi càʔ hěn wâa cìt níi mâj cʰâj raw",
-    "chinese": "要照见心灵不是我，极其罕见困难。",
+    "chinese": "很难照见这心不是我。",
     "words": [
       {
         "id": "tok_2870",
@@ -41158,7 +41158,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1703,
     "thai": "ถ้าเมื่อใดเห็นและยอมรับด้วยปัญญาว่าจิตไม่ใช่เรา",
     "romanization": "tʰâa mɯ̂a daj hěn lɛ́ jɔɔm-ráp dûaj pan-jaa wâa cìt mâj cʰâj raw",
-    "chinese": "无论何时以智慧彻见并彻底体认到心灵不是我，",
+    "chinese": "如果什么时候能够以智慧看见并接受心不是我，",
     "words": [
       {
         "id": "tok_2880",
@@ -41314,7 +41314,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1706,
     "thai": "วันนั้นจะได้พระโสดาบัน",
     "romanization": "wan nán càʔ dâaj pʰráʔ sǒo-daa-ban",
-    "chinese": "那一天就会证得初果须陀洹！",
+    "chinese": "那时就能证悟初果须陀洹。",
     "words": [
       {
         "id": "tok_2892",
@@ -41386,7 +41386,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1713,
     "thai": "จำเอาไว้นะ",
     "romanization": "cam ʔaw wáj náʔ",
-    "chinese": "务必牢记：",
+    "chinese": "要记住。",
     "words": [
       {
         "id": "tok_2897",
@@ -41446,7 +41446,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1716,
     "thai": "วิธีที่จะให้เห็นว่าจิตไม่ใช่เรานะ",
     "romanization": "wí-tʰii tʰîi càʔ hâj hěn wâa cìt mâj cʰâj raw náʔ",
-    "chinese": "要照见心不是我的修行方法是：",
+    "chinese": "想要照见心不是我的方法，",
     "dhammaNote": "观心非我的修行次第：先照见身非我、受蕴非我、造作非我，再照见知者与念头生灭无常",
     "words": [
       {
@@ -41579,7 +41579,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1718,
     "thai": "รู้สึกตัวเรื่อยๆ",
     "romanization": "rúu-sɯ̀k-tua rɯ̂aj-rɯ̂aj",
-    "chinese": "先持续不断地保持自我觉知，",
+    "chinese": "先不断去觉知自己，",
     "words": [
       {
         "id": "tok_2911",
@@ -41615,7 +41615,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1719,
     "thai": "ก่อน",
     "romanization": "kɔ̀ɔn",
-    "chinese": "迈出第一步：",
+    "chinese": "先觉知：",
     "words": [
       {
         "id": "tok_2913",
@@ -41639,7 +41639,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1721,
     "thai": "เห็นกายไม่ใช่เรา",
     "romanization": "hěn kaaj mâj cʰâj raw",
-    "chinese": "先照见身体不是我；",
+    "chinese": "看到身体不是我，",
     "words": [
       {
         "id": "tok_2914",
@@ -41699,7 +41699,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1724,
     "thai": "เห็นเวทนาคือความสุขความทุกข์ความเฉยๆ",
     "romanization": "hěn wee-tʰáʔ-naa kʰɯɯ kʰwaam sùk kʰwaam tʰúk kʰwaam cʰə̌əj cʰə̌əj",
-    "chinese": "照见受蕴——快乐、痛苦、不苦不乐舍受，",
+    "chinese": "看到苦、乐、不苦不乐的感受",
     "words": [
       {
         "id": "tok_2918",
@@ -41795,7 +41795,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1726,
     "thai": "ไม่ใช่เรา",
     "romanization": "mâj cʰâj raw",
-    "chinese": "都不是我；",
+    "chinese": "不是我，",
     "words": [
       {
         "id": "tok_2925",
@@ -41831,7 +41831,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1732,
     "thai": "เห็นจิตตสังขารคือกุศลและอกุศลทั้งหลายไม่ใช่ตัวเรา",
     "romanization": "hěn cìt-tà-sǎŋ-kʰǎan kʰɯɯ kù-sǒn lɛ́ ʔà-kù-sǒn tʰáŋ-lǎaj mâj cʰâj tua raw",
-    "chinese": "照见心所造作——一切善念与恶念都不是自我，",
+    "chinese": "看到行蕴——所有善与不善不是我，",
     "words": [
       {
         "id": "tok_2927",
@@ -41951,7 +41951,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1735,
     "thai": "เป็นของถูกรู้ถูกดูทั้งหมดเลย",
     "romanization": "pen kʰɔ̌ɔŋ tʰùuk rúu tʰùuk duu tʰáŋ-mòt ləəj",
-    "chinese": "全都只是被觉知、被观照的对象。",
+    "chinese": "全是被觉知被观察的对象，",
     "words": [
       {
         "id": "tok_2936",
@@ -42047,7 +42047,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1737,
     "thai": "ต่อมาสังเกตจิตใจ",
     "romanization": "tɔ̀ɔ maa sǎŋ-kèet cìt-caj",
-    "chinese": "接下来再去观察心。",
+    "chinese": "接下来观察体会心。",
     "words": [
       {
         "id": "tok_2943",
@@ -42107,7 +42107,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1739,
     "thai": "ไม่ต้องรีบสังเกตนะ",
     "romanization": "mâj tɔ̂ŋ rîip sǎŋ-kèet náʔ",
-    "chinese": "不必急着去观察，",
+    "chinese": "不用急着去观察，",
     "words": [
       {
         "id": "tok_2947",
@@ -42179,7 +42179,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1741,
     "thai": "ฟังหลวงพ่อพูด",
     "romanization": "faŋ lǔaŋ-pʰɔ̂ɔ pʰûut",
-    "chinese": "听隆波所讲的法，",
+    "chinese": "听隆波的讲解，",
     "words": [
       {
         "id": "tok_2952",
@@ -42227,7 +42227,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1745,
     "thai": "แล้ววันหนึ่งจิตมันจะไปสังเกตเอง",
     "romanization": "lɛ́ɛw wan nɯ̀ŋ cìt man càʔ paj sǎŋ-kèet ʔeeŋ",
-    "chinese": "假以时日心自会前去观察，",
+    "chinese": "心有一天会自己去观察的。",
     "words": [
       {
         "id": "tok_2955",
@@ -42347,7 +42347,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1747,
     "thai": "อย่าไปจงใจสังเกต",
     "romanization": "jàa paj coŋ-caj sǎŋ-kèet",
-    "chinese": "切莫刻意强求去观察。",
+    "chinese": "别刻意去观察，",
     "words": [
       {
         "id": "tok_2964",
@@ -42407,7 +42407,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1750,
     "thai": "ถ้าจงใจดูจะไม่เจอ",
     "romanization": "tʰâa coŋ-caj duu càʔ mâj cəə",
-    "chinese": "若刻意去找，反而什么也看不见；",
+    "chinese": "刻意去观察是观不到的。",
     "words": [
       {
         "id": "tok_2968",
@@ -42491,7 +42491,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1752,
     "thai": "ค่อยๆ รู้สึกไป",
     "romanization": "kʰɔ̂j-kʰɔ̂j rúu-sɯ̀k paj",
-    "chinese": "只是轻柔自然地去体会觉知：",
+    "chinese": "慢慢去觉知，",
     "words": [
       {
         "id": "tok_2974",
@@ -42539,7 +42539,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1755,
     "thai": "เดี๋ยวจิตก็เป็นผู้รู้ใช่ไหม",
     "romanization": "dǐaw cìt kɔ̂ɔ pen pʰûu-rúu cʰâj mǎj",
-    "chinese": "一会儿心是“知者”，对吧？",
+    "chinese": "心一会是知者，对吗？",
     "words": [
       {
         "id": "tok_2977",
@@ -42635,7 +42635,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1757,
     "thai": "เดี๋ยวจิตก็เป็นผู้คิด",
     "romanization": "dǐaw cìt kɔ̂ɔ pen pʰûu kʰít",
-    "chinese": "一会儿心又是“思维者”，",
+    "chinese": "心一会儿又变成了想者，",
     "words": [
       {
         "id": "tok_2984",
@@ -42719,7 +42719,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1758,
     "thai": "รู้สึกไหม",
     "romanization": "rúu-sɯ̀k mǎj",
-    "chinese": "能体会到吗？",
+    "chinese": "感觉到了吗？",
     "words": [
       {
         "id": "tok_2990",
@@ -42755,7 +42755,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1761,
     "thai": "ต้องหัดรู้ตัวจนชำนาญนะ",
     "romanization": "tɔ̂ŋ hàt rúu tua con cʰam-naan náʔ",
-    "chinese": "必须训练自我觉知直到极其纯熟，",
+    "chinese": "必须训练觉知到娴熟，",
     "words": [
       {
         "id": "tok_2992",
@@ -42839,7 +42839,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1762,
     "thai": "จะรู้จักว่า",
     "romanization": "càʔ rúu-càk wâa",
-    "chinese": "就会清晰认得：",
+    "chinese": "才会认出来说：",
     "words": [
       {
         "id": "tok_2998",
@@ -42887,7 +42887,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1766,
     "thai": "อ้อ นี่จิตมันรู้ขึ้นมาแล้ว",
     "romanization": "ʔɔ̂ɔ nîi cìt man rúu kʰɯ̂n maa lɛ́ɛw",
-    "chinese": "“哦，知者心生起了”，",
+    "chinese": "喔，这心觉知了，",
     "words": [
       {
         "id": "tok_3001",
@@ -42995,7 +42995,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1767,
     "thai": "เดี๋ยวจิตมันก็หลงไปคิด",
     "romanization": "dǐaw cìt man kɔ̂ɔ lǒŋ paj kʰít",
-    "chinese": "一转眼心又溜去思考了；",
+    "chinese": "一会心又迷失去想，",
     "words": [
       {
         "id": "tok_3009",
@@ -43091,7 +43091,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1769,
     "thai": "เดี๋ยวจิตมันก็รู้",
     "romanization": "dǐaw cìt man kɔ̂ɔ rúu",
-    "chinese": "一转眼心又成了知者，",
+    "chinese": "一会心觉知，",
     "words": [
       {
         "id": "tok_3016",
@@ -43163,7 +43163,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1771,
     "thai": "เดี๋ยวจิตมันก็หลงไปคิด",
     "romanization": "dǐaw cìt man kɔ̂ɔ lǒŋ paj kʰít",
-    "chinese": "一转眼心又迷失在念头里。",
+    "chinese": "一会心又迷失去想……",
     "words": [
       {
         "id": "tok_3021",
@@ -43259,7 +43259,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1774,
     "thai": "นี่ฝึกอย่างนี้บ่อยๆ",
     "romanization": "nîi fɯ̀k jàaŋ níi bɔ̀j-bɔ̀j",
-    "chinese": "像这样常常反复训练，",
+    "chinese": "就是这样常常地去训练，",
     "words": [
       {
         "id": "tok_3028",
@@ -43319,7 +43319,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1783,
     "thai": "ต่อไปเราจะเห็นว่าจิตนี้มันไม่เที่ยง",
     "romanization": "tɔ̀ɔ paj raw càʔ hěn wâa cìt níi man mâj tʰîaŋ",
-    "chinese": "接下来我们就会看清：这颗心本身也是无常变迁的！",
+    "chinese": "接下来我们会看到这心是无常的。",
     "words": [
       {
         "id": "tok_3032",
@@ -43451,7 +43451,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1786,
     "thai": "แรกๆ ก็แค่รู้สึกตัวเอาไว้",
     "romanization": "rɛ̂ɛk-rɛ̂ɛk kɔ̂ɔ kʰɛ̂ɛ rúu-sɯ̀k-tua ʔaw wáj",
-    "chinese": "起初只要保持自我觉知即可：",
+    "chinese": "起先仅仅只是觉知自己，",
     "words": [
       {
         "id": "tok_3042",
@@ -43535,7 +43535,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1789,
     "thai": "ร่างกายเคลื่อนไหวคอยรู้สึก",
     "romanization": "râaŋ-kaaj kʰlɯ̂an-wǎj kʰɔɔj rúu-sɯ̀k",
-    "chinese": "身体动弹，常常觉知；",
+    "chinese": "身体动了，觉知；",
     "words": [
       {
         "id": "tok_3048",
@@ -43595,7 +43595,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1793,
     "thai": "จิตใจเคลื่อนไหวคอยรู้สึก",
     "romanization": "cìt-caj kʰlɯ̂an-wǎj kʰɔɔj rúu-sɯ̀k",
-    "chinese": "心念变迁，常常觉知；",
+    "chinese": "心动了，觉知，",
     "words": [
       {
         "id": "tok_3052",
@@ -43655,7 +43655,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1796,
     "thai": "อันนี้จะทำให้เกิดสติอัตโนมัติ",
     "romanization": "ʔan níi càʔ tʰam hâj kə̀ət sà-tì ʔàt-tà-noo-mát",
-    "chinese": "这会促使觉性自动自发生起。",
+    "chinese": "这样会导致觉性自动生起——",
     "words": [
       {
         "id": "tok_3056",
@@ -43739,7 +43739,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1800,
     "thai": "จิตมันจำสภาวะของร่างกายของจิตใจได้แล้ว",
     "romanization": "cìt man cam sà-pʰaa-wáʔ kʰɔ̌ɔŋ râaŋ-kaaj kʰɔ̌ɔŋ cìt-caj dâaj lɛ́ɛw",
-    "chinese": "一旦心牢记了身心的自然实相，",
+    "chinese": "心能够牢记身心的状态后",
     "words": [
       {
         "id": "tok_3062",
@@ -43859,7 +43859,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1802,
     "thai": "สติเกิดเอง",
     "romanization": "sà-tì kə̀ət ʔeeŋ",
-    "chinese": "觉性自会独立生起。",
+    "chinese": "觉性会不请自来。",
     "words": [
       {
         "id": "tok_3071",
@@ -43907,7 +43907,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1803,
     "thai": "เพราะฉะนั้น",
     "romanization": "pʰrɔ́ʔ cʰàʔ-nán",
-    "chinese": "因此：",
+    "chinese": "因此，",
     "words": [
       {
         "id": "tok_3074",
@@ -43931,7 +43931,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1807,
     "thai": "ร่างกายเคลื่อนไหวคอยรู้สึก",
     "romanization": "râaŋ-kaaj kʰlɯ̂an-wǎj kʰɔɔj rúu-sɯ̀k",
-    "chinese": "身体动弹，常常觉知；",
+    "chinese": "身体动了，觉知，",
     "words": [
       {
         "id": "tok_3075",
@@ -43991,7 +43991,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1810,
     "thai": "จิตใจเคลื่อนไหวคอยรู้สึก",
     "romanization": "cìt-caj kʰlɯ̂an-wǎj kʰɔɔj rúu-sɯ̀k",
-    "chinese": "心念变迁，常常觉知；",
+    "chinese": "心动了，觉知。",
     "words": [
       {
         "id": "tok_3079",
@@ -44051,7 +44051,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1813,
     "thai": "พอสติจริงๆ เกิดขึ้นมาเองนี่",
     "romanization": "pʰɔɔ sà-tì ciŋ ciŋ kə̀ət kʰɯ̂n maa ʔeeŋ nîi",
-    "chinese": "一旦真正的觉性自然自发生起，",
+    "chinese": "一旦真正的觉性自行生起，",
     "words": [
       {
         "id": "tok_3083",
@@ -44159,7 +44159,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1815,
     "thai": "จิตมันจะตั้งมั่นอัตโนมัติ",
     "romanization": "cìt man càʔ tâŋ-mân ʔàt-tà-noo-mát",
-    "chinese": "心便会自动自发挺拔安住！",
+    "chinese": "心会自动安住起来。",
     "words": [
       {
         "id": "tok_3091",
@@ -44231,7 +44231,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1818,
     "thai": "ตั้งมั่นขึ้นมาชั่วขณะ",
     "romanization": "tâŋ-mân kʰɯ̂n maa cʰûa-kʰà-nàʔ",
-    "chinese": "刹那刹那挺拔安住。",
+    "chinese": "安住起来一瞬间，",
     "words": [
       {
         "id": "tok_3096",
@@ -44291,7 +44291,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1820,
     "thai": "พอจิตมันตั้งมั่นชั่วขณะ",
     "romanization": "pʰɔɔ cìt man tâŋ-mân cʰûa-kʰà-nàʔ",
-    "chinese": "一旦心能刹那安住，",
+    "chinese": "一旦心安住起来一瞬间，",
     "words": [
       {
         "id": "tok_3100",
@@ -44363,7 +44363,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1822,
     "thai": "มันจะมีความรู้สึกว่า",
     "romanization": "man càʔ mii kʰwaam rúu-sɯ̀k wâa",
-    "chinese": "就会生起这样清澈的觉受：",
+    "chinese": "就会感觉",
     "words": [
       {
         "id": "tok_3105",
@@ -44435,7 +44435,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1825,
     "thai": "ร่างกายอยู่ห่างๆ",
     "romanization": "râaŋ-kaaj jùu hàaŋ hàaŋ",
-    "chinese": "身体远远在外，",
+    "chinese": "身体有距离地待着，",
     "words": [
       {
         "id": "tok_3110",
@@ -44483,7 +44483,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1827,
     "thai": "จิตอยู่ห่างๆ",
     "romanization": "cìt jùu hàaŋ hàaŋ",
-    "chinese": "心在远远的一侧，",
+    "chinese": "心有距离地待着，",
     "words": [
       {
         "id": "tok_3113",
@@ -44531,7 +44531,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1830,
     "thai": "จิตกับร่างกายห่างกัน",
     "romanization": "cìt kàp râaŋ-kaaj hàaŋ kan",
-    "chinese": "心与身体各自分开；",
+    "chinese": "心跟身体之间是有距离的，",
     "words": [
       {
         "id": "tok_3116",
@@ -44603,7 +44603,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1832,
     "thai": "จิตกับเวทนาอยู่ห่างๆ",
     "romanization": "cìt kàp wee-tʰáʔ-naa jùu hàaŋ hàaŋ",
-    "chinese": "心与感受（受蕴）远远分开，",
+    "chinese": "心与感受之间也是有距离",
     "words": [
       {
         "id": "tok_3121",
@@ -44675,7 +44675,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1834,
     "thai": "กัน",
     "romanization": "kan",
-    "chinese": "互不相杂；",
+    "chinese": "的，",
     "words": [
       {
         "id": "tok_3126",
@@ -44699,7 +44699,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1835,
     "thai": "จิตกับสังขาร",
     "romanization": "cìt kàp sǎŋ-kʰǎan",
-    "chinese": "心与行蕴造作——",
+    "chinese": "心与行蕴，",
     "words": [
       {
         "id": "tok_3127",
@@ -44747,7 +44747,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1841,
     "thai": "เช่น ความโลภ ความโกรธ ความหลง อยู่ห่างๆ กัน",
     "romanization": "cʰên kʰwaam lôop kʰwaam kròot kʰwaam lǒŋ jùu hàaŋ hàaŋ kan",
-    "chinese": "比如贪、嗔、痴，彼此也是远远分开的。",
+    "chinese": "比如与贪嗔痴之间也是有距离的。",
     "words": [
       {
         "id": "tok_3130",
@@ -44879,7 +44879,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1846,
     "thai": "เราอย่าไปคิดว่าจิตมีดวงเดียวเที่ยววิ่งไปวิ่งมา",
     "romanization": "raw jàa paj kʰít wâa cìt mîit woŋ diaw tʰîaw wîŋ paj wîŋ maa",
-    "chinese": "千万别误以为心只有单一一个、到处跑来跑去，",
+    "chinese": "我们不要以为心只有一颗，然后跑来跑去。",
     "words": [
       {
         "id": "tok_3140",
@@ -45047,7 +45047,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1849,
     "thai": "ที่จริงจิตเกิดดับสืบเนื่องกันอย่างรวดเร็ว",
     "romanization": "tʰîi ciŋ cìt kə̀ət dàp sɯ̀ɯp nɯ̂aŋ kan jàaŋ rûat-rew",
-    "chinese": "事实上心是极速刹那生灭相续的！",
+    "chinese": "事实上，心是快速连续生灭的，",
     "dhammaNote": "心识极速生灭动画错觉：心刹那生灭相续，产生单一常住跑马灯动画般的我执幻相",
     "words": [
       {
@@ -45168,7 +45168,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1855,
     "thai": "จนเกิดภาพลวงตาว่าจิตมีดวงเดียวเที่ยววิ่งไปวิ่งมาเหมือนภาพการ์ตูน",
     "romanization": "con kə̀ət pʰâap-luaŋ-taa wâa cìt mîit woŋ diaw tʰîaw wîŋ paj wîŋ maa mɯ̌an pʰâap kaa-tuun",
-    "chinese": "极速生灭产生了一种幻相，误以为心只有一颗像跑马灯一样来回飞驰，就像卡通动画一样——",
+    "chinese": "以至于产生幻觉，以为心只有一颗，像动画片里的画面跑来跑去，",
     "words": [
       {
         "id": "tok_3162",
@@ -45372,7 +45372,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1858,
     "thai": "ซึ่งแต่ละภาพไม่มีความเคลื่อนไหว",
     "romanization": "sɯ̂ŋ tɛ̀ɛ-lá pʰâap mâj mii kʰwaam kʰlɯ̂an-wǎj",
-    "chinese": "每一张画原本都是静止不动的，",
+    "chinese": "实际上每张画面并没有移动，",
     "words": [
       {
         "id": "tok_3178",
@@ -45456,7 +45456,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1861,
     "thai": "แต่พอภาพเกิดดับสืบเนื่องกันอย่างรวดเร็ว",
     "romanization": "tɛ̀ɛ pʰɔɔ pʰâap kə̀ət dàp sɯ̀ɯp nɯ̂aŋ kan jàaŋ rûat-rew",
-    "chinese": "但当一张张画极速连续翻过，",
+    "chinese": "但是一旦画面连续快速生灭，",
     "words": [
       {
         "id": "tok_3184",
@@ -45576,7 +45576,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1867,
     "thai": "จึงเกิดภาพลวงตาว่าตัวการ์ตูนเคลื่อนไหวได้",
     "romanization": "cɯŋ kə̀ət pʰâap-luaŋ-taa wâa tua kaa-tuun kʰlɯ̂an-wǎj dâaj",
-    "chinese": "便产生了动画角色在奔跑动作的错觉幻相。",
+    "chinese": "就产生了动画可以移动的幻觉。",
     "words": [
       {
         "id": "tok_3193",
@@ -45684,7 +45684,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1870,
     "thai": "ความจริงจิตนั้นเกิดดับตลอดเวลา",
     "romanization": "kʰwaam ciŋ cìt nán kə̀ət dàp tàʔ-lɔ̀ɔt wee-laa",
-    "chinese": "实相是：心时时刻刻都在生灭变幻！",
+    "chinese": "事实却是心一直处于生灭中，",
     "words": [
       {
         "id": "tok_3201",
@@ -45768,7 +45768,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1872,
     "thai": "จิตไม่ได้เที่ยงนะ",
     "romanization": "cìt mâj dâaj tʰîaŋ náʔ",
-    "chinese": "心绝不是永恒不变的！",
+    "chinese": "心并不是恒常的。",
     "words": [
       {
         "id": "tok_3207",
@@ -45840,7 +45840,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1876,
     "thai": "ในขณะที่พวกเราเห็นว่าจิตเที่ยง",
     "romanization": "naj kʰà-nà tʰîi pʰûak-raw hěn wâa cìt tʰîaŋ",
-    "chinese": "而大家却总执以为心是永恒常住的——",
+    "chinese": "但是我们却误以为心是恒常的，",
     "words": [
       {
         "id": "tok_3212",
@@ -45948,7 +45948,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1879,
     "thai": "จิตของเราวันนี้กับจิตของเราตอนเด็กๆ",
     "romanization": "cìt kʰɔ̌ɔŋ raw wan níi kàp cìt kʰɔ̌ɔŋ raw tɔɔn dèk dèk",
-    "chinese": "以为今天的我和儿时的我，",
+    "chinese": "现在的心与小时候的心",
     "words": [
       {
         "id": "tok_3220",
@@ -46080,7 +46080,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1881,
     "thai": "ยังเป็นคนเดิมอยู่เลย",
     "romanization": "jaŋ pen kʰon dəəm jùu ləəj",
-    "chinese": "还是同一个我；",
+    "chinese": "仍然是同一个，",
     "words": [
       {
         "id": "tok_3230",
@@ -46164,7 +46164,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1885,
     "thai": "จิตของเราวันนี้กับจิตปีหน้าก็คนเดิมอีก",
     "romanization": "cìt kʰɔ̌ɔŋ raw wan níi kàp cìt pii nâa kɔ̂ɔ kʰon dəəm ʔìik",
-    "chinese": "今天的我和明年的我，也还是同一个我；",
+    "chinese": "现在的心与明年的心也是同一个，",
     "words": [
       {
         "id": "tok_3236",
@@ -46320,7 +46320,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1889,
     "thai": "จิตของเราเดี๋ยวนี้กับชาติหน้าก็คนเดิมอีก",
     "romanization": "cìt kʰɔ̌ɔŋ raw dǐaw níi kàp cʰâat nâa kɔ̂ɔ kʰon dəəm ʔìik",
-    "chinese": "甚至以为当下的我与来生来世的我，也依然是同一个我。",
+    "chinese": "此刻的心与下辈子的心也是同一个，",
     "words": [
       {
         "id": "tok_3248",
@@ -46476,7 +46476,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1893,
     "thai": "ฉะนั้นบางคนเลยต้องเตรียมเสบียงไว้เลี้ยงตัว",
     "romanization": "cʰàʔ-nán baaŋ kʰon ləəj tɔ̂ŋ triam sà-biaŋ wáj líaŋ tua",
-    "chinese": "所以有些人忙着积攒资粮以备来生受用，",
+    "chinese": "所以有些人居然给自己来生来世留下粮草，",
     "words": [
       {
         "id": "tok_3260",
@@ -46596,7 +46596,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1897,
     "thai": "เพราะว่ามันเป็นคนเดิม",
     "romanization": "pʰrɔ́ʔ wâa man pen kʰon dəəm",
-    "chinese": "以为还是原本那个我。",
+    "chinese": "因为认为是同一个人。",
     "words": [
       {
         "id": "tok_3269",
@@ -46680,7 +46680,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1898,
     "thai": "แต่ก็ต้องเลี้ยงนะ",
     "romanization": "tɛ̀ɛ kɔ̂ɔ tɔ̂ŋ líaŋ náʔ",
-    "chinese": "当然福报功德还是要修的，",
+    "chinese": "但是必须留粮草的，",
     "words": [
       {
         "id": "tok_3275",
@@ -46752,7 +46752,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1905,
     "thai": "ไม่ใช่บอกว่าไม่ต้องทำความดี",
     "romanization": "mâj cʰâj bɔ̀ɔk wâa mâj tɔ̂ŋ tʰam kʰwaam dii",
-    "chinese": "并非说不必去行善积德。",
+    "chinese": "而不是说不需要行善。",
     "words": [
       {
         "id": "tok_3280",
@@ -46836,7 +46836,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1907,
     "thai": "คอยฝึกไปนะ",
     "romanization": "kʰɔɔj fɯ̀k paj náʔ",
-    "chinese": "常常持续修习下去吧，",
+    "chinese": "逐步去训练，",
     "words": [
       {
         "id": "tok_3286",
@@ -46896,7 +46896,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1912,
     "thai": "วันหนึ่งก็จะเห็นเลยว่าร่างกายนี้ไม่ใช่ตัวเรา",
     "romanization": "wan nɯ̀ŋ kɔ̂ɔ càʔ hěn ləəj wâa râaŋ-kaaj níi mâj cʰâj tua raw",
-    "chinese": "总有一天会彻底看清：身体不是我；",
+    "chinese": "有一天就会看见这个身体不是我，",
     "words": [
       {
         "id": "tok_3290",
@@ -47040,7 +47040,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1915,
     "thai": "เวทนาคือความสุขความทุกข์ไม่ใช่เรา",
     "romanization": "wee-tʰáʔ-naa kʰɯɯ kʰwaam sùk kʰwaam tʰúk mâj cʰâj raw",
-    "chinese": "受蕴——苦与乐的感受不是我；",
+    "chinese": "苦乐的感受不是我，",
     "words": [
       {
         "id": "tok_3301",
@@ -47124,7 +47124,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1919,
     "thai": "จิตตสังขารไม่ใช่เรา",
     "romanization": "cìt-tà-sǎŋ-kʰǎan mâj cʰâj raw",
-    "chinese": "心所造作行蕴不是我；",
+    "chinese": "心的行蕴不是我，",
     "words": [
       {
         "id": "tok_3307",
@@ -47172,7 +47172,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1921,
     "thai": "ตัวจิตแท้ๆ ที่เป็นผู้รู้นะ",
     "romanization": "tua cìt tʰɛ́ɛ-tʰɛ́ɛ tʰîi pen pʰûu-rúu náʔ",
-    "chinese": "就连那个作为知者的核心心识本身：",
+    "chinese": "作为知者的心本身",
     "words": [
       {
         "id": "tok_3310",
@@ -47268,7 +47268,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1923,
     "thai": "เดี๋ยวก็เป็นผู้รู้",
     "romanization": "dǐaw kɔ̂ɔ pen pʰûu-rúu",
-    "chinese": "一会儿是知者，",
+    "chinese": "一会是知者，",
     "words": [
       {
         "id": "tok_3317",
@@ -47328,7 +47328,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1925,
     "thai": "เดี๋ยวก็เป็นผู้หลง",
     "romanization": "dǐaw kɔ̂ɔ pen pʰûu lǒŋ",
-    "chinese": "一会儿是迷失者，",
+    "chinese": "一会是迷失者，",
     "words": [
       {
         "id": "tok_3321",
@@ -47400,7 +47400,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1928,
     "thai": "เกิดดับเปลี่ยนแปลงไป",
     "romanization": "kə̀ət dàp plìan-plɛɛŋ paj",
-    "chinese": "刹那生灭转变不息！",
+    "chinese": "不断生灭变化，",
     "words": [
       {
         "id": "tok_3326",
@@ -47448,7 +47448,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1930,
     "thai": "ไม่ใช่ตัวเราที่เที่ยงๆ",
     "romanization": "mâj cʰâj tua raw tʰîi tʰîaŋ-tʰîaŋ",
-    "chinese": "绝非恒常不变的我！",
+    "chinese": "根本不存在恒常不变的我，",
     "words": [
       {
         "id": "tok_3329",
@@ -47508,7 +47508,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1934,
     "thai": "หรอก ตัวเราที่เที่ยงๆ ไม่มี",
     "romanization": "rɔ̀ɔk tua raw tʰîi tʰîaŋ-tʰîaŋ mâj mii",
-    "chinese": "恒常不变的自我根本就不存在！",
+    "chinese": "恒常不变的我并不存在。",
     "words": [
       {
         "id": "tok_3333",
@@ -47580,7 +47580,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1938,
     "thai": "วันใดที่จิตมันเดินปัญญาแก่รอบถึงขนาดนี้แล้ว",
     "romanization": "wan daj tʰîi cìt man dəən pan-jaa kɛ̀ɛ rɔ̂ɔp tʰɯ̌ŋ kʰà-nàat níi lɛ́ɛw",
-    "chinese": "无论哪一天，当心的智慧圆熟到这等透彻境地，",
+    "chinese": "哪一天心开发智慧圆满到这个地步后，",
     "words": [
       {
         "id": "tok_3338",
@@ -47748,7 +47748,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1941,
     "thai": "จิตมันจะรวมเข้าอัปปนาสมาธิ",
     "romanization": "cìt man càʔ ruam kʰâw ʔàp-pà-naa sà-maa-tʰí",
-    "chinese": "心自会归入安止定，",
+    "chinese": "心会集中起来进入安止定，",
     "words": [
       {
         "id": "tok_3351",
@@ -47832,7 +47832,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1942,
     "thai": "รวมเองนะ",
     "romanization": "ruam ʔeeŋ náʔ",
-    "chinese": "完全是自发归入；",
+    "chinese": "自行集中后",
     "words": [
       {
         "id": "tok_3357",
@@ -47880,7 +47880,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1945,
     "thai": "แล้วเกิดอริยมรรคขึ้น",
     "romanization": "lɛ́ɛw kə̀ət ʔà-rí-jáʔ-mák kʰɯ̂n",
-    "chinese": "随后圣道生起——",
+    "chinese": "生起圣道，",
     "words": [
       {
         "id": "tok_3360",
@@ -47940,7 +47940,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1950,
     "thai": "โสดาปัตติมรรคจะตัดความเห็นผิดว่ามีตัวเราออกไป",
     "romanization": "sǒo-daa-pàt-tì-mák càʔ tàt kʰwaam hěn pʰìt wâa mii tua raw ʔɔ̀ɔk paj",
-    "chinese": "须陀洹道（入流道）会彻底斩断“有我存在”的萨迦耶见（身见）！",
+    "chinese": "须陀洹道会切断“有我存在”的误解。",
     "dhammaNote": "初果须陀洹道：入流圣道彻底断除萨迦耶见（我见邪见），再无自我的阴影",
     "words": [
       {
@@ -48061,7 +48061,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1952,
     "thai": "พอถอยออกมาจากโสดาปัตติมรรค",
     "romanization": "pʰɔɔ tʰɔ̌j ʔɔ̀ɔk maa càak sǒo-daa-pàt-tì-mák",
-    "chinese": "当从须陀洹道、",
+    "chinese": "一旦从须陀洹道、",
     "words": [
       {
         "id": "tok_3373",
@@ -48145,7 +48145,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1954,
     "thai": "โสดาปัตติผล",
     "romanization": "sǒo-daa-pàt-tì-pʰǒn",
-    "chinese": "须陀洹果中退出来，",
+    "chinese": "须陀洹果退出",
     "words": [
       {
         "id": "tok_3379",
@@ -48169,7 +48169,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1957,
     "thai": "แล้วกลับมาสู่โลกมนุษย์นี่",
     "romanization": "lɛ́ɛw klàp maa sùu lôok má-nút nîi",
-    "chinese": "重新回归到世间常态时，",
+    "chinese": "回归人世间，",
     "words": [
       {
         "id": "tok_3380",
@@ -48265,7 +48265,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1960,
     "thai": "เวลาเราดูเข้ามาในจิตใจตัวเอง",
     "romanization": "wee-laa raw duu kʰâw maa naj cìt-caj tua ʔeeŋ",
-    "chinese": "当我们在回光返照自心，",
+    "chinese": "返观自心时，",
     "words": [
       {
         "id": "tok_3387",
@@ -48385,7 +48385,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1964,
     "thai": "จะไม่มีแม้แต่เงาของความรู้สึกว่ามีตัวเรา",
     "romanization": "càʔ mâj mii mɛ́ɛ-tɛ̀ɛ ŋaw kʰɔ̌ɔŋ kʰwaam rúu-sɯ̀k wâa mii tua raw",
-    "chinese": "就连一丝一毫自我的阴影痕迹都不复存在！",
+    "chinese": "会发现连感觉“有我存在”的影子都找不到，",
     "words": [
       {
         "id": "tok_3396",
@@ -48505,7 +48505,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1966,
     "thai": "เงาก็ไม่มีนะ",
     "romanization": "ŋaw kɔ̂ɔ mâj mii náʔ",
-    "chinese": "连一丝阴影都没有！",
+    "chinese": "影子都没有。",
     "words": [
       {
         "id": "tok_3405",
@@ -48565,7 +48565,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1968,
     "thai": "ถ้าขาดด้วยอริยมรรคแล้ว",
     "romanization": "tʰâa kʰàat dûaj ʔà-rí-jáʔ-mák lɛ́ɛw",
-    "chinese": "一旦被圣道彻底斩断，",
+    "chinese": "如果是以圣道断除的，",
     "words": [
       {
         "id": "tok_3409",
@@ -48637,7 +48637,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1972,
     "thai": "จะไม่มีความรู้สึกเป็นตัวเราโผล่ขึ้นมาอีกเลย",
     "romanization": "càʔ mâj mii kʰwaam rúu-sɯ̀k pen tua raw pʰlòo kʰɯ̂n maa ʔìik ləəj",
-    "chinese": "“自我”的错觉便永不再生！",
+    "chinese": "就再也不会有我的感觉存在。",
     "words": [
       {
         "id": "tok_3414",
@@ -48769,7 +48769,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1975,
     "thai": "ผู้ใดเห็นว่า กายไม่ใช่เรา",
     "romanization": "pʰûu daj hěn wâa kaaj mâj cʰâj raw",
-    "chinese": "凡是彻见身体不是我、",
+    "chinese": "任何人看见身不是我，",
     "words": [
       {
         "id": "tok_3424",
@@ -48865,7 +48865,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1977,
     "thai": "จิตใจไม่ใช่เรา",
     "romanization": "cìt-caj mâj cʰâj raw",
-    "chinese": "心灵不是我、",
+    "chinese": "心不是我，",
     "words": [
       {
         "id": "tok_3431",
@@ -48913,7 +48913,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1979,
     "thai": "ตัวเราไม่มี",
     "romanization": "tua raw mâj mii",
-    "chinese": "根本没有所谓的“我”，",
+    "chinese": "我不存在，",
     "words": [
       {
         "id": "tok_3434",
@@ -48949,7 +48949,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1983,
     "thai": "นั่นแหละคือภูมิธรรมของพระโสดาบัน",
     "romanization": "nân lɛ̀ʔ kʰɯɯ pʰuum-tʰam kʰɔ̌ɔŋ pʰráʔ sǒo-daa-ban",
-    "chinese": "这正是须陀洹初果圣者的证量境界！",
+    "chinese": "那就是初果须陀洹的境界。",
     "words": [
       {
         "id": "tok_3436",
@@ -49033,7 +49033,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1988,
     "thai": "ถัดจากนั้นก็มารู้กายรู้ใจต่อไปอีก",
     "romanization": "tʰàt càak nán kɔ̂ɔ maa rúu kaaj rúu caj tɔ̀ɔ paj ʔìik",
-    "chinese": "此后便继续如实观身观心，",
+    "chinese": "那之后继续观身观心，",
     "words": [
       {
         "id": "tok_3442",
@@ -49189,7 +49189,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1992,
     "thai": "พระโสดาบันกับปุถุชนก็ภาวนาอย่างเดียวกันนั่นแหละ",
     "romanization": "pʰráʔ sǒo-daa-ban kàp pù-tʰù-cʰon kɔ̂ɔ pʰaa-wáʔ-naa jàaŋ diaw kan nân lɛ̀ʔ",
-    "chinese": "初果圣者与凡夫的禅修方法完全是一样的，",
+    "chinese": "初果须陀洹与凡夫实践的是同样内容，",
     "words": [
       {
         "id": "tok_3454",
@@ -49309,7 +49309,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1994,
     "thai": "คือรู้กายรู้ใจเรื่อยๆ",
     "romanization": "kʰɯɯ rúu kaaj rúu caj rɯ̂aj-rɯ̂aj",
-    "chinese": "都是持续不断地觉知身、觉知心，",
+    "chinese": "即不断观身、观心，",
     "words": [
       {
         "id": "tok_3463",
@@ -49393,7 +49393,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1996,
     "thai": "ไป รู้ไปอีก",
     "romanization": "paj rúu paj ʔìik",
-    "chinese": "继续去觉知、",
+    "chinese": "去观、",
     "words": [
       {
         "id": "tok_3469",
@@ -49453,7 +49453,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 1999,
     "thai": "รู้ซ้ำแล้วซ้ำอีก",
     "romanization": "rúu sám lɛ́ɛw sám ʔìik",
-    "chinese": "一遍又一遍地重复觉知，",
+    "chinese": "一而再再而三地观，",
     "words": [
       {
         "id": "tok_3473",
@@ -49525,7 +49525,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2002,
     "thai": "จนวันหนึ่งมันรู้แจ้งลึกซึ้งขึ้นมาอีก",
     "romanization": "con wan nɯ̀ŋ man rúu cɛ̂ɛŋ lɯ́k-sɯ́ŋ kʰɯ̂n maa ʔìik",
-    "chinese": "直到某一天照见得更加深邃透彻，",
+    "chinese": "直至有一天更进一步照见，",
     "words": [
       {
         "id": "tok_3478",
@@ -49645,7 +49645,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2005,
     "thai": "กิเลสตัณหาก็อ่อนกำลังลงไป",
     "romanization": "kì-lèet tan-hǎa kɔ̂ɔ ʔɔ̀ɔn kam-laŋ loŋ paj",
-    "chinese": "烦恼渴爱进一步薄弱弱化，",
+    "chinese": "烦恼、欲望的力量减弱，",
     "words": [
       {
         "id": "tok_3487",
@@ -49741,7 +49741,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2015,
     "thai": "เรียกว่าพระสกิทาคามี",
     "romanization": "rîak wâa pʰráʔ sà-kì-tʰaa-kʰaa-mii",
-    "chinese": "这便称为二果斯陀含（一还果）；",
+    "chinese": "称之为“二果斯陀含”。",
     "dhammaNote": "二果斯陀含（一还果）：持续如实观身观心，烦恼贪嗔进一步减弱稀薄",
     "words": [
       {
@@ -49790,7 +49790,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2018,
     "thai": "รู้ลงไปอีกในกายในใจนะ",
     "romanization": "rúu loŋ paj ʔìik naj kaaj naj caj náʔ",
-    "chinese": "继续深入觉知身与心，",
+    "chinese": "进一步探究身、探究心，",
     "words": [
       {
         "id": "tok_3497",
@@ -49910,7 +49910,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2022,
     "thai": "สติปัญญามันจะขมวดเข้ามาเรียนรู้กายเป็นหลักเลย",
     "romanization": "sà-tì pan-jaa man càʔ kʰà-mùat kʰâw maa rian rúu kaaj pen làk ləəj",
-    "chinese": "正念与智慧会聚拢收摄，主要深入参究身体，",
+    "chinese": "觉性智慧汇集起来重点探究身，",
     "words": [
       {
         "id": "tok_3506",
@@ -50066,7 +50066,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2025,
     "thai": "รู้ลงไป รู้ลงไป",
     "romanization": "rúu loŋ paj rúu loŋ paj",
-    "chinese": "深入照见、深入照见，",
+    "chinese": "深入、深入……",
     "words": [
       {
         "id": "tok_3518",
@@ -50150,7 +50150,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2026,
     "thai": "กายมันของหยาบ",
     "romanization": "kaaj man kʰɔ̌ɔŋ jàap",
-    "chinese": "身体是粗重的物质，",
+    "chinese": "身是粗糙之物，",
     "words": [
       {
         "id": "tok_3524",
@@ -50210,7 +50210,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2028,
     "thai": "มันดูง่าย",
     "romanization": "man duu ŋâaj",
-    "chinese": "容易观照，",
+    "chinese": "很容易看见，",
     "words": [
       {
         "id": "tok_3528",
@@ -50258,7 +50258,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2030,
     "thai": "ดูไปดูไปแล้วก็ละง่าย",
     "romanization": "duu paj duu paj lɛ́ɛw kɔ̂ɔ láʔ ŋâaj",
-    "chinese": "持续观照下去也就容易放下。",
+    "chinese": "不断深入后会很容易断，",
     "words": [
       {
         "id": "tok_3531",
@@ -50330,7 +50330,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2035,
     "thai": "จะเห็นเลยว่ากายนี้มันเป็นตัวทุกข์ล้วนๆ",
     "romanization": "càʔ hěn ləəj wâa kaaj níi man pen tua tʰúk lúan-lúan",
-    "chinese": "会彻底看清：身体纯然是苦的聚合！",
+    "chinese": "会照见这身体是纯纯粹粹的苦。",
     "dhammaNote": "三果阿那含：彻见身体纯粹是苦，彻底放下对身体的执著，断除欲贪与嗔恚（Kāma与Paṭigha）",
     "words": [
       {
@@ -50475,7 +50475,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2038,
     "thai": "วันใดที่เห็นว่ากายเป็นตัวทุกข์ล้วนๆ",
     "romanization": "wan daj tʰîi hěn wâa kaaj pen tua tʰúk lúan-lúan",
-    "chinese": "一旦哪天彻见身体纯粹是苦，",
+    "chinese": "什么时候照见身是纯纯粹粹的苦，",
     "words": [
       {
         "id": "tok_3547",
@@ -50607,7 +50607,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2040,
     "thai": "ก็หมดความยึดถือกาย",
     "romanization": "kɔ̂ɔ mòt kʰwaam jɯ́t-tʰɯ̌ɯ kaaj",
-    "chinese": "就会彻底放下对身体的执著！",
+    "chinese": "就不再执著身了，",
     "words": [
       {
         "id": "tok_3557",
@@ -50679,7 +50679,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2044,
     "thai": "ก็หมดความกลุ้มใจเพราะต้องกระทบอารมณ์ทางกาย",
     "romanization": "kɔ̂ɔ mòt kʰwaam klûm caj pʰrɔ́ʔ tɔ̂ŋ krà-tʰóp ʔaa-rom tʰaaŋ kaaj",
-    "chinese": "也就彻底摆脱了因身体触碰外境而生的忧恼。",
+    "chinese": "于是不再因为身体的接触而苦闷——",
     "words": [
       {
         "id": "tok_3562",
@@ -50823,7 +50823,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2047,
     "thai": "กระทั่งกายเรายังไม่ยึดถือเลย",
     "romanization": "krà-tʰâŋ kaaj raw jaŋ mâj jɯ́t-tʰɯ̌ɯ ləəj",
-    "chinese": "我们连身体本身都不再执著了，",
+    "chinese": "连自己的身都不再执著了，",
     "words": [
       {
         "id": "tok_3573",
@@ -50919,7 +50919,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2050,
     "thai": "เราจะไปยึดถืออารมณ์ที่กระทบทางกายทำไม",
     "romanization": "raw càʔ paj jɯ́t-tʰɯ̌ɯ ʔaa-rom tʰîi krà-tʰóp tʰaaŋ kaaj tʰam-maj",
-    "chinese": "又何必去执著身体所触及的尘境？",
+    "chinese": "为何还要执著跟身接触的事物呢！",
     "words": [
       {
         "id": "tok_3580",
@@ -51051,7 +51051,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2053,
     "thai": "ที่เรายึดถือร่างกายอยู่",
     "romanization": "tʰîi raw jɯ́t-tʰɯ̌ɯ râaŋ-kaaj jùu",
-    "chinese": "我们之所以执取肉身，",
+    "chinese": "我们之所以执著身，",
     "words": [
       {
         "id": "tok_3590",
@@ -51123,7 +51123,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2058,
     "thai": "เพราะว่าร่างกายนี้เป็นช่องทางให้เรากระทบอารมณ์ที่น่าเพลิดเพลิน",
     "romanization": "pʰrɔ́ʔ wâa râaŋ-kaaj níi pen cʰɔ̂ŋ-tʰaaŋ hâj raw krà-tʰóp ʔaa-rom tʰîi nâa pʰlə̂ət-pʰləən",
-    "chinese": "是因为这具身躯能充当领略悦意境界的通道：",
+    "chinese": "是因为这身可以让我们接触到令人陶醉的所缘。",
     "words": [
       {
         "id": "tok_3595",
@@ -51291,7 +51291,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2061,
     "thai": "อย่างเรามีตาอยู่ใช่ไหม",
     "romanization": "jàaŋ raw mii taa jùu cʰâj mǎj",
-    "chinese": "比如我们有一双眼睛，",
+    "chinese": "比如，我们有眼睛，对吗？",
     "words": [
       {
         "id": "tok_3608",
@@ -51387,7 +51387,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2064,
     "thai": "เราก็ได้ดูรูปสวยๆ",
     "romanization": "raw kɔ̂ɔ dâaj duu rûup sǔaj-sǔaj",
-    "chinese": "我们能看到优美的美景；",
+    "chinese": "于是可以看见漂亮的画面；",
     "words": [
       {
         "id": "tok_3615",
@@ -51459,7 +51459,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2066,
     "thai": "อย่างมีหูก็ได้ฟังเสียงไพเราะ",
     "romanization": "jàaŋ mii hǔu kɔ̂ɔ dâaj faŋ sǐaŋ pʰaj-rɔ́ʔ",
-    "chinese": "比如有耳朵，就能听到优美",
+    "chinese": "我们有耳朵，则可以听见美妙",
     "words": [
       {
         "id": "tok_3620",
@@ -51555,7 +51555,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2068,
     "thai": "ไพเราะ เสียงดีๆ",
     "romanization": "pʰaj-rɔ́ʔ sǐaŋ dii-dii",
-    "chinese": "动听的妙音；",
+    "chinese": "动听的声音；",
     "words": [
       {
         "id": "tok_3627",
@@ -51603,7 +51603,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2072,
     "thai": "อย่างมีจมูกได้กลิ่นหอมอยู่",
     "romanization": "jàaŋ mii cà-mùuk dâaj klìn hɔ̌ɔm jùu",
-    "chinese": "比如有鼻子，就能嗅到芬芳香气；",
+    "chinese": "有鼻子则可以闻到香味……",
     "words": [
       {
         "id": "tok_3630",
@@ -51699,7 +51699,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2074,
     "thai": "นี่เรารักร่างกาย",
     "romanization": "nîi raw rák râaŋ-kaaj",
-    "chinese": "我们爱恋这具肉体，",
+    "chinese": "我们爱身体，",
     "words": [
       {
         "id": "tok_3637",
@@ -51759,7 +51759,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2077,
     "thai": "เพราะมันเอาของดีมาให้เรา",
     "romanization": "pʰrɔ́ʔ man ʔaw kʰɔ̌ɔŋ dii maa hâj raw",
-    "chinese": "是因为它能为我们带来好东西，",
+    "chinese": "是因为它带给我们好东西，",
     "words": [
       {
         "id": "tok_3641",
@@ -51855,7 +51855,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2079,
     "thai": "เรารู้สึกว่ามันดี",
     "romanization": "raw rúu-sɯ̀k wâa man dii",
-    "chinese": "我们觉得它很好；",
+    "chinese": "我们觉得它很棒！",
     "words": [
       {
         "id": "tok_3648",
@@ -51927,7 +51927,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2082,
     "thai": "แต่ถ้าวันหนึ่งเราเห็นกายนี้ทุกข์ล้วนๆ",
     "romanization": "tɛ̀ɛ tʰâa wan nɯ̀ŋ raw hěn kaaj níi tʰúk lúan-lúan",
-    "chinese": "但若有一天我们彻见身体纯然是苦、",
+    "chinese": "但是，如果哪天我们看见这身体是纯纯粹粹的苦",
     "words": [
       {
         "id": "tok_3653",
@@ -52059,7 +52059,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2083,
     "thai": "เลย",
     "romanization": "ləəj",
-    "chinese": "彻头彻尾是苦，",
+    "chinese": "，",
     "words": [
       {
         "id": "tok_3663",
@@ -52083,7 +52083,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2091,
     "thai": "เราก็จะไม่หลงไปในรูปเสียงกลิ่นรสโผฏฐัพพะที่มากระทบตาหูจมูกลิ้นกายนี่",
     "romanization": "raw kɔ̂ɔ càʔ mâj lǒŋ paj naj rûup sǐaŋ klìn rót pʰòot-tʰàp-pʰáʔ tʰîi maa krà-tʰóp taa hǔu cà-mùuk lín kaaj nîi",
-    "chinese": "我们就不会再沉迷于冲击眼耳鼻舌身的色声香味触等五欲尘境中。",
+    "chinese": "我们就不会迷失在透过眼耳鼻舌身接触的色声香味触里，",
     "words": [
       {
         "id": "tok_3664",
@@ -52335,7 +52335,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2092,
     "thai": "จิตมันจะไม่มีความยินดี",
     "romanization": "cìt man càʔ mâj mii kʰwaam jin-dii",
-    "chinese": "心就不会再有欢喜，",
+    "chinese": "心不会有满意",
     "words": [
       {
         "id": "tok_3684",
@@ -52407,7 +52407,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2095,
     "thai": "ไม่มีความยินร้าย",
     "romanization": "mâj mii kʰwaam jin-ráaj",
-    "chinese": "也不会再有厌恶，",
+    "chinese": "与不满意，",
     "words": [
       {
         "id": "tok_3689",
@@ -52455,7 +52455,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2100,
     "thai": "มันพ้นจากความยินดียินร้ายในรูปเสียงกลิ่นรสโผฏฐัพพะ",
     "romanization": "man pʰón càak kʰwaam jin-dii jin-ráaj naj rûup sǐaŋ klìn rót pʰòot-tʰàp-pʰáʔ",
-    "chinese": "它彻底超脱了对色声香味触的喜怒贪嗔，",
+    "chinese": "它摆脱了对色声香味触的满意与不满意，",
     "words": [
       {
         "id": "tok_3692",
@@ -52587,7 +52587,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2104,
     "thai": "เรียกว่ามันพ้นจากกามและปฏิฆะ",
     "romanization": "rîak wâa man pʰón càak kaam lɛ́ pà-tì-kʰáʔ",
-    "chinese": "这称为超脱了“欲贪与嗔恚”（Kāma与Paṭigha）。",
+    "chinese": "称之为摆脱了欲界的贪与嗔。",
     "words": [
       {
         "id": "tok_3702",
@@ -52695,7 +52695,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2107,
     "thai": "พระอนาคามีละกามและปฏิฆะได้",
     "romanization": "pʰráʔ ʔà-naa-kʰaa-mii láʔ kaam lɛ́ pà-tì-kʰáʔ dâaj",
-    "chinese": "三果阿那含（不还果）断尽了欲贪与嗔恚，",
+    "chinese": "三果阿那含因为不执著身体",
     "words": [
       {
         "id": "tok_3710",
@@ -52779,7 +52779,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2109,
     "thai": "เพราะไม่ยึดกาย",
     "romanization": "pʰrɔ́ʔ mâj jɯ́t kaaj",
-    "chinese": "因为彻底放下了对身体的执著；",
+    "chinese": "而断欲界的贪与嗔，",
     "words": [
       {
         "id": "tok_3716",
@@ -52839,7 +52839,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2115,
     "thai": "หมดความยึดกายเพราะเห็นความจริงว่ากายนี้ทุกข์ล้วนๆ",
     "romanization": "mòt kʰwaam jɯ́t kaaj pʰrɔ́ʔ hěn kʰwaam ciŋ wâa kaaj níi tʰúk lúan-lúan",
-    "chinese": "彻底放下身执，是因为彻见了身体纯粹是苦的实相。",
+    "chinese": "不执著身体是因为看到身体的实相是纯纯粹粹的苦。",
     "words": [
       {
         "id": "tok_3720",
@@ -52983,7 +52983,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2118,
     "thai": "เห็นอย่างนี้",
     "romanization": "hěn jàaŋ níi",
-    "chinese": "照见如此深邃！",
+    "chinese": "就是这样照见。",
     "words": [
       {
         "id": "tok_3731",
@@ -53055,7 +53055,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2123,
     "thai": "นักปฏิบัติที่ชำนาญในการดูจิต",
     "romanization": "nák-pà-tì-bàt tʰîi cʰam-naan naj kaan duu cìt",
-    "chinese": "精通观心法门的行者，",
+    "chinese": "娴熟于观心的行者",
     "words": [
       {
         "id": "tok_3735",
@@ -53151,7 +53151,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2127,
     "thai": "สามารถมีสติตามรู้จิตจนเห็นความจริงว่า",
     "romanization": "sǎa-mâat mii sà-tì taam rúu cìt con hěn kʰwaam ciŋ wâa",
-    "chinese": "能够以正念持续追踪观照心灵，直至照见实相：",
+    "chinese": "能够有觉性紧随着观心，直到看到事实——",
     "words": [
       {
         "id": "tok_3742",
@@ -53259,7 +53259,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2130,
     "thai": "เมื่อใดจิตมีความอยาก",
     "romanization": "mɯ̂a daj cìt mii kʰwaam jàak",
-    "chinese": "无论何时心生起渴爱，",
+    "chinese": "何时心有想要，",
     "words": [
       {
         "id": "tok_3750",
@@ -53331,7 +53331,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2133,
     "thai": "เมื่อใดจิตมีความยึดถืออารมณ์ต่างๆ",
     "romanization": "mɯ̂a daj cìt mii kʰwaam jɯ́t-tʰɯ̌ɯ ʔaa-rom tàaŋ-tàaŋ",
-    "chinese": "无论何时心执取各种境界，",
+    "chinese": "何时就会执著各种所缘，",
     "words": [
       {
         "id": "tok_3755",
@@ -53439,7 +53439,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2137,
     "thai": "เมื่อนั้นจิตจะทุกข์",
     "romanization": "mɯ̂a nán cìt càʔ tʰúk",
-    "chinese": "那时心必受煎熬受苦！",
+    "chinese": "那时心就会苦；",
     "words": [
       {
         "id": "tok_3763",
@@ -53511,7 +53511,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2140,
     "thai": "เมื่อใดจิตพ้นจากความอยากและความยึดถืออารมณ์",
     "romanization": "mɯ̂a daj cìt pʰón càak kʰwaam jàak lɛ́ kʰwaam jɯ́t-tʰɯ̌ɯ ʔaa-rom",
-    "chinese": "无论何时心超越了渴爱与对境界的执取，",
+    "chinese": "何时摆脱想要与对所缘的执著，",
     "words": [
       {
         "id": "tok_3768",
@@ -53643,7 +53643,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2142,
     "thai": "จิตจะไม่ทุกข์",
     "romanization": "cìt càʔ mâj tʰúk",
-    "chinese": "心便全然无苦！",
+    "chinese": "心则不苦。",
     "words": [
       {
         "id": "tok_3778",
@@ -53691,7 +53691,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2145,
     "thai": "พอเห็นแจ้งอย่างนี้",
     "romanization": "pʰɔɔ hěn cɛ̂ɛŋ jàaŋ níi",
-    "chinese": "一旦如此透彻照见，",
+    "chinese": "一旦这样彻见，",
     "words": [
       {
         "id": "tok_3781",
@@ -53751,7 +53751,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2149,
     "thai": "จิตก็ไม่ยึดถือในกายและกามคุณอารมณ์",
     "romanization": "cìt kɔ̂ɔ mâj jɯ́t-tʰɯ̌ɯ naj kaaj lɛ́ kaam-má-kʰun ʔaa-rom",
-    "chinese": "心便不再执取肉身与五欲尘境，",
+    "chinese": "心则不执著身体与感官欲乐，",
     "words": [
       {
         "id": "tok_3785",
@@ -53871,7 +53871,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2152,
     "thai": "จิตพ้นจากกามและปฏิฆะ",
     "romanization": "cìt pʰón càak kaam lɛ́ pà-tì-kʰáʔ",
-    "chinese": "心彻底超越了欲贪与嗔恚，",
+    "chinese": "心从欲界贪与嗔中解脱出来，",
     "words": [
       {
         "id": "tok_3794",
@@ -53955,7 +53955,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2158,
     "thai": "เป็นพระอนาคามีได้เช่นกัน",
     "romanization": "pen pʰráʔ ʔà-naa-kʰaa-mii dâaj cʰên kan",
-    "chinese": "同样能够证得三果阿那含！",
+    "chinese": "同样能证悟三果阿那含。",
     "words": [
       {
         "id": "tok_3800",
@@ -54027,7 +54027,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2162,
     "thai": "ทีนี้พอฝึกถึงขั้นพระอนาคามี",
     "romanization": "tʰii-níi pʰɔɔ fɯ̀k tʰɯ̌ŋ kʰân pʰráʔ ʔà-naa-kʰaa-mii",
-    "chinese": "当修行达到三果阿那含阶位时，",
+    "chinese": "如果我们训练直到证悟三果阿那含，",
     "dhammaNote": "阿那含定力圆满：心安住明耀整日，深爱知者心识为无上至宝庇护所",
     "words": [
       {
@@ -54112,7 +54112,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2165,
     "thai": "สมาธิจะบริบูรณ์",
     "romanization": "sà-maa-tʰí càʔ bɔɔ-rí-buun",
-    "chinese": "定力已经达到极度圆满，",
+    "chinese": "禅定会圆满，",
     "words": [
       {
         "id": "tok_3811",
@@ -54160,7 +54160,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2168,
     "thai": "จิตตั้งมั่นเด่นดวงอยู่ทั้งวันเลย",
     "romanization": "cìt tâŋ-mân dèn duaŋ jùu tʰáŋ wan ləəj",
-    "chinese": "心安住挺拔、整日清朗光明！",
+    "chinese": "心一整天安住、独立凸显，",
     "words": [
       {
         "id": "tok_3814",
@@ -54244,7 +54244,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2171,
     "thai": "จะรู้สึกว่าตัวผู้รู้นี่แหละเป็นของดี",
     "romanization": "càʔ rúu-sɯ̀k wâa tua pʰûu-rúu nîi lɛ̀ʔ pen kʰɔ̌ɔŋ dii",
-    "chinese": "会深深觉得这个“知者”是世间无上的至宝、",
+    "chinese": "会感觉到：这个知者就是最殊胜",
     "words": [
       {
         "id": "tok_3820",
@@ -54352,7 +54352,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2172,
     "thai": "ของวิเศษ",
     "romanization": "kʰɔ̌ɔŋ wí-sèet",
-    "chinese": "殊胜珍奇，",
+    "chinese": "难得的",
     "words": [
       {
         "id": "tok_3828",
@@ -54388,7 +54388,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2175,
     "thai": "เป็นที่พึ่งที่อาศัย",
     "romanization": "pen tʰîi pʰɯ̂ŋ tʰîi ʔaa-sǎj",
-    "chinese": "是终极的依靠与庇护。",
+    "chinese": "皈依与靠山。",
     "words": [
       {
         "id": "tok_3830",
@@ -54460,7 +54460,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2177,
     "thai": "ถ้าเราอยู่กับตัวผู้รู้นี่",
     "romanization": "tʰâa raw jùu kàp tua pʰûu-rúu nîi",
-    "chinese": "只要安住在这个知者里，",
+    "chinese": "倘若我们跟这知者在一起",
     "words": [
       {
         "id": "tok_3835",
@@ -54544,7 +54544,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2179,
     "thai": "เราไม่ทุกข์",
     "romanization": "raw mâj tʰúk",
-    "chinese": "我们便全然无苦；",
+    "chinese": "则不苦，",
     "words": [
       {
         "id": "tok_3841",
@@ -54580,7 +54580,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2181,
     "thai": "ถ้าเราเป็นตัวผู้หลงเมื่อไร",
     "romanization": "tʰâa raw pen tua pʰûu lǒŋ mɯ̂a-raj",
-    "chinese": "只有当沦为迷失者的时候，",
+    "chinese": "什么时候我们成为迷失者",
     "words": [
       {
         "id": "tok_3843",
@@ -54676,7 +54676,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2182,
     "thai": "ถึงจะทุกข์",
     "romanization": "tʰɯ̌ŋ càʔ tʰúk",
-    "chinese": "才会感受到痛苦。",
+    "chinese": "才会苦。",
     "words": [
       {
         "id": "tok_3850",
@@ -54724,7 +54724,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2185,
     "thai": "ฉะนั้นจิตนี้ดีนะ",
     "romanization": "cʰàʔ-nán cìt níi dii náʔ",
-    "chinese": "所以这颗知者之心多好啊！",
+    "chinese": "因此这心非常棒！",
     "words": [
       {
         "id": "tok_3853",
@@ -54796,7 +54796,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2187,
     "thai": "จิตตัวผู้รู้นี่ดี",
     "romanization": "cìt tua pʰûu-rúu nîi dii",
-    "chinese": "这个知者之心真是妙极了！",
+    "chinese": "这知者的心是宝贝，",
     "words": [
       {
         "id": "tok_3858",
@@ -54856,7 +54856,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2189,
     "thai": "ใจมันจะยึดตัวดีนี้ไว้",
     "romanization": "caj man càʔ jɯ́t tua dii níi wáj",
-    "chinese": "内心便会死死抓取这个至宝不放，",
+    "chinese": "心会紧紧抓住这宝贝",
     "words": [
       {
         "id": "tok_3862",
@@ -54952,7 +54952,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2191,
     "thai": "ไม่ปล่อยวางจิต",
     "romanization": "mâj plɔ̀j waaŋ cìt",
-    "chinese": "决不肯放下心！",
+    "chinese": "不放。",
     "words": [
       {
         "id": "tok_3869",
@@ -55012,7 +55012,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2195,
     "thai": "ต่อเมื่อวันใดมีสติปัญญาแก่รอบจริงๆ",
     "romanization": "tɔ̀ɔ mɯ̂a wan daj mii sà-tì pan-jaa kɛ̀ɛ rɔ̂ɔp ciŋ ciŋ",
-    "chinese": "直至某一天，正念与智慧真正彻底圆熟，",
+    "chinese": "接下来，只有觉性智慧真的圆满了——",
     "words": [
       {
         "id": "tok_3873",
@@ -55132,7 +55132,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2200,
     "thai": "เห็นว่าตัวจิตนั้นแหละกลายเป็นตัวทุกข์ให้เราดู",
     "romanization": "hěn wâa tua cìt nán lɛ̀ʔ klaaj pen tua tʰúk hâj raw duu",
-    "chinese": "照见那颗“心”本身竟然翻转成为了巨大的苦呈现给我们看！",
+    "chinese": "照见正是这心秒变成苦给我们看，",
     "dhammaNote": "知者心自行翻转为苦：四果阿罗汉之证悟极处，连最珍爱的知者心亦见为极苦而彻底放下",
     "words": [
       {
@@ -55301,7 +55301,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2202,
     "thai": "มันพลิกของมันเองนะ",
     "romanization": "man pʰlík kʰɔ̌ɔŋ man ʔeeŋ náʔ",
-    "chinese": "它是自己翻转过来的，",
+    "chinese": "它会自己切换的，",
     "words": [
       {
         "id": "tok_3895",
@@ -55385,7 +55385,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2204,
     "thai": "มันพลิกให้เราดูเอง",
     "romanization": "man pʰlík hâj raw duu ʔeeŋ",
-    "chinese": "它自行翻转展示给我们看；",
+    "chinese": "它主动秒变给我们看。",
     "words": [
       {
         "id": "tok_3901",
@@ -55469,7 +55469,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2209,
     "thai": "อยู่ๆ จะไปนึกเอาว่าตัวจิตผู้รู้เป็นตัวทุกข์",
     "romanization": "jùu jùu càʔ paj nɯ́k ʔaw wâa tua cìt pʰûu-rúu pen tua tʰúk",
-    "chinese": "平白无故凭空去琢磨知者心是苦，",
+    "chinese": "无缘无故地思考：知者的心就是苦，",
     "words": [
       {
         "id": "tok_3907",
@@ -55625,7 +55625,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2211,
     "thai": "มันนึกไม่ออกหรอก",
     "romanization": "man nɯ́k mâj ʔɔ̀ɔk rɔ̀ɔk",
-    "chinese": "是根本琢磨不出来的，",
+    "chinese": "这是不可能的，",
     "words": [
       {
         "id": "tok_3919",
@@ -55697,7 +55697,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2213,
     "thai": "เพราะมันไม่เคยเห็น",
     "romanization": "pʰrɔ́ʔ man mâj kʰəəj hěn",
-    "chinese": "因为从未亲眼见过；",
+    "chinese": "因为从未看到过。",
     "words": [
       {
         "id": "tok_3924",
@@ -55769,7 +55769,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2216,
     "thai": "ต้องมีสติมีปัญญาแก่กล้าพอ",
     "romanization": "tɔ̂ŋ mii sà-tì mii pan-jaa kɛ̀ɛ-klâa pʰɔɔ",
-    "chinese": "唯有当正念正智足够刚强勇悍，",
+    "chinese": "必须觉性智慧足够强大，",
     "words": [
       {
         "id": "tok_3929",
@@ -55853,7 +55853,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2220,
     "thai": "มันจะพลิกตัวให้ดูว่ามันทุกข์ล้วนๆ",
     "romanization": "man càʔ pʰlík tua hâj duu wâa man tʰúk lúan-lúan",
-    "chinese": "它会自行翻身彻底展示出：它纯然就是苦！",
+    "chinese": "它才会翻身给我们看——它是纯纯粹粹的苦，",
     "words": [
       {
         "id": "tok_3935",
@@ -55985,7 +55985,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2223,
     "thai": "ไม่มีอะไรทุกข์เท่านี้อีกแล้ว",
     "romanization": "mâj mii ʔà-raj tʰúk tʰâw níi ʔìik lɛ́ɛw",
-    "chinese": "世间再也没有任何苦能比得上这个苦！",
+    "chinese": "再也没有什么苦会到这种程度了。",
     "words": [
       {
         "id": "tok_3945",
@@ -56081,7 +56081,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2226,
     "thai": "อย่างบางคนบอกว่าอกหักทุกข์มาก",
     "romanization": "jàaŋ baaŋ kʰon bɔ̀ɔk wâa ʔòk-hàk tʰúk mâak",
-    "chinese": "有人说失恋之痛刻骨铭心，",
+    "chinese": "比如，有人号称失恋非常苦，",
     "words": [
       {
         "id": "tok_3952",
@@ -56165,7 +56165,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2230,
     "thai": "ตัวจิตผู้รู้นี่ถึงไม่อกหักมันก็ทุกข์",
     "romanization": "tua cìt pʰûu-rúu nîi tʰɯ̌ŋ mâj ʔòk-hàk man kɔ̂ɔ tʰúk",
-    "chinese": "但知者心即便不失恋，它本身就是深重的苦，",
+    "chinese": "这知者的心即便没有失恋也苦，",
     "words": [
       {
         "id": "tok_3958",
@@ -56297,7 +56297,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2232,
     "thai": "มันทุกข์ยิ่งกว่านั้นอีก",
     "romanization": "man tʰúk jîŋ kwàa nán ʔìik",
-    "chinese": "它比失恋还要沉重无数倍！",
+    "chinese": "而且还更苦，",
     "words": [
       {
         "id": "tok_3968",
@@ -56381,7 +56381,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2235,
     "thai": "มันทุกข์จนเรามีความรู้สึกว่า",
     "romanization": "man tʰúk con raw mii kʰwaam rúu-sɯ̀k wâa",
-    "chinese": "它苦到让我们真切地体会到：",
+    "chinese": "苦到我们觉得：",
     "words": [
       {
         "id": "tok_3974",
@@ -56477,7 +56477,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2237,
     "thai": "ถ้าเรารู้มันต่อไป",
     "romanization": "tʰâa raw rúu man tɔ̀ɔ paj",
-    "chinese": "如果我们再继续执持这个心知下去，",
+    "chinese": "如果我们继续觉知下去，",
     "words": [
       {
         "id": "tok_3981",
@@ -56561,7 +56561,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2240,
     "thai": "เราจะตายแล้ว",
     "romanization": "raw càʔ taaj lɛ́ɛw",
-    "chinese": "我们整个人就要死掉了！",
+    "chinese": "我们死定了。",
     "words": [
       {
         "id": "tok_3987",
@@ -56621,7 +56621,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2241,
     "thai": "อกหักเฉยๆ",
     "romanization": "ʔòk-hàk cʰə̌əj cʰə̌əj",
-    "chinese": "寻常的失恋，",
+    "chinese": "只是失恋，",
     "words": [
       {
         "id": "tok_3991",
@@ -56657,7 +56657,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2244,
     "thai": "เรารู้ว่าอกหักไม่ตายนะ",
     "romanization": "raw rúu wâa ʔòk-hàk mâj taaj náʔ",
-    "chinese": "我们知道失恋死不了人；",
+    "chinese": "我们知道还不会死人的。",
     "words": [
       {
         "id": "tok_3993",
@@ -56753,7 +56753,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2247,
     "thai": "อกหักแล้วกำลังกลุ้มใจอยู่",
     "romanization": "ʔòk-hàk lɛ́ɛw kam-laŋ klûm caj jùu",
-    "chinese": "失恋感到烦闷忧苦，",
+    "chinese": "失恋后正在苦闷中，",
     "words": [
       {
         "id": "tok_4000",
@@ -56837,7 +56837,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2249,
     "thai": "เสียอกเสียใจอยู่",
     "romanization": "sǐa ʔòk sǐa-caj jùu",
-    "chinese": "伤心欲绝，",
+    "chinese": "正在伤心难过，",
     "words": [
       {
         "id": "tok_4006",
@@ -56897,7 +56897,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2251,
     "thai": "ถ้าเรารู้ว่าเสียอกเสียใจอยู่",
     "romanization": "tʰâa raw rúu wâa sǐa ʔòk sǐa-caj jùu",
-    "chinese": "一旦我们觉知到“正在伤心”，",
+    "chinese": "如果我们知道自己正在伤心难过，",
     "words": [
       {
         "id": "tok_4010",
@@ -57005,7 +57005,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2253,
     "thai": "หายเลย",
     "romanization": "hǎaj ləəj",
-    "chinese": "伤心当下就消失了；",
+    "chinese": "马上就好了。",
     "words": [
       {
         "id": "tok_4018",
@@ -57041,7 +57041,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2257,
     "thai": "แต่ตัวผู้รู้เวลามันกลายเป็นตัวทุกข์ให้ดูนี่",
     "romanization": "tɛ̀ɛ tua pʰûu-rúu wee-laa man klaaj pen tua tʰúk hâj duu nîi",
-    "chinese": "但当知者心本身翻转变成苦呈现出来时，",
+    "chinese": "但是知者在变身为苦的时候，",
     "words": [
       {
         "id": "tok_4020",
@@ -57185,7 +57185,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2259,
     "thai": "ยิ่งรู้มันยิ่งทุกข์",
     "romanization": "jîŋ rúu man jîŋ tʰúk",
-    "chinese": "越去知它，就越是剧苦难耐！",
+    "chinese": "越觉知它就会越苦，",
     "words": [
       {
         "id": "tok_4031",
@@ -57257,7 +57257,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2260,
     "thai": "ยิ่งรู้มันยิ่งทุกข์",
     "romanization": "jîŋ rúu man jîŋ tʰúk",
-    "chinese": "越是知晓，就越是痛苦万分！",
+    "chinese": "越觉知它就会越苦，",
     "words": [
       {
         "id": "tok_4036",
@@ -57329,7 +57329,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2263,
     "thai": "ทุกข์มากขึ้นเรื่อยๆ",
     "romanization": "tʰúk mâak kʰɯ̂n rɯ̂aj-rɯ̂aj",
-    "chinese": "痛苦越来越剧烈，",
+    "chinese": "越来越苦，",
     "words": [
       {
         "id": "tok_4041",
@@ -57389,7 +57389,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2265,
     "thai": "ทุกข์เหมือนจะตายเลย",
     "romanization": "tʰúk mɯ̌an càʔ taaj ləəj",
-    "chinese": "苦得如同濒死一般！",
+    "chinese": "苦到像要死掉了，",
     "words": [
       {
         "id": "tok_4045",
@@ -57461,7 +57461,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2267,
     "thai": "ทุกข์เหมือนไม่ตายก็บ้า",
     "romanization": "tʰúk mɯ̌an mâj taaj kɔ̂ɔ bâa",
-    "chinese": "苦得若不死去便要发疯！",
+    "chinese": "苦到像非死即疯。",
     "words": [
       {
         "id": "tok_4050",
@@ -57545,7 +57545,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2270,
     "thai": "นี่ใจมันต้องเห็นทุกข์นะ",
     "romanization": "nîi caj man tɔ̂ŋ hěn tʰúk náʔ",
-    "chinese": "内心必须亲身彻见这等极苦啊，",
+    "chinese": "心必须看见苦",
     "words": [
       {
         "id": "tok_4056",
@@ -57641,7 +57641,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2272,
     "thai": "ถึงจะยอมวาง",
     "romanization": "tʰɯ̌ŋ càʔ jɔɔm waaŋ",
-    "chinese": "方肯彻底撒手放下！",
+    "chinese": "才会心甘情愿地放，",
     "words": [
       {
         "id": "tok_4063",
@@ -57701,7 +57701,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2274,
     "thai": "ผู้ที่ปล่อยวางจิตได้",
     "romanization": "pʰûu tʰîi plɔ̀j waaŋ cìt dâaj",
-    "chinese": "能彻底放下心的人，",
+    "chinese": "能够放下心的人",
     "words": [
       {
         "id": "tok_4067",
@@ -57785,7 +57785,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2277,
     "thai": "เรียกว่าพระอรหันต์",
     "romanization": "rîak wâa pʰráʔ ʔɔɔ-ráʔ-hǎn",
-    "chinese": "被尊称为“阿罗汉”（Arahant）！",
+    "chinese": "称之为“四果阿罗汉”。",
     "words": [
       {
         "id": "tok_4073",
@@ -57833,7 +57833,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2282,
     "thai": "ครูบาอาจารย์ถึงบอกว่านิพพานอยู่ฟากตาย",
     "romanization": "kʰruu-baa-ʔaa-caan tʰɯ̌ŋ bɔ̀ɔk wâa níp-pʰaan jùu fâak taaj",
-    "chinese": "历代高僧大德才感叹说：“涅槃在死亡的彼岸！”",
+    "chinese": "所以，高僧大德才会开示说：涅槃就在死亡的边缘。",
     "dhammaNote": "涅槃在死亡的彼岸：祖师大德棒喝，禅修抵达极致方肯舍离对知者心识之最后一丝贪爱",
     "words": [
       {
@@ -57930,7 +57930,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2285,
     "thai": "ไม่ภาวนากันจนถึงขีดสุดจริงๆ",
     "romanization": "mâj pʰaa-wáʔ-naa kan con-tʰɯ̌ŋ kʰìit sùt ciŋ ciŋ",
-    "chinese": "禅修若未抵达至高极处，",
+    "chinese": "修行如果没来到极点，",
     "words": [
       {
         "id": "tok_4083",
@@ -58026,7 +58026,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2287,
     "thai": "ไม่ยอมปล่อยวางจิตหรอก",
     "romanization": "mâj jɔɔm plɔ̀j waaŋ cìt rɔ̀ɔk",
-    "chinese": "绝不会肯放下这颗心的，",
+    "chinese": "不会心甘情愿放下心的，",
     "words": [
       {
         "id": "tok_4090",
@@ -58110,7 +58110,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2307,
     "thai": "เพราะเราหวง",
     "romanization": "pʰrɔ́ʔ raw hǔaŋ",
-    "chinese": "因为我们太珍视、太舍不得它了！",
+    "chinese": "因为心有不甘。",
     "words": [
       {
         "id": "tok_4096",
@@ -58158,8 +58158,8 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2309,
     "thai": "บทที่ 3",
     "romanization": "bòt tʰîi 3",
-    "chinese": "第三篇",
-    "dhammaNote": "第三篇：如何修习毗钵舍那（觉知身心当下，放手让身心自由展现三法印；防走神与紧盯）",
+    "chinese": "第三篇：",
+    "dhammaNote": "第三篇：毗钵舍那修行的方法（觉知身心当下，放任身心自行运作示现三法印；防走神与紧盯）",
     "words": [
       {
         "id": "tok_4099",
@@ -58207,7 +58207,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2318,
     "thai": "วิธีเจริญวิปัสสนา",
     "romanization": "wí-tʰii cà-rəən wí-pàt-sà-naa",
-    "chinese": "如何修习毗钵舍那",
+    "chinese": "毗钵舍那修行的方法",
     "words": [
       {
         "id": "tok_4102",
@@ -58237,7 +58237,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_4104",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -58255,7 +58255,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2321,
     "thai": "ถ้าเราจะทำวิปัสสนาให้ถูกต้อง",
     "romanization": "tʰâa raw càʔ tʰam wí-pàt-sà-naa hâj tʰùuk-tɔ̂ŋ",
-    "chinese": "如果我们要正确修习毗钵舍那，",
+    "chinese": "如果想要正确地修行毗钵舍那，",
     "words": [
       {
         "id": "tok_4105",
@@ -58309,7 +58309,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_4109",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -58351,7 +58351,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2324,
     "thai": "ขั้นแรกเราต้องรู้สึกกาย",
     "romanization": "kʰân rɛ̂ɛk raw tɔ̂ŋ rúu-sɯ̀k kaaj",
-    "chinese": "第一步：我们必须能够觉知身，",
+    "chinese": "第一步，必须先可以觉知身、",
     "words": [
       {
         "id": "tok_4112",
@@ -58435,7 +58435,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2326,
     "thai": "รู้สึกใจให้ได้ก่อน",
     "romanization": "rúu-sɯ̀k caj hâj dâaj kɔ̀ɔn",
-    "chinese": "先能够觉知心；",
+    "chinese": "觉知心，",
     "words": [
       {
         "id": "tok_4118",
@@ -58495,7 +58495,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2333,
     "thai": "เพราะวิปัสสนาคือการมีสติรู้กายรู้ใจตามความเป็นจริงลงเป็นปัจจุบัน",
     "romanization": "pʰrɔ́ʔ wí-pàt-sà-naa kʰɯɯ kaan mii sà-tì rúu kaaj rúu caj taam kʰwaam pen ciŋ loŋ pen pàt-cù-ban",
-    "chinese": "因为毗钵舍那即是：带着觉性，如实觉知当下的身与心！",
+    "chinese": "因为毗钵舍那是——“有觉性如其本来地看清当下的身心”，",
     "words": [
       {
         "id": "tok_4122",
@@ -58513,7 +58513,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_4123",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -58663,7 +58663,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2337,
     "thai": "ต้องรู้สึกกายรู้สึกใจให้เป็น",
     "romanization": "tɔ̂ŋ rúu-sɯ̀k kaaj rúu-sɯ̀k caj hâj pen",
-    "chinese": "必须学会觉知身、学会觉知心。",
+    "chinese": "必须会觉知身、觉知心。",
     "words": [
       {
         "id": "tok_4135",
@@ -58759,7 +58759,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2341,
     "thai": "ขั้นที่ 2 ต้องสามารถปล่อยให้กายให้ใจเขาทำงาน",
     "romanization": "kʰân tʰîi 2 tɔ̂ŋ sǎa-mâat plɔ̀j hâj kaaj hâj caj kʰǎw tʰam ŋaan",
-    "chinese": "第二步：必须能够放手让身与心自然运作，",
+    "chinese": "第二步，“必须放任身心自行运作，",
     "words": [
       {
         "id": "tok_4142",
@@ -58915,7 +58915,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2344,
     "thai": "แสดงไตรลักษณ์ได้",
     "romanization": "sà-dɛɛŋ traj-lák dâaj",
-    "chinese": "展现出三法印的实相。",
+    "chinese": "可以示现三法印”。",
     "words": [
       {
         "id": "tok_4154",
@@ -58963,7 +58963,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2349,
     "thai": "การหัดให้มีสติก็คือหัดรู้สึกตัว",
     "romanization": "kaan hàt hâj mii sà-tì kɔ̂ɔ kʰɯɯ hàt rúu-sɯ̀k-tua",
-    "chinese": "训练觉性，其实就是训练自我觉知。",
+    "chinese": "训练要有觉性，即训练觉知自己。",
     "words": [
       {
         "id": "tok_4157",
@@ -59071,7 +59071,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2351,
     "thai": "ศัตรูของความรู้สึกตัวก็คือความหลง",
     "romanization": "sàt-truu kʰɔ̌ɔŋ kʰwaam-rúu-sɯ̀k-tua kɔ̂ɔ kʰɯɯ kʰwaam lǒŋ",
-    "chinese": "自我觉知的敌人就是迷失，",
+    "chinese": "觉知自己的（第一个）天敌是迷失、",
     "words": [
       {
         "id": "tok_4165",
@@ -59167,7 +59167,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2353,
     "thai": "ความเผลอนั่นแหละ",
     "romanization": "kʰwaam pʰlə̌ə nân lɛ̀ʔ",
-    "chinese": "也就是走神分心；",
+    "chinese": "走神：",
     "words": [
       {
         "id": "tok_4172",
@@ -59227,7 +59227,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2356,
     "thai": "เผลอไปรู้ เผลอไปฟัง",
     "romanization": "pʰlə̌ə paj rúu pʰlə̌ə paj faŋ",
-    "chinese": "走神跑去知、走神跑去听，",
+    "chinese": "走神去知道，走神去聆听，",
     "words": [
       {
         "id": "tok_4176",
@@ -59311,7 +59311,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2359,
     "thai": "เผลอไปคิด คือขาดสติ",
     "romanization": "pʰlə̌ə paj kʰít kʰɯɯ kʰàat sà-tì",
-    "chinese": "走神跑去想——这就是缺少觉性！",
+    "chinese": "走神去想（没有觉性）；",
     "words": [
       {
         "id": "tok_4182",
@@ -59383,7 +59383,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2362,
     "thai": "ศัตรูอีกอย่างหนึ่งก็คือการเพ่งร่างกาย",
     "romanization": "sàt-truu ʔìik jàaŋ nɯ̀ŋ kɔ̂ɔ kʰɯɯ kaan pʰêŋ râaŋ-kaaj",
-    "chinese": "另一个大敌就是紧盯身体、",
+    "chinese": "另一个天敌是紧盯身体、",
     "words": [
       {
         "id": "tok_4187",
@@ -59503,7 +59503,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2364,
     "thai": "เพ่งจิตใจ",
     "romanization": "pʰêŋ cìt-caj",
-    "chinese": "紧盯心灵，",
+    "chinese": "紧盯心",
     "words": [
       {
         "id": "tok_4196",
@@ -59539,7 +59539,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2367,
     "thai": "คือบังคับกายบังคับใจ",
     "romanization": "kʰɯɯ baŋ-kʰáp kaaj baŋ-kʰáp caj",
-    "chinese": "也就是强行压制控制身心，",
+    "chinese": "（打压身、强迫心），",
     "words": [
       {
         "id": "tok_4198",
@@ -59611,7 +59611,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2369,
     "thai": "ซึ่งทำให้กายใจถูกแทรกแซง",
     "romanization": "sɯ̂ŋ tʰam hâj kaaj caj tʰùuk sɛ̂ɛk-sɛɛŋ",
-    "chinese": "这会使得身心受到人为干预，",
+    "chinese": "让身心受到了干预，",
     "words": [
       {
         "id": "tok_4203",
@@ -59695,7 +59695,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2373,
     "thai": "และแสดงไตรลักษณ์ให้เห็นได้ยาก",
     "romanization": "lɛ́ sà-dɛɛŋ traj-lák hâj hěn dâaj jâak",
-    "chinese": "因而难以自然显现三法印。",
+    "chinese": "就很难看见身心的三法印。",
     "words": [
       {
         "id": "tok_4209",
@@ -59791,7 +59791,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2377,
     "thai": "ถ้าเมื่อไรเรารู้ทันจิตใจของตัวเอง",
     "romanization": "tʰâa mɯ̂a-raj raw rúu tʰan cìt-caj kʰɔ̌ɔŋ tua ʔeeŋ",
-    "chinese": "无论何时只要我们能及时察觉自心，",
+    "chinese": "如果什么时候及时知道自己的心，",
     "words": [
       {
         "id": "tok_4216",
@@ -59899,7 +59899,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2380,
     "thai": "เราก็จะไม่หลงไปอยู่ในโลกของความคิด",
     "romanization": "raw kɔ̂ɔ càʔ mâj lǒŋ paj jùu naj lôok kʰɔ̌ɔŋ kʰwaam kʰít",
-    "chinese": "我们就不会迷失沉沦在念头的世界里；",
+    "chinese": "我们就不会迷失在念头的世界，",
     "words": [
       {
         "id": "tok_4224",
@@ -60055,7 +60055,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2383,
     "thai": "เราจะตื่นขึ้นมา",
     "romanization": "raw càʔ tɯ̀ɯn kʰɯ̂n maa",
-    "chinese": "我们就会蓦然苏醒过来！",
+    "chinese": "我们就可以醒过来，",
     "words": [
       {
         "id": "tok_4236",
@@ -60127,7 +60127,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2387,
     "thai": "ซึ่งเป็นต้นทางที่จะทำให้เราเดินวิปัสสนาได้",
     "romanization": "sɯ̂ŋ pen tôn tʰaaŋ tʰîi càʔ tʰam hâj raw dəən wí-pàt-sà-naa dâaj",
-    "chinese": "这正是迈向毗钵舍那内观的起点。",
+    "chinese": "这是我们可以修习毗钵舍那的起始点。",
     "words": [
       {
         "id": "tok_4241",
@@ -60217,7 +60217,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_4248",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -60247,7 +60247,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2391,
     "thai": "พอตื่นขึ้นมาแล้วก็มีเงื่อนไขอีกอย่างเดียวเท่านั้นเอง",
     "romanization": "pʰɔɔ tɯ̀ɯn kʰɯ̂n maa lɛ́ɛw kɔ̂ɔ mii ŋɯ̂an-kʰǎj ʔìik jàaŋ diaw tʰâw-nán ʔeeŋ",
-    "chinese": "醒来之后，就只剩下唯一一个条件：",
+    "chinese": "一旦我们醒过来后，就仅仅只剩下另外一个条件了，",
     "dhammaNote": "从思维梦幻中觉醒：正定安住，如实照见身心三法印，这正是智慧生起之源泉",
     "words": [
       {
@@ -60404,7 +60404,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2395,
     "thai": "คือมีจิตที่ตั้งมั่นเป็นสัมมาสมาธิขึ้นมา",
     "romanization": "kʰɯɯ mii cìt tʰîi tâŋ-mân pen sǎm-maa-sà-maa-tʰí kʰɯ̂n maa",
-    "chinese": "那就是心安住挺拔、升起正定！",
+    "chinese": "即拥有安住的心——有正定，",
     "words": [
       {
         "id": "tok_4262",
@@ -60524,7 +60524,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2398,
     "thai": "เราจะเห็นกายตามความเป็นจริง",
     "romanization": "raw càʔ hěn kaaj taam kʰwaam pen ciŋ",
-    "chinese": "我们就能如实照见身体，",
+    "chinese": "我们就会如实地看到身体，",
     "words": [
       {
         "id": "tok_4271",
@@ -60596,7 +60596,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2400,
     "thai": "เห็นจิตใจตามความเป็นจริง",
     "romanization": "hěn cìt-caj taam kʰwaam pen ciŋ",
-    "chinese": "如实照见心灵，",
+    "chinese": "如实地看到心，",
     "words": [
       {
         "id": "tok_4276",
@@ -60644,7 +60644,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2402,
     "thai": "คือเห็นไตรลักษณ์ได้",
     "romanization": "kʰɯɯ hěn traj-lák dâaj",
-    "chinese": "也就是照见三法印！",
+    "chinese": "也就是可以看到三法印——",
     "words": [
       {
         "id": "tok_4279",
@@ -60704,7 +60704,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2407,
     "thai": "ทำวิปัสสนาหรือเจริญปัญญาได้",
     "romanization": "tʰam wí-pàt-sà-naa rɯ̌ɯ cà-rəən pan-jaa dâaj",
-    "chinese": "从而能够修习毗钵舍那、培育真正的智慧。",
+    "chinese": "能够修行毗钵舍那或开发智慧。",
     "words": [
       {
         "id": "tok_4283",
@@ -60722,7 +60722,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_4284",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -60788,7 +60788,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2409,
     "thai": "ความตื่น",
     "romanization": "kʰwaam tɯ̀ɯn",
-    "chinese": "这份清澈的觉醒，",
+    "chinese": "“觉醒”",
     "words": [
       {
         "id": "tok_4289",
@@ -60824,7 +60824,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2412,
     "thai": "ซึ่งทำให้เราหลุดออกจากโลกของความคิด",
     "romanization": "sɯ̂ŋ tʰam hâj raw lùt ʔɔ̀ɔk càak lôok kʰɔ̌ɔŋ kʰwaam kʰít",
-    "chinese": "令我们超拔脱离思维的虚妄世界，",
+    "chinese": "让我们从念头的世界里松脱出来，",
     "words": [
       {
         "id": "tok_4291",
@@ -60944,7 +60944,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2415,
     "thai": "เราหลุดออกจากโลกของความฝัน",
     "romanization": "raw lùt ʔɔ̀ɔk càak lôok kʰɔ̌ɔŋ kʰwaam fǎn",
-    "chinese": "脱离梦境般的心灵幻相，",
+    "chinese": "从梦的世界里松脱出来，",
     "words": [
       {
         "id": "tok_4300",
@@ -61052,7 +61052,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2418,
     "thai": "แล้วมาอยู่ในโลกของความเป็นจริงได้",
     "romanization": "lɛ́ɛw maa jùu naj lôok kʰɔ̌ɔŋ kʰwaam pen ciŋ dâaj",
-    "chinese": "回到真实不虚的实相世界中来！",
+    "chinese": "而活在真实的世界，",
     "words": [
       {
         "id": "tok_4308",
@@ -61184,7 +61184,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2424,
     "thai": "นี่จึงเป็นต้นทางของการเจริญปัญญา",
     "romanization": "nîi cɯŋ pen tôn tʰaaŋ kʰɔ̌ɔŋ kaan cà-rəən pan-jaa",
-    "chinese": "这正是培育无上智慧的渊源起点。",
+    "chinese": "此乃开发智慧的起始点。",
     "words": [
       {
         "id": "tok_4318",
@@ -61292,7 +61292,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2428,
     "thai": "สิ่งที่ผู้ปฏิบัติส่วนหนึ่งขาดอย่างแสนสาหัสเลยนะคือสัมมาสมาธิ",
     "romanization": "sìŋ tʰîi pʰûu pà-tì-bàt sùan nɯ̀ŋ kʰàat jàaŋ sɛ̌ɛn sǎa-hàt ləəj náʔ kʰɯɯ sǎm-maa-sà-maa-tʰí",
-    "chinese": "修行者极为严重欠缺的一项，就是正定。",
+    "chinese": "部分修行者严重缺失正定，",
     "dhammaNote": "正定 vs 邪定：多数修行人缺乏作为「知者」的正定，若无正定便无法照见三法印",
     "words": [
       {
@@ -61461,7 +61461,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2434,
     "thai": "ส่วนใหญ่เราไม่มีสัมมาสมาธิมีแต่มิจฉาสมาธิ",
     "romanization": "sùan jài raw mâj mii sǎm-maa-sà-maa-tʰí mii tɛ̀ɛ mít-cʰǎa-sà-maa-tʰí",
-    "chinese": "大部分人都没有正定，只有邪定。",
+    "chinese": "大家多半都没有正定，有的只是邪定，",
     "words": [
       {
         "id": "tok_4339",
@@ -61557,7 +61557,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2439,
     "thai": "แล้วแยกไม่ออกด้วยว่าอะไรคือสัมมาสมาธิกับมิจฉาสมาธิ",
     "romanization": "lɛ́ɛw jɛ̂ɛk mâj ʔɔ̀ɔk dûaj wâa ʔà-raj kʰɯɯ sǎm-maa-sà-maa-tʰí kàp mít-cʰǎa-sà-maa-tʰí",
-    "chinese": "而且分不清什么是正定、什么是邪定。",
+    "chinese": "而且区分不了什么是正定，什么是邪定。",
     "words": [
       {
         "id": "tok_4346",
@@ -61701,7 +61701,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2444,
     "thai": "ถ้าไม่มีสัมมาสมาธิจะไม่มีปัญญาเห็นไตรลักษณ์",
     "romanization": "tʰâa mâj mii sǎm-maa-sà-maa-tʰí càʔ mâj mii pan-jaa hěn traj-lák",
-    "chinese": "如果没有正定，就不会有看见三法印的智慧。",
+    "chinese": "如果没有正定，是不会拥有照见三法印的智慧的。",
     "words": [
       {
         "id": "tok_4357",
@@ -61809,7 +61809,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2445,
     "thai": "จำไว้นะ",
     "romanization": "cam wáj náʔ",
-    "chinese": "记住啊。",
+    "chinese": "要记住，",
     "words": [
       {
         "id": "tok_4365",
@@ -61857,7 +61857,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2452,
     "thai": "ในพระอภิธรรมสอนเอาไว้ว่าสัมมาสมาธิเป็นเหตุใกล้ให้เกิดปัญญา",
     "romanization": "naj pʰrá ʔà-pʰí-tʰam sɔ̌ɔn ʔaw wáj wâa sǎm-maa-sà-maa-tʰí pen hèet klâj hâj kə̀ət pan-jaa",
-    "chinese": "在阿毗达摩里教导说，正定是生起智慧的近因。",
+    "chinese": "在阿毗达摩记载：正定是生起智慧的近因。",
     "words": [
       {
         "id": "tok_4368",
@@ -62037,7 +62037,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2457,
     "thai": "ปัญญาคือการเห็นกายเห็นใจเป็นไตรลักษณ์",
     "romanization": "pan-jaa kʰɯɯ kaan hěn kaaj hěn caj pen traj-lák",
-    "chinese": "智慧就是看见身和心是三法印。",
+    "chinese": "智慧，即照见身、照见心的三法印。",
     "words": [
       {
         "id": "tok_4382",
@@ -62145,7 +62145,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2461,
     "thai": "สัมมาสมาธิไม่เหมือนมิจฉาสมาธิ",
     "romanization": "sǎm-maa-sà-maa-tʰí mâj mɯ̌an mít-cʰǎa-sà-maa-tʰí",
-    "chinese": "正定不同于邪定",
+    "chinese": "正定不同于邪定。",
     "words": [
       {
         "id": "tok_4390",
@@ -62193,7 +62193,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2463,
     "thai": "จิตทุกๆดวงมีสมาธิ",
     "romanization": "cìt tʰúk-tʰúk duaŋ mii sà-maa-tʰí",
-    "chinese": "每一颗心都有定。",
+    "chinese": "每一种心都有禅定，",
     "words": [
       {
         "id": "tok_4393",
@@ -62265,7 +62265,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2465,
     "thai": "จำเอาไว้นะ",
     "romanization": "cam ʔaw wáj náʔ",
-    "chinese": "记住啊。",
+    "chinese": "要记住，",
     "words": [
       {
         "id": "tok_4398",
@@ -62325,7 +62325,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2469,
     "thai": "กระทั่งจิตอกุศลก็มีสมาธินะ",
     "romanization": "krà-tʰâŋ cìt ʔà-kù-sǒn kɔ̂ɔ mii sà-maa-tʰí náʔ",
-    "chinese": "就连不善的心也有定。",
+    "chinese": "就连不善心也有禅定，",
     "words": [
       {
         "id": "tok_4402",
@@ -62409,7 +62409,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2472,
     "thai": "แต่สัมมาสมาธินี่เกิดยากที่สุด",
     "romanization": "tɛ̀ɛ sǎm-maa-sà-maa-tʰí nîi kə̀ət jâak tʰîi sùt",
-    "chinese": "但正定是最难生起的。",
+    "chinese": "但生起正定却是最难的。",
     "words": [
       {
         "id": "tok_4408",
@@ -62493,7 +62493,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2475,
     "thai": "ทำอย่างไรจิตของเราจะตั้งมั่น",
     "romanization": "tʰam jàaŋ raj cìt kʰɔ̌ɔŋ raw càʔ tâŋ-mân",
-    "chinese": "怎样让我们的心坚定安住",
+    "chinese": "怎么做我们的心才会安住？",
     "words": [
       {
         "id": "tok_4414",
@@ -62589,7 +62589,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2479,
     "thai": "จิตของคนส่วนใหญ่ที่ว่ามีสมาธิน่ะ",
     "romanization": "cìt kʰɔ̌ɔŋ kʰon sùan jài tʰîi wâa mii sà-maa-tʰí nâ",
-    "chinese": "大多数人所认为有定力的心",
+    "chinese": "大部分人号称自己的心有禅定，",
     "words": [
       {
         "id": "tok_4421",
@@ -62697,7 +62697,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2483,
     "thai": "เป็นจิตที่เข้าไปตั้งแช่อยู่ที่ตัวอารมณ์หรือสิ่งที่ถูกรู้",
     "romanization": "pen cìt tʰîi kʰâw paj tâŋ cʰɛ̂ɛ jùu tʰîi tua ʔaa-rom rɯ̌ɯ sìŋ tʰîi tʰùuk rúu",
-    "chinese": "是心进去安住在所缘或所知的对象上",
+    "chinese": "往往都是心浸泡在所缘（所观）上，",
     "words": [
       {
         "id": "tok_4429",
@@ -62853,7 +62853,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2487,
     "thai": "ไม่ใช่ตั้งมั่นในการรู้อารมณ์",
     "romanization": "mâj cʰâj tâŋ-mân naj kaan rúu ʔaa-rom",
-    "chinese": "而不是安住于觉知所缘。",
+    "chinese": "而不是安住地感知所缘。",
     "words": [
       {
         "id": "tok_4441",
@@ -62937,7 +62937,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2493,
     "thai": "ยกตัวอย่าง",
     "romanization": "jók tua-jàaŋ",
-    "chinese": "举个例子",
+    "chinese": "举例，",
     "words": [
       {
         "id": "tok_4447",
@@ -62973,7 +62973,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2496,
     "thai": "อ้าวพวกเราดูพระพุทธรูป",
     "romanization": "ʔâaw pʰûak-raw duu pʰrá pʰút rûup",
-    "chinese": "来，我们来看佛像。",
+    "chinese": "大家看佛像，",
     "words": [
       {
         "id": "tok_4449",
@@ -63057,7 +63057,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2498,
     "thai": "ตั้งใจดูนะ",
     "romanization": "tâŋ-caj duu náʔ",
-    "chinese": "专心看",
+    "chinese": "用心看，",
     "words": [
       {
         "id": "tok_4455",
@@ -63105,7 +63105,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2499,
     "thai": "ตั้งใจดู",
     "romanization": "tâŋ-caj duu",
-    "chinese": "专心看",
+    "chinese": "用心看，",
     "words": [
       {
         "id": "tok_4458",
@@ -63141,7 +63141,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2502,
     "thai": "รู้สึกจดจ่ออยู่ที่พระ",
     "romanization": "rúu-sɯ̀k còt-cɔ̀ɔ jùu tʰîi pʰrá",
-    "chinese": "感觉心专注在佛像上",
+    "chinese": "感觉聚焦在佛像上……",
     "words": [
       {
         "id": "tok_4460",
@@ -63213,7 +63213,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2506,
     "thai": "แล้วรู้สึกไหมว่าใจเราไหลไปอยู่ที่พระ",
     "romanization": "lɛ́ɛw rúu-sɯ̀k mǎj wâa caj raw lǎj paj jùu tʰîi pʰrá",
-    "chinese": "然后感觉到了吗，我们的心流向了佛像那里。",
+    "chinese": "感觉到吗？我们的心跑到佛像那里去了。",
     "words": [
       {
         "id": "tok_4465",
@@ -63357,7 +63357,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2509,
     "thai": "เราดูพระรู้เรื่องใช่ไหม",
     "romanization": "raw duu pʰrá rúu rɯ̂aŋ cʰâj mǎj",
-    "chinese": "我们看佛像，看得清楚吧？",
+    "chinese": "我们看佛像能够明白，对吗？",
     "words": [
       {
         "id": "tok_4476",
@@ -63453,7 +63453,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2511,
     "thai": "เรามีสติ",
     "romanization": "raw mii sà-tì",
-    "chinese": "我们有觉性",
+    "chinese": "我们有觉性，",
     "words": [
       {
         "id": "tok_4483",
@@ -63489,7 +63489,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2513,
     "thai": "สติเราจับอยู่ที่พระ",
     "romanization": "sà-tì raw càp jùu tʰîi pʰrá",
-    "chinese": "我们的觉知停留在佛像上",
+    "chinese": "我们的觉性抓在佛像那，",
     "words": [
       {
         "id": "tok_4485",
@@ -63573,7 +63573,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2515,
     "thai": "ใจเรามีสมาธิ",
     "romanization": "caj raw mii sà-maa-tʰí",
-    "chinese": "我们的心有了定。",
+    "chinese": "我们有禅定，",
     "words": [
       {
         "id": "tok_4491",
@@ -63633,7 +63633,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2517,
     "thai": "ใจเราไปแช่อยู่ที่พระ",
     "romanization": "caj raw paj cʰɛ̂ɛ jùu tʰîi pʰrá",
-    "chinese": "我们的心沉浸在佛号里",
+    "chinese": "我们的心浸泡在佛像那，",
     "words": [
       {
         "id": "tok_4495",
@@ -63729,7 +63729,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2521,
     "thai": "อย่างนี้เรียกว่าไม่มีสัมมาสมาธิ",
     "romanization": "jàaŋ níi rîak wâa mâj mii sǎm-maa-sà-maa-tʰí",
-    "chinese": "这样就叫没有正定。",
+    "chinese": "这称之为“没有正定”。",
     "words": [
       {
         "id": "tok_4502",
@@ -63801,7 +63801,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2526,
     "thai": "เวลาที่เรามีมิจฉาสมาธิจิตมันจะเคลื่อนไป",
     "romanization": "wee-laa tʰîi raw mii mít-cʰǎa-sà-maa-tʰí cìt man càʔ kʰlɯ̂an paj",
-    "chinese": "当我们有邪定时，心会移动",
+    "chinese": "在我们有邪定时，心会跑掉，",
     "dhammaNote": "邪定的核心特征：心跑出去黏着或紧盯所缘，而非安住自处",
     "words": [
       {
@@ -63934,7 +63934,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2530,
     "thai": "จิตมันจะไหลลงไปนิ่งๆอยู่ที่อารมณ์อันใดอันหนึ่ง",
     "romanization": "cìt man càʔ lǎj loŋ paj nîŋ-nîŋ jùu tʰîi ʔaa-rom ʔan daj ʔan nɯ̀ŋ",
-    "chinese": "心会流注并静止在某个所缘上。",
+    "chinese": "心会跳进某一对象而静静地待着。",
     "words": [
       {
         "id": "tok_4517",
@@ -64114,7 +64114,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2537,
     "thai": "เพราะฉะนั้นเวลารู้ลมหายใจจิตจะไหลไปอยู่ที่ลมหายใจ",
     "romanization": "pʰrɔ́ʔ cʰàʔ-nán wee-laa rúu lom hǎaj-caj cìt càʔ lǎj paj jùu tʰîi lom hǎaj-caj",
-    "chinese": "所以觉知呼吸时，心会流注到呼吸上。",
+    "chinese": "因此，在观呼吸时，心跑去跟呼吸在一起；",
     "words": [
       {
         "id": "tok_4531",
@@ -64282,7 +64282,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2541,
     "thai": "ไปรู้ท้องพองยุบจิตไหลไปอยู่ที่ท้อง",
     "romanization": "paj rúu tʰɔ́ɔŋ pʰɔɔŋ jùp cìt lǎj paj jùu tʰîi tʰɔ́ɔŋ",
-    "chinese": "去觉知腹部起伏时，心就流注到腹部。",
+    "chinese": "观腹部升降，跑去跟腹部在一起；",
     "words": [
       {
         "id": "tok_4544",
@@ -64426,7 +64426,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2543,
     "thai": "ไปเดินจงกรม",
     "romanization": "paj dəən coŋ-krom",
-    "chinese": "去经行",
+    "chinese": "去经行，",
     "words": [
       {
         "id": "tok_4555",
@@ -64462,7 +64462,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2545,
     "thai": "ยกเท้าย่างเท้า",
     "romanization": "jók tʰáaw jâaŋ tʰáaw",
-    "chinese": "抬脚迈步",
+    "chinese": "提起移动，",
     "words": [
       {
         "id": "tok_4557",
@@ -64522,7 +64522,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2547,
     "thai": "จิตไหลไปอยู่ที่เท้า",
     "romanization": "cìt lǎj paj jùu tʰîi tʰáaw",
-    "chinese": "心跑到脚上去了",
+    "chinese": "心跑到脚上；",
     "words": [
       {
         "id": "tok_4561",
@@ -64606,7 +64606,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2550,
     "thai": "ขยับมือทำจังหวะเคลื่อนไหว",
     "romanization": "kʰà-jàp mɯɯ tʰam caŋ-wà kʰlɯ̂an-wǎj",
-    "chinese": "动手，做动作。",
+    "chinese": "做手部动作，",
     "words": [
       {
         "id": "tok_4567",
@@ -64678,7 +64678,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2552,
     "thai": "จิตไหลไปอยู่ที่มือ",
     "romanization": "cìt lǎj paj jùu tʰîi mɯɯ",
-    "chinese": "心跑到手上去了",
+    "chinese": "心跑到手上……",
     "words": [
       {
         "id": "tok_4572",
@@ -64762,7 +64762,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2555,
     "thai": "นี่จิตหลงไป",
     "romanization": "nîi cìt lǒŋ paj",
-    "chinese": "这是心走神了",
+    "chinese": "这是心的迷失，",
     "words": [
       {
         "id": "tok_4578",
@@ -64822,7 +64822,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2556,
     "thai": "จิตไหลไป",
     "romanization": "cìt lǎj paj",
-    "chinese": "心跑过去了",
+    "chinese": "心的跑掉，",
     "words": [
       {
         "id": "tok_4582",
@@ -64870,7 +64870,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2559,
     "thai": "อย่างนี้เรียกว่ามิจฉาสมาธิ",
     "romanization": "jàaŋ níi rîak wâa mít-cʰǎa-sà-maa-tʰí",
-    "chinese": "这样叫作邪定。",
+    "chinese": "这些称为“邪定”，",
     "words": [
       {
         "id": "tok_4585",
@@ -64930,7 +64930,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2561,
     "thai": "จะไม่เกิดปัญญา",
     "romanization": "càʔ mâj kə̀ət pan-jaa",
-    "chinese": "不会生起智慧",
+    "chinese": "不会获得智慧的。",
     "words": [
       {
         "id": "tok_4589",
@@ -64990,7 +64990,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2563,
     "thai": "เกิดแต่สมถะ",
     "romanization": "kə̀ət tɛ̀ɛ sà-mà-tʰàʔ",
-    "chinese": "只会生起奢摩他（止）",
+    "chinese": "只能获得奢摩他，",
     "words": [
       {
         "id": "tok_4593",
@@ -65038,7 +65038,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2565,
     "thai": "มีแต่สมถะนะ",
     "romanization": "mii tɛ̀ɛ sà-mà-tʰàʔ náʔ",
-    "chinese": "只有奢摩他。",
+    "chinese": "仅有静静的奢摩他，",
     "words": [
       {
         "id": "tok_4596",
@@ -65098,7 +65098,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2567,
     "thai": "นิ่งๆไปได้อย่างนั้นแหละ",
     "romanization": "nîŋ-nîŋ paj dâaj jàaŋ nán lɛ̀ʔ",
-    "chinese": "就能那样静静地定下去",
+    "chinese": "唯有如此而已。",
     "words": [
       {
         "id": "tok_4600",
@@ -65182,7 +65182,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2577,
     "thai": "หน้าที่ของเราก็คือพยายามรู้สึกตัวไป",
     "romanization": "nâa-tʰîi kʰɔ̌ɔŋ raw kɔ̂ɔ kʰɯɯ pʰá-jaa-jaam rúu-sɯ̀k-tua paj",
-    "chinese": "我们的职责就是努力保持觉知。",
+    "chinese": "我们的职责是去努力觉知自己，",
     "words": [
       {
         "id": "tok_4606",
@@ -65290,7 +65290,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2580,
     "thai": "อาจจะมีเครื่องอยู่อะไรสักอันหนึ่ง",
     "romanization": "ʔàat càʔ mii kʰrɯ̂aŋ jùu ʔà-raj sàk ʔan nɯ̀ŋ",
-    "chinese": "可能会有一个让心安住的所缘。",
+    "chinese": "也许选择某一对象作为临时的家，",
     "words": [
       {
         "id": "tok_4614",
@@ -65386,7 +65386,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2583,
     "thai": "ถ้าเราไม่ได้ติดเพ่งรุนแรงมาก่อนนะ",
     "romanization": "tʰâa raw mâj dâaj tìt pʰêŋ run-rɛɛŋ maa kɔ̀ɔn náʔ",
-    "chinese": "如果我们之前没有严重地习惯于紧盯的话",
+    "chinese": "假如我们之前没有卡在非常严重的紧盯，",
     "words": [
       {
         "id": "tok_4621",
@@ -65518,7 +65518,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2586,
     "thai": "รู้อะไรสักอย่างขึ้นมาเป็นตัวตั้ง",
     "romanization": "rúu ʔà-raj sàk jàaŋ kʰɯ̂n maa pen tua tâŋ",
-    "chinese": "觉知到某个东西作为所缘",
+    "chinese": "那么就选择某一对象作为临时的家，",
     "words": [
       {
         "id": "tok_4631",
@@ -65638,7 +65638,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2588,
     "thai": "คือเป็นวิหารธรรม",
     "romanization": "kʰɯɯ pen wí-hǎan-ráʔ-tʰam",
-    "chinese": "也就是作为心的安住之所。",
+    "chinese": "（即安住之所），",
     "dhammaNote": "修习正定的前提：须先选定一个适合自己的「法住/业处」（วิหารธรรม）作为观察坐标",
     "words": [
       {
@@ -65687,7 +65687,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2590,
     "thai": "เช่นพุทโธ",
     "romanization": "cʰên pʰút-tʰoo",
-    "chinese": "比如“佛陀”",
+    "chinese": "比如：“佛陀”",
     "words": [
       {
         "id": "tok_4643",
@@ -65723,7 +65723,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2593,
     "thai": "หรืออานาปานสติ",
     "romanization": "rɯ̌ɯ ʔaa-naa-paa-ná-sà-tì",
-    "chinese": "或安那般那念",
+    "chinese": "或安般念。",
     "words": [
       {
         "id": "tok_4645",
@@ -65759,7 +65759,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2595,
     "thai": "สมมุติว่าบางคนท่องพุทโธ",
     "romanization": "sǒm-mút wâa baaŋ kʰon tʰɔ̂ŋ pʰút-tʰoo",
-    "chinese": "比如有些人念诵“佛陀”",
+    "chinese": "假设有人念诵“佛陀”，",
     "words": [
       {
         "id": "tok_4647",
@@ -65831,7 +65831,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2598,
     "thai": "เอาพุทโธเป็นตัวตั้ง",
     "romanization": "ʔaw pʰút-tʰoo pen tua tâŋ",
-    "chinese": "以“佛陀”为所缘",
+    "chinese": "以“佛陀”作为参照物。",
     "words": [
       {
         "id": "tok_4652",
@@ -65903,7 +65903,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2602,
     "thai": "พุทโธแล้วไม่ใช่บังคับจิตให้ไปอยู่ที่พุทโธ",
     "romanization": "pʰút-tʰoo lɛ́ɛw mâj cʰâj baŋ-kʰáp cìt hâj paj jùu tʰîi pʰút-tʰoo",
-    "chinese": "念“佛陀”并不是强迫心去停在“佛陀”上",
+    "chinese": "不是强迫心与“佛陀”待在一起，",
     "words": [
       {
         "id": "tok_4657",
@@ -66035,7 +66035,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2606,
     "thai": "พุทโธแล้วจิตไปอยู่ที่พุทโธนี่ก็รู้",
     "romanization": "pʰút-tʰoo lɛ́ɛw cìt paj jùu tʰîi pʰút-tʰoo nîi kɔ̂ɔ rúu",
-    "chinese": "念着“佛陀”，心若安住在“佛陀”上，也知道。",
+    "chinese": "而是“佛陀”之后，心去跟“佛陀”在一起，知道；",
     "words": [
       {
         "id": "tok_4667",
@@ -66167,7 +66167,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2608,
     "thai": "จิตหนีไปที่อื่นก็รู้",
     "romanization": "cìt nǐi paj tʰîi ʔɯ̀ɯn kɔ̂ɔ rúu",
-    "chinese": "心跑到别处去了也知道。",
+    "chinese": "心跑去别的地方，也知道。",
     "words": [
       {
         "id": "tok_4677",
@@ -66263,7 +66263,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2611,
     "thai": "พุทโธแล้วก็รู้ทันจิต",
     "romanization": "pʰút-tʰoo lɛ́ɛw kɔ̂ɔ rúu tʰan cìt",
-    "chinese": "念着“佛陀”也要及时觉知心。",
+    "chinese": "“佛陀”之后及时知道心，",
     "words": [
       {
         "id": "tok_4684",
@@ -66323,7 +66323,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2613,
     "thai": "เห็นจิตหนีไปหนีมา",
     "romanization": "hěn cìt nǐi paj nǐi maa",
-    "chinese": "看见心逃来逃去",
+    "chinese": "看着心跑来跑去，",
     "words": [
       {
         "id": "tok_4688",
@@ -66407,7 +66407,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2615,
     "thai": "เห็นจิตสุข",
     "romanization": "hěn cìt sùk",
-    "chinese": "看见心快乐",
+    "chinese": "看到心乐、",
     "words": [
       {
         "id": "tok_4694",
@@ -66455,7 +66455,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2616,
     "thai": "จิตทุกข์",
     "romanization": "cìt tʰúk",
-    "chinese": "心苦",
+    "chinese": "心苦，",
     "words": [
       {
         "id": "tok_4697",
@@ -66491,7 +66491,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2616,
     "thai": "จิตดี",
     "romanization": "cìt dii",
-    "chinese": "善心",
+    "chinese": "心好、",
     "words": [
       {
         "id": "tok_4699",
@@ -66527,7 +66527,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2617,
     "thai": "จิตร้าย",
     "romanization": "cìt ráaj",
-    "chinese": "坏心",
+    "chinese": "心坏。",
     "words": [
       {
         "id": "tok_4701",
@@ -66563,7 +66563,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2619,
     "thai": "พุทโธเอาไว้เป็นตัวตั้ง",
     "romanization": "pʰút-tʰoo ʔaw wáj pen tua tâŋ",
-    "chinese": "以“佛陀”作为所缘",
+    "chinese": "“佛陀”作为参照物",
     "words": [
       {
         "id": "tok_4703",
@@ -66647,7 +66647,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2621,
     "thai": "เพื่อจะดูจิต",
     "romanization": "pʰɯ̂a càʔ duu cìt",
-    "chinese": "为了观察心",
+    "chinese": "以便可以看到心。",
     "words": [
       {
         "id": "tok_4709",
@@ -66707,7 +66707,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2623,
     "thai": "ทีนี้จะเกิดปัญญา",
     "romanization": "tʰii-níi càʔ kə̀ət pan-jaa",
-    "chinese": "现在就会生起智慧",
+    "chinese": "不过，想要生起智慧，",
     "words": [
       {
         "id": "tok_4713",
@@ -66767,7 +66767,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2625,
     "thai": "จิตต้องตั้งมั่นขึ้นมา",
     "romanization": "cìt tɔ̂ŋ tâŋ-mân kʰɯ̂n maa",
-    "chinese": "心必须稳固地建立起来",
+    "chinese": "心必须安住起来，",
     "words": [
       {
         "id": "tok_4717",
@@ -66839,7 +66839,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2628,
     "thai": "ต้องรู้เนื้อรู้ตัวอยู่",
     "romanization": "tɔ̂ŋ rúu nɯ́a rúu tua jùu",
-    "chinese": "必须保持觉知。",
+    "chinese": "必须有在觉知自己，",
     "words": [
       {
         "id": "tok_4722",
@@ -66887,7 +66887,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2629,
     "thai": "เป็นคนดู",
     "romanization": "pen kʰon duu",
-    "chinese": "做一个观察者",
+    "chinese": "作为观者、",
     "words": [
       {
         "id": "tok_4725",
@@ -66983,7 +66983,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2631,
     "thai": "ไม่ไหลไป",
     "romanization": "mâj lǎj paj",
-    "chinese": "不流散过去",
+    "chinese": "不迷失、",
     "words": [
       {
         "id": "tok_4731",
@@ -67031,7 +67031,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2633,
     "thai": "ตั้งมั่นอยู่",
     "romanization": "tâŋ-mân jùu",
-    "chinese": "安住坚定",
+    "chinese": "有在安住。",
     "words": [
       {
         "id": "tok_4734",
@@ -67067,7 +67067,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2635,
     "thai": "แต่มีเงื่อนไข",
     "romanization": "tɛ̀ɛ mii ŋɯ̂an-kʰǎj",
-    "chinese": "但有个条件",
+    "chinese": "但条件是",
     "words": [
       {
         "id": "tok_4736",
@@ -67115,7 +67115,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2638,
     "thai": "ต้องตั้งมั่นอย่างสบายด้วย",
     "romanization": "tɔ̂ŋ tâŋ-mân jàaŋ sà-baaj dûaj",
-    "chinese": "也必须轻松地安住。",
+    "chinese": "必须舒舒服服、",
     "words": [
       {
         "id": "tok_4739",
@@ -67187,7 +67187,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2640,
     "thai": "ตั้งมั่นแบบเบาๆ",
     "romanization": "tâŋ-mân bɛ̀ɛp baw-baw",
-    "chinese": "安住得轻轻的",
+    "chinese": "轻轻松松、",
     "words": [
       {
         "id": "tok_4744",
@@ -67235,7 +67235,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2642,
     "thai": "แบบอ่อนโยน",
     "romanization": "bɛ̀ɛp ʔɔ̀ɔn joon",
-    "chinese": "柔和地",
+    "chinese": "柔软舒适、",
     "words": [
       {
         "id": "tok_4747",
@@ -67283,7 +67283,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2644,
     "thai": "แบบคล่องแคล่วว่องไว",
     "romanization": "bɛ̀ɛp kʰlɔ̂ŋ-kʰlɛ̂w wɔ̂ŋ-waj",
-    "chinese": "要灵活敏捷",
+    "chinese": "灵敏敏捷、",
     "words": [
       {
         "id": "tok_4750",
@@ -67331,7 +67331,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2647,
     "thai": "แบบไม่ได้ถูกกิเลสครอบงำ",
     "romanization": "bɛ̀ɛp mâj dâaj tʰùuk kì-lèet kʰrɔ̂ɔp-ŋam",
-    "chinese": "不是被烦恼控制的状态",
+    "chinese": "不受烦恼控制的安住。",
     "words": [
       {
         "id": "tok_4753",
@@ -67415,7 +67415,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2649,
     "thai": "ถ้าตั้งแบบแข็งๆ",
     "romanization": "tʰâa tâŋ bɛ̀ɛp kʰɛ̌ŋ-kʰɛ̌ŋ",
-    "chinese": "如果是僵硬地绷着",
+    "chinese": "如果“立”的是僵硬的，",
     "words": [
       {
         "id": "tok_4759",
@@ -67475,7 +67475,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2650,
     "thai": "นี่ไม่ใช่",
     "romanization": "nîi mâj cʰâj",
-    "chinese": "这不是",
+    "chinese": "就不对了；",
     "words": [
       {
         "id": "tok_4763",
@@ -67511,7 +67511,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2652,
     "thai": "ตั้งแล้วหนักๆ",
     "romanization": "tâŋ lɛ́ɛw nàk-nàk",
-    "chinese": "绷紧地安住",
+    "chinese": "如果“立”的是沉重的，",
     "words": [
       {
         "id": "tok_4765",
@@ -67559,7 +67559,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2653,
     "thai": "นี่ไม่ใช่",
     "romanization": "nîi mâj cʰâj",
-    "chinese": "这不是",
+    "chinese": "就不对了；",
     "words": [
       {
         "id": "tok_4768",
@@ -67595,7 +67595,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2654,
     "thai": "ตั้งแล้วเครียดๆ",
     "romanization": "tâŋ lɛ́ɛw kʰrîat-kʰrîat",
-    "chinese": "打坐后紧绷绷的",
+    "chinese": "如果“立”的是苦闷的，",
     "words": [
       {
         "id": "tok_4770",
@@ -67643,7 +67643,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2655,
     "thai": "นี่ไม่ใช่",
     "romanization": "nîi mâj cʰâj",
-    "chinese": "这不是",
+    "chinese": "就不对了。",
     "words": [
       {
         "id": "tok_4773",
@@ -67679,7 +67679,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2664,
     "thai": "จิตที่เป็นสัมมาสมาธิมีความเบามีความนุ่มนวลอ่อนโยนมีความคล่องแคล่วว่องไว",
     "romanization": "cìt tʰîi pen sǎm-maa-sà-maa-tʰí mii kʰwaam baw mii kʰwaam nûm-nuan ʔɔ̀ɔn joon mii kʰwaam kʰlɔ̂ŋ-kʰlɛ̂w wɔ̂ŋ-waj",
-    "chinese": "具有正定的心是轻盈的、柔软温和的、灵活敏捷的。",
+    "chinese": "拥有正定的心是轻松、柔软、敏捷、",
     "dhammaNote": "正定的功德特质：具正定之心轻盈、柔软、温和、灵活敏捷且中立安住",
     "words": [
       {
@@ -67884,7 +67884,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2667,
     "thai": "มีความซื่อตรงในการรู้อารมณ์ทั้งหลาย",
     "romanization": "mii kʰwaam sɯ̂ɯ troŋ naj kaan rúu ʔaa-rom tʰáŋ-lǎaj",
-    "chinese": "对觉知一切所缘保持诚实。",
+    "chinese": "诚实地感知所有所缘。",
     "words": [
       {
         "id": "tok_4791",
@@ -67992,7 +67992,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2671,
     "thai": "ความโลภเกิดขึ้นก็เห็นความโลภเกิดขึ้น",
     "romanization": "kʰwaam lôop kə̀ət kʰɯ̂n kɔ̂ɔ hěn kʰwaam lôop kə̀ət kʰɯ̂n",
-    "chinese": "贪欲生起，也看见贪欲生起。",
+    "chinese": "“贪”生起就看到“贪”生起，",
     "words": [
       {
         "id": "tok_4799",
@@ -68124,7 +68124,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2675,
     "thai": "เห็นเหมือนกับคนเดินผ่านหน้าบ้าน",
     "romanization": "hěn mɯ̌an kàp kʰon dəən pʰàan nâa bâan",
-    "chinese": "就像看见有人从家门前走过一样",
+    "chinese": "像看着路人从门前走过；",
     "words": [
       {
         "id": "tok_4809",
@@ -68232,7 +68232,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2677,
     "thai": "ความโกรธเกิดขึ้นนะ",
     "romanization": "kʰwaam kròot kə̀ət kʰɯ̂n náʔ",
-    "chinese": "嗔怒生起了",
+    "chinese": "“生气”生起，",
     "words": [
       {
         "id": "tok_4817",
@@ -68304,7 +68304,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2681,
     "thai": "เห็นความโกรธผ่านมาเหมือนคนเดินผ่านหน้าบ้าน",
     "romanization": "hěn kʰwaam kròot pʰàan maa mɯ̌an kʰon dəən pʰàan nâa bâan",
-    "chinese": "看见愤怒经过，就像有人从家门前走过",
+    "chinese": "看到“生气”路过，就像看着路人从门前走过；",
     "words": [
       {
         "id": "tok_4822",
@@ -68448,7 +68448,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2685,
     "thai": "เห็นใจลอยไปดูเหมือนเห็นคนอื่นใจลอย",
     "romanization": "hěn caj lɔɔj paj duu mɯ̌an hěn kʰon ʔɯ̀ɯn caj-lɔɔj",
-    "chinese": "看见心飘走了，看着就像看见别人心飘走一样。",
+    "chinese": "看到心走神，像看着别人走神似的，",
     "words": [
       {
         "id": "tok_4833",
@@ -68568,7 +68568,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2689,
     "thai": "ใจมันแค่ตั้งมั่นเป็นคนตามรู้ตามดูเรื่อยๆ",
     "romanization": "caj man kʰɛ̂ɛ tâŋ-mân pen kʰon taam rúu taam duu rɯ̂aj-rɯ̂aj",
-    "chinese": "心只是安住，作为一个持续跟随觉知、观察的人。",
+    "chinese": "心仅仅只是安住成为紧随着知道、紧随着看见的观者，",
     "words": [
       {
         "id": "tok_4842",
@@ -68712,7 +68712,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2694,
     "thai": "มันรู้อย่างสบายๆรู้อย่างมีความสุข",
     "romanization": "man rúu jàaŋ sà-baaj-sà-baaj rúu jàaŋ mii kʰwaam sùk",
-    "chinese": "它轻松地觉知，快乐地觉知。",
+    "chinese": "轻松自在、快乐享受地旁观。",
     "words": [
       {
         "id": "tok_4853",
@@ -68808,7 +68808,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2702,
     "thai": "สัมมาสมาธิคือความตั้งมั่นของจิต",
     "romanization": "sǎm-maa-sà-maa-tʰí kʰɯɯ kʰwaam tâŋ-mân kʰɔ̌ɔŋ cìt",
-    "chinese": "正定就是心的坚定。",
+    "chinese": "正定，是心安住的状态。",
     "words": [
       {
         "id": "tok_4860",
@@ -68892,7 +68892,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2706,
     "thai": "ถ้าถามว่าจิตตั้งมั่นตั้งอยู่ที่ไหน",
     "romanization": "tʰâa tʰǎam wâa cìt tâŋ-mân tâŋ jùu tʰîi-nǎj",
-    "chinese": "如果问心安定在哪里",
+    "chinese": "若问心安住，安在哪里？",
     "words": [
       {
         "id": "tok_4866",
@@ -68988,7 +68988,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2709,
     "thai": "และตอบว่าตั้งที่ลมหายใจ",
     "romanization": "lɛ́ tɔ̀ɔp wâa tâŋ tʰîi lom hǎaj-caj",
-    "chinese": "而回答说定在呼吸上",
+    "chinese": "如果回答，安在呼吸，",
     "words": [
       {
         "id": "tok_4873",
@@ -69084,7 +69084,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2710,
     "thai": "อันนั้นไม่ใช่ตั้งมั่น",
     "romanization": "ʔan nán mâj cʰâj tâŋ-mân",
-    "chinese": "那并不是定。",
+    "chinese": "那不是安住。",
     "words": [
       {
         "id": "tok_4880",
@@ -69144,7 +69144,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2715,
     "thai": "จิตตั้งมั่นต้องตั้งมั่นในการรู้ลมหายใจ",
     "romanization": "cìt tâŋ-mân tɔ̂ŋ tâŋ-mân naj kaan rúu lom hǎaj-caj",
-    "chinese": "心稳固，必须稳固在觉知呼吸上。",
+    "chinese": "心安住，必须安住于感知呼吸，",
     "words": [
       {
         "id": "tok_4884",
@@ -69252,7 +69252,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2716,
     "thai": "จิตอยู่ต่างหาก",
     "romanization": "cìt jùu tàaŋ hàak",
-    "chinese": "心是独立分开的",
+    "chinese": "心是在一旁的，",
     "words": [
       {
         "id": "tok_4892",
@@ -69312,7 +69312,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2718,
     "thai": "ลมหายใจอยู่นี่",
     "romanization": "lom hǎaj-caj jùu nîi",
-    "chinese": "呼吸在这里。",
+    "chinese": "呼吸在这里，",
     "words": [
       {
         "id": "tok_4896",
@@ -69372,7 +69372,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2721,
     "thai": "กายกับจิตมันแยกออกจากกัน",
     "romanization": "kaaj kàp cìt man jɛ̂ɛk ʔɔ̀ɔk càak kan",
-    "chinese": "身体和心是分开的。",
+    "chinese": "身与心是分离开的。",
     "words": [
       {
         "id": "tok_4900",
@@ -69468,7 +69468,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2726,
     "thai": "จิตตั้งมั่นเวลาเห็นกิเลสจะเห็นกิเลสอยู่ห่างๆ",
     "romanization": "cìt tâŋ-mân wee-laa hěn kì-lèet càʔ hěn kì-lèet jùu hàaŋ hàaŋ",
-    "chinese": "心稳定时，看见烦恼会看到烦恼在远处。",
+    "chinese": "心如果安住，在看见烦恼杂染时，则会看见烦恼在一旁，",
     "words": [
       {
         "id": "tok_4907",
@@ -69588,7 +69588,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2728,
     "thai": "จิตอยู่ต่างหาก",
     "romanization": "cìt jùu tàaŋ hàak",
-    "chinese": "心是另外独立存在的",
+    "chinese": "心在另外一边，",
     "words": [
       {
         "id": "tok_4916",
@@ -69648,7 +69648,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2730,
     "thai": "แยกออกจากกัน",
     "romanization": "jɛ̂ɛk ʔɔ̀ɔk càak kan",
-    "chinese": "彼此分离",
+    "chinese": "它们分离开来；",
     "words": [
       {
         "id": "tok_4920",
@@ -69696,7 +69696,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2732,
     "thai": "เวลารู้กาย",
     "romanization": "wee-laa rúu kaaj",
-    "chinese": "当觉知身体时",
+    "chinese": "在观身时，",
     "words": [
       {
         "id": "tok_4923",
@@ -69744,7 +69744,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2734,
     "thai": "เห็นกายอยู่ห่างๆ",
     "romanization": "hěn kaaj jùu hàaŋ hàaŋ",
-    "chinese": "看见身体在远处",
+    "chinese": "看到身体在一旁，",
     "words": [
       {
         "id": "tok_4926",
@@ -69804,7 +69804,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2735,
     "thai": "จิตแยกออกมา",
     "romanization": "cìt jɛ̂ɛk ʔɔ̀ɔk maa",
-    "chinese": "心分离出来",
+    "chinese": "心抽身出来，",
     "words": [
       {
         "id": "tok_4930",
@@ -69852,7 +69852,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2738,
     "thai": "กายกับจิตมีช่องว่างมาคั่น",
     "romanization": "kaaj kàp cìt mii cʰɔ̂ɔŋ wâaŋ maa kʰân",
-    "chinese": "身与心之间有了空隙隔开。",
+    "chinese": "身与心之间有空隙隔开，",
     "words": [
       {
         "id": "tok_4933",
@@ -69960,7 +69960,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2741,
     "thai": "มีระยะห่างในความรู้สึก",
     "romanization": "mii rá-já hàaŋ naj kʰwaam rúu-sɯ̀k",
-    "chinese": "在感觉上有距离。",
+    "chinese": "是有距离的，那个距离是感觉上的距离——",
     "words": [
       {
         "id": "tok_4941",
@@ -70032,7 +70032,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2743,
     "thai": "ไม่ใช่รวมเป็นเนื้อเดียวกัน",
     "romanization": "mâj cʰâj ruam pen nɯ́a diaw kan",
-    "chinese": "而不是融为一体。",
+    "chinese": "没有聚合成一个整体。",
     "words": [
       {
         "id": "tok_4946",
@@ -70104,7 +70104,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2745,
     "thai": "อย่างคนที่ไปรู้ลมหายใจ",
     "romanization": "jàaŋ kʰon tʰîi paj rúu lom hǎaj-caj",
-    "chinese": "就像那些去觉知呼吸的人",
+    "chinese": "假如，观呼吸之后，",
     "words": [
       {
         "id": "tok_4951",
@@ -70200,7 +70200,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2747,
     "thai": "แล้วจิตไหลไปอยู่ที่ลม",
     "romanization": "lɛ́ɛw cìt lǎj paj jùu tʰîi lom",
-    "chinese": "然后心就流注到呼吸上",
+    "chinese": "心跑到呼吸上，",
     "words": [
       {
         "id": "tok_4958",
@@ -70296,7 +70296,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2749,
     "thai": "นี่ไม่มีช่องว่าง",
     "romanization": "nîi mâj mii cʰɔ̂ɔŋ wâaŋ",
-    "chinese": "这里没有空隙",
+    "chinese": "中间没有了距离，",
     "words": [
       {
         "id": "tok_4965",
@@ -70356,7 +70356,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2753,
     "thai": "จิตกับลมหายใจรวมเป็นเนื้อเดียวกัน",
     "romanization": "cìt kàp lom hǎaj-caj ruam pen nɯ́a diaw kan",
-    "chinese": "心与呼吸融为一体。",
+    "chinese": "心与呼吸合二为一了，",
     "words": [
       {
         "id": "tok_4969",
@@ -70464,7 +70464,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2755,
     "thai": "อันนี้เป็นการเพ่งอารมณ์",
     "romanization": "ʔan níi pen kaan pʰêŋ ʔaa-rom",
-    "chinese": "这是紧盯所缘。",
+    "chinese": "那是紧盯所缘，",
     "words": [
       {
         "id": "tok_4977",
@@ -70524,7 +70524,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2756,
     "thai": "เป็นสมถะ",
     "romanization": "pen sà-mà-tʰàʔ",
-    "chinese": "这是奢摩他（止）。",
+    "chinese": "属于奢摩他。",
     "words": [
       {
         "id": "tok_4981",
@@ -70560,7 +70560,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2758,
     "thai": "ถ้าจิตตั้งมั่น",
     "romanization": "tʰâa cìt tâŋ-mân",
-    "chinese": "如果心稳固",
+    "chinese": "如果心安住，",
     "words": [
       {
         "id": "tok_4983",
@@ -70596,7 +70596,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2761,
     "thai": "จิตมันจะแยกออกมาต่างหาก",
     "romanization": "cìt man càʔ jɛ̂ɛk ʔɔ̀ɔk maa tàaŋ hàak",
-    "chinese": "心就会分离出来成为独立的。",
+    "chinese": "心就会抽身出来，",
     "words": [
       {
         "id": "tok_4985",
@@ -70692,7 +70692,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2763,
     "thai": "มันเห็นร่างกายหายใจ",
     "romanization": "man hěn râaŋ-kaaj hǎaj-caj",
-    "chinese": "它看见身体在呼吸",
+    "chinese": "在一旁看着身体呼吸，",
     "words": [
       {
         "id": "tok_4992",
@@ -70752,7 +70752,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2765,
     "thai": "เหมือนดูคนอื่นหายใจเลย",
     "romanization": "mɯ̌an duu kʰon ʔɯ̀ɯn hǎaj-caj ləəj",
-    "chinese": "就像在看别人呼吸一样。",
+    "chinese": "像看着别人呼吸似的。",
     "words": [
       {
         "id": "tok_4996",
@@ -70836,7 +70836,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2771,
     "thai": "ถ้าพูดภาษาง่ายๆตามสภาวะที่เห็นจริงๆ",
     "romanization": "tʰâa pʰûut pʰaa-sǎa ŋâaj ŋâaj taam sà-pʰaa-wáʔ tʰîi hěn ciŋ ciŋ",
-    "chinese": "如果用简单的话说，就按实际见到的状态来讲。",
+    "chinese": "如果以实际看到的状态，用简简单单的语言来表达的话，",
     "words": [
       {
         "id": "tok_5002",
@@ -70956,7 +70956,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2776,
     "thai": "ก็คือมันเหมือนจิตอยู่ต่างหากร่างกายอยู่ต่างหาก",
     "romanization": "kɔ̂ɔ kʰɯɯ man mɯ̌an cìt jùu tàaŋ hàak râaŋ-kaaj jùu tàaŋ hàak",
-    "chinese": "就是好像心是分开的，身体是分开的。",
+    "chinese": "类似于心在一边，身体在另外一边，",
     "words": [
       {
         "id": "tok_5011",
@@ -71112,7 +71112,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2782,
     "thai": "กายกับจิตมันแยกกันมีระยะห่างมีช่องว่างมาคั่น",
     "romanization": "kaaj kàp cìt man jɛ̂ɛk kan mii rá-já hàaŋ mii cʰɔ̂ɔŋ wâaŋ maa kʰân",
-    "chinese": "身体与心是分开的，中间有距离、有空隙隔开。",
+    "chinese": "身心分离开，有一段距离，两者之间有空间……",
     "words": [
       {
         "id": "tok_5023",
@@ -71292,7 +71292,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2789,
     "thai": "แต่ไม่ใช่การถอดจิตออกจากร่างนะมันเป็นการแยกออกโดยความรู้สึกเท่านั้น",
     "romanization": "tɛ̀ɛ mâj cʰâj kaan tʰɔ̀ɔt cìt ʔɔ̀ɔk càak râaŋ náʔ man pen kaan jɛ̂ɛk ʔɔ̀ɔk dooj kʰwaam rúu-sɯ̀k tʰâw-nán",
-    "chinese": "但这不是灵魂出窍，只是感觉上分开了而已。",
+    "chinese": "但却不是把心从身体里抽离。那种分离只是一种感觉而已。",
     "words": [
       {
         "id": "tok_5037",
@@ -71484,7 +71484,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2795,
     "thai": "บางทีจิตก็ถลำวิ่งเข้าไปหากายบางทีจิตถลำวิ่งไปที่อื่นก็ได้",
     "romanization": "baaŋ tʰii cìt kɔ̂ɔ tʰà-lǎm wîŋ kʰâw paj hǎa kaaj baaŋ tʰii cìt tʰà-lǎm wîŋ paj tʰîi ʔɯ̀ɯn kɔ̂ɔ dâaj",
-    "chinese": "有时心会扑向身体，有时心也会扑向别处。",
+    "chinese": "有时候心有可能跑去找身体，也有可能去找别的事物。",
     "words": [
       {
         "id": "tok_5052",
@@ -71688,7 +71688,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2797,
     "thai": "จิตถลำไปแล้วก็ให้รู้ทัน",
     "romanization": "cìt tʰà-lǎm paj lɛ́ɛw kɔ̂ɔ hâj rúu tʰan",
-    "chinese": "心冲出去了，也要及时知道。",
+    "chinese": "心跳进去了要及时意识到，",
     "words": [
       {
         "id": "tok_5068",
@@ -71772,7 +71772,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2800,
     "thai": "แล้วจิตก็จะตั้งมั่นขึ้นมาใหม่",
     "romanization": "lɛ́ɛw cìt kɔ̂ɔ càʔ tâŋ-mân kʰɯ̂n maa màj",
-    "chinese": "然后心又会重新安定下来。",
+    "chinese": "然后心又会再次重新安住起来。",
     "words": [
       {
         "id": "tok_5074",
@@ -71880,7 +71880,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2806,
     "thai": "จิตที่ตั้งมั่นแล้วมันจะรู้สึกขึ้นมา",
     "romanization": "cìt tʰîi tâŋ-mân lɛ́ɛw man càʔ rúu-sɯ̀k kʰɯ̂n maa",
-    "chinese": "心一旦安住下来，就会生起觉知。",
+    "chinese": "心一旦安住就会觉知，",
     "words": [
       {
         "id": "tok_5082",
@@ -72000,7 +72000,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2813,
     "thai": "พอรู้สึกขึ้นมามันจะเห็นเลยว่าร่างกายที่กำลังเคลื่อนไหวอยู่นี่ไม่ใช่ตัวเรา",
     "romanization": "pʰɔɔ rúu-sɯ̀k kʰɯ̂n maa man càʔ hěn ləəj wâa râaŋ-kaaj tʰîi kam-laŋ kʰlɯ̂an-wǎj jùu nîi mâj cʰâj tua raw",
-    "chinese": "一旦觉知起来，就会立刻看见：正在活动的这个身体并不是我。",
+    "chinese": "一旦觉知就会看见正在移动的身体不是我，",
     "words": [
       {
         "id": "tok_5091",
@@ -72216,7 +72216,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2815,
     "thai": "จะเห็นทันที",
     "romanization": "càʔ hěn tʰan tʰii",
-    "chinese": "立刻就会看见",
+    "chinese": "会马上照见的；",
     "words": [
       {
         "id": "tok_5108",
@@ -72264,7 +72264,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2822,
     "thai": "แล้วจะเห็นทันทีเลยว่าเวทนาคือความสุขความทุกข์ความเฉยๆที่ปรากฏอยู่นี้ไม่ใช่ตัวเรา",
     "romanization": "lɛ́ɛw càʔ hěn tʰan tʰii ləəj wâa wee-tʰáʔ-naa kʰɯɯ kʰwaam sùk kʰwaam tʰúk kʰwaam cʰə̌əj cʰə̌əj tʰîi praa-kòt jùu níi mâj cʰâj tua raw",
-    "chinese": "然后就会立刻看见，此刻显现的乐受、苦受、不苦不乐受都不是我。",
+    "chinese": "立即看见正在呈现的感受（苦、乐、不苦不乐）不是我，",
     "words": [
       {
         "id": "tok_5111",
@@ -72492,7 +72492,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2828,
     "thai": "เวทนาไม่ใช่เราเพราะอะไรเพราะเวทนามันแยกออกไปห่างๆ",
     "romanization": "wee-tʰáʔ-naa mâj cʰâj raw pʰrɔ́ʔ ʔà-raj pʰrɔ́ʔ wee-tʰáʔ-naa man jɛ̂ɛk ʔɔ̀ɔk paj hàaŋ hàaŋ",
-    "chinese": "感受不是我，为什么呢？因为感受被分离出去了，离得远远的。",
+    "chinese": "感受不是我，为什么？因为感受分离得远远的。",
     "words": [
       {
         "id": "tok_5129",
@@ -72636,7 +72636,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2835,
     "thai": "อย่างพวกเรารู้สึกไหมมีใครรู้สึกไหมว่าพัดอันนี้เป็นตัวเราไม่มีใช่ไหม",
     "romanization": "jàaŋ pʰûak-raw rúu-sɯ̀k mǎj mii kʰraj rúu-sɯ̀k mǎj wâa pʰát ʔan níi pen tua raw mâj mii cʰâj mǎj",
-    "chinese": "像我们这样的人感觉得到吗？有谁觉得这把扇子是自己吗？没有，对吧？",
+    "chinese": "比如，有人感觉到这把扇子是自己吗？没有的，对吗？",
     "words": [
       {
         "id": "tok_5140",
@@ -72840,7 +72840,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2838,
     "thai": "เพราะมันอยู่ห่างๆนึกออกไหม",
     "romanization": "pʰrɔ́ʔ man jùu hàaŋ hàaŋ nɯ́k-ʔɔ̀ɔk mǎj",
-    "chinese": "因为它离得远远的，明白吗？",
+    "chinese": "因为它在很远的地方，明白了吗？",
     "words": [
       {
         "id": "tok_5156",
@@ -72924,7 +72924,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2844,
     "thai": "เมื่อจิตตั้งมั่นขึ้นมาแล้วเกิดสติปัญญาเราจะเห็นเลยว่า",
     "romanization": "mɯ̂a cìt tâŋ-mân kʰɯ̂n maa lɛ́ɛw kə̀ət sà-tì pan-jaa raw càʔ hěn ləəj wâa",
-    "chinese": "当心安定下来、生起智慧之后，我们就会看到：",
+    "chinese": "当心安住起来后，生起觉性与智慧，我们就会看见",
     "words": [
       {
         "id": "tok_5162",
@@ -73080,7 +73080,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2847,
     "thai": "มือนี้ก็ไม่ใช่ตัวเรามันอยู่ห่างๆ",
     "romanization": "mɯɯ níi kɔ̂ɔ mâj cʰâj tua raw man jùu hàaŋ hàaŋ",
-    "chinese": "这只手也不是我们自己，它离得远远的。",
+    "chinese": "这手不是我，它在远处，",
     "words": [
       {
         "id": "tok_5174",
@@ -73188,7 +73188,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2852,
     "thai": "ร่างกายอยู่ตรงนี้เลยนี่อยู่ห่างๆหมดเลย",
     "romanization": "râaŋ-kaaj jùu troŋ níi ləəj nîi jùu hàaŋ hàaŋ mòt ləəj",
-    "chinese": "身体就在这里，全都在远处。",
+    "chinese": "身体在这里，全部都在远处，",
     "words": [
       {
         "id": "tok_5182",
@@ -73320,7 +73320,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2856,
     "thai": "จิตมันอยู่ต่างหากจิตมันเป็นคนดู",
     "romanization": "cìt man jùu tàaŋ hàak cìt man pen kʰon duu",
-    "chinese": "心是分开的，心是那个观看者。",
+    "chinese": "心在另一旁是观者，",
     "words": [
       {
         "id": "tok_5192",
@@ -73452,7 +73452,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2862,
     "thai": "มันจะเห็นตลอดเวลาเลยเห็นได้ทันทีเลยว่าร่างกายไม่ใช่ตัวเรา",
     "romanization": "man càʔ hěn tàʔ-lɔ̀ɔt wee-laa ləəj hěn dâaj tʰan tʰii ləəj wâa râaŋ-kaaj mâj cʰâj tua raw",
-    "chinese": "它就能一直看见，能立刻看见身体不是我们。",
+    "chinese": "就会立马照见：身体不是我。",
     "words": [
       {
         "id": "tok_5202",
@@ -73632,7 +73632,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2875,
     "thai": "จิตของคนส่วนใหญ่ไม่ตั้งมั่นหรอกจิตส่วนใหญ่ไหลตามอารมณ์ไปเรื่อยๆ",
     "romanization": "cìt kʰɔ̌ɔŋ kʰon sùan jài mâj tâŋ-mân rɔ̀ɔk cìt sùan jài lǎj taam ʔaa-rom paj rɯ̂aj-rɯ̂aj",
-    "chinese": "大多数人的心并不稳固，大部分心一直随着情绪流转。",
+    "chinese": "大部分人的心并没有安住的。心绝大部分都是不停地随着所缘跑。",
     "words": [
       {
         "id": "tok_5216",
@@ -73800,7 +73800,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2881,
     "thai": "ถ้าไหลตามอารมณ์สะเปะสะปะไปเรื่อยๆเรียกว่าจิตฟุ้งซ่าน",
     "romanization": "tʰâa lǎj taam ʔaa-rom sà-pèʔ-sà-pàʔ paj rɯ̂aj-rɯ̂aj rîak wâa cìt fúŋ-sâan",
-    "chinese": "如果心随着情绪散乱地四处窜荡，就叫作心散乱。",
+    "chinese": "如果不停随着所缘乱跑，称为“心散乱”；",
     "words": [
       {
         "id": "tok_5229",
@@ -73932,7 +73932,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2887,
     "thai": "ถ้าไหลไปแล้วไปแช่นิ่งอยู่ในอารมณ์อันเดียวเขาเรียกว่าการเพ่ง",
     "romanization": "tʰâa lǎj paj lɛ́ɛw paj cʰɛ̂ɛ nîŋ jùu naj ʔaa-rom ʔan diaw kʰǎw rîak wâa kaan pʰêŋ",
-    "chinese": "如果流失之后又静止停留在单一所缘上，就叫做紧盯。",
+    "chinese": "如果跑去静静地浸泡在单一所缘上，称之为“紧盯”。",
     "words": [
       {
         "id": "tok_5239",
@@ -74124,7 +74124,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2893,
     "thai": "ฉะนั้นสิ่งที่ผิดที่ทำให้เราเจริญวิปัสสนาไม่ได้ก็เลยมีสองอัน",
     "romanization": "cʰàʔ-nán sìŋ tʰîi pʰìt tʰîi tʰam hâj raw cà-rəən wí-pàt-sà-naa mâj dâaj kɔ̂ɔ ləəj mii sɔ̌ɔŋ ʔan",
-    "chinese": "所以，导致我们无法修成毗婆舍那的错误只有两种。",
+    "chinese": "因此，让我们无法修习毗钵舍那的错误有两个，",
     "words": [
       {
         "id": "tok_5254",
@@ -74202,7 +74202,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_5260",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -74292,7 +74292,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2897,
     "thai": "ที่หลวงพ่อบอกว่าเผลอกับเพ่งนั่นเอง",
     "romanization": "tʰîi lǔaŋ-pʰɔ̂ɔ bɔ̀ɔk wâa pʰlə̌ə kàp pʰêŋ nân ʔeeŋ",
-    "chinese": "就是隆波说的失念和紧盯这两样。",
+    "chinese": "即隆波所说的走神与紧盯。",
     "words": [
       {
         "id": "tok_5267",
@@ -74388,7 +74388,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2907,
     "thai": "เผลอนี่คือจิตมันจับอารมณ์นี้จับอารมณ์นั้นจับอารมณ์โน้นเปลี่ยนอารมณ์ไปเรื่อยเรื่อยสะเปะสะปะไปเรื่อยเรื่อย",
     "romanization": "pʰlə̌ə nîi kʰɯɯ cìt man càp ʔaa-rom níi càp ʔaa-rom nán càp ʔaa-rom nóon plìan ʔaa-rom paj rɯ̂aj rɯ̂aj sà-pèʔ-sà-pàʔ paj rɯ̂aj rɯ̂aj",
-    "chinese": "失念就是心一会儿抓这个所缘、一会儿抓那个所缘、一会儿又抓另一个所缘，不停地变换所缘，一直散乱地到处乱抓。",
+    "chinese": "走神，是心一会跑去抓这个所缘，一会跑去抓那个所缘，不停变换所缘，一团糟，",
     "words": [
       {
         "id": "tok_5274",
@@ -74652,7 +74652,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2913,
     "thai": "ดูไม่ทันหรอกเลอะเทอะเปรอะเปื้อนไปอะไรเกิดขึ้นไม่รู้เลย",
     "romanization": "duu mâj tʰan rɔ̀ɔk lə́ʔ-tʰə́ʔ prə̀ʔ-pɯ̂an paj ʔà-raj kə̀ət kʰɯ̂n mâj rúu ləəj",
-    "chinese": "根本来不及看清，乱七八糟、沾满杂染，发生了什么都不知道。",
+    "chinese": "根本看不过来，乱七八糟的。发生什么了，根本不知道，",
     "words": [
       {
         "id": "tok_5295",
@@ -74796,7 +74796,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2919,
     "thai": "จับอันโน้นทีจับอันนี้ทีคล้ายคล้ายลิงโหนต้นไม้ต้นนั้นต้นนี้นะ",
     "romanization": "càp ʔan nóon tʰii càp ʔan níi tʰii kʰláaj kʰláaj liŋ hǒon tôn-máaj tôn nán tôn níi náʔ",
-    "chinese": "一会儿抓那个，一会儿抓这个，就像猴子在这棵树那棵树上攀来攀去。",
+    "chinese": "一会抓这个，一会抓那个，类似于猴子从这个树枝跳到那个树枝，",
     "words": [
       {
         "id": "tok_5306",
@@ -75012,7 +75012,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2924,
     "thai": "ถ้าไหลไปนี้ทีไหลไปโน้นทีเรียกว่าฟุ้งซ่าน",
     "romanization": "tʰâa lǎj paj níi tʰii lǎj paj nóon tʰii rîak wâa fúŋ-sâan",
-    "chinese": "如果一会儿流到这边、一会儿流到那边，就叫散乱。",
+    "chinese": "如果一会跑到这，一会跑到那里，称之为“散乱”、",
     "words": [
       {
         "id": "tok_5323",
@@ -75168,7 +75168,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2927,
     "thai": "เรียกว่าหลงไปเรียกว่าเผลอไป",
     "romanization": "rîak wâa lǒŋ paj rîak wâa pʰlə̌ə paj",
-    "chinese": "这叫迷失了，叫失念了。",
+    "chinese": "“迷失”、“走神”。",
     "words": [
       {
         "id": "tok_5335",
@@ -75276,7 +75276,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2937,
     "thai": "อีกอันหนึ่งจิตถลำไปไหลไปเหมือนกันนะ",
     "romanization": "ʔìik ʔan nɯ̀ŋ cìt tʰà-lǎm paj lǎj paj mɯ̌an-kan náʔ",
-    "chinese": "另一种是心同样会窜动、流散。",
+    "chinese": "另外一个，心跳进去，同样是跑掉了。",
     "words": [
       {
         "id": "tok_5343",
@@ -75408,7 +75408,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2942,
     "thai": "แต่ไหลไปอยู่กับสิ่งสิ่งเดียวเหมือนทาซานไปเกาะนิ่งนิ่ง",
     "romanization": "tɛ̀ɛ lǎj paj jùu kàp sìŋ sìŋ diaw mɯ̌an tʰaa-saan paj kɔ̀ʔ nîŋ nîŋ",
-    "chinese": "但流连在单一对象上，就像泰山攀住不动一样。",
+    "chinese": "只是跑去跟单一事物在一起，类似于人猿泰山",
     "words": [
       {
         "id": "tok_5353",
@@ -75588,7 +75588,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2946,
     "thai": "หรือลิงไปเกาะต้นไม้นิ่งนิ่งไม่กระโดดไปไหน",
     "romanization": "rɯ̌ɯ liŋ paj kɔ̀ʔ tôn-máaj nîŋ nîŋ mâj krà-dòot paj nǎj",
-    "chinese": "或者像猴子攀在树上一动不动，不跳到别处去",
+    "chinese": "或者猴子静静地待在一棵树上休息，",
     "words": [
       {
         "id": "tok_5367",
@@ -75732,7 +75732,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2949,
     "thai": "อันนี้แหละสมถะนี่แหละเพ่ง",
     "romanization": "ʔan níi lɛ̀ʔ sà-mà-tʰàʔ nîi lɛ̀ʔ pʰêŋ",
-    "chinese": "这就是奢摩他，这就是紧盯。",
+    "chinese": "这是奢摩他，属于紧盯，",
     "words": [
       {
         "id": "tok_5378",
@@ -75816,7 +75816,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2952,
     "thai": "มันจะไม่มีปัญญาเกิดขึ้น",
     "romanization": "man càʔ mâj mii pan-jaa kə̀ət kʰɯ̂n",
-    "chinese": "就不会生起智慧。",
+    "chinese": "不会生起智慧的。",
     "words": [
       {
         "id": "tok_5384",
@@ -75900,7 +75900,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2958,
     "thai": "ถ้าเมื่อไหร่จิตไม่หลงไปแล้วก็ไม่ได้เพ่งเอาไว้",
     "romanization": "tʰâa mɯ̂a-ràj cìt mâj lǒŋ paj lɛ́ɛw kɔ̂ɔ mâj dâaj pʰêŋ ʔaw wáj",
-    "chinese": "什么时候心既不迷失也不紧盯。",
+    "chinese": "如果何时心不迷失，也没有紧盯，",
     "words": [
       {
         "id": "tok_5390",
@@ -76056,7 +76056,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2962,
     "thai": "นั่นแหละทางสายกลางอยู่ตรงนั้น",
     "romanization": "nân lɛ̀ʔ tʰaaŋ sǎaj klaaŋ jùu troŋ nán",
-    "chinese": "那就是中道，就在那里。",
+    "chinese": "此即中道。",
     "words": [
       {
         "id": "tok_5402",
@@ -76164,7 +76164,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2966,
     "thai": "ทำอย่างไรเราจะเดินเข้าสู่ทางสายกลางได้",
     "romanization": "tʰam jàaŋ raj raw càʔ dəən kʰâw sùu tʰaaŋ sǎaj klaaŋ dâaj",
-    "chinese": "我们要怎样走上中道呢？",
+    "chinese": "怎么做我们才能够契入中道——",
     "words": [
       {
         "id": "tok_5410",
@@ -76296,7 +76296,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2971,
     "thai": "โดยมีจิตซึ่งไม่ได้เผลอไปแล้วก็ไม่ได้เพ่งเอาไว้",
     "romanization": "dooj mii cìt sɯ̂ŋ mâj dâaj pʰlə̌ə paj lɛ́ɛw kɔ̂ɔ mâj dâaj pʰêŋ ʔaw wáj",
-    "chinese": "以既没有失念走神、也没有紧盯专注的心",
+    "chinese": "心不走神也不紧盯呢？",
     "words": [
       {
         "id": "tok_5420",
@@ -76476,7 +76476,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2973,
     "thai": "วิธีง่ายๆเลย",
     "romanization": "wí-tʰii ŋâaj ŋâaj ləəj",
-    "chinese": "很简单的方法",
+    "chinese": "简单方法就是，",
     "words": [
       {
         "id": "tok_5434",
@@ -76524,7 +76524,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2974,
     "thai": "ขั้นแรกนะ",
     "romanization": "kʰân rɛ̂ɛk náʔ",
-    "chinese": "第一步",
+    "chinese": "首先",
     "words": [
       {
         "id": "tok_5437",
@@ -76572,7 +76572,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2980,
     "thai": "ถ้าเพ่งอยู่เลิกไปก่อนคนไหนติดสมถะให้เลิกไปก่อน",
     "romanization": "tʰâa pʰêŋ jùu lə̂ək paj kɔ̀ɔn kʰon nǎj tìt sà-mà-tʰàʔ hâj lə̂ək paj kɔ̀ɔn",
-    "chinese": "如果正在紧盯，就先停下来；谁执着于奢摩他，就先停下来。",
+    "chinese": "如果在紧盯，就先停一停。谁粘着于奢摩他就先停下，",
     "words": [
       {
         "id": "tok_5440",
@@ -76752,7 +76752,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2983,
     "thai": "เลิกปฏิบัติไปชั่วครั้งชั่วคราวก่อน",
     "romanization": "lə̂ək pà-tì-bàt paj cʰûa kʰráŋ cʰûa-kʰraaw kɔ̀ɔn",
-    "chinese": "先暂时停止修行",
+    "chinese": "先暂停修行。",
     "words": [
       {
         "id": "tok_5454",
@@ -76848,7 +76848,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2990,
     "thai": "เสร็จแล้วก็คอยรู้ทันเวลาจิตเผลอไปจิตไหลไปเผลอไปทางตา",
     "romanization": "sèt lɛ́ɛw kɔ̂ɔ kʰɔɔj rúu tʰan wee-laa cìt pʰlə̌ə paj cìt lǎj paj pʰlə̌ə paj tʰaaŋ taa",
-    "chinese": "完成后就持续觉知，及时知道心何时失念、何时流散，何时失念跑到眼处。",
+    "chinese": "然后在心走神、跑掉时，及时知道。比如：走神到眼根",
     "words": [
       {
         "id": "tok_5461",
@@ -77040,7 +77040,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2993,
     "thai": "เช่นไหลไปดูพระพุทธรูป",
     "romanization": "cʰên lǎj paj duu pʰrá pʰút rûup",
-    "chinese": "比如心流去看佛像",
+    "chinese": "去看佛像，",
     "words": [
       {
         "id": "tok_5476",
@@ -77136,7 +77136,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 2998,
     "thai": "เผลอไปทางหูได้ยินไหมระฆังดังรู้สึกไหม",
     "romanization": "pʰlə̌ə paj tʰaaŋ hǔu dâaj-jin mǎj rá-kʰaŋ daŋ rúu-sɯ̀k mǎj",
-    "chinese": "走神到耳朵那边，听到了吗？钟声响了，感觉到了吗？",
+    "chinese": "走神到耳根，听到了吗？钟声响起，感觉到吗？",
     "words": [
       {
         "id": "tok_5483",
@@ -77268,7 +77268,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3004,
     "thai": "ไปตั้งใจฟังระฆังปุ๊บนี่ได้ยินเสียงระฆังลืมกายลืมใจแล้ว",
     "romanization": "paj tâŋ-caj faŋ rá-kʰaŋ púp nîi dâaj-jin sǐaŋ rá-kʰaŋ lɯɯm kaaj lɯɯm caj lɛ́ɛw",
-    "chinese": "一专心去听钟声，听到钟声就忘了身、忘了心了。",
+    "chinese": "立即去专心听钟声了。听到了钟声，却忘记了身心。",
     "words": [
       {
         "id": "tok_5493",
@@ -77448,7 +77448,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3010,
     "thai": "เผลอไปทางจมูกทางลิ้นทางกายทางใจเผลอได้ทั้งหมดนั่นแหละ",
     "romanization": "pʰlə̌ə paj tʰaaŋ cà-mùuk tʰaaŋ lín tʰaaŋ kaaj tʰaaŋ caj pʰlə̌ə dâaj tʰáŋ-mòt nân lɛ̀ʔ",
-    "chinese": "失念会跑到鼻子、舌头、身体、心那边去，全都可能失念。",
+    "chinese": "走神到鼻根、舌根、身根、意根，全是走神。",
     "words": [
       {
         "id": "tok_5507",
@@ -77640,7 +77640,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3014,
     "thai": "ถ้าเมื่อไหร่เผลอไปใจก็ไม่ตั้งมั่น",
     "romanization": "tʰâa mɯ̂a-ràj pʰlə̌ə paj caj kɔ̂ɔ mâj tâŋ-mân",
-    "chinese": "一旦失念走神，心就不安定。",
+    "chinese": "如果什么时候走神，心就没有安住，",
     "words": [
       {
         "id": "tok_5522",
@@ -77748,7 +77748,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3020,
     "thai": "แต่มีข้อดีอยู่อย่างหนึ่งถ้ามันเผลอแล้วเรารู้ว่าเผลอนะ",
     "romanization": "tɛ̀ɛ mii kʰɔ̂ɔ-dii jùu jàaŋ nɯ̀ŋ tʰâa man pʰlə̌ə lɛ́ɛw raw rúu wâa pʰlə̌ə náʔ",
-    "chinese": "但有一个好处，如果它失念了，而我们知道失念了，",
+    "chinese": "但是也有一个好处：如果走神了，知道走神，",
     "words": [
       {
         "id": "tok_5530",
@@ -77940,7 +77940,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3022,
     "thai": "จิตจะตั้งมั่นพอดีเลย",
     "romanization": "cìt càʔ tâŋ-mân pʰɔɔ-dii ləəj",
-    "chinese": "心就会恰好安住。",
+    "chinese": "心就会刚好安住。",
     "words": [
       {
         "id": "tok_5545",
@@ -78012,7 +78012,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3027,
     "thai": "แต่ถ้าเพ่งแล้วรู้ว่าเพ่งนะจิตไม่ตั้งมั่นหรอก",
     "romanization": "tɛ̀ɛ tʰâa pʰêŋ lɛ́ɛw rúu wâa pʰêŋ náʔ cìt mâj tâŋ-mân rɔ̀ɔk",
-    "chinese": "但如果紧盯之后知道自己在紧盯，心就不会安定。",
+    "chinese": "而紧盯了，知道紧盯，心并不会安住的，",
     "words": [
       {
         "id": "tok_5550",
@@ -78168,7 +78168,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3031,
     "thai": "จิตก็ยังเพ่งอยู่เพราะอะไร",
     "romanization": "cìt kɔ̂ɔ jaŋ pʰêŋ jùu pʰrɔ́ʔ ʔà-raj",
-    "chinese": "心为什么还在紧盯呢？",
+    "chinese": "心依然在紧盯着。为什么？",
     "words": [
       {
         "id": "tok_5562",
@@ -78264,7 +78264,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3036,
     "thai": "เพราะจิตที่เผลอไปฟุ้งซ่านไปเป็นจิตอกุศล",
     "romanization": "pʰrɔ́ʔ cìt tʰîi pʰlə̌ə paj fúŋ-sâan paj pen cìt ʔà-kù-sǒn",
-    "chinese": "因为失念而散乱的心是不善心。",
+    "chinese": "因为心走神、散乱属于不善心，",
     "words": [
       {
         "id": "tok_5569",
@@ -78396,7 +78396,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3040,
     "thai": "ทันทีที่เรารู้ทันจิตอกุศลจะดับทันที",
     "romanization": "tʰan tʰii tʰîi raw rúu tʰan cìt ʔà-kù-sǒn càʔ dàp tʰan tʰii",
-    "chinese": "我们一及时觉知到不善心，它就会立刻灭去。",
+    "chinese": "在我们知道的瞬间，不善心会立即灭去，",
     "words": [
       {
         "id": "tok_5579",
@@ -78516,7 +78516,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3043,
     "thai": "จะเกิดจิตที่ตั้งมั่นในฉับพลันนั้น",
     "romanization": "càʔ kə̀ət cìt tʰîi tâŋ-mân naj cʰàp-pʰlan nán",
-    "chinese": "就会在那瞬间生起安住的心。",
+    "chinese": "会瞬间秒变成安住的心；",
     "words": [
       {
         "id": "tok_5588",
@@ -78624,7 +78624,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3047,
     "thai": "ส่วนจิตที่เพ่งไม่ใช่จิตอกุศลนะ",
     "romanization": "sùan cìt tʰîi pʰêŋ mâj cʰâj cìt ʔà-kù-sǒn náʔ",
-    "chinese": "而紧盯的心不是不善心。",
+    "chinese": "而紧盯的心非不善心，",
     "words": [
       {
         "id": "tok_5596",
@@ -78732,7 +78732,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3052,
     "thai": "จิตที่เพ่งเป็นจิตที่ทำสมถะเป็นจิตที่เป็นกุศล",
     "romanization": "cìt tʰîi pʰêŋ pen cìt tʰîi tʰam sà-mà-tʰàʔ pen cìt tʰîi pen kù-sǒn",
-    "chinese": "紧盯的心是修奢摩他的心，是善心。",
+    "chinese": "紧盯的心是修习奢摩他的心，属于善心，",
     "words": [
       {
         "id": "tok_5604",
@@ -78900,7 +78900,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3055,
     "thai": "เป็นความปรุงแต่งฝ่ายกุศล",
     "romanization": "pen kʰwaam pruŋ tɛ̀ŋ fàaj kù-sǒn",
-    "chinese": "是善的造作。",
+    "chinese": "属于福行（善的造作），",
     "words": [
       {
         "id": "tok_5617",
@@ -78972,7 +78972,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3060,
     "thai": "เพราะฉะนั้นเราไปรู้อยู่ก็ไม่จำเป็นต้องดับหรอก",
     "romanization": "pʰrɔ́ʔ cʰàʔ-nán raw paj rúu jùu kɔ̂ɔ mâj cam-pen tɔ̂ŋ dàp rɔ̀ɔk",
-    "chinese": "所以我们去觉知着，也不必把它灭掉。",
+    "chinese": "因此在知道时，并不必须灭去的，",
     "words": [
       {
         "id": "tok_5622",
@@ -79116,7 +79116,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3062,
     "thai": "เว้นแต่เราจะเลิกเพ่ง",
     "romanization": "wén-tɛ̀ɛ raw càʔ lə̂ək pʰêŋ",
-    "chinese": "除非我们不再紧盯。",
+    "chinese": "除非我们停止紧盯。",
     "words": [
       {
         "id": "tok_5633",
@@ -79188,7 +79188,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3075,
     "thai": "การทำจิตให้ตั้งมั่นมีหลายแบบเพราะคนมีหลากหลาย",
     "romanization": "kaan tʰam cìt hâj tâŋ-mân mii lǎaj bɛ̀ɛp pʰrɔ́ʔ kʰon mii làak-lǎaj",
-    "chinese": "让心安定下来有很多种方法，因为人有各种各样。",
+    "chinese": "有好几种方式让心安住，因为人是形形色色的，比如：",
     "words": [
       {
         "id": "tok_5638",
@@ -79344,7 +79344,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3078,
     "thai": "เช่นบางคนทำฌานได้",
     "romanization": "cʰên baaŋ kʰon tʰam cʰaan dâaj",
-    "chinese": "比如有些人能进入禅那",
+    "chinese": "有些人修习禅那",
     "words": [
       {
         "id": "tok_5650",
@@ -79416,7 +79416,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3083,
     "thai": "จนเกิดจิตผู้รู้ที่เรียกว่าเอโกทิภาวะ",
     "romanization": "con kə̀ət cìt pʰûu-rúu tʰîi rîak wâa ʔee-koo-tʰí-pʰaa-wáʔ",
-    "chinese": "直到生起称为心一境性的觉知者之心",
+    "chinese": "直至获得知者，称之为“一境性”，",
     "words": [
       {
         "id": "tok_5655",
@@ -79524,7 +79524,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3086,
     "thai": "เช่นการทำอานาปานสติ",
     "romanization": "cʰên kaan tʰam ʔaa-naa-paa-ná-sà-tì",
-    "chinese": "例如修安那般那念",
+    "chinese": "如：修安般念，",
     "words": [
       {
         "id": "tok_5663",
@@ -79584,7 +79584,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3089,
     "thai": "หายใจไปแล้วมีสติระลึกรู้ลมหายใจ",
     "romanization": "hǎaj-caj paj lɛ́ɛw mii sà-tì rá-lɯ́k rúu lom hǎaj-caj",
-    "chinese": "呼吸时保持觉知，觉知呼吸。",
+    "chinese": "观呼吸时有觉性感知呼吸，",
     "words": [
       {
         "id": "tok_5667",
@@ -79692,7 +79692,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3092,
     "thai": "โดยเอาลมหายใจเป็นอารมณ์",
     "romanization": "dooj ʔaw lom hǎaj-caj pen ʔaa-rom",
-    "chinese": "以呼吸为所缘",
+    "chinese": "以呼吸作为所缘，",
     "words": [
       {
         "id": "tok_5675",
@@ -79776,7 +79776,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3096,
     "thai": "ตัวลมหายใจเรียกว่าบริกรรมนิมิต",
     "romanization": "tua lom hǎaj-caj rîak wâa bɔɔ-rí-kam ní-mít",
-    "chinese": "呼吸本身称为“取相”。",
+    "chinese": "呼吸称之为“遍作相”，",
     "words": [
       {
         "id": "tok_5681",
@@ -79860,7 +79860,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3100,
     "thai": "ดูลมหายใจไปเล่นๆดูสบายๆ",
     "romanization": "duu lom hǎaj-caj paj lên-lên duu sà-baaj-sà-baaj",
-    "chinese": "只是随意地看着呼吸，轻轻松地看。",
+    "chinese": "轻轻松松、玩玩耍耍地观呼吸，",
     "words": [
       {
         "id": "tok_5687",
@@ -79956,7 +79956,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3103,
     "thai": "อย่าไปบีบอย่าไปเค้นจิต",
     "romanization": "jàa paj bìip jàa paj kʰén cìt",
-    "chinese": "不要挤压、不要逼迫心。",
+    "chinese": "别去强迫、打压心，",
     "words": [
       {
         "id": "tok_5694",
@@ -80052,7 +80052,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3106,
     "thai": "อย่าไปบังคับจิตให้สงบ",
     "romanization": "jàa paj baŋ-kʰáp cìt hâj sà-ŋòp",
-    "chinese": "不要强迫让心平静",
+    "chinese": "别去逼迫心宁静。",
     "words": [
       {
         "id": "tok_5701",
@@ -80136,7 +80136,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3108,
     "thai": "จิตไม่ชอบให้ใครบังคับนะ",
     "romanization": "cìt mâj cʰɔ̂ɔp hâj kʰraj baŋ-kʰáp náʔ",
-    "chinese": "心不喜欢被任何人强迫。",
+    "chinese": "心不喜欢被任何人强迫，",
     "words": [
       {
         "id": "tok_5707",
@@ -80220,7 +80220,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3112,
     "thai": "ถ้าเราบังคับมันจะเครียดมันจะไม่สงบหรอก",
     "romanization": "tʰâa raw baŋ-kʰáp man càʔ kʰrîat man càʔ mâj sà-ŋòp rɔ̀ɔk",
-    "chinese": "如果我们去强迫它，它就会紧绷，不会平静的。",
+    "chinese": "如果我们强迫，心会苦闷，就无法平静。",
     "words": [
       {
         "id": "tok_5713",
@@ -80364,7 +80364,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3114,
     "thai": "ให้รู้เล่นๆไป",
     "romanization": "hâj rúu lên-lên paj",
-    "chinese": "就只是知道着玩",
+    "chinese": "要玩游戏般觉知呼吸，",
     "words": [
       {
         "id": "tok_5724",
@@ -80412,7 +80412,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3120,
     "thai": "ลมหายใจนี้เป็นบริกรรมนิมิตลมจะสั้นขึ้นสั้นขึ้น",
     "romanization": "lom hǎaj-caj níi pen bɔɔ-rí-kam ní-mít lom càʔ sân kʰɯ̂n sân kʰɯ̂n",
-    "chinese": "这个呼吸是取相，气息会越来越短。",
+    "chinese": "这个呼吸是遍作相，呼吸会越来越浅。",
     "words": [
       {
         "id": "tok_5727",
@@ -80556,7 +80556,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3126,
     "thai": "ทีแรกหายใจลงไปถึงท้องจากนั้นลมจะเบาๆ",
     "romanization": "tʰii rɛ̂ɛk hǎaj-caj loŋ paj tʰɯ̌ŋ tʰɔ́ɔŋ càak nán lom càʔ baw-baw",
-    "chinese": "起初气息一直沉到腹部，之后气息会变得轻柔。",
+    "chinese": "起先呼吸下到腹部，之后呼吸越来越轻，",
     "words": [
       {
         "id": "tok_5738",
@@ -80700,7 +80700,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3130,
     "thai": "เหมือนหายใจสั้นๆเหลือแค่ปลายจมูก",
     "romanization": "mɯ̌an hǎaj-caj sân-sân lɯ̌a kʰɛ̂ɛ plaaj cà-mùuk",
-    "chinese": "就像呼吸变短了，只剩下鼻尖那里。",
+    "chinese": "类似于越来越浅，剩下只有鼻尖处，",
     "words": [
       {
         "id": "tok_5749",
@@ -80796,7 +80796,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3136,
     "thai": "ต่อจากนั้นลมจะเปลี่ยนเป็นแสงสว่างแล้วรวมเป็นดวงสว่างขึ้นมา",
     "romanization": "tɔ̀ɔ càak nán lom càʔ plìan pen sɛ̌ɛŋ sà-wàaŋ lɛ́ɛw ruam pen duaŋ sà-wàaŋ kʰɯ̂n maa",
-    "chinese": "之后气息会化为光明，凝聚成一个明亮的光团。",
+    "chinese": "之后呼吸会变成光，然后聚集起来变成光明，",
     "words": [
       {
         "id": "tok_5756",
@@ -81000,7 +81000,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3142,
     "thai": "ถึงจุดนี้ให้เราเปลี่ยนอารมณ์กรรมฐานเราไม่ได้ใช้ลมหายใจเป็นอารมณ์แล้ว",
     "romanization": "tʰɯ̌ŋ cùt níi hâj raw plìan ʔaa-rom kam-máʔ-tʰǎan raw mâj dâaj cʰáj lom hǎaj-caj pen ʔaa-rom lɛ́ɛw",
-    "chinese": "到了这一步，我们要更换禅修所缘，不再以呼吸为所缘了。",
+    "chinese": "到了这一点，我们要变换禅修业处，不再使用呼吸作为所缘了，",
     "words": [
       {
         "id": "tok_5772",
@@ -81204,7 +81204,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3146,
     "thai": "เราใช้ดวงที่มีความสว่างนี้เป็นอารมณ์แทน",
     "romanization": "raw cʰáj duaŋ tʰîi mii kʰwaam sà-wàaŋ níi pen ʔaa-rom tʰɛɛn",
-    "chinese": "我们改用这个光亮的圆相作为所缘。",
+    "chinese": "而是用光明来代替，",
     "words": [
       {
         "id": "tok_5788",
@@ -81348,7 +81348,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3149,
     "thai": "ดวงนี้เรียกว่าอุคคหนิมิต",
     "romanization": "duaŋ níi rîak wâa ʔùk-kʰá-hàʔ ní-mít",
-    "chinese": "这个光点称为取相。",
+    "chinese": "这个光明称之为“取相”。",
     "words": [
       {
         "id": "tok_5799",
@@ -81420,7 +81420,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3153,
     "thai": "ดูไปเรื่อยจะเป็นปฏิภาคนิมิต",
     "romanization": "duu paj rɯ̂aj càʔ pen pà-tì-pʰâak ní-mít",
-    "chinese": "继续看下去就会成为取相（似相）。",
+    "chinese": "不断观下去，会成为“似相”——",
     "words": [
       {
         "id": "tok_5804",
@@ -81492,7 +81492,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3155,
     "thai": "ย่อได้ขยายได้",
     "romanization": "jɔ̂ɔ dâaj kʰà-jǎaj dâaj",
-    "chinese": "可缩小可放大",
+    "chinese": "可以缩小、可以放大，",
     "words": [
       {
         "id": "tok_5809",
@@ -81552,7 +81552,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3158,
     "thai": "มีความสุขมีปิติ",
     "romanization": "mii kʰwaam sùk mii pì-tì",
-    "chinese": "有快乐，有喜",
+    "chinese": "有喜、有乐，",
     "words": [
       {
         "id": "tok_5813",
@@ -81600,7 +81600,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3161,
     "thai": "และมีสติรู้ทันอยู่ที่ใจของเราเอง",
     "romanization": "lɛ́ mii sà-tì rúu tʰan jùu tʰîi caj kʰɔ̌ɔŋ raw ʔeeŋ",
-    "chinese": "并且有觉性及时知道，就在我们自己的心上。",
+    "chinese": "之后有觉性及时知道自己的心，",
     "words": [
       {
         "id": "tok_5816",
@@ -81720,7 +81720,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3168,
     "thai": "จนกระทั่งใจมันวางนิมิตไม่มีวิตกถึงนิมิตไม่มีวิจารณ์ถึงนิมิต",
     "romanization": "con-krà-tʰâŋ caj man waaŋ ní-mít mâj mii wí-tòk tʰɯ̌ŋ ní-mít mâj mii wí-caan tʰɯ̌ŋ ní-mít",
-    "chinese": "直到心放下取相，不再寻思取相，也不再伺察取相",
+    "chinese": "直到放下禅相，对禅相无寻、无伺——",
     "words": [
       {
         "id": "tok_5825",
@@ -81888,7 +81888,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3172,
     "thai": "ไม่เคล้าไม่เคลียร์ไม่นึกถึงไม่ยกขึ้นมา",
     "romanization": "mâj kʰláw mâj kʰlia mâj nɯ́k-tʰɯ̌ŋ mâj jók kʰɯ̂n maa",
-    "chinese": "不混杂、不纠缠、不去想、不提起。",
+    "chinese": "跟禅相没有打成一片、不思也不抬，",
     "words": [
       {
         "id": "tok_5838",
@@ -82020,7 +82020,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3180,
     "thai": "จะมีภาวะแห่งความรู้ตัวผู้รู้จะเด่นขึ้นมาเรียกว่าเอโกทิภาวะ",
     "romanization": "càʔ mii pʰaa-wá hɛ̀ŋ kʰwaam rúu tua pʰûu-rúu càʔ dèn kʰɯ̂n maa rîak wâa ʔee-koo-tʰí-pʰaa-wáʔ",
-    "chinese": "会有一种觉知、觉知者的状态凸显出来，这称为心一境性。",
+    "chinese": "就会有“觉知的状态”，知者会独立凸显起来，称之为“一境性”，",
     "words": [
       {
         "id": "tok_5848",
@@ -82200,7 +82200,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3186,
     "thai": "คือสมาธิที่มีใจตั้งมั่นขึ้นมาเป็นหนึ่งไม่ตรึกไม่ตรองในอารมณ์",
     "romanization": "kʰɯɯ sà-maa-tʰí tʰîi mii caj tâŋ-mân kʰɯ̂n maa pen nɯ̀ŋ mâj trɯ̀k mâj trɔɔŋ naj ʔaa-rom",
-    "chinese": "就是心坚定成为一体、不对所缘寻思、不思虑的定。",
+    "chinese": "心安住起来成为“一”的禅定，对所缘不思不想。",
     "words": [
       {
         "id": "tok_5862",
@@ -82404,7 +82404,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3192,
     "thai": "เวลาเราออกจากสมาธิแล้วตัวเอโกทิภาวะยังอยู่",
     "romanization": "wee-laa raw ʔɔ̀ɔk càak sà-maa-tʰí lɛ́ɛw tua ʔee-koo-tʰí-pʰaa-wáʔ jaŋ jùu",
-    "chinese": "当我们从定中出来之后，心一境性的状态还在。",
+    "chinese": "当我们出定后，一境性依然存在，",
     "words": [
       {
         "id": "tok_5878",
@@ -82536,7 +82536,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3198,
     "thai": "จะประคองรักษาจิตเอาไว้เองโดยที่เราไม่ต้องรักษา",
     "romanization": "càʔ pràʔ-kʰɔɔŋ rák-sǎa cìt ʔaw wáj ʔeeŋ dooj tʰîi raw mâj tɔ̂ŋ rák-sǎa",
-    "chinese": "它自己会维持住心，不需要我们去维持。",
+    "chinese": "在无需刻意维持的情况下自行呵护心，",
     "words": [
       {
         "id": "tok_5888",
@@ -82692,7 +82692,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3200,
     "thai": "จิตจะเป็นผู้รู้ขึ้นมา",
     "romanization": "cìt càʔ pen pʰûu-rúu kʰɯ̂n maa",
-    "chinese": "心会成为觉知者。",
+    "chinese": "心会成为知者，",
     "words": [
       {
         "id": "tok_5900",
@@ -82776,7 +82776,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3205,
     "thai": "แล้วจะเห็นเลยว่าร่างกายเป็นของถูกรู้ถูกดู",
     "romanization": "lɛ́ɛw càʔ hěn ləəj wâa râaŋ-kaaj pen kʰɔ̌ɔŋ tʰùuk rúu tʰùuk duu",
-    "chinese": "然后就会看到，身体是被觉知、被观察的对象。",
+    "chinese": "从而看到身是被觉知、被观察的对象。",
     "words": [
       {
         "id": "tok_5906",
@@ -82920,7 +82920,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3213,
     "thai": "นี่คือวิธีทำเต็มรูปแบบ",
     "romanization": "nîi kʰɯɯ wí-tʰii tʰam tem rûup bɛ̀ɛp",
-    "chinese": "这就是完整的修法。",
+    "chinese": "这是一个完整全面的实践方式，",
     "words": [
       {
         "id": "tok_5917",
@@ -83016,7 +83016,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3216,
     "thai": "คนรุ่นนี้ทำยาก",
     "romanization": "kʰon rûn níi tʰam jâak",
-    "chinese": "这一代人很难做到。",
+    "chinese": "只是当代人很难修，",
     "words": [
       {
         "id": "tok_5924",
@@ -83088,7 +83088,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3218,
     "thai": "วันหนึ่งวันหนึ่งมีแต่ความฟุ้งซ่าน",
     "romanization": "wan nɯ̀ŋ wan nɯ̀ŋ mii tɛ̀ɛ kʰwaam fúŋ-sâan",
-    "chinese": "一天到晚只有散乱。",
+    "chinese": "一整天都在散乱，",
     "words": [
       {
         "id": "tok_5929",
@@ -83196,7 +83196,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3220,
     "thai": "ก็ต้องทำอีกแบบหนึ่ง",
     "romanization": "kɔ̂ɔ tɔ̂ŋ tʰam ʔìik bɛ̀ɛp nɯ̀ŋ",
-    "chinese": "那就得换一种做法。",
+    "chinese": "就需要换另外一种方式。",
     "words": [
       {
         "id": "tok_5937",
@@ -83280,7 +83280,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3223,
     "thai": "บางคนทำฌานไม่ได้",
     "romanization": "baaŋ kʰon tʰam cʰaan mâj dâaj",
-    "chinese": "有些人修不成禅那",
+    "chinese": "有些人修不了禅那，",
     "words": [
       {
         "id": "tok_5943",
@@ -83352,7 +83352,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3226,
     "thai": "แต่อยากให้มีจิตที่ตั้งมั่นเป็นผู้รู้",
     "romanization": "tɛ̀ɛ jàak hâj mii cìt tʰîi tâŋ-mân pen pʰûu-rúu",
-    "chinese": "但希望有一颗安住坚定、作为觉知者的心。",
+    "chinese": "但是想要让心安住成为知者，",
     "words": [
       {
         "id": "tok_5948",
@@ -83472,7 +83472,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3228,
     "thai": "ก็ให้นั่งหายใจไป",
     "romanization": "kɔ̂ɔ hâj nâŋ hǎaj-caj paj",
-    "chinese": "那就让他坐着呼吸",
+    "chinese": "就去打坐观呼吸，",
     "words": [
       {
         "id": "tok_5957",
@@ -83544,7 +83544,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3231,
     "thai": "หรือนั่งดูท้องพองยุบไป",
     "romanization": "rɯ̌ɯ nâŋ duu tʰɔ́ɔŋ pʰɔɔŋ jùp paj",
-    "chinese": "或者坐着观察腹部起伏。",
+    "chinese": "或者观腹部升降，",
     "words": [
       {
         "id": "tok_5962",
@@ -83640,7 +83640,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3233,
     "thai": "ขยับมือทำจังหวะก็ได้",
     "romanization": "kʰà-jàp mɯɯ tʰam caŋ-wà kɔ̂ɔ dâaj",
-    "chinese": "也可以动手做动作。",
+    "chinese": "做手部动作也行，",
     "words": [
       {
         "id": "tok_5969",
@@ -83712,7 +83712,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3235,
     "thai": "แล้วค่อยๆดูไป",
     "romanization": "lɛ́ɛw kʰɔ̂j-kʰɔ̂j duu paj",
-    "chinese": "然后慢慢地观察下去",
+    "chinese": "然后慢慢去体会：",
     "words": [
       {
         "id": "tok_5974",
@@ -83760,7 +83760,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3239,
     "thai": "ร่างกายมันเคลื่อนไหวมีใจเป็นคนดู",
     "romanization": "râaŋ-kaaj man kʰlɯ̂an-wǎj mii caj pen kʰon duu",
-    "chinese": "身体在动，有心作为观者。",
+    "chinese": "身体在动，心是观者。",
     "words": [
       {
         "id": "tok_5977",
@@ -83868,7 +83868,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3241,
     "thai": "หรือให้รู้อิริยาบถ",
     "romanization": "rɯ̌ɯ hâj rúu ʔì-rí-jaa-bòt",
-    "chinese": "或者觉知威仪姿势",
+    "chinese": "或者观",
     "words": [
       {
         "id": "tok_5985",
@@ -83916,7 +83916,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3242,
     "thai": "๔",
     "romanization": "sìi",
-    "chinese": "四",
+    "chinese": "四威仪，",
     "words": [
       {
         "id": "tok_5988",
@@ -83940,7 +83940,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3243,
     "thai": "ให้เห็นเลยว่า",
     "romanization": "hâj hěn ləəj wâa",
-    "chinese": "要看到",
+    "chinese": "看到",
     "words": [
       {
         "id": "tok_5989",
@@ -84000,7 +84000,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3246,
     "thai": "ร่างกายมันยืนมีใจเป็นคนรู้",
     "romanization": "râaŋ-kaaj man jɯɯn mii caj pen kʰon rúu",
-    "chinese": "身体站着，有心作为觉知者",
+    "chinese": "身体站着，心是观者，",
     "words": [
       {
         "id": "tok_5993",
@@ -84108,7 +84108,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3249,
     "thai": "ร่างกายมันเดินมีใจเป็นคนรู้",
     "romanization": "râaŋ-kaaj man dəən mii caj pen kʰon rúu",
-    "chinese": "身体在走，有心作为觉知者。",
+    "chinese": "身体走路，心是观者，",
     "words": [
       {
         "id": "tok_6001",
@@ -84216,7 +84216,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3255,
     "thai": "ร่างกายหายใจออกหายใจเข้ามีใจเป็นคนรู้ไปเรื่อย",
     "romanization": "râaŋ-kaaj hǎaj-caj ʔɔ̀ɔk hǎaj-caj kʰâw mii caj pen kʰon rúu paj rɯ̂aj",
-    "chinese": "身体呼气、吸气，有心作为觉知者持续知道。",
+    "chinese": "身体呼气、身体吸气，心是知者，不断觉知，",
     "words": [
       {
         "id": "tok_6009",
@@ -84360,7 +84360,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3257,
     "thai": "คอยรู้สึก",
     "romanization": "kʰɔɔj rúu-sɯ̀k",
-    "chinese": "持续保持觉知",
+    "chinese": "不断觉知，",
     "words": [
       {
         "id": "tok_6020",
@@ -84396,7 +84396,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3258,
     "thai": "รู้ไปรู้ไป",
     "romanization": "rúu paj rúu paj",
-    "chinese": "持续觉知",
+    "chinese": "觉知来觉知去的，",
     "words": [
       {
         "id": "tok_6022",
@@ -84456,7 +84456,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3261,
     "thai": "มันจะแยกกายกับใจออกจากกัน",
     "romanization": "man càʔ jɛ̂ɛk kaaj kàp caj ʔɔ̀ɔk càak kan",
-    "chinese": "它会把身与心分开。",
+    "chinese": "就可以分离身与心，",
     "words": [
       {
         "id": "tok_6026",
@@ -84576,7 +84576,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3263,
     "thai": "มีตัวผู้รู้ขึ้นมา",
     "romanization": "mii tua pʰûu-rúu kʰɯ̂n maa",
-    "chinese": "觉知者就生起了",
+    "chinese": "拥有了知者。",
     "words": [
       {
         "id": "tok_6035",
@@ -84636,7 +84636,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3267,
     "thai": "ถ้าหัดรู้ด้วยวิธีนี้จะแยกได้ไม่นาน",
     "romanization": "tʰâa hàt rúu dûaj wí-tʰii níi càʔ jɛ̂ɛk dâaj mâj naan",
-    "chinese": "如果这样练习觉知，不久就能分离。",
+    "chinese": "如果使用这个方式训练，不久就能够分离的。",
     "words": [
       {
         "id": "tok_6039",
@@ -84780,7 +84780,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3271,
     "thai": "อีกพวกหนึ่ง",
     "romanization": "ʔìik pʰûak nɯ̀ŋ",
-    "chinese": "另一类人",
+    "chinese": "另外一类，",
     "words": [
       {
         "id": "tok_6050",
@@ -84816,7 +84816,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3274,
     "thai": "ถ้าฝึกให้มีจิตผู้รู้ไม่ได้",
     "romanization": "tʰâa fɯ̀k hâj mii cìt pʰûu-rúu mâj dâaj",
-    "chinese": "如果无法训练出具有觉知者的心",
+    "chinese": "做不到“拥有知者的心”，",
     "words": [
       {
         "id": "tok_6052",
@@ -84924,7 +84924,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3278,
     "thai": "ก็ให้หัดเจริญสติในชีวิตประจำวันนี้แหละ",
     "romanization": "kɔ̂ɔ hâj hàt cà-rəən sà-tì naj cʰii-wít prà-cam wan níi lɛ̀ʔ",
-    "chinese": "那就试着在日常生活中培养觉知吧",
+    "chinese": "那就训练在日常生活中培养觉性，",
     "words": [
       {
         "id": "tok_6060",
@@ -85056,7 +85056,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3280,
     "thai": "เวลาจิตไหลไปหลงไป",
     "romanization": "wee-laa cìt lǎj paj lǒŋ paj",
-    "chinese": "当心跑掉、走神时",
+    "chinese": "在心跑了、迷失了之后",
     "words": [
       {
         "id": "tok_6070",
@@ -85140,7 +85140,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3281,
     "thai": "แล้วรู้",
     "romanization": "lɛ́ɛw rúu",
-    "chinese": "然后觉知",
+    "chinese": "及时知道，",
     "words": [
       {
         "id": "tok_6076",
@@ -85224,7 +85224,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3286,
     "thai": "ก็เห็นเหมือนกันว่าร่างกายก็แยกจากจิตได้",
     "romanization": "kɔ̂ɔ hěn mɯ̌an-kan wâa râaŋ-kaaj kɔ̂ɔ jɛ̂ɛk càak cìt dâaj",
-    "chinese": "也同样能看到身体与心是分离的。",
+    "chinese": "同样可以看到身与心分离。",
     "words": [
       {
         "id": "tok_6081",
@@ -85356,7 +85356,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3289,
     "thai": "ถ้าฝึกแบบไม่มีตัวผู้รู้",
     "romanization": "tʰâa fɯ̀k bɛ̀ɛp mâj mii tua pʰûu-rúu",
-    "chinese": "如果练习时没有觉知者",
+    "chinese": "如果在没有知者的情况下，",
     "words": [
       {
         "id": "tok_6091",
@@ -85428,7 +85428,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3291,
     "thai": "ก็หัดรู้สึกๆไปเรื่อย",
     "romanization": "kɔ̂ɔ hàt rúu-sɯ̀k rúu-sɯ̀k paj rɯ̂aj",
-    "chinese": "就只是不断地练习去觉知。",
+    "chinese": "训练方式是：要不断训练觉知，",
     "words": [
       {
         "id": "tok_6096",
@@ -85488,7 +85488,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3295,
     "thai": "แล้วมันไประลึกได้เองเวลาใจมันตั้งมั่นขึ้นมา",
     "romanization": "lɛ́ɛw man paj rá-lɯ́k dâaj ʔeeŋ wee-laa caj man tâŋ-mân kʰɯ̂n maa",
-    "chinese": "然后心自己定下来时，它自己会觉察到。",
+    "chinese": "然后心自然安住起来的，",
     "words": [
       {
         "id": "tok_6100",
@@ -85644,7 +85644,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3298,
     "thai": "โดยไม่ได้เจตนาจะตั้งมั่น",
     "romanization": "dooj mâj dâaj cèet-tà-naa càʔ tâŋ-mân",
-    "chinese": "并非有意让它安定下来",
+    "chinese": "在没有刻意的情况下。",
     "words": [
       {
         "id": "tok_6112",
@@ -85728,7 +85728,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3300,
     "thai": "ทำไมใจถึงตั้งมั่น",
     "romanization": "tʰam-maj caj tʰɯ̌ŋ tâŋ-mân",
-    "chinese": "为什么心会安定下来",
+    "chinese": "为什么心会安住呢？",
     "words": [
       {
         "id": "tok_6118",
@@ -85788,7 +85788,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3303,
     "thai": "ก็เพราะสติไปรู้ทันนิวรณ์ขึ้นมา",
     "romanization": "kɔ̂ɔ pʰrɔ́ʔ sà-tì paj rúu tʰan ní-wɔɔn kʰɯ̂n maa",
-    "chinese": "就是因为觉性去及时识破了盖障。",
+    "chinese": "因为觉性及时识破五盖，",
     "words": [
       {
         "id": "tok_6122",
@@ -85896,7 +85896,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3307,
     "thai": "จิตจะตั้งมั่นแต่ตั้งแว๊บเดียว",
     "romanization": "cìt càʔ tâŋ-mân tɛ̀ɛ tâŋ wɛ́ɛp diaw",
-    "chinese": "心会定住，但只定住一瞬间。",
+    "chinese": "心就会安住，只是说只能安住一瞬间，",
     "words": [
       {
         "id": "tok_6130",
@@ -85992,7 +85992,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3309,
     "thai": "นี่เราฝึกอย่างนี้ก็ได้",
     "romanization": "nîi raw fɯ̀k jàaŋ níi kɔ̂ɔ dâaj",
-    "chinese": "这样我们也可以这样训练。",
+    "chinese": "我们如果这么训练也是可行的。",
     "words": [
       {
         "id": "tok_6137",
@@ -86064,7 +86064,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3312,
     "thai": "การรู้ทันนิวรณ์ก็คือ",
     "romanization": "kaan rúu tʰan ní-wɔɔn kɔ̂ɔ kʰɯɯ",
-    "chinese": "及时识破盖障，就是",
+    "chinese": "及时识破五盖，即，",
     "words": [
       {
         "id": "tok_6142",
@@ -86136,7 +86136,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3316,
     "thai": "เมื่อจิตมีกามฉันท์คือพอใจในรูป",
     "romanization": "mɯ̂a cìt mii kaam-má-cʰǎn kʰɯɯ pʰɔɔ-caj naj rûup",
-    "chinese": "当心有欲贪时，也就是对色相感到满意",
+    "chinese": "在心贪欲盖（满意于色、",
     "words": [
       {
         "id": "tok_6147",
@@ -86244,7 +86244,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3321,
     "thai": "เสียงกลิ่นรสสัมผัสทางกายอารมณ์ทางใจก็รู้",
     "romanization": "sǐaŋ klìn rót sǎm-pʰàt tʰaaŋ kaaj ʔaa-rom tʰaaŋ caj kɔ̂ɔ rúu",
-    "chinese": "声音、气味、味道、身体触觉、心里情绪，也都知道。",
+    "chinese": "声、香、味、触、法）时，知道；",
     "words": [
       {
         "id": "tok_6155",
@@ -86388,7 +86388,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3331,
     "thai": "จิตพยาบาทก็รู้จิตสงสัยก็รู้จิตฟุ้งซ่านก็รู้จิตหดหู่ก็รู้ไปเรื่อย",
     "romanization": "cìt pʰá-jaa-bàat kɔ̂ɔ rúu cìt sǒŋ-sǎj kɔ̂ɔ rúu cìt fúŋ-sâan kɔ̂ɔ rúu cìt hòt-hùu kɔ̂ɔ rúu paj rɯ̂aj",
-    "chinese": "心有嗔恨也知道，心有疑惑也知道，心散乱也知道，心消沉也知道，就这样持续觉知下去。",
+    "chinese": "心有嗔恚盖也知道；心有疑盖也知道；心散乱也知道；心萎靡不振也知道，不断地知道。",
     "words": [
       {
         "id": "tok_6166",
@@ -86604,7 +86604,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3336,
     "thai": "เมื่อไหร่นิวรณ์เกิดขึ้นแล้วสติไปรู้นิวรณ์จะดับ",
     "romanization": "mɯ̂a-ràj ní-wɔɔn kə̀ət kʰɯ̂n lɛ́ɛw sà-tì paj rúu ní-wɔɔn càʔ dàp",
-    "chinese": "当五盖生起时，觉性去知道五盖，五盖就会熄灭。",
+    "chinese": "何时五盖生起后有觉性及时知道，五盖会灭去，",
     "dhammaNote": "除盖生定原理：五盖（贪嗔痴疑掉悔）是烦恼，与觉性不能共存；觉性一照见五盖即灭，正定自然生起",
     "words": [
       {
@@ -86749,7 +86749,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3340,
     "thai": "เพราะนิวรณ์เป็นกิเลสเกิดร่วมกับสติไม่ได้",
     "romanization": "pʰrɔ́ʔ ní-wɔɔn pen kì-lèet kə̀ət rûam kàp sà-tì mâj dâaj",
-    "chinese": "因为五盖是烦恼，无法与觉性同时生起。",
+    "chinese": "因为五盖与觉性无法共存，",
     "words": [
       {
         "id": "tok_6194",
@@ -86881,7 +86881,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3349,
     "thai": "พอนิวรณ์ดับจิตก็มีสมาธิขึ้นมาเองเพราะศัตรูของสมาธิก็คือนิวรณ์นั่นแหละ",
     "romanization": "pʰɔɔ ní-wɔɔn dàp cìt kɔ̂ɔ mii sà-maa-tʰí kʰɯ̂n maa ʔeeŋ pʰrɔ́ʔ sàt-truu kʰɔ̌ɔŋ sà-maa-tʰí kɔ̂ɔ kʰɯɯ ní-wɔɔn nân lɛ̀ʔ",
-    "chinese": "烦恼一灭，心就自然生起定，因为定的敌人正是烦恼。",
+    "chinese": "一旦五盖灭去，心自然会有禅定，因为禅定的天敌就是五盖。",
     "words": [
       {
         "id": "tok_6204",
@@ -87109,7 +87109,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3363,
     "thai": "เมื่อใจของเราตั้งมั่นเป็นผู้รู้ผู้ดูขึ้นมาได้เราจะถอดถอนตัวเองออกจากตัวเอง",
     "romanization": "mɯ̂a caj kʰɔ̌ɔŋ raw tâŋ-mân pen pʰûu-rúu pʰûu duu kʰɯ̂n maa dâaj raw càʔ tʰɔ̀ɔt-tʰɔ̌ɔn tua ʔeeŋ ʔɔ̀ɔk càak tua ʔeeŋ",
-    "chinese": "当我们的心安立为觉知者、观察者时，我们就会把自己从自己中抽离出来。",
+    "chinese": "一旦心能够安住成为知者、观者，我们就会从自身里面抽身出来，",
     "words": [
       {
         "id": "tok_6222",
@@ -87373,7 +87373,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3366,
     "thai": "มันเหมือนมีอีกคนหนึ่งเป็นคนดูขึ้นมา",
     "romanization": "man mɯ̌an mii ʔìik kʰon nɯ̀ŋ pen kʰon duu kʰɯ̂n maa",
-    "chinese": "就像有另一个人作为观察者出现了。",
+    "chinese": "类似于有另外一个人来当了观众，",
     "words": [
       {
         "id": "tok_6243",
@@ -87517,7 +87517,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3373,
     "thai": "ร่างกายนี้เป็นของถูกรู้ถูกดูจิตใจเป็นของถูกรู้ถูกดู",
     "romanization": "râaŋ-kaaj níi pen kʰɔ̌ɔŋ tʰùuk rúu tʰùuk duu cìt-caj pen kʰɔ̌ɔŋ tʰùuk rúu tʰùuk duu",
-    "chinese": "这个身体是被知道、被观察的对象，心也是被知道、被观察的对象。",
+    "chinese": "这个身是被觉知、被观察的对象，心是被觉知、被观察的对象，",
     "words": [
       {
         "id": "tok_6254",
@@ -87685,7 +87685,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3380,
     "thai": "ความสุขความทุกข์กุศลอกุศลโลภโกรธหลงทั้งหลายเป็นของถูกรู้ถูกดู",
     "romanization": "kʰwaam sùk kʰwaam tʰúk kù-sǒn ʔà-kù-sǒn lôop kròot lǒŋ tʰáŋ-lǎaj pen kʰɔ̌ɔŋ tʰùuk rúu tʰùuk duu",
-    "chinese": "快乐、痛苦、善与不善、贪嗔痴，全都是被知道、被观察的对象。",
+    "chinese": "苦乐、善不善、贪嗔痴全都是被觉知、被观察的对象，",
     "words": [
       {
         "id": "tok_6267",
@@ -87853,7 +87853,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3384,
     "thai": "กระทั่งร่างกายก็เป็นของถูกรู้ถูกดู",
     "romanization": "krà-tʰâŋ râaŋ-kaaj kɔ̂ɔ pen kʰɔ̌ɔŋ tʰùuk rúu tʰùuk duu",
-    "chinese": "连身体也是被知道、被观察的对象。",
+    "chinese": "甚至连身体也是被觉知、被观察的对象。",
     "words": [
       {
         "id": "tok_6280",
@@ -87961,7 +87961,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3388,
     "thai": "สิ่งใดที่เราเห็นได้ก็ไม่ใช่เราใช่ไหม",
     "romanization": "sìŋ daj tʰîi raw hěn dâaj kɔ̂ɔ mâj cʰâj raw cʰâj mǎj",
-    "chinese": "凡是我们能看见的，就不是我们，对吧？",
+    "chinese": "什么是我们能够看到的事物，就不是我，对吗？",
     "words": [
       {
         "id": "tok_6288",
@@ -88105,7 +88105,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3390,
     "thai": "มันเป็นของที่จิตไปรู้เข้า",
     "romanization": "man pen kʰɔ̌ɔŋ tʰîi cìt paj rúu kʰâw",
-    "chinese": "它是心去认知的对象。",
+    "chinese": "它是被心觉知的对象。",
     "words": [
       {
         "id": "tok_6299",
@@ -88213,7 +88213,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3395,
     "thai": "นี่เราจะค่อยค่อยแยกขันธ์คือกายกับใจออกไปนะ",
     "romanization": "nîi raw càʔ kʰɔ̂j kʰɔ̂j jɛ̂ɛk kʰǎn kʰɯɯ kaaj kàp caj ʔɔ̀ɔk paj náʔ",
-    "chinese": "这里我们要慢慢把蕴，也就是身和心，分离开来。",
+    "chinese": "我们就慢慢去分离蕴，即分离身与心，",
     "words": [
       {
         "id": "tok_6307",
@@ -88393,7 +88393,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3400,
     "thai": "การเจริญปัญญาเริ่มต้นด้วยการแยกขันออกไป",
     "romanization": "kaan cà-rəən pan-jaa rə̂əm tôn dûaj kaan jɛ̂ɛk kʰǎn ʔɔ̀ɔk paj",
-    "chinese": "智慧的培育始于把蕴分解开来。",
+    "chinese": "开发智慧的起始点就是分离蕴。",
     "words": [
       {
         "id": "tok_6321",
@@ -88525,7 +88525,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3403,
     "thai": "พอเรารู้สึกตัวเป็นแล้ว",
     "romanization": "pʰɔɔ raw rúu-sɯ̀k-tua pen lɛ́ɛw",
-    "chinese": "等我们能觉知自己了",
+    "chinese": "一旦我们会觉知自己了，",
     "words": [
       {
         "id": "tok_6331",
@@ -88597,7 +88597,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3408,
     "thai": "เราจะเห็นสิ่งที่เรียกว่าตัวเรานี่กระจายออกเป็นกองกอง",
     "romanization": "raw càʔ hěn sìŋ tʰîi rîak wâa tua raw nîi krà-caaj ʔɔ̀ɔk pen kɔɔŋ kɔɔŋ",
-    "chinese": "我们就会看到所谓的“我们”这个东西分散成一堆一堆。",
+    "chinese": "我们就会看到称之为“我”的事物散开来成为一组一组，",
     "words": [
       {
         "id": "tok_6336",
@@ -88765,7 +88765,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3412,
     "thai": "เรียกว่ากระจายออกไปเป็นขันขัน",
     "romanization": "rîak wâa krà-caaj ʔɔ̀ɔk paj pen kʰǎn kʰǎn",
-    "chinese": "叫做分散成一个个蕴。",
+    "chinese": "称之为散开来成为一个一个蕴。",
     "words": [
       {
         "id": "tok_6349",
@@ -88873,7 +88873,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3417,
     "thai": "แต่ละส่วนแต่ละส่วนที่กระจายออกไปนั้นไม่มีตัวเรา",
     "romanization": "tɛ̀ɛ-lá sùan tɛ̀ɛ-lá sùan tʰîi krà-caaj ʔɔ̀ɔk paj nán mâj mii tua raw",
-    "chinese": "分散开来的每一部分都没有“我”。",
+    "chinese": "每个散开来的部分不是我，",
     "words": [
       {
         "id": "tok_6357",
@@ -89017,7 +89017,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3424,
     "thai": "แต่ถ้าขันธ์ทั้งหลายมารวมตัวอยู่ด้วยกันเราจะเกิดความสำคัญมั่นหมายขึ้นมาว่านี่เป็นตัวเรา",
     "romanization": "tɛ̀ɛ tʰâa kʰǎn tʰáŋ-lǎaj maa ruam tua jùu dûaj kan raw càʔ kə̀ət kʰwaam sǎm-kʰan mân mǎaj kʰɯ̂n maa wâa nîi pen tua raw",
-    "chinese": "但如果诸蕴聚合在一起，我们就会生起一种认定，认为这就是“我”。",
+    "chinese": "但是如果所有蕴聚合起来，我们却会误以为那个是我。",
     "words": [
       {
         "id": "tok_6368",
@@ -89293,7 +89293,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3444,
     "thai": "ถ้ามีตัวเราก็มีเราแก่เราเจ็บเราตาย",
     "romanization": "tʰâa mii tua raw kɔ̂ɔ mii raw kɛ̀ɛ raw cèp raw taaj",
-    "chinese": "如果有“我”，就有我老、我病、我死。",
+    "chinese": "如果有我，那么就有我老、我病、我死、",
     "words": [
       {
         "id": "tok_6390",
@@ -89425,7 +89425,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3447,
     "thai": "มีเราสมหวังมีเราผิดหวัง",
     "romanization": "mii raw sǒm-wǎŋ mii raw pʰìt wǎŋ",
-    "chinese": "有我们如愿以偿，有我们失望落空",
+    "chinese": "我如愿以偿、我失望、",
     "words": [
       {
         "id": "tok_6400",
@@ -89521,7 +89521,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3455,
     "thai": "มีเราพลัดพรากจากสิ่งที่รักมีเราไปเจอสิ่งที่ไม่รักมันก็มีความทุกข์ขึ้นมา",
     "romanization": "mii raw pʰlát-pʰrâak càak sìŋ tʰîi rák mii raw paj cəə sìŋ tʰîi mâj rák man kɔ̂ɔ mii kʰwaam tʰúk kʰɯ̂n maa",
-    "chinese": "有我们与所爱分离，有我们去遇到所不爱，苦就生起来了。",
+    "chinese": "我爱别离、我怨憎会，于是就会有苦。",
     "words": [
       {
         "id": "tok_6407",
@@ -89749,7 +89749,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3463,
     "thai": "แต่ถ้าเห็นความจริงว่าตัวเราไม่มีคราวนี้ไม่มีใครแก่ใครเจ็บใครตาย",
     "romanization": "tɛ̀ɛ tʰâa hěn kʰwaam ciŋ wâa tua raw mâj mii kʰraaw níi mâj mii kʰraj kɛ̀ɛ kʰraj cèp kʰraj taaj",
-    "chinese": "但如果看到“我”并不存在的真相，这时就没有谁老、谁病、谁死。",
+    "chinese": "倘若看见事实——我不存在，那么就没有谁老、谁病、谁死了。",
     "words": [
       {
         "id": "tok_6425",
@@ -89929,7 +89929,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3469,
     "thai": "ร่างกายมันแก่ร่างกายมันเจ็บร่างกายมันตาย",
     "romanization": "râaŋ-kaaj man kɛ̀ɛ râaŋ-kaaj man cèp râaŋ-kaaj man taaj",
-    "chinese": "身体在老，身体在病，身体在死。",
+    "chinese": "身体老、身体病、身体死，",
     "words": [
       {
         "id": "tok_6439",
@@ -90049,7 +90049,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3474,
     "thai": "ไม่ใช่เราแก่ไม่ใช่เราเจ็บไม่ใช่เราตายอีกต่อไปแล้ว",
     "romanization": "mâj cʰâj raw kɛ̀ɛ mâj cʰâj raw cèp mâj cʰâj raw taaj ʔìik tɔ̀ɔ paj lɛ́ɛw",
-    "chinese": "不再是我老、不再是我病、不再是我死。",
+    "chinese": "再也不是我老、我病、我死了。",
     "words": [
       {
         "id": "tok_6448",
@@ -90217,7 +90217,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3481,
     "thai": "ส่วนจิตใจก็เกิดดับตลอดเวลา",
     "romanization": "sùan cìt-caj kɔ̂ɔ kə̀ət dàp tàʔ-lɔ̀ɔt wee-laa",
-    "chinese": "而心理方面也是时刻在生灭。",
+    "chinese": "心始终处于生灭中，",
     "words": [
       {
         "id": "tok_6461",
@@ -90301,7 +90301,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3486,
     "thai": "เดี๋ยวคิดดีเดี๋ยวคิดร้ายเดี๋ยวสุขเดี๋ยวทุกข์",
     "romanization": "dǐaw kʰít dii dǐaw kʰít ráaj dǐaw sùk dǐaw tʰúk",
-    "chinese": "一会儿想好的，一会儿想坏的，一会儿快乐，一会儿痛苦",
+    "chinese": "时而想好时而想坏，时苦时乐，",
     "words": [
       {
         "id": "tok_6467",
@@ -90433,7 +90433,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3488,
     "thai": "เดี๋ยวโลภเดี๋ยวโกรธเดี๋ยวหลง",
     "romanization": "dǐaw lôop dǐaw kròot dǐaw lǒŋ",
-    "chinese": "一会儿贪，一会儿嗔，一会儿痴",
+    "chinese": "时贪时嗔时痴，",
     "words": [
       {
         "id": "tok_6477",
@@ -90517,7 +90517,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3493,
     "thai": "เดี๋ยววิ่งไปที่ตาเดี๋ยววิ่งไปที่หูเดี๋ยววิ่งไปคิด",
     "romanization": "dǐaw wîŋ paj tʰîi taa dǐaw wîŋ paj tʰîi hǔu dǐaw wîŋ paj kʰít",
-    "chinese": "一会儿跑到眼睛，一会儿跑到耳朵，一会儿跑去想。",
+    "chinese": "时而跑到眼睛，时而跑到耳朵，时而跑去想，",
     "words": [
       {
         "id": "tok_6483",
@@ -90697,7 +90697,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3500,
     "thai": "ทำงานของเขาเองเขาเกิดดับตลอดเวลาเขาไม่ใช่ตัวเรา",
     "romanization": "tʰam ŋaan kʰɔ̌ɔŋ kʰǎw ʔeeŋ kʰǎw kə̀ət dàp tàʔ-lɔ̀ɔt wee-laa kʰǎw mâj cʰâj tua raw",
-    "chinese": "它自行运作，不断生灭，它不是我们。",
+    "chinese": "自行运作，一直处在生灭中，不是我。",
     "words": [
       {
         "id": "tok_6497",
@@ -90841,7 +90841,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3502,
     "thai": "นี่ดูอย่างนี้นะ",
     "romanization": "nîi duu jàaŋ níi náʔ",
-    "chinese": "就这样观察。",
+    "chinese": "就这样去观。",
     "words": [
       {
         "id": "tok_6508",
@@ -90901,7 +90901,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3509,
     "thai": "ดูลงในกายเห็นกายไม่ใช่เราดูลงไปที่จิตใจเห็นจิตใจไม่ใช่เรา",
     "romanization": "duu loŋ naj kaaj hěn kaaj mâj cʰâj raw duu loŋ paj tʰîi cìt-caj hěn cìt-caj mâj cʰâj raw",
-    "chinese": "观察身体内部，看见身体不是我们；观察内心，看见内心不是我们。",
+    "chinese": "观身，看到身不是我；观心，看到心不是我。",
     "words": [
       {
         "id": "tok_6512",
@@ -91117,7 +91117,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3511,
     "thai": "ตัวเราไม่มีหรอก",
     "romanization": "tua raw mâj mii rɔ̀ɔk",
-    "chinese": "根本没有所谓的“我”。",
+    "chinese": "我不存在！",
     "words": [
       {
         "id": "tok_6529",
@@ -91165,7 +91165,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3516,
     "thai": "แต่ละอันแต่ละขันธ์นี่พอขันธ์กระจายตัวออกไปแล้ว",
     "romanization": "tɛ̀ɛ-lá ʔan tɛ̀ɛ-lá kʰǎn nîi pʰɔɔ kʰǎn krà-caaj tua ʔɔ̀ɔk paj lɛ́ɛw",
-    "chinese": "每一个、每一蕴，当蕴分散开来之后",
+    "chinese": "每个部分、每个蕴，一旦蕴分离开后，",
     "words": [
       {
         "id": "tok_6532",
@@ -91309,7 +91309,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3522,
     "thai": "จะเห็นว่าขันธ์แต่ละขันธ์ไม่ใช่เราแล้วขันธ์ก็เป็นแค่ขันธ์เท่านั้นเอง",
     "romanization": "càʔ hěn wâa kʰǎn tɛ̀ɛ-lá kʰǎn mâj cʰâj raw lɛ́ɛw kʰǎn kɔ̂ɔ pen kʰɛ̂ɛ kʰǎn tʰâw-nán ʔeeŋ",
-    "chinese": "就会看到，每一个蕴都不是我，蕴就只是蕴而已。",
+    "chinese": "会看到每个蕴不是我，蕴只是蕴而已。",
     "words": [
       {
         "id": "tok_6543",
@@ -91513,7 +91513,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3529,
     "thai": "ถ้าเราเจริญสติมากเข้ามากเข้า",
     "romanization": "tʰâa raw cà-rəən sà-tì mâak kʰâw mâak kʰâw",
-    "chinese": "如果我们越来越精勤地培养觉性",
+    "chinese": "如果我们不断培养觉性，",
     "words": [
       {
         "id": "tok_6559",
@@ -91621,7 +91621,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3530,
     "thai": "จนจิตตื่น",
     "romanization": "con cìt tɯ̀ɯn",
-    "chinese": "直到心觉醒",
+    "chinese": "直到心醒来，",
     "words": [
       {
         "id": "tok_6567",
@@ -91669,7 +91669,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3534,
     "thai": "จะเห็นเลยว่าร่างกายนี้ไม่ใช่ตัวเรา",
     "romanization": "càʔ hěn ləəj wâa râaŋ-kaaj níi mâj cʰâj tua raw",
-    "chinese": "就会看到这个身体不是我。",
+    "chinese": "就会看见这身体不是我，",
     "words": [
       {
         "id": "tok_6570",
@@ -91777,7 +91777,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3537,
     "thai": "ร่างกายเป็นของถูกรู้ถูกดู",
     "romanization": "râaŋ-kaaj pen kʰɔ̌ɔŋ tʰùuk rúu tʰùuk duu",
-    "chinese": "身体是被知道、被观察的对象。",
+    "chinese": "身体是被觉知、被观察的对象，",
     "words": [
       {
         "id": "tok_6578",
@@ -91861,7 +91861,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3539,
     "thai": "มันเป็นของที่จิตไปรู้เข้า",
     "romanization": "man pen kʰɔ̌ɔŋ tʰîi cìt paj rúu kʰâw",
-    "chinese": "它是心去觉知的对象。",
+    "chinese": "是被心观察的对象，",
     "words": [
       {
         "id": "tok_6584",
@@ -91969,7 +91969,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3542,
     "thai": "มันแยกออกไปจากจิต",
     "romanization": "man jɛ̂ɛk ʔɔ̀ɔk paj càak cìt",
-    "chinese": "它从心里分离出去了",
+    "chinese": "从心中分离出来，",
     "words": [
       {
         "id": "tok_6592",
@@ -92041,7 +92041,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3543,
     "thai": "กายอยู่ส่วนหนึ่ง",
     "romanization": "kaaj jùu sùan nɯ̀ŋ",
-    "chinese": "身体是一部分",
+    "chinese": "身体在一边，",
     "words": [
       {
         "id": "tok_6597",
@@ -92101,7 +92101,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3545,
     "thai": "จิตอยู่ส่วนหนึ่ง",
     "romanization": "cìt jùu sùan nɯ̀ŋ",
-    "chinese": "心是一部分",
+    "chinese": "心在另外一边；",
     "words": [
       {
         "id": "tok_6601",
@@ -92161,7 +92161,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3552,
     "thai": "จะเห็นเลยว่าร่างกายที่เคลื่อนไหวยืนเดินนั่งนอนนี่เหมือนหุ่นยนต์ตัวหนึ่งเท่านั้นเอง",
     "romanization": "càʔ hěn ləəj wâa râaŋ-kaaj tʰîi kʰlɯ̂an-wǎj jɯɯn dəən nâŋ nɔɔn nîi mɯ̌an hùn-jon tua nɯ̀ŋ tʰâw-nán ʔeeŋ",
-    "chinese": "就会看到，这个行住坐卧、活动着的身体，只不过像一具机器人罢了。",
+    "chinese": "就会看见移动行住坐卧的身体仅仅类似于一部机器而已，",
     "words": [
       {
         "id": "tok_6605",
@@ -92389,7 +92389,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3554,
     "thai": "ไม่ใช่ตัวเรา",
     "romanization": "mâj cʰâj tua raw",
-    "chinese": "不是我们自身",
+    "chinese": "不是我；",
     "words": [
       {
         "id": "tok_6623",
@@ -92425,7 +92425,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3560,
     "thai": "จะเห็นว่าเวทนาคือความรู้สึกสุขรู้สึกทุกข์รู้สึกเฉยๆ",
     "romanization": "càʔ hěn wâa wee-tʰáʔ-naa kʰɯɯ kʰwaam rúu-sɯ̀k sùk rúu-sɯ̀k tʰúk rúu-sɯ̀k cʰə̌əj cʰə̌əj",
-    "chinese": "就会看到，受就是乐受、苦受、不苦不乐受。",
+    "chinese": "会看见苦、乐、不苦不乐的感受",
     "words": [
       {
         "id": "tok_6625",
@@ -92569,7 +92569,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3562,
     "thai": "เป็นแค่สิ่งแปลกปลอมเข้ามา",
     "romanization": "pen kʰɛ̂ɛ sìŋ plɛ̀ɛk plɔɔm kʰâw maa",
-    "chinese": "只是外来之物进来了",
+    "chinese": "仅仅只是外面掺杂进来的事物，",
     "words": [
       {
         "id": "tok_6636",
@@ -92665,7 +92665,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3564,
     "thai": "อยู่ห่างๆ",
     "romanization": "jùu hàaŋ hàaŋ",
-    "chinese": "离得远远的",
+    "chinese": "保持一定的距离，",
     "words": [
       {
         "id": "tok_6643",
@@ -92701,7 +92701,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3566,
     "thai": "มันไม่ใช่จิตด้วย",
     "romanization": "man mâj cʰâj cìt dûaj",
-    "chinese": "它也不是心。",
+    "chinese": "不是心，",
     "words": [
       {
         "id": "tok_6645",
@@ -92761,7 +92761,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3568,
     "thai": "แล้วมันก็ไม่ใช่กายด้วย",
     "romanization": "lɛ́ɛw man kɔ̂ɔ mâj cʰâj kaaj dûaj",
-    "chinese": "它也不是身体。",
+    "chinese": "而且也不是身。",
     "words": [
       {
         "id": "tok_6649",
@@ -92845,7 +92845,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3573,
     "thai": "ถ้าสติปัญญาแก่รอบกว่านี้จะเห็นเลยว่า",
     "romanization": "tʰâa sà-tì pan-jaa kɛ̀ɛ rɔ̂ɔp kwàa níi càʔ hěn ləəj wâa",
-    "chinese": "如果智慧更加成熟圆满，就会直接看见：",
+    "chinese": "如果觉性智慧比这个更上一层楼就会看见：",
     "words": [
       {
         "id": "tok_6655",
@@ -92977,7 +92977,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3576,
     "thai": "จิตเกิดที่ตาแล้วก็ดับไป",
     "romanization": "cìt kə̀ət tʰîi taa lɛ́ɛw kɔ̂ɔ dàp paj",
-    "chinese": "心在眼处生起，然后灭去。",
+    "chinese": "心生起在眼睛而后灭去，",
     "words": [
       {
         "id": "tok_6665",
@@ -93073,7 +93073,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3579,
     "thai": "จิตเกิดที่หูแล้วก็ดับไป",
     "romanization": "cìt kə̀ət tʰîi hǔu lɛ́ɛw kɔ̂ɔ dàp paj",
-    "chinese": "心在耳处生起，然后灭去。",
+    "chinese": "心生起在耳朵而后灭去，",
     "words": [
       {
         "id": "tok_6672",
@@ -93169,7 +93169,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3583,
     "thai": "จิตเกิดที่ใจไปคิดไปนึกแล้วก็ดับไป",
     "romanization": "cìt kə̀ət tʰîi caj paj kʰít paj nɯ́k lɛ́ɛw kɔ̂ɔ dàp paj",
-    "chinese": "心在思维、想象时生起，随后便灭去。",
+    "chinese": "心生起在意根去思去想而后灭去；",
     "words": [
       {
         "id": "tok_6679",
@@ -93313,7 +93313,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3586,
     "thai": "จิตที่เป็นกุศลเกิดแล้วก็ดับ",
     "romanization": "cìt tʰîi pen kù-sǒn kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "善心生起后也灭去",
+    "chinese": "善心生起而后灭去，",
     "words": [
       {
         "id": "tok_6690",
@@ -93409,7 +93409,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3588,
     "thai": "จิตที่เป็นอกุศล",
     "romanization": "cìt tʰîi pen ʔà-kù-sǒn",
-    "chinese": "不善的心",
+    "chinese": "不善心——",
     "words": [
       {
         "id": "tok_6697",
@@ -93469,7 +93469,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3590,
     "thai": "เป็นจิตโลภเกิดแล้วก็ดับ",
     "romanization": "pen cìt lôop kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "贪心所生的心，生起后便灭去。",
+    "chinese": "贪心生起而后灭去，",
     "words": [
       {
         "id": "tok_6701",
@@ -93553,7 +93553,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3592,
     "thai": "จิตโกรธเกิดแล้วก็ดับ",
     "romanization": "cìt kròot kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "嗔怒的心生起后就灭去",
+    "chinese": "嗔心生起而后灭去，",
     "words": [
       {
         "id": "tok_6707",
@@ -93625,7 +93625,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3594,
     "thai": "จิตหลงเกิดแล้วก็ดับ",
     "romanization": "cìt lǒŋ kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "愚痴的心生起后就灭去",
+    "chinese": "痴心生起而后灭去，",
     "words": [
       {
         "id": "tok_6712",
@@ -93697,7 +93697,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3597,
     "thai": "จิตฟุ้งซ่านเกิดแล้วก็ดับ",
     "romanization": "cìt fúŋ-sâan kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "散乱的心生起后就灭去",
+    "chinese": "散乱的心生起而后灭去，",
     "words": [
       {
         "id": "tok_6717",
@@ -93769,7 +93769,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3599,
     "thai": "จิตหดหู่เกิดแล้วก็ดับ",
     "romanization": "cìt hòt-hùu kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "消沉的心生起后就灭去",
+    "chinese": "萎靡不振的心生起而后灭去，",
     "words": [
       {
         "id": "tok_6722",
@@ -93841,7 +93841,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3601,
     "thai": "นี่จะเห็นอย่างนี้",
     "romanization": "nîi càʔ hěn jàaŋ níi",
-    "chinese": "这样就能看到了。",
+    "chinese": "就会这么照见。",
     "words": [
       {
         "id": "tok_6727",
@@ -93901,7 +93901,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3604,
     "thai": "การที่เห็นมันเกิดแล้วมันดับ",
     "romanization": "kaan tʰîi hěn man kə̀ət lɛ́ɛw man dàp",
-    "chinese": "看见它生起又灭去",
+    "chinese": "看见它们生灭、",
     "words": [
       {
         "id": "tok_6731",
@@ -93997,7 +93997,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3606,
     "thai": "มันเกิดแล้วมันดับ",
     "romanization": "man kə̀ət lɛ́ɛw man dàp",
-    "chinese": "它生起后就灭去。",
+    "chinese": "生灭，",
     "words": [
       {
         "id": "tok_6738",
@@ -94057,7 +94057,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3608,
     "thai": "ขาดออกไปเป็นท่อนๆ",
     "romanization": "kʰàat ʔɔ̀ɔk paj pen tʰɔ̂n-tʰɔ̂n",
-    "chinese": "断成一截一截的",
+    "chinese": "断开成一段一段，",
     "words": [
       {
         "id": "tok_6742",
@@ -94129,7 +94129,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3612,
     "thai": "ไม่ใช่จิตดวงเดียวตั้งแต่เกิดจนตาย",
     "romanization": "mâj cʰâj cìt duaŋ diaw tâŋ-tɛ̀ɛ kə̀ət con taaj",
-    "chinese": "不是从出生到死亡只有同一个心。",
+    "chinese": "不再是自出生到死亡只有一颗心，",
     "words": [
       {
         "id": "tok_6747",
@@ -94237,7 +94237,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3618,
     "thai": "แต่จะเห็นจิตขาดเป็นท่อนๆนะเป็นดวงๆไป",
     "romanization": "tɛ̀ɛ càʔ hěn cìt kʰàat pen tʰɔ̂n-tʰɔ̂n náʔ pen duaŋ-duaŋ paj",
-    "chinese": "但会看到心一段一段地断裂，一颗一颗地过去。",
+    "chinese": "而是看到断成一段一段、一颗一颗。",
     "words": [
       {
         "id": "tok_6755",
@@ -94381,7 +94381,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3620,
     "thai": "เห็นอย่างนี้เพื่ออะไร",
     "romanization": "hěn jàaŋ níi pʰɯ̂a ʔà-raj",
-    "chinese": "这样看是为了什么？",
+    "chinese": "这么看见是为了什么？",
     "words": [
       {
         "id": "tok_6766",
@@ -94441,7 +94441,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3624,
     "thai": "เพื่อให้เห็นว่ามันไม่ใช่อันเดิม",
     "romanization": "pʰɯ̂a hâj hěn wâa man mâj cʰâj ʔan dəəm",
-    "chinese": "是为了让人看到它不是原来那个。",
+    "chinese": "为了看见不是原来的那个。",
     "words": [
       {
         "id": "tok_6770",
@@ -94549,7 +94549,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3627,
     "thai": "จิตที่รู้สึกตัวก็ดวงหนึ่ง",
     "romanization": "cìt tʰîi rúu-sɯ̀k-tua kɔ̂ɔ duaŋ nɯ̀ŋ",
-    "chinese": "觉知自己的心是一个。",
+    "chinese": "觉知自己的心是一颗，",
     "words": [
       {
         "id": "tok_6778",
@@ -94633,7 +94633,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3630,
     "thai": "จิตที่หลงไปคิดก็ดวงหนึ่ง",
     "romanization": "cìt tʰîi lǒŋ paj kʰít kɔ̂ɔ duaŋ nɯ̀ŋ",
-    "chinese": "走神去想的心是一个。",
+    "chinese": "迷失去想的心是另外一颗；",
     "words": [
       {
         "id": "tok_6784",
@@ -94741,7 +94741,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3633,
     "thai": "จิตที่รู้สึกตัวก็ดวงหนึ่ง",
     "romanization": "cìt tʰîi rúu-sɯ̀k-tua kɔ̂ɔ duaŋ nɯ̀ŋ",
-    "chinese": "觉知自己的心是一个。",
+    "chinese": "觉知自己的心是一颗，",
     "words": [
       {
         "id": "tok_6792",
@@ -94825,7 +94825,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3635,
     "thai": "จิตที่เพ่งอยู่ก็ดวงหนึ่ง",
     "romanization": "cìt tʰîi pʰêŋ jùu kɔ̂ɔ duaŋ nɯ̀ŋ",
-    "chinese": "紧盯着的那个心也是一个。",
+    "chinese": "在紧盯的心是另外一颗，",
     "words": [
       {
         "id": "tok_6798",
@@ -94921,7 +94921,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3637,
     "thai": "คนละดวงกัน",
     "romanization": "kʰon-lá duaŋ kan",
-    "chinese": "是不同的心。",
+    "chinese": "并非同一颗。",
     "words": [
       {
         "id": "tok_6805",
@@ -94969,7 +94969,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3640,
     "thai": "ถ้าเราเห็นจิตขาดเป็นดวงๆ",
     "romanization": "tʰâa raw hěn cìt kʰàat pen duaŋ-duaŋ",
-    "chinese": "如果我们看见心一段一段地断裂",
+    "chinese": "如果我们看见心断成一颗一颗，",
     "words": [
       {
         "id": "tok_6808",
@@ -95065,7 +95065,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3642,
     "thai": "เรียกว่าสันตติขาด",
     "romanization": "rîak wâa sǎn-tà-tì kʰàat",
-    "chinese": "称为相续中断",
+    "chinese": "称之为“连续性被切断”。",
     "words": [
       {
         "id": "tok_6815",
@@ -95125,7 +95125,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3647,
     "thai": "สันตติคือความสืบเนื่อง",
     "romanization": "sǎn-tà-tì kʰɯɯ kʰwaam sɯ̀ɯp nɯ̂aŋ",
-    "chinese": "相续就是连续性",
+    "chinese": "连续性即延绵不断，",
     "words": [
       {
         "id": "tok_6819",
@@ -95197,7 +95197,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3654,
     "thai": "สันตติสร้างภาพลวงตาขึ้นมาถ้าสันตติขาดเราก็จะเห็นของจริง",
     "romanization": "sǎn-tà-tì sâaŋ pʰâap-luaŋ-taa kʰɯ̂n maa tʰâa sǎn-tà-tì kʰàat raw kɔ̂ɔ càʔ hěn kʰɔ̌ɔŋ ciŋ",
-    "chinese": "相续制造了错觉，如果相续中断，我们就会看到真实。",
+    "chinese": "连续性造成了错觉。如果连续性断开，就会看见事实。",
     "dhammaNote": "破除「相续」错觉（สันตติ）：唯有正念正定令「相续中断」，名色生灭的实相才会彻底显露",
     "words": [
       {
@@ -95378,7 +95378,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3658,
     "thai": "ยกตัวอย่างเหมือนเราดูการ์ตูน",
     "romanization": "jók tua-jàaŋ mɯ̌an raw duu kaa-tuun",
-    "chinese": "举个例子，就像我们看动画片。",
+    "chinese": "比如：类似于看动画片，",
     "words": [
       {
         "id": "tok_6838",
@@ -95462,7 +95462,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3665,
     "thai": "เราเห็นว่าตัวการ์ตูนอย่างโดเรม่อนอิคคิวซังมันเดินได้ใช่ไหม",
     "romanization": "raw hěn wâa tua kaa-tuun jàaŋ doo-ree-mɔ̂n ʔìk-kʰiw-saŋ man dəən dâaj cʰâj mǎj",
-    "chinese": "我们看到哆啦A梦、一休这些卡通人物会走路，对吧？",
+    "chinese": "看到黑猫警长、聪明的一休哥可以行走，对吗？",
     "words": [
       {
         "id": "tok_6844",
@@ -95630,7 +95630,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3669,
     "thai": "วิ่งได้กระโดดได้ทำท่าโน้นท่านี้ได้",
     "romanization": "wîŋ dâaj krà-dòot dâaj tʰam-tʰâa nóon tʰâa níi dâaj",
-    "chinese": "能跑能跳，能做各种动作",
+    "chinese": "可以跑、可以跳，可以做这个姿势、摆那类造型。",
     "words": [
       {
         "id": "tok_6857",
@@ -95750,7 +95750,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3674,
     "thai": "ทั้งทั้งที่ในความเป็นจริงมันคือรูปที่ไม่ได้เคลื่อนไหวเลย",
     "romanization": "tʰáŋ tʰáŋ tʰîi naj kʰwaam pen ciŋ man kʰɯɯ rûup tʰîi mâj dâaj kʰlɯ̂an-wǎj ləəj",
-    "chinese": "尽管实际上它根本就是没有在移动的色法。",
+    "chinese": "事实上它们是根本没有移动的照片，",
     "words": [
       {
         "id": "tok_6866",
@@ -95942,7 +95942,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3677,
     "thai": "แต่ละรูปแต่ละรูปมาต่อกัน",
     "romanization": "tɛ̀ɛ-lá rûup tɛ̀ɛ-lá rûup maa tɔ̀ɔ kan",
-    "chinese": "每一个画面、每一个画面接连起来",
+    "chinese": "一张一张照片贯穿起来，",
     "words": [
       {
         "id": "tok_6881",
@@ -96026,7 +96026,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3679,
     "thai": "รูปนี้เกิดแล้วก็ดับ",
     "romanization": "rûup níi kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "这个色法生起后就灭去。",
+    "chinese": "这张照片生了就灭，",
     "words": [
       {
         "id": "tok_6887",
@@ -96098,7 +96098,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3683,
     "thai": "จิตมันจำเอาไว้อาศัยสัญญาใช่ไหม",
     "romanization": "cìt man cam ʔaw wáj ʔaa-sǎj sǎn-jaa cʰâj mǎj",
-    "chinese": "心把它记住了，是依靠想（标记）对吧？",
+    "chinese": "心记住，依靠想蕴，对吗？",
     "words": [
       {
         "id": "tok_6892",
@@ -96218,7 +96218,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3686,
     "thai": "สัญญาที่หลวงพ่อว่ามันวิปลาสน่ะ",
     "romanization": "sǎn-jaa tʰîi lǔaŋ-pʰɔ̂ɔ wâa man wí-pà-lâat nâ",
-    "chinese": "隆波说的那个颠倒的想",
+    "chinese": "隆波称之为“颠倒想”。",
     "words": [
       {
         "id": "tok_6901",
@@ -96314,7 +96314,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3688,
     "thai": "อาศัยสัญญาจำรูป",
     "romanization": "ʔaa-sǎj sǎn-jaa cam rûup",
-    "chinese": "依靠想蕴来记住色法",
+    "chinese": "仰赖于想蕴记住照片，",
     "words": [
       {
         "id": "tok_6908",
@@ -96374,7 +96374,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3690,
     "thai": "รูปแรกมันอยู่ตรงนี้",
     "romanization": "rûup rɛ̂ɛk man jùu troŋ níi",
-    "chinese": "第一个色法在这里",
+    "chinese": "第一张照片在这里，",
     "words": [
       {
         "id": "tok_6912",
@@ -96458,7 +96458,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3693,
     "thai": "อีกรูปหนึ่งมันมาอยู่ตรงนี้",
     "romanization": "ʔìik rûup nɯ̀ŋ man maa jùu troŋ níi",
-    "chinese": "另一个色法来到这里",
+    "chinese": "而现在来到这里了，",
     "words": [
       {
         "id": "tok_6918",
@@ -96566,7 +96566,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3695,
     "thai": "นี่อาศัยสัญญานะ",
     "romanization": "nîi ʔaa-sǎj sǎn-jaa náʔ",
-    "chinese": "这是依靠想（标记）的作用。",
+    "chinese": "这是依靠想蕴记住的，",
     "words": [
       {
         "id": "tok_6926",
@@ -96626,7 +96626,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3700,
     "thai": "มันจำได้ว่าแต่ก่อนอยู่ตรงนี้แล้วเดี๋ยวนี้มาอยู่ตรงนี้",
     "romanization": "man cam dâaj wâa tɛ̀ɛ kɔ̀ɔn jùu troŋ níi lɛ́ɛw dǐaw níi maa jùu troŋ níi",
-    "chinese": "它记得以前在这里，现在到了这里。",
+    "chinese": "记得以前在这里，而现在来到这里了，",
     "words": [
       {
         "id": "tok_6930",
@@ -96830,7 +96830,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3702,
     "thai": "มันจะรู้สึกเหมือนมันเคลื่อนไหวได้",
     "romanization": "man càʔ rúu-sɯ̀k mɯ̌an man kʰlɯ̂an-wǎj dâaj",
-    "chinese": "会感觉它好像在移动",
+    "chinese": "感觉它可以移动一样。",
     "words": [
       {
         "id": "tok_6946",
@@ -96926,7 +96926,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3710,
     "thai": "เราเห็นตัวการ์ตูนเคลื่อนไหวได้ฉันใดเราก็เห็นจิตวิ่งไปวิ่งมาได้ฉันนั้น",
     "romanization": "raw hěn tua kaa-tuun kʰlɯ̂an-wǎj dâaj cʰǎn-daj raw kɔ̂ɔ hěn cìt wîŋ paj wîŋ maa dâaj cʰǎn-nán",
-    "chinese": "我们能看到卡通人物在动，同样也能看到心跑来跑去。",
+    "chinese": "我们看到动画片是什么情形，我们所看到跑来跑去的心也就是那样的。",
     "words": [
       {
         "id": "tok_6953",
@@ -97142,7 +97142,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3715,
     "thai": "นี่เป็นความหลงผิดนี่เป็นภาพลวงตาเท่านั้นเอง",
     "romanization": "nîi pen kʰwaam lǒŋ pʰìt nîi pen pʰâap-luaŋ-taa tʰâw-nán ʔeeŋ",
-    "chinese": "这只是错觉，只是幻象而已。",
+    "chinese": "这仅仅只是错觉而已。",
     "words": [
       {
         "id": "tok_6970",
@@ -97274,7 +97274,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3721,
     "thai": "แท้จริงจิตก็เกิดดับเกิดดับเหมือนการ์ตูนทีละรูปทีละรูปนั้นเอง",
     "romanization": "tʰɛ́ɛ ciŋ cìt kɔ̂ɔ kə̀ət dàp kə̀ət dàp mɯ̌an kaa-tuun tʰii-láʔ rûup tʰii-láʔ rûup nán ʔeeŋ",
-    "chinese": "其实心也是生灭生灭，就像卡通一帧一帧地动一样。",
+    "chinese": "事实上心也是生灭、生灭的，类似于动画是分帧画面，一次一张照片而已。",
     "words": [
       {
         "id": "tok_6980",
@@ -97442,7 +97442,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3727,
     "thai": "แต่ว่าสติปัญญาของคนทั่วไปซึ่งไม่เคยฝึกฝนไม่สามารถเห็นได้",
     "romanization": "tɛ̀ɛ wâa sà-tì pan-jaa kʰɔ̌ɔŋ kʰon tʰûa-paj sɯ̂ŋ mâj kʰəəj fɯ̀k-fǒn mâj sǎa-mâat hěn dâaj",
-    "chinese": "但普通人的智慧从未经训练，无法看到这一点。",
+    "chinese": "但是，一般人觉性智慧从未获得过训练，根本看不到，",
     "words": [
       {
         "id": "tok_6993",
@@ -97610,7 +97610,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3730,
     "thai": "ก็จะรู้สึกว่าจิตเที่ยง",
     "romanization": "kɔ̂ɔ càʔ rúu-sɯ̀k wâa cìt tʰîaŋ",
-    "chinese": "就会觉得心是恒常的",
+    "chinese": "于是觉得心是恒常的。",
     "words": [
       {
         "id": "tok_7006",
@@ -97694,7 +97694,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3741,
     "thai": "ถ้าเราสามารถเห็นว่าจิตเกิดแล้วก็ดับเกิดแล้วก็ดับไปเรื่อยๆ",
     "romanization": "tʰâa raw sǎa-mâat hěn wâa cìt kə̀ət lɛ́ɛw kɔ̂ɔ dàp kə̀ət lɛ́ɛw kɔ̂ɔ dàp paj rɯ̂aj-rɯ̂aj",
-    "chinese": "如果我们能看见心生了就灭、生了就灭，一直这样下去",
+    "chinese": "如果我们可以不断看到心生起而后灭去，生起而后灭去，",
     "words": [
       {
         "id": "tok_7012",
@@ -97862,7 +97862,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3742,
     "thai": "ไม่นาน",
     "romanization": "mâj naan",
-    "chinese": "不久",
+    "chinese": "时间不久——",
     "words": [
       {
         "id": "tok_7025",
@@ -97898,7 +97898,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3743,
     "thai": "เจ็ด วัน",
     "romanization": "cèt wan",
-    "chinese": "七天",
+    "chinese": "7天、",
     "words": [
       {
         "id": "tok_7027",
@@ -97934,7 +97934,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3744,
     "thai": "เจ็ด เดือน",
     "romanization": "cèt dɯan",
-    "chinese": "七个月",
+    "chinese": "7月、",
     "words": [
       {
         "id": "tok_7029",
@@ -97970,7 +97970,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3745,
     "thai": "เจ็ด ปี",
     "romanization": "cèt pii",
-    "chinese": "七年",
+    "chinese": "7年，",
     "words": [
       {
         "id": "tok_7031",
@@ -98006,7 +98006,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3749,
     "thai": "เราจะเห็นความจริงว่าจิตนี้ไม่ใช่ตัวเรา",
     "romanization": "raw càʔ hěn kʰwaam ciŋ wâa cìt níi mâj cʰâj tua raw",
-    "chinese": "我们就会看到真相：这个心不是我们。",
+    "chinese": "我们就会看见事实——心不是我，",
     "words": [
       {
         "id": "tok_7033",
@@ -98114,7 +98114,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3752,
     "thai": "ตัวเราที่แท้จริงไม่มี",
     "romanization": "tua raw tʰîi tʰɛ́ɛ ciŋ mâj mii",
-    "chinese": "真正的“我”并不存在",
+    "chinese": "真正的我不存在，",
     "words": [
       {
         "id": "tok_7041",
@@ -98174,7 +98174,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3757,
     "thai": "มันมีแต่ของเกิดแล้วก็ดับเกิดแล้วก็ดับ",
     "romanization": "man mii tɛ̀ɛ kʰɔ̌ɔŋ kə̀ət lɛ́ɛw kɔ̂ɔ dàp kə̀ət lɛ́ɛw kɔ̂ɔ dàp",
-    "chinese": "它只有生了就灭、生了就灭的东西。",
+    "chinese": "存在的全是生了就灭、生了就灭的现象。",
     "words": [
       {
         "id": "tok_7045",
@@ -98306,7 +98306,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3762,
     "thai": "ถ้าเมื่อไหร่วันใดเห็นว่าจิตไม่ใช่ตัวเรานะ",
     "romanization": "tʰâa mɯ̂a-ràj wan daj hěn wâa cìt mâj cʰâj tua raw náʔ",
-    "chinese": "如果哪一天你看到心不是我们",
+    "chinese": "如果什么时候看到心不是我，",
     "words": [
       {
         "id": "tok_7055",
@@ -98438,7 +98438,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3765,
     "thai": "ทุกอย่างในโลกนี้จะไม่ใช่ตัวเราแล้ว",
     "romanization": "tʰúk jàaŋ naj lôok níi càʔ mâj cʰâj tua raw lɛ́ɛw",
-    "chinese": "世间一切都不再是我了",
+    "chinese": "世间一切就都不是我了。",
     "words": [
       {
         "id": "tok_7065",
@@ -98546,7 +98546,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3770,
     "thai": "ร่างกายมันไม่ใช่เราตั้งแต่เริ่มหัดเจริญสติแล้ว",
     "romanization": "râaŋ-kaaj man mâj cʰâj raw tâŋ-tɛ̀ɛ rə̂əm hàt cà-rəən sà-tì lɛ́ɛw",
-    "chinese": "身体不是我们，从开始练习培养觉性起就是这样。",
+    "chinese": "身不是我——自从我们开始培养觉性后，",
     "words": [
       {
         "id": "tok_7073",
@@ -98678,7 +98678,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3777,
     "thai": "พอจิตเราตั้งมั่นขึ้นมาเราจะเห็นเลยว่าร่างกายมันอยู่ต่างหากแล้ว",
     "romanization": "pʰɔɔ cìt raw tâŋ-mân kʰɯ̂n maa raw càʔ hěn ləəj wâa râaŋ-kaaj man jùu tàaŋ hàak lɛ́ɛw",
-    "chinese": "等我们的心稳定下来，就会看到身体是另外分开的。",
+    "chinese": "一旦心安住起来，我们就会看见身体在有距离的地方待着，",
     "words": [
       {
         "id": "tok_7083",
@@ -98894,7 +98894,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3782,
     "thai": "เหลือแต่จิตอันเดียวนี่แหละรู้สึกว่าวิ่งไปวิ่งมา",
     "romanization": "lɯ̌a tɛ̀ɛ cìt ʔan diaw nîi lɛ̀ʔ rúu-sɯ̀k wâa wîŋ paj wîŋ maa",
-    "chinese": "只剩下这一颗心，感觉它跑来跑去。",
+    "chinese": "只剩下单一一颗心跑来跑去的。",
     "words": [
       {
         "id": "tok_7100",
@@ -99062,7 +99062,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3786,
     "thai": "การเจริญสติจนเห็นจิตเกิดดับเกิดดับ",
     "romanization": "kaan cà-rəən sà-tì con hěn cìt kə̀ət dàp kə̀ət dàp",
-    "chinese": "修习觉知，直到看见心念生起又灭去、生起又灭去",
+    "chinese": "培养觉性直到看见心生灭：",
     "words": [
       {
         "id": "tok_7113",
@@ -99170,7 +99170,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3792,
     "thai": "เกิดที่ตาแล้วดับเกิดที่หูแล้วดับเกิดที่ใจแล้วดับ",
     "romanization": "kə̀ət tʰîi taa lɛ́ɛw dàp kə̀ət tʰîi hǔu lɛ́ɛw dàp kə̀ət tʰîi caj lɛ́ɛw dàp",
-    "chinese": "生起于眼而后灭去，生起于耳而后灭去，生起于心而后灭去。",
+    "chinese": "生起在眼睛而后灭去，生起在耳朵而后灭去，生起在意根而后灭去，",
     "words": [
       {
         "id": "tok_7121",
@@ -99362,7 +99362,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3795,
     "thai": "ก็คือสันตติขาด",
     "romanization": "kɔ̂ɔ kʰɯɯ sǎn-tà-tì kʰàat",
-    "chinese": "也就是相续中断。",
+    "chinese": "即连续性断开。",
     "words": [
       {
         "id": "tok_7136",
@@ -99422,8 +99422,8 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3799,
     "thai": "การที่สันตติขาดนี่แหละคือวิปัสสนาที่แท้จริง",
     "romanization": "kaan tʰîi sǎn-tà-tì kʰàat nîi lɛ̀ʔ kʰɯɯ wí-pàt-sà-naa tʰîi tʰɛ́ɛ ciŋ",
-    "chinese": "相续中断，这才是真正的毗婆舍那。",
-    "dhammaNote": "真正毗婆舍那的门槛：唯有相续中断，如实见到名色各自生灭，方入真正的观禅",
+    "chinese": "这连续性断开，即真正的毗钵舍那。",
+    "dhammaNote": "真正毗钵舍那的门槛：唯有相续中断，如实见到名色各自生灭，方入真正的观禅",
     "words": [
       {
         "id": "tok_7140",
@@ -99513,7 +99513,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_7147",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -99555,7 +99555,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3804,
     "thai": "ถ้าสันตติยังไม่ขาดยังไม่ใช่วิปัสสนาที่แท้จริง",
     "romanization": "tʰâa sǎn-tà-tì jaŋ mâj kʰàat jaŋ mâj cʰâj wí-pàt-sà-naa tʰîi tʰɛ́ɛ ciŋ",
-    "chinese": "如果相续尚未中断，就还不是真正的毗婆舍那。",
+    "chinese": "如果连续性还没有断开，就依然不是真正的毗钵舍那。",
     "words": [
       {
         "id": "tok_7150",
@@ -99645,7 +99645,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_7157",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -99687,7 +99687,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3814,
     "thai": "เราต้องค่อยๆดูไปฝึกไปเรื่อยๆ",
     "romanization": "raw tɔ̂ŋ kʰɔ̂j-kʰɔ̂j duu paj fɯ̀k paj rɯ̂aj-rɯ̂aj",
-    "chinese": "我们要慢慢观察，持续不断地练习。",
+    "chinese": "我们慢慢去观察，慢慢去训练，",
     "words": [
       {
         "id": "tok_7160",
@@ -99771,7 +99771,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3818,
     "thai": "พอสันตติขาดแล้วจะสั่นสะเทือนขึ้นมาเลย",
     "romanization": "pʰɔɔ sǎn-tà-tì kʰàat lɛ́ɛw càʔ sàn sà-tʰɯan kʰɯ̂n maa ləəj",
-    "chinese": "一旦相续中断，就会震动起来。",
+    "chinese": "一旦连续性断开，就会非常震撼。",
     "words": [
       {
         "id": "tok_7166",
@@ -99891,7 +99891,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3824,
     "thai": "บางคนรู้สึกกลัวบางคนรู้สึกเบื่อบางคนรู้สึกโหวงๆ",
     "romanization": "baaŋ kʰon rúu-sɯ̀k klua baaŋ kʰon rúu-sɯ̀k bɯ̀a baaŋ kʰon rúu-sɯ̀k hǒo woŋ woŋ",
-    "chinese": "有的人感到害怕，有的人感到厌倦，有的人感到空落落的。",
+    "chinese": "有些人感觉害怕，有些人感觉厌倦，有些人感觉空落落——",
     "words": [
       {
         "id": "tok_7175",
@@ -100023,7 +100023,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3829,
     "thai": "ตัวเราหายไปแล้วโหวงๆเวิ้งว้างหาที่พึ่งที่อาศัยไม่ได้",
     "romanization": "tua raw hǎaj paj lɛ́ɛw hǒo woŋ woŋ wə́əŋ-wáaŋ hǎa tʰîi pʰɯ̂ŋ tʰîi ʔaa-sǎj mâj dâaj",
-    "chinese": "自己消失了，空落落的，空旷无依，找不到依靠和归宿。",
+    "chinese": "我消失了、茫茫然、无依无靠；",
     "words": [
       {
         "id": "tok_7185",
@@ -100203,7 +100203,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3832,
     "thai": "บางคนเบื่อจับจิตจับใจเลย",
     "romanization": "baaŋ kʰon bɯ̀a càp-cìt càp-caj ləəj",
-    "chinese": "有的人厌离到刻骨铭心。",
+    "chinese": "有些人觉得什么都提不起劲——",
     "words": [
       {
         "id": "tok_7199",
@@ -100275,7 +100275,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3836,
     "thai": "เบื่อสุขเบื่อทุกข์เบื่อทุกสิ่งทุกอย่าง",
     "romanization": "bɯ̀a sùk bɯ̀a tʰúk bɯ̀a tʰúk sìŋ tʰúk jàaŋ",
-    "chinese": "厌倦快乐，厌倦痛苦，厌倦一切。",
+    "chinese": "厌倦苦厌倦乐、厌倦一切、",
     "words": [
       {
         "id": "tok_7204",
@@ -100359,7 +100359,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3838,
     "thai": "เบื่อสามีเบื่อภรรยา",
     "romanization": "bɯ̀a sǎa-mii bɯ̀a pʰan-rá-jaa",
-    "chinese": "厌倦丈夫，厌倦妻子",
+    "chinese": "厌倦妻子厌倦丈夫，",
     "words": [
       {
         "id": "tok_7210",
@@ -100419,7 +100419,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3842,
     "thai": "แต่เบื่ออย่างนี้ไม่ใช่เบื่อด้วยกิเลส",
     "romanization": "tɛ̀ɛ bɯ̀a jàaŋ níi mâj cʰâj bɯ̀a dûaj kì-lèet",
-    "chinese": "但这种厌倦不是由烦恼引起的厌倦。",
+    "chinese": "但是这样的厌倦不是因为烦恼杂染而厌倦，",
     "words": [
       {
         "id": "tok_7214",
@@ -100515,7 +100515,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3844,
     "thai": "มันเบื่อด้วยสติด้วยปัญญา",
     "romanization": "man bɯ̀a dûaj sà-tì dûaj pan-jaa",
-    "chinese": "那是带着觉知和智慧在厌离。",
+    "chinese": "而是因为觉性因为智慧，",
     "words": [
       {
         "id": "tok_7221",
@@ -100599,7 +100599,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3847,
     "thai": "เห็นทุกอย่างไม่มีสาระเลย",
     "romanization": "hěn tʰúk jàaŋ mâj mii sǎa-ráʔ ləəj",
-    "chinese": "看到一切都没有实质意义。",
+    "chinese": "看到一切都无意义，",
     "words": [
       {
         "id": "tok_7227",
@@ -100671,7 +100671,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3849,
     "thai": "ไม่มีตัวมีตนอะไร",
     "romanization": "mâj mii tua mii ton ʔà-raj",
-    "chinese": "没有任何自我。",
+    "chinese": "没有实质，",
     "words": [
       {
         "id": "tok_7232",
@@ -100743,7 +100743,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3852,
     "thai": "ใจมันจะเบื่อไปหมดทุกสิ่งทุกอย่างเลย",
     "romanization": "caj man càʔ bɯ̀a paj mòt tʰúk sìŋ tʰúk jàaŋ ləəj",
-    "chinese": "心会对一切事物都感到厌倦。",
+    "chinese": "对一切都生厌离心，",
     "words": [
       {
         "id": "tok_7237",
@@ -100851,7 +100851,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3855,
     "thai": "เบื่อสุขกับทุกข์เท่าๆกัน",
     "romanization": "bɯ̀a sùk kàp tʰúk tʰâw-tʰâw kan",
-    "chinese": "厌倦快乐与痛苦，一视同仁。",
+    "chinese": "对苦乐同样厌离，",
     "words": [
       {
         "id": "tok_7245",
@@ -100935,7 +100935,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3857,
     "thai": "เบื่อดีกับชั่วเท่าๆกัน",
     "romanization": "bɯ̀a dii kàp cʰûa tʰâw-tʰâw kan",
-    "chinese": "对善与恶同样感到厌倦",
+    "chinese": "对好坏同样厌离，",
     "words": [
       {
         "id": "tok_7251",
@@ -101019,7 +101019,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3860,
     "thai": "เบื่อหยาบกับละเอียดเท่าๆกัน",
     "romanization": "bɯ̀a jàap kàp lá-ʔìat tʰâw-tʰâw kan",
-    "chinese": "对粗与细同样厌倦",
+    "chinese": "对粗糙细腻同样厌离，",
     "words": [
       {
         "id": "tok_7257",
@@ -101103,7 +101103,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3863,
     "thai": "เบื่อภายในกับภายนอกเท่าๆกัน",
     "romanization": "bɯ̀a pʰaaj-naj kàp pʰaaj-nɔ̂ɔk tʰâw-tʰâw kan",
-    "chinese": "厌倦内在与外在，同等厌倦。",
+    "chinese": "对内外同样厌离，",
     "words": [
       {
         "id": "tok_7263",
@@ -101187,7 +101187,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3867,
     "thai": "จิตก็หมดแรงดิ้นไม่ดิ้นรนค้นคว้า",
     "romanization": "cìt kɔ̂ɔ mòt rɛɛŋ dîn mâj dîn-ron kʰón-kʰwáa",
-    "chinese": "心也失去挣扎的力气，不再挣扎、不再探寻。",
+    "chinese": "心于是没有力气挣扎了，不再做垂死挣扎。",
     "words": [
       {
         "id": "tok_7269",
@@ -101295,7 +101295,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3870,
     "thai": "บางคนกลัวกลัวมากๆเลยนะ",
     "romanization": "baaŋ kʰon klua klua mâak mâak ləəj náʔ",
-    "chinese": "有些人非常害怕。",
+    "chinese": "有些人害怕，特别特别害怕，",
     "words": [
       {
         "id": "tok_7277",
@@ -101379,7 +101379,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3873,
     "thai": "พอภาวนามาจนเห็นว่าตัวเราไม่มี",
     "romanization": "pʰɔɔ pʰaa-wáʔ-naa maa con hěn wâa tua raw mâj mii",
-    "chinese": "修行到看见“我”不存在",
+    "chinese": "修行一旦看见我不存在，",
     "words": [
       {
         "id": "tok_7283",
@@ -101487,7 +101487,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3877,
     "thai": "กลัวเพราะรู้สึกว่าตัวเราหายไปแล้ว",
     "romanization": "klua pʰrɔ́ʔ rúu-sɯ̀k wâa tua raw hǎaj paj lɛ́ɛw",
-    "chinese": "害怕是因为觉得“我”消失了。",
+    "chinese": "害怕是因为感觉我消失了，",
     "words": [
       {
         "id": "tok_7291",
@@ -101595,7 +101595,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3879,
     "thai": "ตกอกตกใจขึ้นมา",
     "romanization": "tòk ʔòk tòk-caj kʰɯ̂n maa",
-    "chinese": "惊慌起来",
+    "chinese": "吓了一跳。",
     "words": [
       {
         "id": "tok_7299",
@@ -101667,7 +101667,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3882,
     "thai": "เมื่อสภาวะอันนี้เกิดขึ้นแล้ว",
     "romanization": "mɯ̂a sà-pʰaa-wáʔ ʔan níi kə̀ət kʰɯ̂n lɛ́ɛw",
-    "chinese": "当这种状态生起之后",
+    "chinese": "一旦出现这样的状况，",
     "words": [
       {
         "id": "tok_7304",
@@ -101751,7 +101751,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3884,
     "thai": "ให้มีสติรู้ทันเข้าไป",
     "romanization": "hâj mii sà-tì rúu tʰan kʰâw paj",
-    "chinese": "要有觉知去及时识破它。",
+    "chinese": "要有觉性及时知道。",
     "words": [
       {
         "id": "tok_7310",
@@ -101811,7 +101811,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3890,
     "thai": "สภาวะอันนี้ก็เช่นเดียวกับความโลภความโกรธความหลงที่เคยเห็นมานั่นเอง",
     "romanization": "sà-pʰaa-wáʔ ʔan níi kɔ̂ɔ cʰên diaw kàp kʰwaam lôop kʰwaam kròot kʰwaam lǒŋ tʰîi kʰəəj hěn maa nân ʔeeŋ",
-    "chinese": "这个状态也和过去见过的贪、嗔、痴一样。",
+    "chinese": "这个状况跟我们曾经看见的贪嗔痴是一样的，",
     "words": [
       {
         "id": "tok_7314",
@@ -102027,7 +102027,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3893,
     "thai": "คือเกิดแล้วก็ดับเช่นเดียวกัน",
     "romanization": "kʰɯɯ kə̀ət lɛ́ɛw kɔ̂ɔ dàp cʰên diaw kan",
-    "chinese": "就是生起之后也同样灭去。",
+    "chinese": "即同样生了就灭。",
     "words": [
       {
         "id": "tok_7331",
@@ -102111,7 +102111,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3895,
     "thai": "พอดับไปแล้ว",
     "romanization": "pʰɔɔ dàp paj lɛ́ɛw",
-    "chinese": "一灭去之后",
+    "chinese": "一旦灭去了，",
     "words": [
       {
         "id": "tok_7337",
@@ -102171,7 +102171,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3897,
     "thai": "ใจเราตั้งมั่นเป็นผู้รู้ผู้ดู",
     "romanization": "caj raw tâŋ-mân pen pʰûu-rúu pʰûu duu",
-    "chinese": "我们的心安住为觉知者、观察者",
+    "chinese": "我们的心安住起来成为观者、知者，",
     "words": [
       {
         "id": "tok_7341",
@@ -102267,7 +102267,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3900,
     "thai": "เราก็ดูกายดูใจของเราต่อไป",
     "romanization": "raw kɔ̂ɔ duu kaaj duu caj kʰɔ̌ɔŋ raw tɔ̀ɔ paj",
-    "chinese": "我们就继续观照自己的身和心。",
+    "chinese": "接着去继续观身观心，",
     "words": [
       {
         "id": "tok_7348",
@@ -102387,7 +102387,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3905,
     "thai": "จิตมันจะค่อยเข้าใจความเป็นจริงมากขึ้นมากขึ้น",
     "romanization": "cìt man càʔ kʰɔ̂j kʰâw-caj kʰwaam pen ciŋ mâak kʰɯ̂n mâak kʰɯ̂n",
-    "chinese": "心会逐渐越来越理解真相。",
+    "chinese": "心就越来越多了解实相，",
     "words": [
       {
         "id": "tok_7357",
@@ -102543,7 +102543,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3907,
     "thai": "มันจะเห็นเลยว่า",
     "romanization": "man càʔ hěn ləəj wâa",
-    "chinese": "它就会看到",
+    "chinese": "于是会洞见",
     "words": [
       {
         "id": "tok_7369",
@@ -102615,7 +102615,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3909,
     "thai": "ความสุขก็ชั่วคราว",
     "romanization": "kʰwaam sùk kɔ̂ɔ cʰûa-kʰraaw",
-    "chinese": "快乐也是暂时的",
+    "chinese": "快乐是临时的，",
     "words": [
       {
         "id": "tok_7374",
@@ -102663,7 +102663,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3911,
     "thai": "ความทุกข์ก็ชั่วคราว",
     "romanization": "kʰwaam tʰúk kɔ̂ɔ cʰûa-kʰraaw",
-    "chinese": "苦也是暂时的",
+    "chinese": "痛苦是临时的，",
     "words": [
       {
         "id": "tok_7377",
@@ -102711,7 +102711,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3914,
     "thai": "โลภโกรธหลงก็ชั่วคราว",
     "romanization": "lôop kròot lǒŋ kɔ̂ɔ cʰûa-kʰraaw",
-    "chinese": "贪、嗔、痴也是暂时的",
+    "chinese": "贪嗔痴也是临时的，",
     "words": [
       {
         "id": "tok_7380",
@@ -102783,7 +102783,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3916,
     "thai": "ฟุ้งซ่านหดหู่",
     "romanization": "fúŋ-sâan hòt-hùu",
-    "chinese": "散乱、消沉",
+    "chinese": "散乱、萎靡、",
     "words": [
       {
         "id": "tok_7385",
@@ -102819,7 +102819,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3920,
     "thai": "ดีใจเสียใจทั้งหมดนี้ชั่วคราวหมดเลย",
     "romanization": "dii-caj sǐa-caj tʰáŋ-mòt níi cʰûa-kʰraaw mòt ləəj",
-    "chinese": "高兴、难过，这一切全都是暂时的。",
+    "chinese": "高兴、难过全是暂时的，",
     "words": [
       {
         "id": "tok_7387",
@@ -102915,7 +102915,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3924,
     "thai": "จะเห็นว่าสิ่งใดเกิดแล้วก็ดับไป",
     "romanization": "càʔ hěn wâa sìŋ daj kə̀ət lɛ́ɛw kɔ̂ɔ dàp paj",
-    "chinese": "就会看到任何事物生起后便灭去。",
+    "chinese": "会看到一切全是生了就灭，",
     "words": [
       {
         "id": "tok_7394",
@@ -103035,7 +103035,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3926,
     "thai": "ทุกอย่างชั่วคราวหมดเลย",
     "romanization": "tʰúk jàaŋ cʰûa-kʰraaw mòt ləəj",
-    "chinese": "一切都是暂时的。",
+    "chinese": "一切全是暂时的。",
     "words": [
       {
         "id": "tok_7403",
@@ -103095,7 +103095,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3929,
     "thai": "พอจิตมันยอมรับความจริงว่า",
     "romanization": "pʰɔɔ cìt man jɔɔm-ráp kʰwaam ciŋ wâa",
-    "chinese": "当心接受真相时",
+    "chinese": "一旦心愿意接受实相——",
     "words": [
       {
         "id": "tok_7407",
@@ -103179,7 +103179,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3932,
     "thai": "ทุกสิ่งทุกอย่างเป็นของชั่วคราว",
     "romanization": "tʰúk sìŋ tʰúk jàaŋ pen kʰɔ̌ɔŋ cʰûa-kʰraaw",
-    "chinese": "一切事物都是暂时的。",
+    "chinese": "一切全是暂时的，",
     "words": [
       {
         "id": "tok_7413",
@@ -103239,7 +103239,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3934,
     "thai": "จิตจะหมดแรงดิ้น",
     "romanization": "cìt càʔ mòt rɛɛŋ dîn",
-    "chinese": "心将失去挣扎的力气",
+    "chinese": "心再也没有力气挣扎了，",
     "words": [
       {
         "id": "tok_7417",
@@ -103311,7 +103311,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3940,
     "thai": "จิตจะหมดการดิ้นรนค้นคว้าเที่ยวแสวงหาอารมณ์ที่เพลิดเพลินพอใจ",
     "romanization": "cìt càʔ mòt kaan dîn-ron kʰón-kʰwáa tʰîaw sà-wɛ̌ɛŋ-hǎa ʔaa-rom tʰîi pʰlə̂ət-pʰləən pʰɔɔ-caj",
-    "chinese": "心将停止挣扎、不再四处寻求令人愉悦满意的情绪。",
+    "chinese": "不再有任何的兴趣去寻找满意的所缘，",
     "words": [
       {
         "id": "tok_7422",
@@ -103467,7 +103467,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3945,
     "thai": "หมดแรงดิ้นรนค้นคว้าที่จะหลีกหนีอารมณ์ที่ไม่พอใจ",
     "romanization": "mòt rɛɛŋ dîn-ron kʰón-kʰwáa tʰîi càʔ lìik-nǐi ʔaa-rom tʰîi mâj pʰɔɔ-caj",
-    "chinese": "不再有挣扎、寻求以逃避不悦所缘的力气。",
+    "chinese": "躲避不满意的所缘，",
     "words": [
       {
         "id": "tok_7434",
@@ -103611,7 +103611,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3948,
     "thai": "จิตจะเข้าสู่ความเป็นกลางที่แท้จริง",
     "romanization": "cìt càʔ kʰâw sùu kʰwaam pen klaaŋ tʰîi tʰɛ́ɛ ciŋ",
-    "chinese": "心将进入真正的中立。",
+    "chinese": "于是契入真正的中立——",
     "words": [
       {
         "id": "tok_7445",
@@ -103707,7 +103707,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3951,
     "thai": "ความเป็นกลางเพราะปัญญานี่แหละ",
     "romanization": "kʰwaam pen klaaŋ pʰrɔ́ʔ pan-jaa nîi lɛ̀ʔ",
-    "chinese": "正是因为有智慧，才是中舍。",
+    "chinese": "因智慧而保持的中立。",
     "words": [
       {
         "id": "tok_7452",
@@ -103791,7 +103791,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3953,
     "thai": "เป็นความเป็นกลางที่สำคัญมาก",
     "romanization": "pen kʰwaam pen klaaŋ tʰîi sǎm-kʰan mâak",
-    "chinese": "这是一种非常重要的中舍。",
+    "chinese": "这是极为重要的，",
     "words": [
       {
         "id": "tok_7458",
@@ -103875,7 +103875,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3958,
     "thai": "ปัญญาตัวนี้เรียกว่าสังขารุเปกขาญาณ",
     "romanization": "pan-jaa tua níi rîak wâa sǎŋ-kʰǎa-rú-pèek-kʰǎa-jaan",
-    "chinese": "这种智慧称为行舍智。",
+    "chinese": "这个智慧称为“行舍智”。",
     "dhammaNote": "行舍智（สังขารุเปกขาญาณ）：反复照见三法印后，心对苦乐好坏生起究竟中立与平等舍",
     "words": [
       {
@@ -103960,7 +103960,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3961,
     "thai": "เห็นสุขกับทุกข์มันเท่ากัน",
     "romanization": "hěn sùk kàp tʰúk man tʰâw kan",
-    "chinese": "看见快乐与痛苦是平等的",
+    "chinese": "看到苦与乐平等，",
     "words": [
       {
         "id": "tok_7470",
@@ -104056,7 +104056,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3964,
     "thai": "นรกกับสวรรค์มันก็เท่ากัน",
     "romanization": "ná-rók kàp sà-wǎn man kɔ̂ɔ tʰâw kan",
-    "chinese": "地狱和天堂也一样平等。",
+    "chinese": "地狱与天堂平等，",
     "words": [
       {
         "id": "tok_7477",
@@ -104152,7 +104152,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3966,
     "thai": "ไม่กลัวนะ",
     "romanization": "mâj klua náʔ",
-    "chinese": "不怕的",
+    "chinese": "不再害怕，",
     "words": [
       {
         "id": "tok_7484",
@@ -104188,7 +104188,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3971,
     "thai": "หมดความดิ้นรนจิตมันรู้ตื่นและก็เป็นกลาง",
     "romanization": "mòt kʰwaam dîn-ron cìt man rúu tɯ̀ɯn lɛ́ kɔ̂ɔ pen klaaŋ",
-    "chinese": "没有了挣扎，心觉知、清醒，并且保持中立。",
+    "chinese": "没有了挣扎，心觉知、觉醒，而且保持中立，",
     "words": [
       {
         "id": "tok_7486",
@@ -104320,7 +104320,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3976,
     "thai": "สักว่ารู้สักว่าเห็นมันเห็นทุกสิ่งทุกอย่างเกิดแล้วดับ",
     "romanization": "sàk-wâa rúu sàk-wâa hěn man hěn tʰúk sìŋ tʰúk jàaŋ kə̀ət lɛ́ɛw dàp",
-    "chinese": "只是知道、只是看见，它看见一切事物生起又灭去",
+    "chinese": "就只是知道，就只是看见。它看见一切生了就灭，",
     "words": [
       {
         "id": "tok_7496",
@@ -104440,7 +104440,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3978,
     "thai": "ทุกสิ่งทุกอย่างเท่าเทียมกัน",
     "romanization": "tʰúk sìŋ tʰúk jàaŋ tʰâw-tʰiam kan",
-    "chinese": "一切事物都是平等的",
+    "chinese": "一切全是平等的。",
     "words": [
       {
         "id": "tok_7505",
@@ -104488,7 +104488,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3981,
     "thai": "สุขกับทุกข์เท่ากัน",
     "romanization": "sùk kàp tʰúk tʰâw kan",
-    "chinese": "快乐与痛苦平等。",
+    "chinese": "苦与乐是平等的：",
     "words": [
       {
         "id": "tok_7508",
@@ -104560,7 +104560,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3985,
     "thai": "มีความสุขเกิดขึ้นมาก็สักว่ารู้สักว่าเห็นได้",
     "romanization": "mii kʰwaam sùk kə̀ət kʰɯ̂n maa kɔ̂ɔ sàk-wâa rúu sàk-wâa hěn dâaj",
-    "chinese": "快乐生起时，也只是知道、只是看见。",
+    "chinese": "快乐生起时，能够就只是知道，就只是看见；",
     "words": [
       {
         "id": "tok_7513",
@@ -104692,7 +104692,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3989,
     "thai": "มีความทุกข์เกิดขึ้นมาก็สักว่ารู้สักว่าเห็นได้",
     "romanization": "mii kʰwaam tʰúk kə̀ət kʰɯ̂n maa kɔ̂ɔ sàk-wâa rúu sàk-wâa hěn dâaj",
-    "chinese": "苦生起时，也只是知道、只是看见。",
+    "chinese": "有痛苦时，也能够只是知道，只是看见。",
     "words": [
       {
         "id": "tok_7523",
@@ -104836,7 +104836,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3993,
     "thai": "เมื่อสักว่าสักว่าแล้วอะไรจะเกิดขึ้น",
     "romanization": "mɯ̂a sàk-wâa sàk-wâa lɛ́ɛw ʔà-raj càʔ kə̀ət kʰɯ̂n",
-    "chinese": "只是知道、只是看见之后，会发生什么？",
+    "chinese": "一旦就只是知道，就只是看见，无论发生什么，",
     "words": [
       {
         "id": "tok_7534",
@@ -104944,7 +104944,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 3998,
     "thai": "ก็จะหมดการดิ้นรนของจิตหมดความปรุงแต่งของจิต",
     "romanization": "kɔ̂ɔ càʔ mòt kaan dîn-ron kʰɔ̌ɔŋ cìt mòt kʰwaam pruŋ tɛ̀ŋ kʰɔ̌ɔŋ cìt",
-    "chinese": "心的挣扎就会止息，心的造作就会止息。",
+    "chinese": "心都不再挣扎，心不再造作，",
     "words": [
       {
         "id": "tok_7542",
@@ -105100,7 +105100,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4003,
     "thai": "จิตจะค่อยๆปรุงน้อยลงๆถึงจุดหนึ่งหยุดปึ๊บลงไป",
     "romanization": "cìt càʔ kʰɔ̂j-kʰɔ̂j pruŋ nɔ́ɔj loŋ-loŋ tʰɯ̌ŋ cùt nɯ̀ŋ jùt pɯ́p loŋ paj",
-    "chinese": "心会渐渐越来越少造作，到某一点时，戛然而止。",
+    "chinese": "心会造作得越来越少，到了某一点会骤然停摆。",
     "words": [
       {
         "id": "tok_7554",
@@ -105268,7 +105268,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4009,
     "thai": "ตรงหยุดปึ๊บลงไปนี่จิตจะรวมเข้าอัปปนาสมาธิโดยอัตโนมัติเลย",
     "romanization": "troŋ jùt pɯ́p loŋ paj nîi cìt càʔ ruam kʰâw ʔàp-pà-naa sà-maa-tʰí dooj ʔàt-tà-noo-mát ləəj",
-    "chinese": "就在骤然停住的那一刻，心会自动进入安止定。",
+    "chinese": "在骤然停摆的一瞬间，心会自动集中起来进入安止定；",
     "dhammaNote": "安止定与圣道刹那：心于行舍极点骤然停住，自动汇入安止定，截断烦恼照见涅槃",
     "words": [
       {
@@ -105449,7 +105449,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4015,
     "thai": "เมื่อรวมเข้าอัปปนาสมาธิแล้วตรงนี้จะไม่คิดไม่นึกอะไรแล้ว",
     "romanization": "mɯ̂a ruam kʰâw ʔàp-pà-naa sà-maa-tʰí lɛ́ɛw troŋ níi càʔ mâj kʰít mâj nɯ́k ʔà-raj lɛ́ɛw",
-    "chinese": "当心进入安止定后，此时便不再思考、不再想任何东西了。",
+    "chinese": "一旦进入安止定，彼时会不思不想了，",
     "words": [
       {
         "id": "tok_7581",
@@ -105629,7 +105629,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4021,
     "thai": "จะเห็นสภาวธรรมคือรูปธรรมนามธรรมเกิดขึ้นภายในสองสามขณะ",
     "romanization": "càʔ hěn sà-pʰaa-wáʔ-tʰam kʰɯɯ rûup-páʔ-tʰam naam-máʔ-tʰam kə̀ət kʰɯ̂n pʰaaj-naj sɔ̌ɔŋ sǎam kʰà-nà",
-    "chinese": "就会看到诸法，即色法与名法，在两三个刹那内生起和灭去。",
+    "chinese": "会看见名色法在两三个刹那的生灭，",
     "words": [
       {
         "id": "tok_7595",
@@ -105785,7 +105785,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4028,
     "thai": "ใจนี้สักว่ารู้สักว่าเห็นอย่างแท้จริงไม่มีกระทั่งความคิดนึกปรุงแต่งใดๆสักนิดเดียวเลย",
     "romanization": "caj níi sàk-wâa rúu sàk-wâa hěn jàaŋ tʰɛ́ɛ ciŋ mâj mii krà-tʰâŋ kʰwaam kʰít nɯ́k pruŋ tɛ̀ŋ daj-daj sàk nít diaw ləəj",
-    "chinese": "这个心只是知道、只是看见，真的一点儿连任何想、任何造作都没有。",
+    "chinese": "这心来到真正的就只是知道，就只是看见，就连一丝一毫的念头、思考、造作也不存在。",
     "words": [
       {
         "id": "tok_7607",
@@ -106013,7 +106013,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4035,
     "thai": "ถัดจากนั้นจิตจะวางการรู้สภาวะทวนกระแสเข้าหาธาตุรู้",
     "romanization": "tʰàt càak nán cìt càʔ waaŋ kaan rúu sà-pʰaa-wáʔ tʰuan krà-sɛ̌ɛ kʰâw-hǎa tʰâat rúu",
-    "chinese": "此后，心会放下对诸法相的觉知，逆流回归觉知元素。",
+    "chinese": "那之后，心会放下感知境界，逆流进来找知元素；",
     "words": [
       {
         "id": "tok_7625",
@@ -106181,7 +106181,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4038,
     "thai": "พอทวนกระแสเข้าถึงธาตุรู้แล้ว",
     "romanization": "pʰɔɔ tʰuan krà-sɛ̌ɛ kʰâw tʰɯ̌ŋ tʰâat rúu lɛ́ɛw",
-    "chinese": "当逆流回到觉知元素之后",
+    "chinese": "一旦逆流抵达知元素后，",
     "words": [
       {
         "id": "tok_7638",
@@ -106277,7 +106277,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4043,
     "thai": "อริยมรรคจะแหวกอาสวะกิเลสทั้งหลายหรือสังโยชน์ทั้งหลาย",
     "romanization": "ʔà-rí-jáʔ-mák càʔ wɛ̀ɛk ʔaa-sà-wáʔ kì-lèet tʰáŋ-lǎaj rɯ̌ɯ sǎŋ-jôot tʰáŋ-lǎaj",
-    "chinese": "圣道将突破一切烦恼漏或诸结。",
+    "chinese": "圣道会拨开所有的漏烦恼或者全部的结缚，",
     "words": [
       {
         "id": "tok_7645",
@@ -106397,7 +106397,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4048,
     "thai": "อาสวะที่ห่อหุ้มจิตอยู่สังโยชน์ที่แทรกอยู่ในจิตจะถูกทำลายออกไป",
     "romanization": "ʔaa-sà-wáʔ tʰîi hɔ̀ɔ-hûm cìt jùu sǎŋ-jôot tʰîi sɛ̂ɛk jùu naj cìt càʔ tʰùuk tʰam-laaj ʔɔ̀ɔk paj",
-    "chinese": "包裹着心的漏烦恼、渗入心中的结缚将被摧毁。",
+    "chinese": "包裹着心的漏烦恼、渗透在心里的结缚会被剥离出去。",
     "words": [
       {
         "id": "tok_7654",
@@ -106601,7 +106601,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4054,
     "thai": "ตรงกระบวนการทำลายล้างนี่หนึ่งขณะเท่านั้น",
     "romanization": "troŋ krà-buan-kaan tʰam-laaj láaŋ nîi nɯ̀ŋ kʰà-nà tʰâw-nán",
-    "chinese": "就在这个摧毁的过程中，仅仅一个刹那。",
+    "chinese": "这个剥离的过程仅仅一个刹那而已。",
     "words": [
       {
         "id": "tok_7670",
@@ -106709,7 +106709,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4056,
     "thai": "พอขาดสะบั้นลงแล้ว",
     "romanization": "pʰɔɔ kʰàat sà-bân loŋ lɛ́ɛw",
-    "chinese": "一旦彻底断裂了",
+    "chinese": "在彻底断开之后，",
     "words": [
       {
         "id": "tok_7678",
@@ -106781,7 +106781,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4061,
     "thai": "ตรงนี้เราจะเห็นนิพพานสองขณะบ้างสามขณะบ้าง",
     "romanization": "troŋ níi raw càʔ hěn níp-pʰaan sɔ̌ɔŋ kʰà-nà bâaŋ sǎam kʰà-nà bâaŋ",
-    "chinese": "在这里我们会见到涅槃两三个刹那。",
+    "chinese": "我们会照见两个刹那或者三个刹那的涅槃，",
     "words": [
       {
         "id": "tok_7683",
@@ -106937,7 +106937,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4066,
     "thai": "ตรงนี้เป็นผลแล้วเป็นโลกุตรผลนะ",
     "romanization": "troŋ níi pen pʰǒn lɛ́ɛw pen loo-kùt-tà-ráʔ pʰǒn náʔ",
-    "chinese": "这里是果，是出世间果。",
+    "chinese": "这已经是圣果了，属于出世间果。",
     "words": [
       {
         "id": "tok_7695",
@@ -107045,7 +107045,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4070,
     "thai": "ตรงที่เกิดอริยมรรคเรียกว่าโลกุตรเหตุ",
     "romanization": "troŋ tʰîi kə̀ət ʔà-rí-jáʔ-mák rîak wâa loo-kùt-tà-ráʔ hèet",
-    "chinese": "生起圣道之处称为出世间因",
+    "chinese": "在生起圣道时，称之为出世间因，",
     "words": [
       {
         "id": "tok_7703",
@@ -107213,7 +107213,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4077,
     "thai": "ตรงที่เห็นเป็นผลนี่จะเห็นไม่เท่ากัน",
     "romanization": "troŋ tʰîi hěn pen pʰǒn nîi càʔ hěn mâj tʰâw kan",
-    "chinese": "就在见（涅槃）这一点上，作为果，所见并不相同。",
+    "chinese": "在看到果时，是因人而异的。",
     "words": [
       {
         "id": "tok_7715",
@@ -107357,7 +107357,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4083,
     "thai": "พวกที่สติปัญญาแก่กล้าจะเห็นนิพพาน สาม ครั้ง สาม ขณะ",
     "romanization": "pʰûak tʰîi sà-tì pan-jaa kɛ̀ɛ-klâa càʔ hěn níp-pʰaan sǎam kʰráŋ sǎam kʰà-nà",
-    "chinese": "那些智慧和觉性成熟的人会见到涅槃三次，三个刹那。",
+    "chinese": "觉性智慧犀利者会看到三次涅槃、三个瞬间；",
     "words": [
       {
         "id": "tok_7726",
@@ -107501,7 +107501,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4087,
     "thai": "พวกที่ยังไม่แก่กล้าจะเห็นนิพพาน สอง ขณะ",
     "romanization": "pʰûak tʰîi jaŋ mâj kɛ̀ɛ-klâa càʔ hěn níp-pʰaan sɔ̌ɔŋ kʰà-nà",
-    "chinese": "那些根器尚未成熟的人会见到涅槃两次。",
+    "chinese": "不犀利者会看到两个瞬间的涅槃。",
     "words": [
       {
         "id": "tok_7737",
@@ -107633,7 +107633,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4093,
     "thai": "ถัดจากนั้นจิตจะถอยออกมากลับสู่โลกภายนอกนี้",
     "romanization": "tʰàt càak nán cìt càʔ tʰɔ̌j ʔɔ̀ɔk mâak láp sùu lôok pʰaaj-nɔ̂ɔk níi",
-    "chinese": "之后，心会退出来，回到外面的世界。",
+    "chinese": "接下来，心会抽身回到这外面的世界。",
     "words": [
       {
         "id": "tok_7747",
@@ -107801,7 +107801,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4096,
     "thai": "พอกลับมาสู่โลกภายนอก",
     "romanization": "pʰɔɔ klàp maa sùu lôok pʰaaj-nɔ̂ɔk",
-    "chinese": "等回到外面的世界",
+    "chinese": "一旦回到外面的世界，",
     "words": [
       {
         "id": "tok_7760",
@@ -107885,7 +107885,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4101,
     "thai": "มันจะทวนกลับเข้าไปพิจารณาใหม่ว่าเมื่อกี้นี้เกิดอะไรขึ้น",
     "romanization": "man càʔ tʰuan klàp kʰâw paj pʰí-caa-rá-naa màj wâa mɯ̂a-kîi níi kə̀ət ʔà-raj kʰɯ̂n",
-    "chinese": "它会回过头重新去审视刚才发生了什么。",
+    "chinese": "会重新回来温故一下：刚才发生过什么？",
     "words": [
       {
         "id": "tok_7766",
@@ -108053,7 +108053,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4106,
     "thai": "มันจะรู้เลยว่ากิเลสตัวไหนหายไปแล้ว",
     "romanization": "man càʔ rúu ləəj wâa kì-lèet tua nǎj hǎaj paj lɛ́ɛw",
-    "chinese": "它就会知道哪个烦恼已经消失了。",
+    "chinese": "立马意识到哪个烦恼杂染已经消失了，",
     "words": [
       {
         "id": "tok_7779",
@@ -108197,7 +108197,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4111,
     "thai": "กิเลสตัวไหนยังเหลืออยู่รู้ว่ายังมีงานต้องทำอีก",
     "romanization": "kì-lèet tua nǎj jaŋ lɯ̌a jùu rúu wâa jaŋ mii ŋaan tɔ̂ŋ tʰam ʔìik",
-    "chinese": "哪个烦恼还残留着，就知道还有工作要做。",
+    "chinese": "哪个烦恼杂染还在，明白工作尚未结束，仍需继续努力。",
     "words": [
       {
         "id": "tok_7790",
@@ -108377,7 +108377,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4117,
     "thai": "แต่ถ้าตัดครั้งที่สี่เป็นพระอรหันต์นะมันควรวับไป",
     "romanization": "tɛ̀ɛ tʰâa tàt kʰráŋ tʰîi sìi pen pʰráʔ ʔɔɔ-ráʔ-hǎn náʔ man kʰuan wáp paj",
-    "chinese": "但如果是第四次切断，成为阿罗汉，那应该瞬间就过去了。",
+    "chinese": "但是如果是第四次切断成为阿罗汉的话，一回来温习，",
     "words": [
       {
         "id": "tok_7804",
@@ -108545,7 +108545,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4119,
     "thai": "มันจะเห็นนิพพานชัดเจนเลย",
     "romanization": "man càʔ hěn níp-pʰaan cʰát-ceen ləəj",
-    "chinese": "就会清楚地看见涅槃。",
+    "chinese": "瞬间就清清楚楚地看见涅槃，",
     "words": [
       {
         "id": "tok_7817",
@@ -108629,7 +108629,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4123,
     "thai": "ไม่มีกิเลสอะไรให้ต้องลดละอีกแล้ว",
     "romanization": "mâj mii kì-lèet ʔà-raj hâj tɔ̂ŋ lót-láʔ ʔìik lɛ́ɛw",
-    "chinese": "已经没有烦恼需要再削减了。",
+    "chinese": "再也没有任何烦恼杂染需要清理了，",
     "words": [
       {
         "id": "tok_7823",
@@ -108737,7 +108737,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4127,
     "thai": "มันไม่มีกิเลสเหลือจะเห็นนิพพานล้วนๆ",
     "romanization": "man mâj mii kì-lèet lɯ̌a càʔ hěn níp-pʰaan lúan-lúan",
-    "chinese": "没有烦恼残留，就纯粹地看见涅槃。",
+    "chinese": "已经没有烦恼杂染残留，会看到纯纯粹粹的涅槃。",
     "words": [
       {
         "id": "tok_7831",
@@ -108845,7 +108845,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4143,
     "thai": "เราเป็นลูกพระพุทธเจ้าเราต้องเชื่อพ่อเชื่อแม่เราต้องรู้กายรู้ใจของเราไปเรื่อยๆ",
     "romanization": "raw pen lûuk pʰráʔ-pʰút-tʰáʔ-câaw raw tɔ̂ŋ cʰɯ̂a pʰɔ̂ɔ cʰɯ̂a mɛ̂ɛ raw tɔ̂ŋ rúu kaaj rúu caj kʰɔ̌ɔŋ raw paj rɯ̂aj-rɯ̂aj",
-    "chinese": "我们是佛陀的弟子，就要相信父亲、相信母亲，我们要不断地觉知自己的身和心。",
+    "chinese": "我们是佛陀的孩子，我们必须听父母的话。我们必须不断觉知身、觉知心，",
     "words": [
       {
         "id": "tok_7839",
@@ -109085,7 +109085,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4156,
     "thai": "แล้ววันหนึ่งเราจะได้มรดกของพระพุทธเจ้าท่านไม่ได้หอบเอานิพพานแล้วหายไปไหนนิพพานยังอยู่เต็มโลกเต็มบริบูรณ์อยู่นี่แหละ",
     "romanization": "lɛ́ɛw wan nɯ̀ŋ raw càʔ dâaj mɔɔ-rá-dòk kʰɔ̌ɔŋ pʰráʔ-pʰút-tʰáʔ-câaw tʰâan mâj dâaj hɔ̀ɔp ʔaw níp-pʰaan lɛ́ɛw hǎaj paj nǎj níp-pʰaan jaŋ jùu tem lôok tem bɔɔ-rí-buun jùu nîi lɛ̀ʔ",
-    "chinese": "总有一天我们会得到佛陀的遗产。他并没有带着涅槃消失到哪里去，涅槃依然充满世间、完完整整地就在这里。",
+    "chinese": "那么有一天我们就会获得佛陀的遗产。佛陀并没有把涅槃打包带到哪里去，涅槃依然圆满、完整地充满了世间。",
     "dhammaNote": "佛陀的遗产：涅槃并非远去消失，而是本自圆满遍布世间，待我等依戒定慧亲证",
     "words": [
       {
@@ -109446,7 +109446,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4164,
     "thai": "คนมีบุญวาสนามีปัญญาแก่รอบเจริญวิปัสสนาแก่รอบแล้วก็จะได้รับ",
     "romanization": "kʰon mii bun wâat-sà-nǎa mii pan-jaa kɛ̀ɛ rɔ̂ɔp cà-rəən wí-pàt-sà-naa kɛ̀ɛ rɔ̂ɔp lɛ́ɛw kɔ̂ɔ càʔ dâaj ráp",
-    "chinese": "有福报、有智慧的人，毗婆舍那修到圆满，就会得到。",
+    "chinese": "有福报、有圆满智慧的人修习毗钵舍那到圆满后就可以接收到。",
     "words": [
       {
         "id": "tok_7887",
@@ -109560,7 +109560,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_7896",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -109650,7 +109650,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4168,
     "thai": "นี่รางวัลสูงสุดของชีวิตอยู่ตรงนี้",
     "romanization": "nîi raaŋ-wan sǔuŋ-sùt kʰɔ̌ɔŋ cʰii-wít jùu troŋ níi",
-    "chinese": "人生最高的奖赏就在这里",
+    "chinese": "生命的最高奖品就在这里，",
     "words": [
       {
         "id": "tok_7903",
@@ -109758,7 +109758,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4175,
     "thai": "ชีวิตที่เหลือเป็นชีวิตที่อิสระโปร่งเบาปราศจากความอยาก",
     "romanization": "cʰii-wít tʰîi lɯ̌a pen cʰii-wít tʰîi ʔìt-sà-ràʔ pròoŋ baw pràat-sà-càak kʰwaam jàak",
-    "chinese": "余生是自由、轻松、无有渴爱的生命。",
+    "chinese": "剩下的生命是自由自在、神清气爽，无欲无求、",
     "words": [
       {
         "id": "tok_7911",
@@ -109902,7 +109902,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4178,
     "thai": "ความยึดและความดิ้นรนปรุงแต่ง",
     "romanization": "kʰwaam jɯ́t lɛ́ kʰwaam dîn-ron pruŋ tɛ̀ŋ",
-    "chinese": "执取与造作挣扎",
+    "chinese": "无执著无抓取、无挣扎无造作，",
     "words": [
       {
         "id": "tok_7922",
@@ -109986,7 +109986,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4182,
     "thai": "ไม่มีความทุกข์หรือสิ่งใดครอบงำจิตได้อีกแล้ว",
     "romanization": "mâj mii kʰwaam tʰúk rɯ̌ɯ sìŋ daj kʰrɔ̂ɔp-ŋam cìt dâaj ʔìik lɛ́ɛw",
-    "chinese": "再也没有任何苦或任何事物能控制心了。",
+    "chinese": "再也没有苦或任何事物可以控制心了。",
     "words": [
       {
         "id": "tok_7928",
@@ -110118,8 +110118,8 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4206,
     "thai": "บทที่๔การปฏิบัติธรรมในชีวิตประจำวัน",
     "romanization": "bòt tʰîi sìi kaan pà-tì-bàt tʰam naj cʰii-wít prà-cam wan",
-    "chinese": "第四章 日常生活中的修行",
-    "dhammaNote": "第四章《日常生活中的修行》：无论在何处皆可依六根觉知身心，将禅修融入一切日常行住坐卧",
+    "chinese": "第四篇：在日常生活中修行",
+    "dhammaNote": "第四篇《在日常生活中修行》：无论在何处皆可依六根觉知身心，将禅修融入一切日常行住坐卧",
     "words": [
       {
         "id": "tok_7938",
@@ -110239,7 +110239,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4216,
     "thai": "เมื่อเรียนหลักการภาวนาเข้าใจแล้วก็ต้องลงมือปฏิบัติธรรมในชีวิตประจำวัน",
     "romanization": "mɯ̂a rian làk kaan pʰaa-wáʔ-naa kʰâw-caj lɛ́ɛw kɔ̂ɔ tɔ̂ŋ loŋ mɯɯ pà-tì-bàt tʰam naj cʰii-wít prà-cam wan",
-    "chinese": "明白了修行的原理之后，就要在日常生活中实际修行。",
+    "chinese": "经过对修行原理的学习，一旦明白后，就需要动手在日常生活中修行。",
     "words": [
       {
         "id": "tok_7947",
@@ -110431,7 +110431,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4222,
     "thai": "เราอย่าไปวาดภาพการปฏิบัติธรรมการทำวิปัสสนาหรือการภาวนา",
     "romanization": "raw jàa paj wâat pʰâap kaan pà-tì-bàt tʰam kaan tʰam wí-pàt-sà-naa rɯ̌ɯ kaan pʰaa-wáʔ-naa",
-    "chinese": "我们不要给修行、修毗婆舍那或修心描绘图景",
+    "chinese": "我们别以为修行、修习毗钵舍那、禅修",
     "words": [
       {
         "id": "tok_7962",
@@ -110545,7 +110545,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
         "id": "tok_7971",
         "thai": "วิปัสสนา",
         "romanization": "wí-pàt-sà-naa",
-        "chinese": "毗婆舍那/观禅",
+        "chinese": "毗钵舍那/观禅",
         "tip": "朱拉 Adapted IPA 标音",
         "isCore": true,
         "rootBreakdown": "巴利语 Vipassanā",
@@ -110599,7 +110599,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4225,
     "thai": "ว่าต้องไปนั่งหลับหูหลับตา",
     "romanization": "wâa tɔ̂ŋ paj nâŋ làp hǔu làp-taa",
-    "chinese": "以为必须闭着眼睛打坐",
+    "chinese": "就必须安安静静地闭眼静坐，",
     "words": [
       {
         "id": "tok_7975",
@@ -110695,7 +110695,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4231,
     "thai": "ตัวที่สำคัญที่สุดเลยคือมีสติในชีวิตประจำวันนี้แหละ",
     "romanization": "tua tʰîi sǎm-kʰan tʰîi sùt ləəj kʰɯɯ mii sà-tì naj cʰii-wít prà-cam wan níi lɛ̀ʔ",
-    "chinese": "最重要的就是在日常生活中有觉性。",
+    "chinese": "而实际呢？最重要的是在日常生活中保持觉性。",
     "words": [
       {
         "id": "tok_7982",
@@ -110851,7 +110851,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4237,
     "thai": "กิเลสเกิดขึ้นมาตอนไหนก็รู้มันไปตรงนั้นนั่นเรียกว่าภาวนาแล้ว",
     "romanization": "kì-lèet kə̀ət kʰɯ̂n maa tɔɔn nǎj kɔ̂ɔ rúu man paj troŋ nán nân rîak wâa pʰaa-wáʔ-naa lɛ́ɛw",
-    "chinese": "烦恼什么时候生起，就在那里知道它，这就叫修行了。",
+    "chinese": "何时生起烦恼杂染，那时若能觉知到它，就已经是修行了的；",
     "words": [
       {
         "id": "tok_7994",
@@ -111067,7 +111067,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4244,
     "thai": "ร่างกายเคลื่อนไหวแล้วรู้สึกอยู่ก็เรียกว่าภาวนาแล้ว",
     "romanization": "râaŋ-kaaj kʰlɯ̂an-wǎj lɛ́ɛw rúu-sɯ̀k jùu kɔ̂ɔ rîak wâa pʰaa-wáʔ-naa lɛ́ɛw",
-    "chinese": "身体在动，能觉知着，这就叫修行了。",
+    "chinese": "身体移动后，能意识到，已经是修行了的；",
     "words": [
       {
         "id": "tok_8011",
@@ -111199,7 +111199,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4250,
     "thai": "จิตใจทำงานไปแล้วเรารู้เท่าทันอยู่ก็เรียกว่าภาวนาแล้ว",
     "romanization": "cìt-caj tʰam ŋaan paj lɛ́ɛw raw rúu tʰâw tʰan jùu kɔ̂ɔ rîak wâa pʰaa-wáʔ-naa lɛ́ɛw",
-    "chinese": "心在工作，而我们能如实觉知，这也就叫作修行了。",
+    "chinese": "心去工作、运作了，我们有及时地意识到，已经是修行了的。",
     "words": [
       {
         "id": "tok_8021",
@@ -111379,7 +111379,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4257,
     "thai": "เวลาเราทำงานก็ขยันทำงานไปทำงานแล้วมีเวลาเหลือ",
     "romanization": "wee-laa raw tʰam ŋaan kɔ̂ɔ kʰà-jǎn tʰam ŋaan paj tʰam ŋaan lɛ́ɛw mii wee-laa lɯ̌a",
-    "chinese": "我们工作的时候就勤奋工作，工作完了有空闲时间",
+    "chinese": "上班时就去勤奋工作，在工作之余，",
     "words": [
       {
         "id": "tok_8035",
@@ -111535,7 +111535,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4260,
     "thai": "เราก็คอยรู้กายรู้ใจของเราไป",
     "romanization": "raw kɔ̂ɔ kʰɔɔj rúu kaaj rúu caj kʰɔ̌ɔŋ raw paj",
-    "chinese": "我们就持续觉知自己的身和心。",
+    "chinese": "我们可以不断觉知身、不断觉知心。",
     "words": [
       {
         "id": "tok_8047",
@@ -111667,7 +111667,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4267,
     "thai": "หรือเราทำงานแล้วเกิดเครียดขึ้นมาแว็บขึ้นมาเรารู้ทันความเครียด",
     "romanization": "rɯ̌ɯ raw tʰam ŋaan lɛ́ɛw kə̀ət kʰrîat kʰɯ̂n maa wɛ́p kʰɯ̂n maa raw rúu tʰan kʰwaam-kʰrîat",
-    "chinese": "或者我们工作时忽然生起了压力，我们及时知道那个压力。",
+    "chinese": "比如：工作时，一下苦闷起来了，我们有觉性及时地意识到，",
     "words": [
       {
         "id": "tok_8057",
@@ -111847,7 +111847,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4269,
     "thai": "นี่เราได้ปฏิบัติแล้ว",
     "romanization": "nîi raw dâaj pà-tì-bàt lɛ́ɛw",
-    "chinese": "这就是我们在修行了。",
+    "chinese": "如此我们的修行已经完成了；",
     "words": [
       {
         "id": "tok_8071",
@@ -111919,7 +111919,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4273,
     "thai": "เราทำงานเราจะรีบให้เสร็จเร็วๆ",
     "romanization": "raw tʰam ŋaan raw càʔ rîip hâj sèt rew-rew",
-    "chinese": "我们工作时会想赶快把它做完",
+    "chinese": "工作时，我们想赶忙把事做完，",
     "words": [
       {
         "id": "tok_8076",
@@ -112027,7 +112027,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4279,
     "thai": "คนโทรศัพท์มากวนเราโมโหก็รู้ว่าโมโห",
     "romanization": "kʰon tʰoo-rá-sàp mâak won raw moo-hǒo kɔ̂ɔ rúu wâa moo-hǒo",
-    "chinese": "有人打电话来打扰，我们生气了，也知道自己在生气。",
+    "chinese": "突然有人打来干扰电话，我们生气了，知道生气，",
     "words": [
       {
         "id": "tok_8084",
@@ -112159,7 +112159,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4281,
     "thai": "นี่เราได้ปฏิบัติแล้ว",
     "romanization": "nîi raw dâaj pà-tì-bàt lɛ́ɛw",
-    "chinese": "这就是在修行了",
+    "chinese": "这样我们已经修行了。",
     "words": [
       {
         "id": "tok_8094",
@@ -112267,7 +112267,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4288,
     "thai": "ทำงานไปถึงเวลาพักจะไปกินข้าวดีใจรู้ว่าดีใจ",
     "romanization": "tʰam ŋaan paj tʰɯ̌ŋ wee-laa pʰák càʔ paj kin kʰâaw dii-caj rúu wâa dii-caj",
-    "chinese": "上班到休息时间要去吃饭，高兴，知道自己在高兴。",
+    "chinese": "工作到了吃饭午休的时间，高兴，知道高兴，",
     "words": [
       {
         "id": "tok_8101",
@@ -112435,7 +112435,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4291,
     "thai": "นี่ก็ปฏิบัติแล้ว",
     "romanization": "nîi kɔ̂ɔ pà-tì-bàt lɛ́ɛw",
-    "chinese": "这就是在修行了",
+    "chinese": "这已经修行了。",
     "words": [
       {
         "id": "tok_8114",
@@ -112495,7 +112495,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4299,
     "thai": "เดินไปกินข้าวลงมาจากตึกเดินไปเห็นร่างกายเดินอยู่",
     "romanization": "dəən paj kin kʰâaw loŋ maa càak tɯ̀k dəən paj hěn râaŋ-kaaj dəən jùu",
-    "chinese": "走去吃饭，从楼上下来，走着时看见身体在走。",
+    "chinese": "走去吃饭、下楼，看着身体在走，",
     "words": [
       {
         "id": "tok_8118",
@@ -112675,7 +112675,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4303,
     "thai": "ใจเราเป็นแค่คนดูนี่ก็ปฏิบัติแล้ว",
     "romanization": "caj raw pen kʰɛ̂ɛ kʰon duu nîi kɔ̂ɔ pà-tì-bàt lɛ́ɛw",
-    "chinese": "我们的心只是观看者，这也就是在修行了。",
+    "chinese": "心仅仅是观者，这已经是修行了。",
     "words": [
       {
         "id": "tok_8132",
@@ -112807,7 +112807,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4309,
     "thai": "ไปถึงร้านอาหารดูอาหารนั่นก็น่ากินนี่ก็น่ากิน",
     "romanization": "paj tʰɯ̌ŋ ráan ʔaa-hǎan duu ʔaa-hǎan nân kɔ̂ɔ nâa kin nîi kɔ̂ɔ nâa kin",
-    "chinese": "到了餐馆，看这个也好吃，那个也好吃",
+    "chinese": "到了餐厅，看到食物，这也想吃，那也想尝，",
     "words": [
       {
         "id": "tok_8142",
@@ -112987,7 +112987,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4313,
     "thai": "วันนี้หิวเป็นพิเศษอะไรๆน่ากินไปหมดเลย",
     "romanization": "wan níi hǐw pen pʰí-sèet ʔà-raj ʔà-raj nâa kin paj mòt ləəj",
-    "chinese": "今天特别饿，什么都觉得好吃。",
+    "chinese": "今天特别饿，看到什么都觉得胃口大开、",
     "words": [
       {
         "id": "tok_8156",
@@ -113119,7 +113119,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4314,
     "thai": "ตะกละ",
     "romanization": "tà-klàʔ",
-    "chinese": "贪吃",
+    "chinese": "垂涎欲滴，",
     "words": [
       {
         "id": "tok_8166",
@@ -113143,7 +113143,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4317,
     "thai": "ลังเลๆเห็นเลย",
     "romanization": "laŋ-lee laŋ-lee hěn ləəj",
-    "chinese": "犹豫了，看见了",
+    "chinese": "下不了决心，看见",
     "words": [
       {
         "id": "tok_8167",
@@ -113191,7 +113191,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4324,
     "thai": "ใจกำลังลังเลว่าจะกินอะไรดีบางวันดูจนหัวแถวท้ายแถวหมดทุกร้านแล้ว",
     "romanization": "caj kam-laŋ laŋ-lee wâa càʔ kin ʔà-raj dii baaŋ wan duu con hǔa tʰɛ̌ɛw tʰáaj tʰɛ̌ɛw mòt tʰúk ráan lɛ́ɛw",
-    "chinese": "心里正犹豫着要吃什么好，有时候会从头到尾把每家店都看遍。",
+    "chinese": "心正在犹豫不决该吃什么好？有些天从头走到尾，从尾走到头，",
     "words": [
       {
         "id": "tok_8170",
@@ -113443,7 +113443,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4327,
     "thai": "ไม่มีอะไรน่ากินเลยชักหงุดหงิด",
     "romanization": "mâj mii ʔà-raj nâa kin ləəj cʰák ŋùt-ŋìt",
-    "chinese": "没什么好吃的，开始烦躁起来了。",
+    "chinese": "看到什么都没有胃口，郁闷得很，",
     "words": [
       {
         "id": "tok_8190",
@@ -113539,7 +113539,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4334,
     "thai": "เอ๊ะแม่ค้าแถวนี้ทำไมไม่มีพัฒนาการขาดอินโนเวชั่นห่วยแตกโหล่โท่ย",
     "romanization": "ʔéʔ mɛ̂ɛ-kʰáa tʰɛ̌ɛw níi tʰam-maj mâj mii pʰát-tʰá-naa-kaan kʰàat ʔin-noo-wee-cʰân hùaj-tɛ̀ɛk lòo-tʰôoj",
-    "chinese": "咦，这一带的摊贩怎么毫无长进，缺乏创新，糟糕透顶，太落伍了。",
+    "chinese": "哎，这些商家真是土老帽，没有创新意识，木头脑袋。",
     "words": [
       {
         "id": "tok_8197",
@@ -113683,7 +113683,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4339,
     "thai": "แล้วแต่จะด่านะถ้าหิวมากก็ด่ามากหน่อย เพราะขาดสติ",
     "romanization": "lɛ́ɛw tɛ̀ɛ càʔ dàa náʔ tʰâa hǐw mâak kɔ̂ɔ dàa mâak nɔ̀j pʰrɔ́ʔ kʰàat sà-tì",
-    "chinese": "随你骂吧，要是饿得厉害就多骂几句，因为失了正念。",
+    "chinese": "肚子越饿，骂得就越多，因为没有觉性。",
     "words": [
       {
         "id": "tok_8208",
@@ -113863,7 +113863,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4345,
     "thai": "เราก็รู้ทันใจของเราไปเรื่อยนี่แหละก็ปฏิบัติแล้วใช่ไหม",
     "romanization": "raw kɔ̂ɔ rúu tʰan caj kʰɔ̌ɔŋ raw paj rɯ̂aj nîi lɛ̀ʔ kɔ̂ɔ pà-tì-bàt lɛ́ɛw cʰâj mǎj",
-    "chinese": "我们就这样不断及时知道自己的心，这就是在修行了，对吧？",
+    "chinese": "我们不断及时知道自己的心，这就是修行了的，对吗？",
     "words": [
       {
         "id": "tok_8222",
@@ -114043,7 +114043,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4352,
     "thai": "เราจะไปห้องน้ำเกิดฉุกเฉินจะต้องรีบเข้าห้องน้ำด่วน",
     "romanization": "raw càʔ paj hɔ̂ŋ-náam kə̀ət cʰùk-cʰə̌ən càʔ tɔ̂ŋ rîip kʰâw hɔ̂ŋ-náam dùan",
-    "chinese": "我要去上厕所，突然内急，得赶紧上厕所。",
+    "chinese": "我们急匆匆地找厕所，急着要上厕所，",
     "words": [
       {
         "id": "tok_8236",
@@ -114199,7 +114199,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4356,
     "thai": "พุ่งพรวดเข้าไปถึงห้องน้ำห้องน้ำเต็มทุกห้องเลย",
     "romanization": "pʰûŋ-pʰrûat kʰâw paj tʰɯ̌ŋ hɔ̂ŋ-náam hɔ̂ŋ-náam tem tʰúk hɔ̂ŋ ləəj",
-    "chinese": "冲进去一看，厕所每间都满了。",
+    "chinese": "冲到厕所发现每一间都满员，",
     "words": [
       {
         "id": "tok_8248",
@@ -114319,7 +114319,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4359,
     "thai": "วิ่งไปอีกที่หนึ่งอ้าวก็เต็มอีก",
     "romanization": "wîŋ paj ʔìik tʰîi nɯ̀ŋ ʔâaw kɔ̂ɔ tem ʔìik",
-    "chinese": "跑到另一个地方，哎呀，又满了。",
+    "chinese": "跑到另外一个地方，老天，还是满员。",
     "words": [
       {
         "id": "tok_8257",
@@ -114439,7 +114439,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4365,
     "thai": "ใจเราทุรนทุรายเต็มที่แล้วเพราะว่าศัตรูมารอที่ประตูถ้ำแล้ว",
     "romanization": "caj raw tʰú-ron tʰú-raaj tem-tʰîi lɛ́ɛw pʰrɔ́ʔ wâa sàt-truu maa rɔɔ tʰîi prà-tuu tʰâm lɛ́ɛw",
-    "chinese": "我们的心焦躁不安到了极点，因为敌人已经守在洞口了。",
+    "chinese": "我们的心痛苦到了极点，因为敌人已经都来到洞口等着了，",
     "words": [
       {
         "id": "tok_8266",
@@ -114607,7 +114607,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4367,
     "thai": "สู้มันไม่ไหวแล้ว",
     "romanization": "sûu man mâj wǎj lɛ́ɛw",
-    "chinese": "打不过它了。",
+    "chinese": "根本斗不过了，",
     "words": [
       {
         "id": "tok_8279",
@@ -114679,7 +114679,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4373,
     "thai": "นี่ทุรนทุรายขึ้นมากลุ้มอกกลุ้มใจขึ้นมารู้ทันมันเข้าไป",
     "romanization": "nîi tʰú-ron tʰú-raaj kʰɯ̂n maa klûm-ʔòk-klûm-caj kʰɯ̂n maa rúu tʰan man kʰâw paj",
-    "chinese": "这时它躁动不安起来、烦闷焦虑起来，就及时识破它。",
+    "chinese": "痛苦不堪，郁闷至极，及时知道它，",
     "words": [
       {
         "id": "tok_8284",
@@ -114811,7 +114811,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4380,
     "thai": "ถึงจะปวดท้องแต่ใจไม่ปวดไปด้วยหรอกนี่เขาเรียกว่าภาวนา",
     "romanization": "tʰɯ̌ŋ càʔ pùat-tʰɔ́ɔŋ tɛ̀ɛ caj mâj pùat paj dûaj rɔ̀ɔk nîi kʰǎw rîak wâa pʰaa-wáʔ-naa",
-    "chinese": "就算肚子疼，心也不会跟着疼，这才叫修行。",
+    "chinese": "即便肚子痛，但是心并没有同时也痛，这些被称为“修行”。",
     "words": [
       {
         "id": "tok_8294",
@@ -115003,7 +115003,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4391,
     "thai": "นี่พอเราคอยรู้ทันใจของเราไปเรื่อยแต่ละขณะแต่ละขณะนี่แหละคือการปฏิบัติ",
     "romanization": "nîi pʰɔɔ raw kʰɔɔj rúu tʰan caj kʰɔ̌ɔŋ raw paj rɯ̂aj tɛ̀ɛ-lá kʰà-nà tɛ̀ɛ-lá kʰà-nà nîi lɛ̀ʔ kʰɯɯ kaan pà-tì-bàt",
-    "chinese": "这就是我们不断如实觉知自己当下的心，每一个当下、每一个当下，这就是修行。",
+    "chinese": "我们一个瞬间一个瞬间不断及时知道自己的心，这就是修行。",
     "words": [
       {
         "id": "tok_8309",
@@ -115219,7 +115219,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4392,
     "thai": "รู้ไปอย่างนี้นะ",
     "romanization": "rúu paj jàaŋ níi náʔ",
-    "chinese": "就这样一直觉知下去。",
+    "chinese": "这样觉知，",
     "words": [
       {
         "id": "tok_8326",
@@ -115279,7 +115279,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4398,
     "thai": "ไม่นานเราก็จะเห็นความจริงจิตใจของเราไม่คงที่หรอก",
     "romanization": "mâj naan raw kɔ̂ɔ càʔ hěn kʰwaam ciŋ cìt-caj kʰɔ̌ɔŋ raw mâj kʰoŋ-tʰîi rɔ̀ɔk",
-    "chinese": "不久我们就会看到真相：我们的心并不恒常。",
+    "chinese": "不久，我们就会看到实相——心并不是恒常的，",
     "words": [
       {
         "id": "tok_8330",
@@ -115435,7 +115435,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4403,
     "thai": "จิตใจของเราเดี๋ยวสุขเดี๋ยวทุกข์เดี๋ยวเฉยๆ",
     "romanization": "cìt-caj kʰɔ̌ɔŋ raw dǐaw sùk dǐaw tʰúk dǐaw cʰə̌əj cʰə̌əj",
-    "chinese": "我们的心时而快乐，时而痛苦，时而平静。",
+    "chinese": "我们的心时苦、时乐、时不苦不乐，",
     "words": [
       {
         "id": "tok_8342",
@@ -115555,7 +115555,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4408,
     "thai": "เดี๋ยวก็ดีขึ้นมาเดี๋ยวก็มีความร่าเริงเบิกบานในธรรมะขึ้นมา",
     "romanization": "dǐaw kɔ̂ɔ dii kʰɯ̂n maa dǐaw kɔ̂ɔ mii kʰwaam râa-rəəŋ bə̀ək-baan naj tʰam-máʔ kʰɯ̂n maa",
-    "chinese": "有时会好起来，有时会在法中生起欢欣鼓舞。",
+    "chinese": "时而好起来，时而法喜充满，",
     "words": [
       {
         "id": "tok_8351",
@@ -115735,7 +115735,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4410,
     "thai": "เดี๋ยวก็เป็นอธรรมเห็นไหม",
     "romanization": "dǐaw kɔ̂ɔ pen ʔà-tʰam hěn mǎj",
-    "chinese": "有时又变成不善的，看到了吗？",
+    "chinese": "时而是非法，看到了吗？",
     "words": [
       {
         "id": "tok_8365",
@@ -115819,7 +115819,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4413,
     "thai": "เดี๋ยวโลภเดี๋ยวโกรธเดี๋ยวหลง",
     "romanization": "dǐaw lôop dǐaw kròot dǐaw lǒŋ",
-    "chinese": "一会儿贪，一会儿嗔，一会儿痴",
+    "chinese": "时贪、时嗔、时痴。",
     "words": [
       {
         "id": "tok_8371",
@@ -115903,7 +115903,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4419,
     "thai": "เราไม่ได้ไปฝึกเป็นยอดมนุษย์เราฝึกเป็นคนธรรมดานี่แหละ",
     "romanization": "raw mâj dâaj paj fɯ̀k pen jɔ̂ɔt má-nút raw fɯ̀k pen kʰon tʰam-máʔ-daa nîi lɛ̀ʔ",
-    "chinese": "我们不是去练成超人，我们练的就是做个普通人。",
+    "chinese": "我们并没有要把自己训练成超人，我们训练做回普通人。",
     "words": [
       {
         "id": "tok_8377",
@@ -116083,7 +116083,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4423,
     "thai": "ฝึกอยู่ในชีวิตธรรมดาจนเห็นความจริงว่า",
     "romanization": "fɯ̀k jùu naj cʰii-wít tʰam-máʔ-daa con hěn kʰwaam ciŋ wâa",
-    "chinese": "在平凡的生活中修行，直到看清真相：",
+    "chinese": "在日常生活中训练，直到看到实相：",
     "words": [
       {
         "id": "tok_8391",
@@ -116191,7 +116191,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4430,
     "thai": "ธรรมดาของกายนี้เป็นอย่างนี้ธรรมดาของใจเป็นอย่างนี้",
     "romanization": "tʰam-máʔ-daa kʰɔ̌ɔŋ kaaj níi pen jàaŋ níi tʰam-máʔ-daa kʰɔ̌ɔŋ caj pen jàaŋ níi",
-    "chinese": "这个身体的常态就是这样，心的常态就是这样。",
+    "chinese": "这身的自然状态是这样，这心的自然状态是这样的。",
     "words": [
       {
         "id": "tok_8399",
@@ -116335,7 +116335,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4436,
     "thai": "พอเห็นธรรมดาแล้วอะไรจะเกิดขึ้นกับกายกับใจไม่เดือดร้อนแล้ว",
     "romanization": "pʰɔɔ hěn tʰam-máʔ-daa lɛ́ɛw ʔà-raj càʔ kə̀ət kʰɯ̂n kàp kaaj kàp caj mâj dɯ̀at-rɔ́ɔn lɛ́ɛw",
-    "chinese": "看到平常之后，无论身心发生什么，都不再苦恼了。",
+    "chinese": "一旦看到自然状态，无论身心上发生什么，都不会痛苦了。",
     "words": [
       {
         "id": "tok_8410",
@@ -116527,7 +116527,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4454,
     "thai": "จะแก่ก็ธรรมดาจะเจ็บก็ธรรมดาจะตายก็ธรรมดาจะพลัดพรากจากสิ่งที่รักก็ธรรมดาเจอสิ่งที่ไม่รักก็ธรรมดาจะสมหวังจะผิดหวังมันเรื่องธรรมดาไปหมด",
     "romanization": "càʔ kɛ̀ɛ kɔ̂ɔ tʰam-máʔ-daa càʔ cèp kɔ̂ɔ tʰam-máʔ-daa càʔ taaj kɔ̂ɔ tʰam-máʔ-daa càʔ pʰlát-pʰrâak càak sìŋ tʰîi rák kɔ̂ɔ tʰam-máʔ-daa cəə sìŋ tʰîi mâj rák kɔ̂ɔ tʰam-máʔ-daa càʔ sǒm-wǎŋ càʔ pʰìt wǎŋ man rɯ̂aŋ tʰam-máʔ-daa paj mòt",
-    "chinese": "老了也平常，病了也平常，死了也平常，与所爱别离也平常，遇不爱之物也平常，如愿也好，失望也好，全都是平常事。",
+    "chinese": "要老也正常，要病也正常，要死也正常，爱别离也正常，怨憎会也正常，是诸事顺利，还是事事不如意，全是正常的，",
     "words": [
       {
         "id": "tok_8425",
@@ -116959,7 +116959,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4459,
     "thai": "เพราะกายนี้ใจนี้เราเอาเป็นที่พึ่งที่อาศัยอะไรไม่ได้จริงหรอก",
     "romanization": "pʰrɔ́ʔ kaaj níi caj níi raw ʔaw pen tʰîi pʰɯ̂ŋ tʰîi ʔaa-sǎj ʔà-raj mâj dâaj ciŋ rɔ̀ɔk",
-    "chinese": "因为此身此心，我们实在无法把它当作依靠和栖身之处。",
+    "chinese": "因为这身、这心无法真的成为我们的靠山。",
     "words": [
       {
         "id": "tok_8460",
@@ -117175,7 +117175,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4470,
     "thai": "ต่อไปอะไรเกิดขึ้นในชีวิตมันจะรู้สึกเหมือนกับเป็นเรื่องที่เกิดกับคนอื่น",
     "romanization": "tɔ̀ɔ paj ʔà-raj kə̀ət kʰɯ̂n naj cʰii-wít man càʔ rúu-sɯ̀k mɯ̌an kàp pen rɯ̂aŋ tʰîi kə̀ət kàp kʰon ʔɯ̀ɯn",
-    "chinese": "接下来生命中发生什么，都会觉得像是发生在别人身上的事。",
+    "chinese": "接下来，无论生命中发生什么，会感觉好像发生在他人身上一般。",
     "words": [
       {
         "id": "tok_8477",
@@ -117415,7 +117415,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4475,
     "thai": "แล้วถ้าไม่มีตัวเราใครเป็นผู้ทำกรรม",
     "romanization": "lɛ́ɛw tʰâa mâj mii tua raw kʰraj pen pʰûu tʰam kam",
-    "chinese": "那么，如果没有“我”，是谁在造业呢？",
+    "chinese": "如果没有我，谁是造业的人？",
     "words": [
       {
         "id": "tok_8496",
@@ -117523,7 +117523,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4477,
     "thai": "ก็ขันธ์น่ะสิมันทำกรรม",
     "romanization": "kɔ̂ɔ kʰǎn nâ sì man tʰam kam",
-    "chinese": "就是蕴在做业。",
+    "chinese": "是蕴在造业，",
     "words": [
       {
         "id": "tok_8504",
@@ -117607,7 +117607,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4480,
     "thai": "ขันธ์มันทำของมันเอง",
     "romanization": "kʰǎn man tʰam kʰɔ̌ɔŋ man ʔeeŋ",
-    "chinese": "蕴在自行造作。",
+    "chinese": "蕴是自行运作的。",
     "words": [
       {
         "id": "tok_8510",
@@ -117691,7 +117691,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4482,
     "thai": "ใครเป็นคนรับผลกรรม",
     "romanization": "kʰraj pen kʰon ráp pʰǒn kam",
-    "chinese": "是谁在承受业果",
+    "chinese": "那么谁是背负业报的人？",
     "words": [
       {
         "id": "tok_8516",
@@ -117775,7 +117775,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4485,
     "thai": "ขันธ์น่ะสิมันรับผลกรรม",
     "romanization": "kʰǎn nâ sì man ráp pʰǒn kam",
-    "chinese": "是蕴在承受业果。",
+    "chinese": "蕴接受果报，",
     "words": [
       {
         "id": "tok_8522",
@@ -117871,7 +117871,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4487,
     "thai": "ไม่ใช่เรารับผลกรรม",
     "romanization": "mâj cʰâj raw ráp pʰǒn kam",
-    "chinese": "不是我们在承受业果",
+    "chinese": "不是我接受果报。",
     "words": [
       {
         "id": "tok_8529",
@@ -117943,7 +117943,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4493,
     "thai": "มีการกระทำกรรมแต่ไม่มีเราผู้กระทำกรรม",
     "romanization": "mii kaan krà-tʰam kam tɛ̀ɛ mâj mii raw pʰûu krà-tʰam kam",
-    "chinese": "有业的行为，却没有造业的“我”。",
+    "chinese": "有造业，但是没有个我作为造业者；",
     "words": [
       {
         "id": "tok_8534",
@@ -118063,7 +118063,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4499,
     "thai": "มีผู้รับผลกรรมแต่ไม่มีเราผู้รับผลกรรม",
     "romanization": "mii pʰûu-ráp pʰǒn kam tɛ̀ɛ mâj mii raw pʰûu-ráp pʰǒn kam",
-    "chinese": "有承受业果者，但没有“我”在承受业果。",
+    "chinese": "有承受业果者，但是没有个我来承接果报。",
     "words": [
       {
         "id": "tok_8543",
@@ -118195,7 +118195,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4502,
     "thai": "ถ้าสติปัญญาแก่รอบนะ",
     "romanization": "tʰâa sà-tì pan-jaa kɛ̀ɛ rɔ̂ɔp náʔ",
-    "chinese": "如果智慧和觉性成熟圆满",
+    "chinese": "如果觉性智慧圆满，",
     "words": [
       {
         "id": "tok_8553",
@@ -118267,7 +118267,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4505,
     "thai": "เห็นขันธ์มันทำเราไม่ได้ทำ",
     "romanization": "hěn kʰǎn man tʰam raw mâj dâaj tʰam",
-    "chinese": "看见蕴在造作，而不是我在造作",
+    "chinese": "看到蕴在做，我没有做，",
     "words": [
       {
         "id": "tok_8558",
@@ -118375,7 +118375,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4512,
     "thai": "คราวนี้สิ่งที่ขันธ์ทำจะกลายเป็นกิริยาล้วนๆเลย",
     "romanization": "kʰraaw níi sìŋ tʰîi kʰǎn tʰam càʔ klaaj pen kì-rí-jaa lúan-lúan ləəj",
-    "chinese": "这时五蕴所做的就变成纯粹的行为了",
+    "chinese": "于是蕴所做的就演变成纯粹作为，",
     "words": [
       {
         "id": "tok_8566",
@@ -118519,7 +118519,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4515,
     "thai": "เราไม่ได้ทำเสียแล้ว",
     "romanization": "raw mâj dâaj tʰam sǐa lɛ́ɛw",
-    "chinese": "我们已经不是自己在做了",
+    "chinese": "我并没有做。",
     "words": [
       {
         "id": "tok_8577",
@@ -118603,7 +118603,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4516,
     "thai": "นี่ค่อยเรียนนะ",
     "romanization": "nîi kʰɔ̂j rian náʔ",
-    "chinese": "这要慢慢学啊。",
+    "chinese": "慢慢去探究，",
     "words": [
       {
         "id": "tok_8583",
@@ -118663,7 +118663,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4520,
     "thai": "เรียนลงไปจนเห็นเลยว่าตัวเราไม่มี",
     "romanization": "rian loŋ paj con hěn ləəj wâa tua raw mâj mii",
-    "chinese": "一直学到看见根本没有“我”。",
+    "chinese": "不断深入探究直至看到我不存在。",
     "words": [
       {
         "id": "tok_8587",
@@ -118783,7 +118783,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4524,
     "thai": "ถ้าตัวเราไม่มีแล้วใครจะทุกข์",
     "romanization": "tʰâa tua raw mâj mii lɛ́ɛw kʰraj càʔ tʰúk",
-    "chinese": "如果没有“我”了，谁会受苦呢？",
+    "chinese": "如果我不存在了，那么谁苦？",
     "words": [
       {
         "id": "tok_8596",
@@ -118879,7 +118879,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4527,
     "thai": "ตัวเราไม่มีแล้วใครจะทุกข์ก็เรื่องของมันสิ",
     "romanization": "tua raw mâj mii lɛ́ɛw kʰraj càʔ tʰúk kɔ̂ɔ rɯ̂aŋ kʰɔ̌ɔŋ man sì",
-    "chinese": "既然“我”都不存在了，那谁受苦就是它自己的事了。",
+    "chinese": "我不存在了，谁会苦？那跟“我”有何干系呢？",
     "words": [
       {
         "id": "tok_8603",
@@ -119023,7 +119023,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4532,
     "thai": "ถามว่าใครทุกข์ก็ขันธ์มันทุกข์",
     "romanization": "tʰǎam wâa kʰraj tʰúk kɔ̂ɔ kʰǎn man tʰúk",
-    "chinese": "问谁在受苦，是蕴在受苦。",
+    "chinese": "若问：谁苦？是蕴苦，",
     "words": [
       {
         "id": "tok_8614",
@@ -119131,7 +119131,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4537,
     "thai": "กายมันทุกข์ใจมันทุกข์ไม่ใช่เราทุกข์",
     "romanization": "kaaj man tʰúk caj man tʰúk mâj cʰâj raw tʰúk",
-    "chinese": "身体苦，心苦，不是我在苦。",
+    "chinese": "身苦、心苦，不是我苦。",
     "words": [
       {
         "id": "tok_8622",
@@ -119251,7 +119251,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4544,
     "thai": "เราพ้นทุกข์ได้เพราะการรู้ที่ถูกต้องคือพ้นได้ด้วยปัญญา",
     "romanization": "raw pʰón tʰúk dâaj pʰrɔ́ʔ kaan rúu tʰîi tʰùuk-tɔ̂ŋ kʰɯɯ pʰón dâaj dûaj pan-jaa",
-    "chinese": "我们能够脱离苦，是因为有正确的认知，也就是靠智慧得以解脱。",
+    "chinese": "我们之所以能离苦，是因为正确的领悟，即因为智慧而离苦。",
     "words": [
       {
         "id": "tok_8631",
@@ -119431,7 +119431,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4552,
     "thai": "ส่วนคุณธรรมอื่นอื่นเช่นศรัทธาวิริยะสติสมาธิศีล",
     "romanization": "sùan kʰun-ná-tʰam ʔɯ̀ɯn ʔɯ̀ɯn cʰên sàt-tʰaa wí-rí-jáʔ sà-tì sà-maa-tʰí sǐin",
-    "chinese": "而其他品德，如信、精进、念、定、戒",
+    "chinese": "至于其它的品质，如信仰、精进、觉性、禅定、戒",
     "words": [
       {
         "id": "tok_8645",
@@ -119563,7 +119563,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4555,
     "thai": "เป็นเพียงตัวสนับสนุนเกื้อกูลเท่านั้น",
     "romanization": "pen pʰiaŋ tua sà-nàp-sà-nǔn kɯ̂a-kuun tʰâw-nán",
-    "chinese": "只是辅助支持而已。",
+    "chinese": "仅仅只是辅助而已。",
     "words": [
       {
         "id": "tok_8655",
@@ -119647,7 +119647,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4571,
     "thai": "ในสังสารวัฏที่ยาวนานนี่การที่จะได้เป็นมนุษย์ที่สมบูรณ์และได้ฟังธรรม",
     "romanization": "naj sǎŋ-sǎan-ráʔ-wát tʰîi jaaw-naan nîi kaan tʰîi càʔ dâaj pen má-nút tʰîi sǒm-buun lɛ́ dâaj faŋ tʰam",
-    "chinese": "在这漫长的轮回中，能成为完整的人并听闻佛法",
+    "chinese": "在长久的轮回里，获得健全人身与可以听闻佛法，",
     "words": [
       {
         "id": "tok_8661",
@@ -119863,7 +119863,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4573,
     "thai": "เป็นสิ่งที่ยากที่สุดเลย",
     "romanization": "pen sìŋ tʰîi jâak tʰîi sùt ləəj",
-    "chinese": "这是最难的事。",
+    "chinese": "这是最难的因缘了。",
     "words": [
       {
         "id": "tok_8678",
@@ -119935,7 +119935,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4579,
     "thai": "วันเวลาที่มีพระพุทธเจ้ามีศาสนาพุทธนี้สั้นมาก",
     "romanization": "wan wee-laa tʰîi mii pʰráʔ-pʰút-tʰáʔ-câaw mii sàat-sà-nǎa pʰút níi sân mâak",
-    "chinese": "有佛陀、有佛教的这段时间非常短暂。",
+    "chinese": "有佛陀、有佛教的时间是极其短暂的，",
     "words": [
       {
         "id": "tok_8683",
@@ -120079,7 +120079,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4584,
     "thai": "โอกาสที่ได้เรียนธรรมะมีไม่มากมีน้อย",
     "romanization": "ʔoo-kàat tʰîi dâaj rian tʰam-máʔ mii mâj mâak mii nɔ́ɔj",
-    "chinese": "能学习佛法的机会并不多，很少。",
+    "chinese": "能够听闻到佛法的机会是不多的，机会少之又少。",
     "words": [
       {
         "id": "tok_8694",
@@ -120199,7 +120199,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4589,
     "thai": "ค่อยรู้สึกรู้สึกอยู่ในกายรู้สึกอยู่ในใจไป",
     "romanization": "kʰɔ̂j rúu-sɯ̀k rúu-sɯ̀k jùu naj kaaj rúu-sɯ̀k jùu naj caj paj",
-    "chinese": "就慢慢地在身体里觉知、在心里觉知下去。",
+    "chinese": "逐步去觉知身、觉知心，",
     "words": [
       {
         "id": "tok_8703",
@@ -120343,7 +120343,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4594,
     "thai": "อย่าให้เสียโอกาสไปวันหนึ่งวันหนึ่งโดยเปล่าประโยชน์",
     "romanization": "jàa hâj sǐa ʔoo-kàat paj wan nɯ̀ŋ wan nɯ̀ŋ dooj plàaw prà-jòot",
-    "chinese": "别让一天一天的机会白白浪费掉。",
+    "chinese": "别让时间白白流失！",
     "words": [
       {
         "id": "tok_8714",
@@ -120499,7 +120499,7 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4602,
     "thai": "สังขารทั้งหลายมีความเสื่อมสลายไปเป็นธรรมดา",
     "romanization": "sǎŋ-kʰǎan tʰáŋ-lǎaj mii kʰwaam sɯ̀am sà-lǎaj paj pen tʰam-máʔ-daa",
-    "chinese": "诸行皆会衰坏消散，这是自然规律。",
+    "chinese": "“诸行坏灭是自然的，",
     "words": [
       {
         "id": "tok_8726",
@@ -120607,8 +120607,8 @@ export const AJAHN_KAY_ROADMAP_SUBTITLES: SubtitleLine[] = [
     "secondsEnd": 4610,
     "thai": "ท่านทั้งหลายจงยังประโยชน์ตนและประโยชน์ผู้อื่นให้ถึงพร้อมด้วยความไม่ประมาทเถิด",
     "romanization": "tʰâan tʰáŋ-lǎaj coŋ jaŋ prà-jòot ton lɛ́ prà-jòot pʰûu ʔɯ̀ɯn hâj tʰɯ̌ŋ pʰrɔ́ɔm dûaj kʰwaam mâj prà-màat tʰə̀ət",
-    "chinese": "诸位应当以不放逸，令自利与他利皆得圆满。",
-    "dhammaNote": "世尊最后遗教：「诸行皆无常，当以不放逸精进圆满自他之利」——全篇圆满总结",
+    "chinese": "你们应当（为自身的利益与他人的利益）以不放逸而成就。”（佛陀的遗教，摘自巴悠尊者《佛教辞典》2008版词汇表）",
+    "dhammaNote": "世尊遗教：「诸行坏灭是自然的，你们应当（为自身的利益与他人的利益）以不放逸而成就」——全篇圆满总结",
     "words": [
       {
         "id": "tok_8734",
