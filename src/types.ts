@@ -54,7 +54,8 @@ export type ActiveTab =
   | 'keyboard_lab'       // 键盘打卡（Kedmanee 泰语键盘盲打实战）
   | 'registration_checkin' // 免费注册、打卡记录、小助手共学与登录日志
   | 'paragraph_analyzer' // 段落智能解构（纯前端离线朱拉音标解构，脱离外部大模型依赖）
-  | 'course_manager';    // 课件分发与导入导出（深度对接 LR 官方 TSV/Excel/JSON 规范）
+  | 'course_manager'     // 课件分发与导入导出（深度对接 LR 官方 TSV/Excel/JSON 规范）
+  | 'hidden_catalog';    // 隐藏款定向分享专题目录（仅通过专属 URL Hash 访问，不在主目录暴露）
 
 // 注册学员基本信息
 export interface RegisteredStudent {

@@ -7,6 +7,7 @@ import { ThaiKeyboardPractice } from './src/components/ThaiKeyboardPractice';
 import { WordDetailModal } from './src/components/WordDetailModal';
 import { RegistrationCheckinView } from './src/components/RegistrationCheckinView';
 import { DailyThreeHourView } from './src/components/DailyThreeHourView';
+import { HiddenCatalogView } from './src/components/HiddenCatalogView';
 import { AdminSanctuaryModal } from './src/components/AdminSanctuaryModal';
 import { StatementIdentityModal } from './src/components/StatementIdentityModal';
 import { FirstVisitOnboardingModal } from './src/components/FirstVisitOnboardingModal';
@@ -18,11 +19,25 @@ import {
 } from './src/components/SpotlightTourOverlay';
 import { AppFooter } from './src/components/AppFooter';
 import { getAllCuratedLessons, subscribeLessonsUpdate } from './src/data/presetLessonsLibrary';
+import { DEFAULT_HIDDEN_LESSON_SLUG } from './src/data/hiddenCatalogLessons';
 import { SubtitleLine, WordToken, WordStatus, ActiveTab, RegisteredStudent, DhammaLabSolution } from './src/types';
 import { thaiAudio } from './src/utils/thaiAudioSynthesizer';
 import { getOrCreateDeviceFingerprint } from './src/utils/browserFingerprint';
 import { studentStudyService } from './src/services/studentStudyService';
 import { adminAuthService } from './src/services/adminAuthService';
+
+function parseHiddenSlugFromLocation(): string | null {
+  if (typeof window === 'undefined') return null;
+  const pathMatch = (window.location.pathname || '').match(/^\/hidden(?:\/([A-Za-z0-9\-_]+))?\/?$/i);
+  if (pathMatch) {
+    return pathMatch[1] || DEFAULT_HIDDEN_LESSON_SLUG;
+  }
+  const hashMatch = (window.location.hash || '').match(/^#\/hidden(?:\/([A-Za-z0-9\-_]+))?\/?$/i);
+  if (hashMatch) {
+    return hashMatch[1] || DEFAULT_HIDDEN_LESSON_SLUG;
+  }
+  return null;
+}
 
 const ONBOARDING_STORAGE_KEY = 'taixue_onboarding_v1';
 const ACTIVE_LESSON_STORAGE_KEY = 'taixue_active_lesson_id_v1';
@@ -55,9 +70,16 @@ function saveOnboardingPrefs(prefs: OnboardingPrefs): void {
 const App: React.FC = () => {
   const deviceFingerprint = useMemo(() => getOrCreateDeviceFingerprint(), []);
 
-  // 音频优先默认入口：仅在明确指定 #/video 或用户首次选择「视频学习」时进入双视频，否则一律默认音频学习
+  // 音频优先默认入口：若为隐藏款专属链接 (/hidden/:slug 或 #/hidden/:slug) 则进入隐藏目录；否则仅在明确指定 #/video 时进入双视频，默认音频学习
+  const [hiddenSlug, setHiddenSlug] = useState<string>(() => {
+    return parseHiddenSlugFromLocation() || DEFAULT_HIDDEN_LESSON_SLUG;
+  });
+
   const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
     if (typeof window !== 'undefined') {
+      if (parseHiddenSlugFromLocation()) {
+        return 'hidden_catalog';
+      }
       if (window.location.hash === '#/3h' || window.location.hash === '#/daily') {
         return 'daily_three_hour';
       }
@@ -111,8 +133,11 @@ const App: React.FC = () => {
     }
   }, []);
 
-  // 首次访问引导与“明暗”聚光灯 Tour 状态
+  // 首次访问引导与“明暗”聚光灯 Tour 状态（访问隐藏款专属链接时不弹出主站引导弹窗）
   const [showOnboardingModal, setShowOnboardingModal] = useState<boolean>(() => {
+    if (parseHiddenSlugFromLocation()) {
+      return false;
+    }
     const prefs = readOnboardingPrefs();
     return !prefs?.completed;
   });
@@ -178,39 +203,67 @@ const App: React.FC = () => {
     return () => unsubscribe();
   }, []);
 
-  // 同步 URL Hash 路由 (#/video 与 #/audio，兼容旧版 #/mainland) 与浏览器前进后退
-  const navigateToTab = useCallback((tab: ActiveTab) => {
+  // 同步 URL 路由 (/hidden/:slug, #/hidden/:slug, #/video, #/audio, #/3h) 与浏览器前进后退
+  const navigateToTab = useCallback((tab: ActiveTab, nextHiddenSlug?: string) => {
     setActiveTab(tab);
     if (tab === 'mainland_offline' || tab === 'dual_sync_player') {
       setLastMediaTab(tab);
     }
     if (typeof window !== 'undefined') {
-      if (tab === 'daily_three_hour') {
-        if (window.location.hash !== '#/3h') {
-          window.location.hash = '#/3h';
+      if (tab === 'hidden_catalog') {
+        const targetSlug = nextHiddenSlug || hiddenSlug || DEFAULT_HIDDEN_LESSON_SLUG;
+        setHiddenSlug(targetSlug);
+        const targetHash = `#/hidden/${targetSlug}`;
+        if (!window.location.pathname.startsWith('/hidden') && window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
         }
-      } else if (tab === 'dual_sync_player') {
-        if (window.location.hash !== '#/video') {
-          window.location.hash = '#/video';
-        }
-      } else if (tab === 'mainland_offline') {
-        if (
-          window.location.hash === '#/video' ||
-          window.location.hash === '#/mainland' ||
+      } else {
+        const basePath = window.location.pathname.startsWith('/hidden') ? '/' : window.location.pathname;
+        if (tab === 'daily_three_hour') {
+          if (window.location.pathname.startsWith('/hidden')) {
+            window.history.replaceState(null, '', basePath + window.location.search + '#/3h');
+          } else if (window.location.hash !== '#/3h') {
+            window.location.hash = '#/3h';
+          }
+        } else if (tab === 'dual_sync_player') {
+          if (window.location.pathname.startsWith('/hidden')) {
+            window.history.replaceState(null, '', basePath + window.location.search + '#/video');
+          } else if (window.location.hash !== '#/video') {
+            window.location.hash = '#/video';
+          }
+        } else if (tab === 'mainland_offline') {
+          if (
+            window.location.pathname.startsWith('/hidden') ||
+            window.location.hash === '#/video' ||
+            window.location.hash === '#/mainland' ||
+            window.location.hash === '#/3h' ||
+            window.location.hash === '#/daily' ||
+            /^#\/hidden/i.test(window.location.hash)
+          ) {
+            window.history.replaceState(null, '', basePath + window.location.search);
+          }
+        } else if (
+          window.location.pathname.startsWith('/hidden') ||
           window.location.hash === '#/3h' ||
-          window.location.hash === '#/daily'
+          window.location.hash === '#/daily' ||
+          /^#\/hidden/i.test(window.location.hash)
         ) {
-          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          window.history.replaceState(null, '', basePath + window.location.search);
         }
-      } else if (window.location.hash === '#/3h' || window.location.hash === '#/daily') {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, []);
+  }, [hiddenSlug]);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const onRouteChange = () => {
+      const nextHidden = parseHiddenSlugFromLocation();
+      if (nextHidden) {
+        setHiddenSlug(nextHidden);
+        setActiveTab('hidden_catalog');
+        setShowOnboardingModal(false);
+        return;
+      }
       if (window.location.hash === '#/admin') {
         if (adminAuthService.getSession().isAuthenticated) {
           window.history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -228,12 +281,18 @@ const App: React.FC = () => {
         setActiveTab('dual_sync_player');
       } else if (window.location.hash === '#/mainland' || window.location.hash === '#/audio' || window.location.hash === '') {
         setActiveTab((prev) =>
-          prev === 'dual_sync_player' || prev === 'daily_three_hour' ? 'mainland_offline' : prev
+          prev === 'dual_sync_player' || prev === 'daily_three_hour' || prev === 'hidden_catalog'
+            ? 'mainland_offline'
+            : prev
         );
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onRouteChange);
+    window.addEventListener('popstate', onRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', onRouteChange);
+      window.removeEventListener('popstate', onRouteChange);
+    };
   }, []);
 
   // 手动重播或首次启动“明暗”高亮 Tour
@@ -410,24 +469,40 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 w-full max-w-full overflow-x-hidden">
       
-      {/* 顶部极简导航 */}
-      <Navbar
-        activeTab={activeTab}
-        lastMediaTab={lastMediaTab}
-        onTabChange={navigateToTab}
-        currentStudent={currentStudent}
-        isAdminAuthenticated={isAdminAuthenticated}
-        onOpenAdmin={() => setShowAdminModal(true)}
-        onOpenIdentityModal={(m) => {
-          setIdentityModalMode(m || 'set_statement');
-          setShowIdentityModal(true);
-        }}
-        onStartTour={() =>
-          triggerTour(lastMediaTab === 'dual_sync_player' ? 'youtube' : 'mainland')
-        }
-      />
+      {/* 顶部极简导航（访问隐藏款专属目录时不显示主站导航，保持独立定向体验） */}
+      {activeTab !== 'hidden_catalog' && (
+        <Navbar
+          activeTab={activeTab}
+          lastMediaTab={lastMediaTab}
+          onTabChange={navigateToTab}
+          currentStudent={currentStudent}
+          isAdminAuthenticated={isAdminAuthenticated}
+          onOpenAdmin={() => setShowAdminModal(true)}
+          onOpenIdentityModal={(m) => {
+            setIdentityModalMode(m || 'set_statement');
+            setShowIdentityModal(true);
+          }}
+          onStartTour={() =>
+            triggerTour(lastMediaTab === 'dual_sync_player' ? 'youtube' : 'mainland')
+          }
+        />
+      )}
+
+      {/* 隐藏款定向分享课件独立页面 */}
+      {activeTab === 'hidden_catalog' && (
+        <HiddenCatalogView
+          activeSlug={hiddenSlug}
+          onSelectSlug={(slug) => navigateToTab('hidden_catalog', slug)}
+          currentStudent={currentStudent}
+          onStudentChange={setCurrentStudent}
+          onSelectWord={setSelectedWord}
+          onSpeak={handleSpeak}
+          onExitHiddenMode={() => navigateToTab(lastMediaTab)}
+        />
+      )}
 
       {/* 主界面视窗 */}
+      {activeTab !== 'hidden_catalog' && (
       <main className="flex-1 w-full max-w-7xl mx-auto p-2 sm:p-4 lg:p-6 overflow-x-hidden">
 
         {/* 1. 音频学习（优先推荐 · 海内外通用，与视频模式共用同一套课件与字幕） */}
@@ -582,6 +657,7 @@ const App: React.FC = () => {
         )}
 
       </main>
+      )}
 
       {/* 站点通用页脚：小助手二维码常驻展示 (任何页面底部可见) */}
       <AppFooter />

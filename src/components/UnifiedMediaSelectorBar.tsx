@@ -1476,7 +1476,7 @@ export const UnifiedMediaSelectorBar: React.FC<UnifiedMediaSelectorBarProps> = (
                       )}
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                      {filteredUnifiedVideos.slice(0, 60).map((entry) => {
+                      {filteredUnifiedVideos.map((entry) => {
                         if (entry.kind === 'single') {
                           const v = entry.video;
                           const isCn = v.channelRole === 'chinese_jietuoyuan';

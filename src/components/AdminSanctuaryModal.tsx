@@ -28,6 +28,7 @@ import { searchDhammaDiscourses, sniffPageMedia, DhammaSearchResult, DhammaMedia
 import { CourseStudioModal } from './CourseStudioModal';
 import { DhammaExplorerDrawer } from './DhammaExplorerDrawer';
 import { TampermonkeyCopyAction } from './TampermonkeyCopyAction';
+import { HIDDEN_CATALOG_ENTRIES, buildHiddenShareUrl } from '../data/hiddenCatalogLessons';
 
 interface AdminSanctuaryModalProps {
   isOpen: boolean;
@@ -110,6 +111,7 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
 
   // 课件库校准状态
   const [curatedLessons, setCuratedLessons] = useState<CuratedLesson[]>(() => getAllCuratedLessons());
+  const [lessonQuickQuery, setLessonQuickQuery] = useState('');
   const [selectedLessonId, setSelectedLessonId] = useState<string>(() => getAllCuratedLessons()[0]?.id || 'lesson_ajahn_kay_practice_roadmap');
   const [calibratedOffset, setCalibratedOffset] = useState<number>(0.0);
   const [saveCalibrationToast, setSaveCalibrationToast] = useState(false);
@@ -686,18 +688,55 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
 
                   {/* 快捷载入预制模版 */}
                   <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                         <FolderOpen className="w-4 h-4 text-amber-400" />
                         <span>快速挑选已有课件进行二次编辑或调入放映机</span>
                       </h5>
-                      <span className="text-[11px] text-slate-400 tabular-nums">
-                        共 {curatedLessons.length} 篇精校课件
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <div className="relative">
+                          <Search className="w-3 h-3 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                          <input
+                            type="text"
+                            value={lessonQuickQuery}
+                            onChange={(e) => setLessonQuickQuery(e.target.value)}
+                            placeholder="筛选日期、尊者或标题..."
+                            className="w-44 sm:w-52 pl-7 pr-6 py-1 rounded-lg bg-slate-900 border border-slate-700 focus:border-amber-500 text-[11px] text-white placeholder-slate-500 outline-none"
+                          />
+                          {lessonQuickQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setLessonQuickQuery('')}
+                              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                              aria-label="清空课件筛选"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          )}
+                        </div>
+                        <span className="text-[11px] text-slate-400 tabular-nums shrink-0">
+                          共 {curatedLessons.length} 篇精校课件
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
-                      {curatedLessons.slice(0, 8).map((lesson) => (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1">
+                      {curatedLessons
+                        .filter((lesson) => {
+                          const q = lessonQuickQuery.trim().toLowerCase();
+                          if (!q) return true;
+                          return [
+                            lesson.date,
+                            lesson.chineseTitle,
+                            lesson.title,
+                            lesson.speaker,
+                            lesson.source,
+                          ]
+                            .join(' ')
+                            .toLowerCase()
+                            .includes(q);
+                        })
+                        .map((lesson) => (
                         <div
                           key={lesson.id}
                           className="p-3 rounded-xl bg-slate-900 border border-slate-800/80 hover:border-amber-500/50 transition flex flex-col justify-between gap-2 text-xs"
@@ -1807,6 +1846,60 @@ export const AdminSanctuaryModal: React.FC<AdminSanctuaryModalProps> = ({
               {/* TAB 8: 数据管理与操作日志 (仅 ADM) */}
               {isAdmin && activeTab === 'security' && (
                 <div className="space-y-5">
+                  {/* 仅管理员可见：隐藏款专题目录专属链接 */}
+                  <div className="p-4 rounded-xl bg-amber-950/25 border border-amber-500/35 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h5 className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                        <KeyRound className="w-4 h-4 text-amber-400" />
+                        <span>隐藏款定向分享目录（仅 admin 可见）</span>
+                      </h5>
+                      <span className="text-[10px] text-slate-400">未在公开主站显示，仅凭链接进入</span>
+                    </div>
+                    {HIDDEN_CATALOG_ENTRIES.map((h) => {
+                      const fullUrl = buildHiddenShareUrl(h.slug);
+                      return (
+                        <div
+                          key={h.slug}
+                          className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                        >
+                          <div className="min-w-0 space-y-1">
+                            <div className="text-xs font-bold text-white truncate">
+                              {h.lesson.chineseTitle} ({h.lesson.totalSentences}句)
+                            </div>
+                            <div className="text-[11px] font-mono text-amber-300/90 break-all">
+                              {fullUrl}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                navigator.clipboard?.writeText(fullUrl);
+                                setExportNotice(`已复制隐藏款链接：${fullUrl}`);
+                                setTimeout(() => setExportNotice(null), 3000);
+                              }}
+                              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                            >
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>复制链接</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                window.location.hash = h.shareHash;
+                                onClose();
+                              }}
+                              className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>打开预览</span>
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
                   {/* 数据备份与导出卡片 */}
                   <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
                     <h5 className="text-xs font-bold text-white mb-1 flex items-center gap-1.5">
