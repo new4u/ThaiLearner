@@ -2,8 +2,12 @@ import { SOLIDIFIED_AUDIO_CATALOG_2025 } from './solidifiedAudioCatalog2025';
 import { SOLIDIFIED_AUDIO_CATALOG_2026 } from './solidifiedAudioCatalog2026';
 import { SOLIDIFIED_YOUTUBE_CATALOG } from './solidifiedYouTubeCatalog';
 import { CURATED_LESSONS_PRESETS } from './presetLessonsLibrary';
+import { PRODUCTION_SITE_ORIGIN } from './hiddenCatalogLessons';
 import { LuangporPairedItem } from '../services/offlineAudioStorage';
 import { YouTubePairedTalkItem, CuratedLesson } from '../types';
+
+export const THREE_HOUR_SHARE_HASH = '#3xiaoshi';
+export const THREE_HOUR_SHARE_URL = `${PRODUCTION_SITE_ORIGIN}/${THREE_HOUR_SHARE_HASH}`;
 
 export interface DailyPracticeSession {
   id: string;
@@ -15,6 +19,7 @@ export interface DailyPracticeSession {
   sessionSuffix?: 'A' | 'B';
   sequenceNote?: string;     // 如 "第1场" / "第2场"
   isLiveBroadcast?: boolean; // 周六/周日 10:00 实时开示直播
+  isBlankSlot?: boolean;     // 课表中该时段留白（无播放安排）
   lessonId?: string;         // 关联站内常诵/固定课件 ID（无日期限制）
   searchQueryHint: string;   // 若站内未收录，用于外部搜索的关键词
 }
@@ -51,6 +56,259 @@ export interface ResolvedSessionResources {
     youtubeChineseLiveUrl: string;
   };
 }
+
+export const SCHEDULE_2026_12_21_TO_12_27: WeeklyPracticeSchedule = {
+  weekId: '2026-12-21_12-27',
+  title: '日常 3 小时共修 · Zoom 播放课表',
+  weekRangeLabel: '2026.12.21 – 12.27',
+  zoomId: '8337654321',
+  zoomPasscode: '123456',
+  zoomJoinUrl: 'https://zoom.us/j/8337654321',
+  posterImageUrl: '/assets/aistudio/mmexport1797843664694_4affecfc.jpg',
+  days: [
+    {
+      dayIndex: 1984,
+      date: '2026-12-21',
+      dateDisplay: '12月21日',
+      weekdayLabel: '星期一',
+      sessions: [
+        {
+          id: 'd1984_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.09阿姜巴山开示',
+          dateStr: '2026-05-09',
+          talkDateDisplay: '2026.05.09',
+          searchQueryHint: '阿姜巴山 2026.05.09 开示',
+        },
+        {
+          id: 'd1984_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《如何走上中道》——隆波帕默尊者',
+          dateStr: '2013-05-05',
+          talkDateDisplay: '2013/5/5',
+          searchQueryHint: '如何走上中道 2013年5月5日 隆波帕默',
+        },
+        {
+          id: 'd1984_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《切莫依个人好恶删改三藏》——隆波帕默尊者',
+          dateStr: '2025-09-21',
+          talkDateDisplay: '2025年09月21日',
+          searchQueryHint: '切莫依个人好恶删改三藏 2025年9月21日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1985,
+      date: '2026-12-22',
+      dateDisplay: '12月22日',
+      weekdayLabel: '星期二',
+      sessions: [
+        {
+          id: 'd1985_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '2026.05.09阿姜给尊者开示',
+          dateStr: '2026-05-09',
+          talkDateDisplay: '2026.05.09',
+          searchQueryHint: '阿姜给尊者 2026.05.09 开示',
+        },
+        {
+          id: 'd1985_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《修行——为何，如何，有何结果？》——隆波帕默尊者',
+          dateStr: '2013-05-08',
+          talkDateDisplay: '2013/5/8',
+          searchQueryHint: '修行 为何 如何 有何结果 2013年5月8日 隆波帕默',
+        },
+        {
+          id: 'd1985_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《跨越生死的圣财》——隆波帕默尊者',
+          dateStr: '2025-09-27',
+          talkDateDisplay: '2025年09月27日',
+          searchQueryHint: '跨越生死的圣财 2025年9月27日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1986,
+      date: '2026-12-23',
+      dateDisplay: '12月23日',
+      weekdayLabel: '星期三',
+      sessions: [
+        {
+          id: 'd1986_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '精勤地燃烧烦恼---阿姜巴山2023.03.17A',
+          dateStr: '2023-03-17',
+          talkDateDisplay: '2023.03.17A',
+          sessionSuffix: 'A',
+          searchQueryHint: '精勤地燃烧烦恼 阿姜巴山 2023.03.17',
+        },
+        {
+          id: 'd1986_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《如实观照的方法》——隆波帕默尊者',
+          dateStr: '2013-06-30',
+          talkDateDisplay: '2013/6/30',
+          searchQueryHint: '如实观照的方法 2013年6月30日 隆波帕默',
+        },
+        {
+          id: 'd1986_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《什么才是对高僧大德最好的供养》——隆波帕默尊者',
+          dateStr: '2025-09-28',
+          talkDateDisplay: '2025年09月28日',
+          searchQueryHint: '什么才是对高僧大德最好的供养 2025年9月28日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1987,
+      date: '2026-12-24',
+      dateDisplay: '12月24日',
+      weekdayLabel: '星期四',
+      sessions: [
+        {
+          id: 'd1987_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '心提升源于看见实相，而非追求“做对”--阿姜妮2023.03.17 (1)',
+          dateStr: '2023-03-17',
+          talkDateDisplay: '2023.03.17 (1)',
+          searchQueryHint: '心提升源于看见实相 阿姜妮 2023.03.17',
+        },
+        {
+          id: 'd1987_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《修行的两个阶段》——隆波帕默尊者',
+          dateStr: '2013-07-21',
+          talkDateDisplay: '2013/7/21',
+          searchQueryHint: '修行的两个阶段 2013年7月21日 隆波帕默',
+        },
+        {
+          id: 'd1987_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《法是无法通过思维来理解的》——隆波帕默尊者',
+          dateStr: '2025-10-04',
+          talkDateDisplay: '2025年10月04日',
+          searchQueryHint: '法是无法通过思惟来理解的 2025年10月4日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1988,
+      date: '2026-12-25',
+      dateDisplay: '12月25日',
+      weekdayLabel: '星期五',
+      sessions: [
+        {
+          id: 'd1988_0620',
+          timeSlot: '06:20',
+          periodLabel: '早课',
+          rawTitle: '心提升源于看见实相，而非追求“做对”--阿姜妮2023.03.17 (2)',
+          dateStr: '2023-03-17',
+          talkDateDisplay: '2023.03.17 (2)',
+          searchQueryHint: '心提升源于看见实相 阿姜妮 2023.03.17',
+        },
+        {
+          id: 'd1988_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《怎么消业才是正确的》——隆波帕默尊者',
+          dateStr: '2018-01-21',
+          talkDateDisplay: '2018年1月21日A',
+          sessionSuffix: 'A',
+          searchQueryHint: '怎么消业才是正确的 2018年1月21日 隆波帕默',
+        },
+        {
+          id: 'd1988_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《奢摩他与毗钵舍那的修行要点》——隆波帕默尊者',
+          dateStr: '2025-10-05',
+          talkDateDisplay: '2025年10月05日',
+          searchQueryHint: '奢摩他与毗钵舍那的修行要点 2025年10月5日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1989,
+      date: '2026-12-26',
+      dateDisplay: '12月26日',
+      weekdayLabel: '星期六',
+      sessions: [
+        {
+          id: 'd1989_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '《检测自心》——隆波帕默尊者',
+          dateStr: '2022-11-28',
+          talkDateDisplay: '2022/11/28',
+          searchQueryHint: '检测自心 2022年11月28日 隆波帕默',
+        },
+        {
+          id: 'd1989_2000_1',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          sequenceNote: '第1场',
+          rawTitle: '《佛教僧侣在雨安居期间的法谈》——隆波帕默尊者',
+          dateStr: '2025-10-07',
+          talkDateDisplay: '2025年10月07日',
+          searchQueryHint: '佛教僧侣在雨安居期间的法谈 2025年10月7日 隆波帕默',
+        },
+        {
+          id: 'd1989_2000_2',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          sequenceNote: '第2场',
+          rawTitle: '《阿毗达磨的由来》——隆波帕默尊者',
+          dateStr: '2025-10-08',
+          talkDateDisplay: '2025年10月08日',
+          searchQueryHint: '阿毗达磨的由来 2025年10月8日 隆波帕默',
+        },
+      ],
+    },
+    {
+      dayIndex: 1990,
+      date: '2026-12-27',
+      dateDisplay: '12月27日',
+      weekdayLabel: '星期日',
+      sessions: [
+        {
+          id: 'd1990_1000',
+          timeSlot: '10:00',
+          periodLabel: '午前',
+          rawTitle: '本周日 10:00 课表留白（暂无安排）',
+          dateStr: '',
+          talkDateDisplay: '课表留白',
+          isBlankSlot: true,
+          searchQueryHint: '2026年12月27日 星期日 10:00',
+        },
+        {
+          id: 'd1990_2000',
+          timeSlot: '20:00',
+          periodLabel: '晚课',
+          rawTitle: '《佛教徒的职责是学习戒定慧》——隆波帕默尊者',
+          dateStr: '2025-10-11',
+          talkDateDisplay: '2025年10月11日',
+          searchQueryHint: '佛教徒的职责是学习戒定慧 2025年10月11日 隆波帕默',
+        },
+      ],
+    },
+  ],
+};
 
 export const SCHEDULE_2026_12_14_TO_12_20: WeeklyPracticeSchedule = {
   weekId: '2026-12-14_12-20',
@@ -778,7 +1036,7 @@ export const SCHEDULE_2026_11_23_TO_11_29: WeeklyPracticeSchedule = {
   ],
 };
 
-export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = SCHEDULE_2026_12_14_TO_12_20;
+export const CURRENT_THREE_HOUR_SCHEDULE: WeeklyPracticeSchedule = SCHEDULE_2026_12_21_TO_12_27;
 
 export const THREE_HOUR_COMMON_CHANTING_SESSIONS: DailyPracticeSession[] = [
   {
@@ -854,6 +1112,7 @@ export const THREE_HOUR_COMMON_CHANTING_SESSIONS: DailyPracticeSession[] = [
 ];
 
 export const ALL_THREE_HOUR_SCHEDULES: WeeklyPracticeSchedule[] = [
+  SCHEDULE_2026_12_21_TO_12_27,
   SCHEDULE_2026_12_14_TO_12_20,
   SCHEDULE_2026_12_07_TO_12_13,
   SCHEDULE_2026_11_23_TO_11_29,

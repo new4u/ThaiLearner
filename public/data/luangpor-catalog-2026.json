@@ -1,13 +1,198 @@
 {
   "year": "2026",
   "buddhistYear": "2569",
-  "fetchedAt": 1796799707947,
-  "total": 131,
-  "thaiCount": 130,
-  "chineseCount": 94,
+  "fetchedAt": 1797693297036,
+  "total": 140,
+  "thaiCount": 137,
+  "chineseCount": 98,
   "thaiCatalogUrl": "https://www.dhamma.com/download/2569/",
   "chineseCatalogUrl": "https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA",
   "items": [
+    {
+      "id": "lp_2026-12-12",
+      "date": "2026-12-12",
+      "sessionSuffix": "",
+      "thai": null,
+      "chinese": {
+        "id": "cn_2026_D26.96_2026-12-12",
+        "fileCode": "D26.96",
+        "fileName": "D26.96《隆波帕默尊者开示》-2026年12月12日.mp3",
+        "title": "D26.96《隆波帕默尊者开示》-2026年12月12日",
+        "gregorianDate": "2026-12-12",
+        "mp3Url": "https://media.dhamma.cn/e/e2/D26.96%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%8812%E6%97%A5.mp3",
+        "sizeBytes": 25890836,
+        "wikiUrl": "https://www.dhamma.cn/luangpor/D26.96%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%8812%E6%97%A5",
+        "trackType": "chinese_audio",
+        "sourceDomain": "media.dhamma.cn"
+      }
+    },
+    {
+      "id": "lp_2026-12-05",
+      "date": "2026-12-05",
+      "sessionSuffix": "",
+      "matchedLessonId": "lesson_20261205",
+      "thai": null,
+      "chinese": {
+        "id": "cn_2026_D26.95_2026-12-05",
+        "fileCode": "D26.95",
+        "fileName": "D26.95《隆波帕默尊者开示》-2026年12月5日.mp3",
+        "title": "D26.95《隆波帕默尊者开示》-2026年12月5日",
+        "gregorianDate": "2026-12-05",
+        "mp3Url": "https://media.dhamma.cn/e/e2/D26.95%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%885%E6%97%A5.mp3",
+        "sizeBytes": 23391440,
+        "wikiUrl": "https://www.dhamma.cn/luangpor/D26.95%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%885%E6%97%A5",
+        "trackType": "chinese_audio",
+        "sourceDomain": "media.dhamma.cn",
+        "matchedLessonId": "lesson_20261205"
+      }
+    },
+    {
+      "id": "lp_2026-11-26",
+      "date": "2026-11-26",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691126",
+        "fileCode": "691126",
+        "fileName": "691126.mp3",
+        "title": "อย่าติดครูบาอาจารย์ : หลวงปู่ปราโมทย์ ปาโมชฺโช 26 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-26",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691126.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-25",
+      "date": "2026-11-25",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691125",
+        "fileCode": "691125",
+        "fileName": "691125.mp3",
+        "title": "มีสติคอยอ่านใจตัวเอง : หลวงปู่ปราโมทย์ ปาโมชฺโช 25 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-25",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691125.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-23",
+      "date": "2026-11-23",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691123",
+        "fileCode": "691123",
+        "fileName": "691123.mp3",
+        "title": "ไม่สุดโต่งไป 2 ข้าง : หลวงปู่ปราโมทย์ ปาโมชฺโช 23 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-23",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691123.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-22",
+      "date": "2026-11-22",
+      "sessionSuffix": "",
+      "matchedLessonId": "lesson_20261122",
+      "thai": {
+        "id": "th_2569_691122",
+        "fileCode": "691122",
+        "fileName": "691122.mp3",
+        "title": "วิธีให้เกิดจิตตั้งมั่น : หลวงปู่ปราโมทย์ ปาโมชฺโช 22 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-22",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691122.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569",
+        "matchedLessonId": "lesson_20261122"
+      },
+      "chinese": {
+        "id": "cn_2026_D26.94_2026-11-22",
+        "fileCode": "D26.94",
+        "fileName": "D26.94《隆波帕默尊者开示》-2026年11月22日.mp3",
+        "title": "D26.94《隆波帕默尊者开示》-2026年11月22日",
+        "gregorianDate": "2026-11-22",
+        "mp3Url": "https://media.dhamma.cn/1/14/D26.94%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B411%E6%9C%8822%E6%97%A5.mp3",
+        "sizeBytes": 21115338,
+        "wikiUrl": "https://www.dhamma.cn/luangpor/D26.94%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B411%E6%9C%8822%E6%97%A5",
+        "trackType": "chinese_audio",
+        "sourceDomain": "media.dhamma.cn",
+        "matchedLessonId": "lesson_20261122"
+      }
+    },
+    {
+      "id": "lp_2026-11-21",
+      "date": "2026-11-21",
+      "sessionSuffix": "",
+      "matchedLessonId": "lesson_20261121",
+      "thai": {
+        "id": "th_2569_691121",
+        "fileCode": "691121",
+        "fileName": "691121.mp3",
+        "title": "ต่อไปนี้อ่านจิตตนเอง : หลวงปู่ปราโมทย์ ปาโมชฺโช 21 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-21",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691121.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569",
+        "matchedLessonId": "lesson_20261121"
+      },
+      "chinese": {
+        "id": "cn_2026_D26.93_2026-11-21",
+        "fileCode": "D26.93",
+        "fileName": "D26.93《隆波帕默尊者开示》-2026年11月21日.mp3",
+        "title": "D26.93《隆波帕默尊者开示》-2026年11月21日",
+        "gregorianDate": "2026-11-21",
+        "mp3Url": "https://media.dhamma.cn/4/4a/D26.93%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B411%E6%9C%8821%E6%97%A5.mp3",
+        "sizeBytes": 27875758,
+        "wikiUrl": "https://www.dhamma.cn/luangpor/D26.93%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B411%E6%9C%8821%E6%97%A5",
+        "trackType": "chinese_audio",
+        "sourceDomain": "media.dhamma.cn",
+        "matchedLessonId": "lesson_20261121"
+      }
+    },
+    {
+      "id": "lp_2026-11-20",
+      "date": "2026-11-20",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691120",
+        "fileCode": "691120",
+        "fileName": "691120.mp3",
+        "title": "การอ่านใจตัวเองไม่ใช่เรื่องยาก : หลวงปู่ปราโมทย์ ปาโมชฺโช 20 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-20",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691120.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-18",
+      "date": "2026-11-18",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691118",
+        "fileCode": "691118",
+        "fileName": "691118.mp3",
+        "title": "ดูธรรมะเป็นคู่ๆ : หลวงปู่ปราโมทย์ ปาโมชฺโช 18 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-18",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691118.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
     {
       "id": "lp_2026-11-16",
       "date": "2026-11-16",
@@ -3282,5 +3467,5 @@
     }
   ],
   "isSolidified": true,
-  "solidifiedAt": "2026-12-09T07:01:50.141Z"
+  "solidifiedAt": "2026-12-19T15:15:02.386Z"
 }

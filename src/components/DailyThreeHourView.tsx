@@ -11,6 +11,7 @@ import {
   Play,
   Radio,
   Search,
+  Share2,
   Sparkles,
   Square,
   Video,
@@ -21,6 +22,8 @@ import {
   ALL_THREE_HOUR_SCHEDULES,
   CURRENT_THREE_HOUR_SCHEDULE,
   THREE_HOUR_COMMON_CHANTING_SESSIONS,
+  THREE_HOUR_SHARE_HASH,
+  THREE_HOUR_SHARE_URL,
   DailyPracticeSession,
   resolveScheduleSessionResources,
 } from '../data/dailyThreeHourSchedule';
@@ -81,6 +84,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
   const [onlyLinked, setOnlyLinked] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedZoom, setCopiedZoom] = useState<boolean>(false);
+  const [copiedShare, setCopiedShare] = useState<boolean>(false);
   const [showPosterModal, setShowPosterModal] = useState<boolean>(false);
   const [activeInlineMp3, setActiveInlineMp3] = useState<{
     sessionId: string;
@@ -105,6 +109,7 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
     let externalArchive = 0;
     for (const day of enrichedDays) {
       for (const item of day.sessions) {
+        if (item.session.isBlankSlot) continue;
         total += 1;
         if (item.resolved.hasAnySiteContent) {
           linked += 1;
@@ -180,6 +185,16 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
     }
   };
 
+  const handleCopyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(THREE_HOUR_SHARE_URL);
+      setCopiedShare(true);
+      window.setTimeout(() => setCopiedShare(false), 2500);
+    } catch {
+      setCopiedShare(false);
+    }
+  };
+
   const handlePlaySessionAudio = (
     session: DailyPracticeSession,
     trackType: 'thai_audio' | 'chinese_audio',
@@ -212,6 +227,10 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
               <span className="text-slate-600">·</span>
               <span className="font-mono tabular-nums text-slate-400">
                 第 {schedule.days[0]?.dayIndex ?? 1}–{schedule.days[schedule.days.length - 1]?.dayIndex ?? 7} 天
+              </span>
+              <span className="text-slate-600">·</span>
+              <span className="font-mono text-amber-300 bg-amber-500/15 border border-amber-500/35 px-2 py-0.5 rounded-md">
+                {THREE_HOUR_SHARE_HASH}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
@@ -303,6 +322,24 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
                 <ImageIcon className="w-3.5 h-3.5 text-amber-300" />
                 <span>查看课表原图</span>
               </button>
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                className="px-3 py-2 rounded-lg border border-amber-500/45 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
+                title={`复制独立分享链接：${THREE_HOUR_SHARE_URL}`}
+              >
+                {copiedShare ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-300">已复制分享链接</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-3.5 h-3.5 text-amber-300" />
+                    <span>分享 {THREE_HOUR_SHARE_HASH}</span>
+                  </>
+                )}
+              </button>
               {onBackToStudy && (
                 <button
                   type="button"
@@ -312,6 +349,18 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
                   返回学习区
                 </button>
               )}
+            </div>
+
+            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+              <span className="text-slate-400 shrink-0">独立分享链接：</span>
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                className="font-mono text-amber-200/90 hover:text-amber-100 truncate cursor-pointer transition text-right"
+                title="点击复制独立分享链接"
+              >
+                {THREE_HOUR_SHARE_URL}
+              </button>
             </div>
           </div>
         </div>
@@ -402,7 +451,409 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
         </div>
       </section>
 
-      {/* 共修常诵仪轨：邀请天神前导 + 受持五戒 + Wat Pacharoenrat 早晚课与护卫经总集 */}
+      {/* 本周课表一览（默认全周视图下直接呈现完整 7 天课表，点击日期行可快速定位明细） */}
+      {selectedDayDate === 'all' && !searchQuery.trim() && !onlyLinked && enrichedDays.length > 0 && (
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/70 overflow-hidden shadow-lg">
+          <div className="px-4 sm:px-5 py-2.5 bg-slate-950/85 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <CalendarDays className="w-4 h-4 text-amber-400 shrink-0" />
+              <h2 className="text-sm sm:text-base font-bold text-white">
+                本周 7 日课表总览（{schedule.weekRangeLabel}）
+              </h2>
+            </div>
+            <span className="text-xs text-slate-400">
+              点击任意一天可筛选该日详情 · 绿点表示站内可直接点播
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr className="border-b border-slate-800 bg-slate-950/50 text-[11px] font-semibold text-slate-400">
+                  <th className="py-2 px-3 whitespace-nowrap">天数 / 日期</th>
+                  <th className="py-2 px-3 whitespace-nowrap">06:20 早课</th>
+                  <th className="py-2 px-3 whitespace-nowrap">10:00 午前</th>
+                  <th className="py-2 px-3 whitespace-nowrap">20:00 晚课</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70 text-xs">
+                {enrichedDays.map((day) => {
+                  const morning = day.sessions.filter((s) => s.session.timeSlot === '06:20');
+                  const midday = day.sessions.filter((s) => s.session.timeSlot === '10:00');
+                  const evening = day.sessions.filter((s) => s.session.timeSlot === '20:00');
+                  const renderSlotCell = (items: typeof day.sessions) => {
+                    if (items.length === 0) {
+                      return <span className="text-slate-600">—</span>;
+                    }
+                    return (
+                      <div className="space-y-1">
+                        {items.map(({ session, resolved }) => (
+                          <div key={session.id} className="flex items-start gap-1.5 leading-snug">
+                            {session.isBlankSlot ? (
+                              <span className="text-slate-500 italic">（留白）</span>
+                            ) : (
+                              <>
+                                <span
+                                  className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${
+                                    resolved.hasAnySiteContent
+                                      ? 'bg-emerald-400'
+                                      : session.isLiveBroadcast
+                                      ? 'bg-sky-400'
+                                      : 'bg-slate-600'
+                                  }`}
+                                />
+                                <span className="text-slate-200">
+                                  {session.sequenceNote ? `${session.sequenceNote} ` : ''}
+                                  {session.rawTitle.replace(/——隆波帕默尊者$/, '')}
+                                  <span className="ml-1 font-mono text-[11px] text-slate-400">
+                                    {session.talkDateDisplay}
+                                  </span>
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  };
+
+                  return (
+                    <tr
+                      key={day.date}
+                      onClick={() => setSelectedDayDate(day.date)}
+                      className={`cursor-pointer transition-colors hover:bg-slate-800/45 ${
+                        day.isToday ? 'bg-amber-500/10' : ''
+                      }`}
+                    >
+                      <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono tabular-nums font-bold text-amber-300">
+                            第{day.dayIndex}天
+                          </span>
+                          {day.isToday && (
+                            <span className="text-[10px] font-bold text-emerald-300">今日</span>
+                          )}
+                        </div>
+                        <div className="text-[11px] text-slate-400 mt-0.5">
+                          {day.dateDisplay} · {day.weekdayLabel.replace('星期', '周')}
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-3 align-top">{renderSlotCell(morning)}</td>
+                      <td className="py-2.5 px-3 align-top">{renderSlotCell(midday)}</td>
+                      <td className="py-2.5 px-3 align-top">{renderSlotCell(evening)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* 每日课表明细 */}
+      {filteredDays.length === 0 && commonChantingSessions.length === 0 ? (
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-10 text-center space-y-2">
+          <p className="text-sm font-semibold text-slate-200">没有符合当前筛选条件的共修场次</p>
+          <p className="text-xs text-slate-400">可尝试清空关键词或关闭「仅看站内已关联」。</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedDayDate('all');
+              setOnlyLinked(false);
+              setSearchQuery('');
+            }}
+            className="mt-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-amber-300 cursor-pointer transition"
+          >
+            重置筛选
+          </button>
+        </div>
+      ) : filteredDays.length > 0 ? (
+        <div className="space-y-4">
+          {filteredDays.map((day) => (
+            <article
+              key={day.date}
+              className={`rounded-2xl border bg-slate-900/65 overflow-hidden ${
+                day.isToday ? 'border-amber-500/50' : 'border-slate-800'
+              }`}
+            >
+              {/* 每日标题栏 */}
+              <div className="px-4 sm:px-5 py-3 bg-slate-950/75 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono tabular-nums text-xs font-bold text-amber-300">
+                    第 {day.dayIndex} 天
+                  </span>
+                  <span className="text-slate-700">/</span>
+                  <h2 className="text-sm sm:text-base font-bold text-white">
+                    {day.dateDisplay} · {day.weekdayLabel}
+                  </h2>
+                  {day.isToday && (
+                    <span className="text-xs font-bold text-emerald-300">
+                      · 今日共修
+                    </span>
+                  )}
+                </div>
+                <span className="text-xs font-mono tabular-nums text-slate-400">
+                  {day.date}
+                </span>
+              </div>
+
+              {/* 该日各时间段法谈列表 */}
+              <div className="divide-y divide-slate-800/80">
+                {day.sessions.map(({ session, resolved }) => {
+                  const {
+                    matchedLesson,
+                    matchedAudio,
+                    matchedYouTube,
+                    hasAnySiteContent,
+                    externalSearchLinks,
+                  } = resolved;
+                  const cleanKeyword = extractCleanTitle(session.rawTitle);
+                  const archiveCodes = [
+                    matchedAudio?.chinese?.fileCode,
+                    matchedAudio?.thai?.fileCode,
+                  ].filter(Boolean);
+
+                  return (
+                    <div
+                      key={session.id}
+                      className="p-4 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-900/90 transition-colors"
+                    >
+                      {/* 左+中：时间与法谈主体信息 */}
+                      <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
+                        <div className="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0 sm:w-20">
+                          <span className="font-mono tabular-nums text-base sm:text-lg font-extrabold text-amber-300 leading-none">
+                            {session.timeSlot}
+                          </span>
+                          <span className="text-xs text-slate-400">
+                            {session.periodLabel}
+                          </span>
+                        </div>
+
+                        <div className="space-y-1.5 flex-1 min-w-0">
+                          <div className="flex flex-wrap items-baseline gap-2">
+                            {session.sequenceNote && (
+                              <span className="font-mono text-xs font-bold text-amber-400">
+                                {session.sequenceNote}
+                              </span>
+                            )}
+                            <h3 className={`text-sm sm:text-base font-bold leading-snug ${session.isBlankSlot ? 'text-slate-400' : 'text-slate-100'}`}>
+                              {session.rawTitle}
+                            </h3>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                            {!session.isBlankSlot && (
+                              <span>
+                                开示日期：
+                                <span className="font-mono tabular-nums text-slate-300">
+                                  {session.talkDateDisplay}
+                                </span>
+                              </span>
+                            )}
+
+                            {session.isBlankSlot ? (
+                              <span className="text-slate-500">
+                                本期原课表该时段留白，无播放法谈安排
+                              </span>
+                            ) : hasAnySiteContent ? (
+                              <>
+                                <span className="text-emerald-300 font-medium">
+                                  站内已关联
+                                  {archiveCodes.length > 0 && (
+                                    <span className="font-mono text-slate-300 ml-1">
+                                      ({archiveCodes.join(' / ')})
+                                    </span>
+                                  )}
+                                </span>
+                                {matchedYouTube?.thaiCaptionStatus === 'manual' && (
+                                  <span className="text-amber-300 font-medium">
+                                    YouTube 含官方泰文字幕
+                                  </span>
+                                )}
+                                {matchedLesson && (
+                                  <span className="text-sky-300 font-medium">
+                                    已配逐词精读课件
+                                  </span>
+                                )}
+                              </>
+                            ) : session.isLiveBroadcast ? (
+                              <span className="text-sky-300 font-medium">
+                                周末实时开示直播时段
+                              </span>
+                            ) : (
+                              <span className="text-slate-400">
+                                站内暂未收录 · 请按右侧提示自寻
+                              </span>
+                            )}
+                          </div>
+
+                          {matchedAudio?.chinese?.title && (
+                            <p className="text-xs text-slate-400 truncate">
+                              站内档案名：{matchedAudio.chinese.title}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* 右侧：直接播放操作区 OR 未收录外搜提示区 */}
+                      <div className="lg:w-[400px] xl:w-[440px] shrink-0">
+                        {session.isBlankSlot ? (
+                          <div className="rounded-xl border border-slate-800/80 bg-slate-950/50 px-3 py-2 text-xs text-slate-500 lg:text-right">
+                            该时段暂无共修播放安排
+                          </div>
+                        ) : hasAnySiteContent ? (
+                          <div className="flex flex-wrap items-center lg:justify-end gap-2">
+                            {matchedLesson && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenCuratedLesson(matchedLesson.id)}
+                                className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
+                              >
+                                <BookOpen className="w-3.5 h-3.5" />
+                                <span>进入逐词课件</span>
+                              </button>
+                            )}
+
+                            {matchedAudio?.chinese?.mp3Url && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handlePlaySessionAudio(
+                                    session,
+                                    'chinese_audio',
+                                    matchedAudio.chinese!.mp3Url,
+                                    matchedAudio.chinese!.title ||
+                                      matchedAudio.chinese!.fileName ||
+                                      session.rawTitle,
+                                    matchedAudio.chinese!.fileCode
+                                  )
+                                }
+                                className="px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
+                              >
+                                <Headphones className="w-3.5 h-3.5" />
+                                <span>听中文同传</span>
+                              </button>
+                            )}
+
+                            {matchedAudio?.thai?.mp3Url && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handlePlaySessionAudio(
+                                    session,
+                                    'thai_audio',
+                                    matchedAudio.thai!.mp3Url,
+                                    matchedAudio.thai!.title ||
+                                      matchedAudio.thai!.fileName ||
+                                      session.rawTitle,
+                                    matchedAudio.thai!.fileCode
+                                  )
+                                }
+                                className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
+                              >
+                                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                                <span>听泰语原声</span>
+                              </button>
+                            )}
+
+                            {matchedYouTube?.thai?.url && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onOpenVideoPair({
+                                    thaiVideoUrl: matchedYouTube.thai!.url,
+                                    chineseVideoUrl: matchedYouTube.chinese?.url,
+                                    title: session.rawTitle,
+                                  })
+                                }
+                                className="px-3 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
+                              >
+                                <Video className="w-3.5 h-3.5" />
+                                <span>
+                                  {matchedYouTube.thaiCaptionStatus === 'manual'
+                                    ? '看双语视频 · 官方字幕'
+                                    : '看泰语视频'}
+                                </span>
+                              </button>
+                            )}
+                          </div>
+                        ) : session.isLiveBroadcast ? (
+                          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-2">
+                            <div className="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+                              <Radio className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                              <span>
+                                周末实时直播档，请在开播时间进入上方 Zoom 房间，或前往官方频道跟听直播：
+                              </span>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <a
+                                href={externalSearchLinks.youtubeChineseLiveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
+                              >
+                                <span>解脱园中文直播</span>
+                                <ExternalLink className="w-3 h-3 text-slate-400" />
+                              </a>
+                              <a
+                                href={externalSearchLinks.youtubeThaiLiveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
+                              >
+                                <span>泰语官方直播</span>
+                                <ExternalLink className="w-3 h-3 text-slate-400" />
+                              </a>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-2">
+                            <p className="text-xs text-slate-300 leading-relaxed">
+                              本站暂未收录此 {session.dateStr.slice(0, 4)} 年往期归档，可按篇名「
+                              <span className="text-amber-200 font-medium">{cleanKeyword}</span>
+                              」与日期前往下列官方库自行查找收听：
+                            </p>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <a
+                                href={externalSearchLinks.dhammaCnSearchUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
+                              >
+                                <span>搜 dhamma.cn</span>
+                                <ExternalLink className="w-3 h-3 text-slate-400" />
+                              </a>
+                              <a
+                                href={externalSearchLinks.dhammaComArchiveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
+                              >
+                                <span>dhamma.com 历年库</span>
+                                <ExternalLink className="w-3 h-3 text-slate-400" />
+                              </a>
+                              <a
+                                href={externalSearchLinks.youtubeChineseSearchUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
+                              >
+                                <span>搜解脱园 YouTube</span>
+                                <ExternalLink className="w-3 h-3 text-slate-400" />
+                              </a>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : null}
+
+      {/* 共修常诵仪轨（放于课表下方）：邀请天神前导 + 受持五戒 + Wat Pacharoenrat 早晚课与护卫经总集 */}
       {commonChantingSessions.length > 0 && (
         <article className="rounded-2xl border border-amber-500/35 bg-slate-900/70 overflow-hidden shadow-lg">
           <div className="px-4 sm:px-5 py-3 bg-slate-950/80 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
@@ -631,300 +1082,6 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
           </div>
         </article>
       )}
-
-      {/* 每日课表明细 */}
-      {filteredDays.length === 0 && commonChantingSessions.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-10 text-center space-y-2">
-          <p className="text-sm font-semibold text-slate-200">没有符合当前筛选条件的共修场次</p>
-          <p className="text-xs text-slate-400">可尝试清空关键词或关闭「仅看站内已关联」。</p>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedDayDate('all');
-              setOnlyLinked(false);
-              setSearchQuery('');
-            }}
-            className="mt-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-amber-300 cursor-pointer transition"
-          >
-            重置筛选
-          </button>
-        </div>
-      ) : filteredDays.length > 0 ? (
-        <div className="space-y-4">
-          {filteredDays.map((day) => (
-            <article
-              key={day.date}
-              className={`rounded-2xl border bg-slate-900/65 overflow-hidden ${
-                day.isToday ? 'border-amber-500/50' : 'border-slate-800'
-              }`}
-            >
-              {/* 每日标题栏 */}
-              <div className="px-4 sm:px-5 py-3 bg-slate-950/75 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono tabular-nums text-xs font-bold text-amber-300">
-                    第 {day.dayIndex} 天
-                  </span>
-                  <span className="text-slate-700">/</span>
-                  <h2 className="text-sm sm:text-base font-bold text-white">
-                    {day.dateDisplay} · {day.weekdayLabel}
-                  </h2>
-                  {day.isToday && (
-                    <span className="text-xs font-bold text-emerald-300">
-                      · 今日共修
-                    </span>
-                  )}
-                </div>
-                <span className="text-xs font-mono tabular-nums text-slate-400">
-                  {day.date}
-                </span>
-              </div>
-
-              {/* 该日各时间段法谈列表 */}
-              <div className="divide-y divide-slate-800/80">
-                {day.sessions.map(({ session, resolved }) => {
-                  const {
-                    matchedLesson,
-                    matchedAudio,
-                    matchedYouTube,
-                    hasAnySiteContent,
-                    externalSearchLinks,
-                  } = resolved;
-                  const cleanKeyword = extractCleanTitle(session.rawTitle);
-                  const archiveCodes = [
-                    matchedAudio?.chinese?.fileCode,
-                    matchedAudio?.thai?.fileCode,
-                  ].filter(Boolean);
-
-                  return (
-                    <div
-                      key={session.id}
-                      className="p-4 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-900/90 transition-colors"
-                    >
-                      {/* 左+中：时间与法谈主体信息 */}
-                      <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
-                        <div className="flex sm:flex-col items-baseline sm:items-start gap-2 sm:gap-0.5 shrink-0 sm:w-20">
-                          <span className="font-mono tabular-nums text-base sm:text-lg font-extrabold text-amber-300 leading-none">
-                            {session.timeSlot}
-                          </span>
-                          <span className="text-xs text-slate-400">
-                            {session.periodLabel}
-                          </span>
-                        </div>
-
-                        <div className="space-y-1.5 flex-1 min-w-0">
-                          <div className="flex flex-wrap items-baseline gap-2">
-                            {session.sequenceNote && (
-                              <span className="font-mono text-xs font-bold text-amber-400">
-                                {session.sequenceNote}
-                              </span>
-                            )}
-                            <h3 className="text-sm sm:text-base font-bold text-slate-100 leading-snug">
-                              {session.rawTitle}
-                            </h3>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                            <span>
-                              开示日期：
-                              <span className="font-mono tabular-nums text-slate-300">
-                                {session.talkDateDisplay}
-                              </span>
-                            </span>
-
-                            {hasAnySiteContent ? (
-                              <>
-                                <span className="text-emerald-300 font-medium">
-                                  站内已关联
-                                  {archiveCodes.length > 0 && (
-                                    <span className="font-mono text-slate-300 ml-1">
-                                      ({archiveCodes.join(' / ')})
-                                    </span>
-                                  )}
-                                </span>
-                                {matchedYouTube?.thaiCaptionStatus === 'manual' && (
-                                  <span className="text-amber-300 font-medium">
-                                    YouTube 含官方泰文字幕
-                                  </span>
-                                )}
-                                {matchedLesson && (
-                                  <span className="text-sky-300 font-medium">
-                                    已配逐词精读课件
-                                  </span>
-                                )}
-                              </>
-                            ) : session.isLiveBroadcast ? (
-                              <span className="text-sky-300 font-medium">
-                                周末实时开示直播时段
-                              </span>
-                            ) : (
-                              <span className="text-slate-400">
-                                站内暂未收录 · 请按右侧提示自寻
-                              </span>
-                            )}
-                          </div>
-
-                          {matchedAudio?.chinese?.title && (
-                            <p className="text-xs text-slate-400 truncate">
-                              站内档案名：{matchedAudio.chinese.title}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* 右侧：直接播放操作区 OR 未收录外搜提示区 */}
-                      <div className="lg:w-[400px] xl:w-[440px] shrink-0">
-                        {hasAnySiteContent ? (
-                          <div className="flex flex-wrap items-center lg:justify-end gap-2">
-                            {matchedLesson && (
-                              <button
-                                type="button"
-                                onClick={() => onOpenCuratedLesson(matchedLesson.id)}
-                                className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition"
-                              >
-                                <BookOpen className="w-3.5 h-3.5" />
-                                <span>进入逐词课件</span>
-                              </button>
-                            )}
-
-                            {matchedAudio?.chinese?.mp3Url && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handlePlaySessionAudio(
-                                    session,
-                                    'chinese_audio',
-                                    matchedAudio.chinese!.mp3Url,
-                                    matchedAudio.chinese!.title ||
-                                      matchedAudio.chinese!.fileName ||
-                                      session.rawTitle,
-                                    matchedAudio.chinese!.fileCode
-                                  )
-                                }
-                                className="px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
-                              >
-                                <Headphones className="w-3.5 h-3.5" />
-                                <span>听中文同传</span>
-                              </button>
-                            )}
-
-                            {matchedAudio?.thai?.mp3Url && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handlePlaySessionAudio(
-                                    session,
-                                    'thai_audio',
-                                    matchedAudio.thai!.mp3Url,
-                                    matchedAudio.thai!.title ||
-                                      matchedAudio.thai!.fileName ||
-                                      session.rawTitle,
-                                    matchedAudio.thai!.fileCode
-                                  )
-                                }
-                                className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-slate-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
-                              >
-                                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                                <span>听泰语原声</span>
-                              </button>
-                            )}
-
-                            {matchedYouTube?.thai?.url && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onOpenVideoPair({
-                                    thaiVideoUrl: matchedYouTube.thai!.url,
-                                    chineseVideoUrl: matchedYouTube.chinese?.url,
-                                    title: session.rawTitle,
-                                  })
-                                }
-                                className="px-3 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
-                              >
-                                <Video className="w-3.5 h-3.5" />
-                                <span>
-                                  {matchedYouTube.thaiCaptionStatus === 'manual'
-                                    ? '看双语视频 · 官方字幕'
-                                    : '看泰语视频'}
-                                </span>
-                              </button>
-                            )}
-                          </div>
-                        ) : session.isLiveBroadcast ? (
-                          <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-2">
-                            <div className="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
-                              <Radio className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
-                              <span>
-                                周末实时直播档，请在开播时间进入上方 Zoom 房间，或前往官方频道跟听直播：
-                              </span>
-                            </div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <a
-                                href={externalSearchLinks.youtubeChineseLiveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
-                              >
-                                <span>解脱园中文直播</span>
-                                <ExternalLink className="w-3 h-3 text-slate-400" />
-                              </a>
-                              <a
-                                href={externalSearchLinks.youtubeThaiLiveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
-                              >
-                                <span>泰语官方直播</span>
-                                <ExternalLink className="w-3 h-3 text-slate-400" />
-                              </a>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3 space-y-2">
-                            <p className="text-xs text-slate-300 leading-relaxed">
-                              本站暂未收录此 {session.dateStr.slice(0, 4)} 年往期归档，可按篇名「
-                              <span className="text-amber-200 font-medium">{cleanKeyword}</span>
-                              」与日期前往下列官方库自行查找收听：
-                            </p>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <a
-                                href={externalSearchLinks.dhammaCnSearchUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
-                              >
-                                <span>搜 dhamma.cn</span>
-                                <ExternalLink className="w-3 h-3 text-slate-400" />
-                              </a>
-                              <a
-                                href={externalSearchLinks.dhammaComArchiveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
-                              >
-                                <span>dhamma.com 历年库</span>
-                                <ExternalLink className="w-3 h-3 text-slate-400" />
-                              </a>
-                              <a
-                                href={externalSearchLinks.youtubeChineseSearchUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1 transition"
-                              >
-                                <span>搜解脱园 YouTube</span>
-                                <ExternalLink className="w-3 h-3 text-slate-400" />
-                              </a>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : null}
 
       {/* 原图课表查看弹窗 */}
       {showPosterModal && (

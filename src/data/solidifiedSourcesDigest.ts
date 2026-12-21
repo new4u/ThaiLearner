@@ -1,19 +1,19 @@
 // 固化全网官网来源站点最新更新巡检摘要
-// 固化时间: 2026-12-11T12:00:00.000Z
+// 固化时间: 2026-12-19T15:15:02.386Z
 import { SourcesDigestResponse } from '../types';
 
 export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
-  "checkedAt": "2026-12-11T12:00:00.000Z",
+  "checkedAt": "2026-12-19T15:15:02.384Z",
   "items": [
     {
       "id": "youtube_th",
       "name": "泰文官方频道",
       "domain": "youtube.com/@luangpupramote",
       "url": "https://www.youtube.com/@luangpupramote/videos",
-      "latestDate": "2026-12-05",
+      "latestDate": "2026-12-19",
       "statusLabel": "持续更新中",
-      "latestHeadline": "最新上传：เรียนรู้กายใจของเราเอง :: พระอาจารย์สมชาย กิตฺติญาโณ (2026-06-18 开示)；另有 12-12 直播待播",
-      "latestUrl": "https://www.youtube.com/watch?v=IqT3ccZ8fyQ",
+      "latestHeadline": "近期上传：Begin with what you are able to do :: Luangpu Pramote Pamojjo 8 Feb 2026｜直播归档至 2026-12-19",
+      "latestUrl": "https://www.youtube.com/watch?v=4GQkbO_XYOQ",
       "hasNewSincePrevSync": true
     },
     {
@@ -21,10 +21,10 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "name": "解脱园 YouTube",
       "domain": "youtube.com/@JieTuoYuan",
       "url": "https://www.youtube.com/@JieTuoYuan/videos",
-      "latestDate": "2026-12-12",
-      "statusLabel": "持续更新 + 12/12待播",
-      "latestHeadline": "今日补齐 2026-10-27 隆波开示中文同传（已与泰文原版 -u6K6NN53lI 配对）；12-05 正式版上线及 12-12 直播预告",
-      "latestUrl": "https://www.youtube.com/watch?v=nbELOEJt6Ag",
+      "latestDate": "2026-12-19",
+      "statusLabel": "持续更新中",
+      "latestHeadline": "[LIVE] 2026年12月19日 隆波帕默尊者 網路直播（中文同聲翻譯)",
+      "latestUrl": "https://www.youtube.com/watch?v=gJseHtemqzw",
       "hasNewSincePrevSync": true
     },
     {
@@ -32,10 +32,10 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "name": "甘露雨",
       "domain": "ganluyu.net",
       "url": "https://www.ganluyu.net/",
-      "latestDate": "2026-12-10",
+      "latestDate": "2026-12-19",
       "statusLabel": "12月持续更新",
-      "latestHeadline": "最新：善知识让修行更有力量 (2026-12-10)、精进始于一颗勇敢的心 (12-09)（附 12月6日同传音频）",
-      "latestUrl": "https://www.ganluyu.net/%e5%96%84%e7%9f%a5%e8%af%86%e8%ae%a9%e4%bf%ae%e8%a1%8c%e6%9b%b4%e6%9c%89%e5%8a%9b%e9%87%8f/",
+      "latestHeadline": "心无力时，先让它休息（含 12月6日阿姜巴山讲法双语录音）",
+      "latestUrl": "https://www.ganluyu.net/%e5%bf%83%e6%97%a0%e5%8a%9b%e6%97%b6%ef%bc%8c%e5%85%88%e8%ae%a9%e5%ae%83%e4%bc%91%e6%81%af/",
       "latestAudioUrl": "https://www.ganluyu.net/wp-content/uploads/2026/11/12.6.mp3",
       "latestAudioTitle": "12月6日 阿姜巴山讲法（普通话同传）",
       "hasNewSincePrevSync": true
@@ -45,22 +45,22 @@ export const SOLIDIFIED_SOURCES_DIGEST: SourcesDigestResponse = {
       "name": "dhamma.com 官网",
       "domain": "dhamma.com",
       "url": "https://www.dhamma.com/download/2569/",
-      "latestDate": "2026-11-22",
-      "statusLabel": "暂无新隆波归档",
-      "latestHeadline": "音频归档止于 2026-11-16 (691116.mp3)；文字实录最新为 2026-11-22《วิธีให้เกิดจิตตั้งมั่น》",
+      "latestDate": "2026-12-12",
+      "statusLabel": "实录至 12-12 · 音频至 11-26",
+      "latestHeadline": "音频归档至 2026-11-26 (691126.mp3)；文字实录最新为 2026-12-12《ทำเหตุที่ดี ละเหตุที่ชั่ว》",
       "latestUrl": "https://www.dhamma.com/download/2569/",
-      "hasNewSincePrevSync": false
+      "hasNewSincePrevSync": true
     },
     {
       "id": "fazang",
       "name": "法藏维基",
       "domain": "dhamma.cn",
       "url": "https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA",
-      "latestDate": "2026-12-10",
-      "statusLabel": "目录止于 D26.92",
-      "latestHeadline": "2026年度开示止于 D26.92 (2026-11-15)；词条近期修订至 2026-12-10",
+      "latestDate": "2026-12-14",
+      "statusLabel": "目录至 D26.96",
+      "latestHeadline": "2026年度开示已更新至 D26.96 (2026-12-12)；最近词条修订 2026-12-14（D26.95《隆波帕默尊者开示》-2026年12月5日）",
       "latestUrl": "https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA",
-      "hasNewSincePrevSync": false
+      "hasNewSincePrevSync": true
     },
     {
       "id": "jietuoyuan",

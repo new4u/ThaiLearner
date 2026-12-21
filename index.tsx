@@ -39,6 +39,21 @@ function parseHiddenSlugFromLocation(): string | null {
   return null;
 }
 
+function isThreeHourRouteLocation(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = (window.location.pathname || '').toLowerCase();
+  const hash = (window.location.hash || '').toLowerCase();
+  return (
+    /^\/3xiaoshi\/?$/.test(path) ||
+    hash === '#3xiaoshi' ||
+    hash === '#/3xiaoshi' ||
+    hash === '#3h' ||
+    hash === '#/3h' ||
+    hash === '#daily' ||
+    hash === '#/daily'
+  );
+}
+
 const ONBOARDING_STORAGE_KEY = 'taixue_onboarding_v1';
 const ACTIVE_LESSON_STORAGE_KEY = 'taixue_active_lesson_id_v1';
 
@@ -80,7 +95,7 @@ const App: React.FC = () => {
       if (parseHiddenSlugFromLocation()) {
         return 'hidden_catalog';
       }
-      if (window.location.hash === '#/3h' || window.location.hash === '#/daily') {
+      if (isThreeHourRouteLocation()) {
         return 'daily_three_hour';
       }
       if (window.location.hash === '#/video') {
@@ -133,9 +148,9 @@ const App: React.FC = () => {
     }
   }, []);
 
-  // 首次访问引导与“明暗”聚光灯 Tour 状态（访问隐藏款专属链接时不弹出主站引导弹窗）
+  // 首次访问引导与“明暗”聚光灯 Tour 状态（直接通过隐藏款或 #3xiaoshi 独立分享链接访问时不弹出主站引导弹窗）
   const [showOnboardingModal, setShowOnboardingModal] = useState<boolean>(() => {
-    if (parseHiddenSlugFromLocation()) {
+    if (parseHiddenSlugFromLocation() || isThreeHourRouteLocation()) {
       return false;
     }
     const prefs = readOnboardingPrefs();
@@ -203,7 +218,7 @@ const App: React.FC = () => {
     return () => unsubscribe();
   }, []);
 
-  // 同步 URL 路由 (/hidden/:slug, #/hidden/:slug, #/video, #/audio, #/3h) 与浏览器前进后退
+  // 同步 URL 路由 (/hidden/:slug, #3xiaoshi, #/video, #/audio) 与浏览器前进后退
   const navigateToTab = useCallback((tab: ActiveTab, nextHiddenSlug?: string) => {
     setActiveTab(tab);
     if (tab === 'mainland_offline' || tab === 'dual_sync_player') {
@@ -218,34 +233,35 @@ const App: React.FC = () => {
           window.location.hash = targetHash;
         }
       } else {
-        const basePath = window.location.pathname.startsWith('/hidden') ? '/' : window.location.pathname;
+        const hasSpecialPath =
+          window.location.pathname.startsWith('/hidden') ||
+          /^\/3xiaoshi\/?$/i.test(window.location.pathname);
+        const basePath = hasSpecialPath ? '/' : window.location.pathname;
         if (tab === 'daily_three_hour') {
-          if (window.location.pathname.startsWith('/hidden')) {
-            window.history.replaceState(null, '', basePath + window.location.search + '#/3h');
-          } else if (window.location.hash !== '#/3h') {
-            window.location.hash = '#/3h';
+          if (hasSpecialPath) {
+            window.history.replaceState(null, '', basePath + window.location.search + '#3xiaoshi');
+          } else if (window.location.hash !== '#3xiaoshi') {
+            window.location.hash = '#3xiaoshi';
           }
         } else if (tab === 'dual_sync_player') {
-          if (window.location.pathname.startsWith('/hidden')) {
+          if (hasSpecialPath) {
             window.history.replaceState(null, '', basePath + window.location.search + '#/video');
           } else if (window.location.hash !== '#/video') {
             window.location.hash = '#/video';
           }
         } else if (tab === 'mainland_offline') {
           if (
-            window.location.pathname.startsWith('/hidden') ||
+            hasSpecialPath ||
             window.location.hash === '#/video' ||
             window.location.hash === '#/mainland' ||
-            window.location.hash === '#/3h' ||
-            window.location.hash === '#/daily' ||
+            isThreeHourRouteLocation() ||
             /^#\/hidden/i.test(window.location.hash)
           ) {
             window.history.replaceState(null, '', basePath + window.location.search);
           }
         } else if (
-          window.location.pathname.startsWith('/hidden') ||
-          window.location.hash === '#/3h' ||
-          window.location.hash === '#/daily' ||
+          hasSpecialPath ||
+          isThreeHourRouteLocation() ||
           /^#\/hidden/i.test(window.location.hash)
         ) {
           window.history.replaceState(null, '', basePath + window.location.search);
@@ -275,8 +291,9 @@ const App: React.FC = () => {
         }
         return;
       }
-      if (window.location.hash === '#/3h' || window.location.hash === '#/daily') {
+      if (isThreeHourRouteLocation()) {
         setActiveTab('daily_three_hour');
+        setShowOnboardingModal(false);
       } else if (window.location.hash === '#/video') {
         setActiveTab('dual_sync_player');
       } else if (window.location.hash === '#/mainland' || window.location.hash === '#/audio' || window.location.hash === '') {
@@ -294,6 +311,15 @@ const App: React.FC = () => {
       window.removeEventListener('popstate', onRouteChange);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (activeTab === 'daily_three_hour') {
+      document.title = '日常 3 小时共修课表 (#3xiaoshi) · 泰学';
+    } else if (activeTab !== 'hidden_catalog') {
+      document.title = '泰学';
+    }
+  }, [activeTab]);
 
   // 手动重播或首次启动“明暗”高亮 Tour
   const triggerTour = useCallback(

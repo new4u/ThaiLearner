@@ -98,6 +98,7 @@ export async function solidifyCatalogs(existingData?: {
   if (ytCatalog && ytCatalog.items && ytCatalog.items.length > 0) {
     const existingYtJsonPath = path.join(publicDataDir, 'luangpor-youtube-catalog.json');
     let mergedItems = [...ytCatalog.items];
+    let mergedTeacherVideos = [...(ytCatalog.recentTeacherVideos || [])];
     try {
       if (fs.existsSync(existingYtJsonPath)) {
         const prevYt = JSON.parse(fs.readFileSync(existingYtJsonPath, 'utf-8'));
@@ -126,12 +127,21 @@ export async function solidifyCatalogs(existingData?: {
             cur.chineseCandidates = chineseCandidates;
             if (!cur.thai && oldItem.thai) cur.thai = oldItem.thai;
             if (!cur.chinese && oldItem.chinese) cur.chinese = oldItem.chinese;
+            if (!cur.matchedLessonId && oldItem.matchedLessonId) cur.matchedLessonId = oldItem.matchedLessonId;
             if (cur.thaiCaptionStatus === 'client_check_needed' && oldItem.thaiCaptionStatus === 'manual') {
               cur.thaiCaptionStatus = 'manual';
             }
           }
         }
         mergedItems = [...byDate.values()].sort((a, b) => b.date.localeCompare(a.date));
+
+        const seenTeacherIds = new Set(mergedTeacherVideos.map((v: any) => v.videoId));
+        for (const oldTv of prevYt?.recentTeacherVideos || []) {
+          if (oldTv?.videoId && !seenTeacherIds.has(oldTv.videoId)) {
+            mergedTeacherVideos.push(oldTv);
+            seenTeacherIds.add(oldTv.videoId);
+          }
+        }
       }
     } catch (mergeErr) {
       console.warn('[Solidify] 合并历史 YouTube 目录时忽略异常:', mergeErr);
@@ -144,6 +154,7 @@ export async function solidifyCatalogs(existingData?: {
       thaiCount: mergedItems.reduce((acc: number, i: any) => acc + (i.thaiCandidates?.length || (i.thai ? 1 : 0)), 0),
       chineseCount: mergedItems.reduce((acc: number, i: any) => acc + (i.chineseCandidates?.length || (i.chinese ? 1 : 0)), 0),
       items: mergedItems,
+      recentTeacherVideos: mergedTeacherVideos,
       isSolidified: true,
       solidifiedAt: nowIso,
     };

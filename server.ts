@@ -1159,6 +1159,7 @@ async function createAppServer() {
         dhammaComPostsRes,
         satipatthanaRes,
         ytRes,
+        audio2026Res,
       ] = await Promise.allSettled([
         fetch('https://www.ganluyu.net/wp-json/wp/v2/posts?per_page=5', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
         fetch('https://www.ganluyu.net/wp-json/wp/v2/posts?slug=12-6', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
@@ -1167,12 +1168,18 @@ async function createAppServer() {
         fetch('https://www.dhamma.com/wp-json/wp/v2/posts?categories=723&per_page=3', { signal: AbortSignal.timeout(7000) }).then((r) => r.ok ? r.json() : null),
         fetch('https://www.satipatthana.life/.netlify/functions/dhamma-cache', { signal: AbortSignal.timeout(5000) }).then((r) => r.ok ? r.json() : null),
         fetch(`http://127.0.0.1:${PORT}/api/luangpor-youtube-catalog${forceRefresh ? '?refresh=1' : ''}`, { signal: AbortSignal.timeout(12000) }).then((r) => r.ok ? r.json() : null),
+        fetch(`http://127.0.0.1:${PORT}/api/luangpor-catalog?year=2026${forceRefresh ? '&refresh=1' : ''}`, { signal: AbortSignal.timeout(12000) }).then((r) => r.ok ? r.json() : null),
       ]);
 
       const ytData: any = ytRes.status === 'fulfilled' ? ytRes.value : null;
       const latestYt = ytData?.items?.[0];
       const latestThaiTeacherYt = (ytData?.recentTeacherVideos || []).find((v: any) => v.channelRole === 'thai_temple');
       const upcomingYt = ytData?.upcomingStreams?.[0];
+
+      const audio2026Data: any = audio2026Res.status === 'fulfilled' ? audio2026Res.value : null;
+      const audio2026Items: any[] = Array.isArray(audio2026Data?.items) ? audio2026Data.items : [];
+      const latestThaiAudioItem = audio2026Items.find((i: any) => i?.thai?.fileCode);
+      const latestCnAudioItem = audio2026Items.find((i: any) => i?.chinese?.fileCode);
 
       const ganluyuPosts: any[] = ganluyuPostsRes.status === 'fulfilled' && Array.isArray(ganluyuPostsRes.value) ? ganluyuPostsRes.value : [];
       const ganluyuLatest = ganluyuPosts[0];
@@ -1185,6 +1192,16 @@ async function createAppServer() {
       const dhammaCnRc: any[] = dhammaCnRcRes.status === 'fulfilled' ? (dhammaCnRcRes.value?.query?.recentchanges || []) : [];
       const dhammaComPosts: any[] = dhammaComPostsRes.status === 'fulfilled' && Array.isArray(dhammaComPostsRes.value) ? dhammaComPostsRes.value : [];
       const satipatthanaJson: any = satipatthanaRes.status === 'fulfilled' ? satipatthanaRes.value : null;
+
+      const latestDhammaPostDate = dhammaComPosts[0]?.date ? String(dhammaComPosts[0].date).slice(0, 10) : '2026-12-12';
+      const latestDhammaPostTitle = decodeHtmlEntities(dhammaComPosts[0]?.title?.rendered || 'ทำเหตุที่ดี ละเหตุที่ชั่ว');
+      const latestThMp3Date = latestThaiAudioItem?.date || '2026-11-26';
+      const latestThMp3Name = latestThaiAudioItem?.thai?.fileName || '691126.mp3';
+      const latestCnCode = latestCnAudioItem?.chinese?.fileCode || 'D26.96';
+      const latestCnDate = latestCnAudioItem?.date || '2026-12-12';
+      const latestCnWikiDate = dhammaCnRc[0]?.timestamp ? String(dhammaCnRc[0].timestamp).slice(0, 10) : latestCnDate;
+      const latestCnWikiTitle = dhammaCnRc[0]?.title ? String(dhammaCnRc[0].title) : '';
+      const upcomingLabelDate = upcomingYt?.gregorianDate ? `${Number(String(upcomingYt.gregorianDate).slice(5, 7))}/${Number(String(upcomingYt.gregorianDate).slice(8, 10))}` : '';
 
       const items = [
         {
@@ -1206,11 +1223,11 @@ async function createAppServer() {
           domain: 'youtube.com/@JieTuoYuan',
           url: 'https://www.youtube.com/@JieTuoYuan/videos',
           latestDate: upcomingYt?.gregorianDate || latestYt?.date || '2026-12-05',
-          statusLabel: upcomingYt ? '第17届日更 + 12/12待播' : '第17届禅修营日更',
+          statusLabel: upcomingYt ? `持续更新 + ${upcomingLabelDate || '新'}待播` : '持续更新中',
           latestHeadline: upcomingYt
-            ? `预告：${upcomingYt.title}（另有第17届阿姜妮/阿姜巴山开示持续上新）`
-            : latestYt?.chinese?.title || '2026年12月05日 隆波帕默尊者 網路直播（中文同聲翻譯）',
-          latestUrl: 'https://www.youtube.com/@JieTuoYuan/videos',
+            ? `预告：${upcomingYt.title}（另有第17届禅修营与周末同传持续上新）`
+            : latestYt?.chinese?.title || '最新中文同传已同步归档',
+          latestUrl: latestYt?.chinese?.url || 'https://www.youtube.com/@JieTuoYuan/videos',
           hasNewSincePrevSync: true,
         },
         {
@@ -1233,22 +1250,22 @@ async function createAppServer() {
           name: 'dhamma.com 官网',
           domain: 'dhamma.com',
           url: 'https://www.dhamma.com/download/2569/',
-          latestDate: dhammaComPosts[0]?.date ? String(dhammaComPosts[0].date).slice(0, 10) : '2026-11-22',
-          statusLabel: '暂无新隆波归档',
-          latestHeadline: `音频归档止于 2026-11-16 (691116.mp3)；文字实录最新为 ${dhammaComPosts[0]?.date ? String(dhammaComPosts[0].date).slice(0, 10) : '2026-11-22'}《${decodeHtmlEntities(dhammaComPosts[0]?.title?.rendered || 'วิธีให้เกิดจิตตั้งมั่น')}》`,
+          latestDate: latestDhammaPostDate > latestThMp3Date ? latestDhammaPostDate : latestThMp3Date,
+          statusLabel: `实录至 ${latestDhammaPostDate.slice(5)} · 音频至 ${latestThMp3Date.slice(5)}`,
+          latestHeadline: `音频归档至 ${latestThMp3Date} (${latestThMp3Name})；文字实录最新为 ${latestDhammaPostDate}《${latestDhammaPostTitle}》`,
           latestUrl: 'https://www.dhamma.com/download/2569/',
-          hasNewSincePrevSync: false,
+          hasNewSincePrevSync: true,
         },
         {
           id: 'fazang',
           name: '法藏维基',
           domain: 'dhamma.cn',
           url: 'https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA',
-          latestDate: dhammaCnRc[0]?.timestamp ? String(dhammaCnRc[0].timestamp).slice(0, 10) : '2026-11-30',
-          statusLabel: '目录止于 D26.92',
-          latestHeadline: '2026年度开示止于 D26.92 (2026-11-15)；最近编辑 2026-11-30（11/16 增补《11月2日晨》等晨间开示）',
+          latestDate: latestCnWikiDate > latestCnDate ? latestCnWikiDate : latestCnDate,
+          statusLabel: `目录至 ${latestCnCode}`,
+          latestHeadline: `2026年度开示已更新至 ${latestCnCode} (${latestCnDate})${latestCnWikiTitle ? `；最近词条修订 ${latestCnWikiDate}（${latestCnWikiTitle}）` : ''}`,
           latestUrl: 'https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA',
-          hasNewSincePrevSync: false,
+          hasNewSincePrevSync: true,
         },
         {
           id: 'jietuoyuan',
