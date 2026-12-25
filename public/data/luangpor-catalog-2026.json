@@ -1,13 +1,49 @@
 {
   "year": "2026",
   "buddhistYear": "2569",
-  "fetchedAt": 1797693297036,
-  "total": 140,
-  "thaiCount": 137,
-  "chineseCount": 98,
+  "fetchedAt": 1798124416625,
+  "total": 146,
+  "thaiCount": 141,
+  "chineseCount": 100,
   "thaiCatalogUrl": "https://www.dhamma.com/download/2569/",
   "chineseCatalogUrl": "https://www.dhamma.cn/luangpor/2026%E5%B9%B4%E5%BA%A6%E6%97%A5%E5%B8%B8%E5%BC%80%E7%A4%BA",
   "items": [
+    {
+      "id": "lp_2026-12-19",
+      "date": "2026-12-19",
+      "sessionSuffix": "",
+      "thai": null,
+      "chinese": {
+        "id": "cn_2026_D26.98_2026-12-19",
+        "fileCode": "D26.98",
+        "fileName": "D26.98《隆波帕默尊者开示》-2026年12月19日.mp3",
+        "title": "D26.98《隆波帕默尊者开示》-2026年12月19日",
+        "gregorianDate": "2026-12-19",
+        "mp3Url": "https://media.dhamma.cn/4/46/D26.98%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%8819%E6%97%A5.mp3",
+        "sizeBytes": 26344740,
+        "wikiUrl": "https://www.dhamma.cn/luangpor/D26.98%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%8819%E6%97%A5",
+        "trackType": "chinese_audio",
+        "sourceDomain": "media.dhamma.cn"
+      }
+    },
+    {
+      "id": "lp_2026-12-13",
+      "date": "2026-12-13",
+      "sessionSuffix": "",
+      "thai": null,
+      "chinese": {
+        "id": "cn_2026_D26.97_2026-12-13",
+        "fileCode": "D26.97",
+        "fileName": "D26.97《隆波帕默尊者开示》-2026年12月13日.mp3",
+        "title": "D26.97《隆波帕默尊者开示》-2026年12月13日",
+        "gregorianDate": "2026-12-13",
+        "mp3Url": "https://media.dhamma.cn/d/dc/D26.97%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%8813%E6%97%A5.mp3",
+        "sizeBytes": 25761804,
+        "wikiUrl": "https://www.dhamma.cn/luangpor/D26.97%E3%80%8A%E9%9A%86%E6%B3%A2%E5%B8%95%E9%BB%98%E5%B0%8A%E8%80%85%E5%BC%80%E7%A4%BA%E3%80%8B-2026%E5%B9%B412%E6%9C%8813%E6%97%A5",
+        "trackType": "chinese_audio",
+        "sourceDomain": "media.dhamma.cn"
+      }
+    },
     {
       "id": "lp_2026-12-12",
       "date": "2026-12-12",
@@ -45,6 +81,76 @@
         "sourceDomain": "media.dhamma.cn",
         "matchedLessonId": "lesson_20261205"
       }
+    },
+    {
+      "id": "lp_2026-12-04",
+      "date": "2026-12-04",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691204",
+        "fileCode": "691204",
+        "fileName": "691204.mp3",
+        "title": "การทำวิปัสสนาคือการรู้ทุกข์ : หลวงปู่ปราโมทย์ ปาโมชฺโช 4 ธันวาคม 2569",
+        "gregorianDate": "2026-12-04",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691204.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-12-03",
+      "date": "2026-12-03",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691203",
+        "fileCode": "691203",
+        "fileName": "691203.mp3",
+        "title": "ในโลกแทบไม่มีคนรู้สึกตัว : หลวงปู่ปราโมทย์ ปาโมชฺโช 3 ธันวาคม 2569",
+        "gregorianDate": "2026-12-03",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691203.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-12-02",
+      "date": "2026-12-02",
+      "sessionSuffix": "",
+      "thai": {
+        "id": "th_2569_691202",
+        "fileCode": "691202",
+        "fileName": "691202.mp3",
+        "title": "สัมมาทิฏฐิเป็นเรื่องสำคัญที่สุด : หลวงปู่ปราโมทย์ ปาโมชฺโช 2 ธันวาคม 2569",
+        "gregorianDate": "2026-12-02",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691202.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569"
+      },
+      "chinese": null
+    },
+    {
+      "id": "lp_2026-11-28",
+      "date": "2026-11-28",
+      "sessionSuffix": "",
+      "matchedLessonId": "lesson_20261128",
+      "thai": {
+        "id": "th_2569_691128",
+        "fileCode": "691128",
+        "fileName": "691128.mp3",
+        "title": "พัฒนาศีล สมาธิ ปัญญาให้สมบูรณ์ : หลวงปู่ปราโมทย์ ปาโมชฺโช 28 พฤศจิกายน 2569",
+        "gregorianDate": "2026-11-28",
+        "buddhistYear": "2569",
+        "mp3Url": "https://media.dhamma.com/pramote/cd/2569/691128.mp3",
+        "trackType": "thai_audio",
+        "sourceDomain": "media.dhamma.com/pramote/cd/2569",
+        "matchedLessonId": "lesson_20261128"
+      },
+      "chinese": null
     },
     {
       "id": "lp_2026-11-26",
@@ -3467,5 +3573,5 @@
     }
   ],
   "isSolidified": true,
-  "solidifiedAt": "2026-12-19T15:15:02.386Z"
+  "solidifiedAt": "2026-12-24T15:00:23.845Z"
 }

@@ -1173,8 +1173,12 @@ async function createAppServer() {
 
       const ytData: any = ytRes.status === 'fulfilled' ? ytRes.value : null;
       const latestYt = ytData?.items?.[0];
+      const latestThaiYt = (ytData?.items || []).find((i: any) => i?.thai?.videoId) || latestYt;
       const latestThaiTeacherYt = (ytData?.recentTeacherVideos || []).find((v: any) => v.channelRole === 'thai_temple');
-      const upcomingYt = ytData?.upcomingStreams?.[0];
+      const allUpcoming: any[] = Array.isArray(ytData?.upcomingStreams) ? ytData.upcomingStreams : [];
+      const upcomingYt =
+        allUpcoming.find((u: any) => u.channelRole === 'chinese_jietuoyuan' && /[\u4e00-\u9fff]/.test(String(u.title || '')) && !/(English|Cantonese|粵語|粤语)/i.test(String(u.title || ''))) ||
+        allUpcoming[0];
 
       const audio2026Data: any = audio2026Res.status === 'fulfilled' ? audio2026Res.value : null;
       const audio2026Items: any[] = Array.isArray(audio2026Data?.items) ? audio2026Data.items : [];
@@ -1209,12 +1213,12 @@ async function createAppServer() {
           name: '泰文官方频道',
           domain: 'youtube.com/@luangpupramote',
           url: 'https://www.youtube.com/@luangpupramote/videos',
-          latestDate: latestYt?.date || '2026-12-05',
+          latestDate: latestThaiYt?.date || '2026-12-19',
           statusLabel: '持续更新中',
           latestHeadline: latestThaiTeacherYt
-            ? `近期上传：${latestThaiTeacherYt.title}｜直播归档至 ${latestYt?.date || '2026-12-05'}`
-            : latestYt?.thai?.title || 'ทำเหตุของสติ :: 5 ธ.ค. 2569',
-          latestUrl: latestThaiTeacherYt?.url || latestYt?.thai?.url || 'https://www.youtube.com/@luangpupramote/videos',
+            ? `近期上传：${latestThaiTeacherYt.title}｜直播归档至 ${latestThaiYt?.date || '2026-12-19'}`
+            : latestThaiYt?.thai?.title || 'ทำเหตุของสติ :: 5 ธ.ค. 2569',
+          latestUrl: latestThaiTeacherYt?.url || latestThaiYt?.thai?.url || 'https://www.youtube.com/@luangpupramote/videos',
           hasNewSincePrevSync: true,
         },
         {
@@ -1222,12 +1226,12 @@ async function createAppServer() {
           name: '解脱园 YouTube',
           domain: 'youtube.com/@JieTuoYuan',
           url: 'https://www.youtube.com/@JieTuoYuan/videos',
-          latestDate: upcomingYt?.gregorianDate || latestYt?.date || '2026-12-05',
+          latestDate: upcomingYt?.gregorianDate || latestYt?.date || '2026-12-19',
           statusLabel: upcomingYt ? `持续更新 + ${upcomingLabelDate || '新'}待播` : '持续更新中',
           latestHeadline: upcomingYt
             ? `预告：${upcomingYt.title}（另有第17届禅修营与周末同传持续上新）`
             : latestYt?.chinese?.title || '最新中文同传已同步归档',
-          latestUrl: latestYt?.chinese?.url || 'https://www.youtube.com/@JieTuoYuan/videos',
+          latestUrl: upcomingYt?.url || latestYt?.chinese?.url || 'https://www.youtube.com/@JieTuoYuan/videos',
           hasNewSincePrevSync: true,
         },
         {

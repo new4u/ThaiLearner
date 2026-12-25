@@ -1,9 +1,9 @@
 // 固化 dhamma.com 官网最新 20 篇「ถอดความพระธรรมเทศนาหลวงปู่ปราโมทย์ ปาโมชฺโช」法谈文字实录解构快照
-// 固化时间: 2026-12-19T15:14:42.752Z
+// 固化时间: 2026-12-24T14:59:17.683Z
 import { DecomposedCorpus } from '../types';
 
 export const SOLIDIFIED_DHAMMA_TRANSCRIPTS: DecomposedCorpus = {
-  "fetchedAt": "2026-12-19T15:14:42.752Z",
+  "fetchedAt": "2026-12-24T14:59:17.683Z",
   "source": "snapshot",
   "articleCount": 20,
   "sentenceCount": 2954,
