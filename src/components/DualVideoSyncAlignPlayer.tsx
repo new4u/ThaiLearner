@@ -89,6 +89,7 @@ interface DualVideoSyncAlignPlayerProps {
     chineseVideoUrl?: string;
     title?: string;
     startSeconds?: number;
+    lineIndex?: number;
     nonce: number;
   } | null;
   onSwitchToAudioMode?: () => void;
@@ -384,6 +385,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     chineseUrl?: string;
     title?: string;
     startSeconds?: number;
+    lineIndex?: number;
   }) => {
     const thaiUrl = (params.thaiUrl || '').trim();
     const chineseUrl = (params.chineseUrl || '').trim();
@@ -438,7 +440,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
     setInputChineseUrl(chineseUrl);
     setInputTitle(displayTitle);
     setAudioFocus(thaiUrl && chineseUrl ? 'both' : thaiUrl ? 'thai' : 'chinese');
-    setCurrentLineIndex(0);
+    setCurrentLineIndex(typeof params.lineIndex === 'number' ? params.lineIndex : 0);
     setBindingVersion(v => v + 1);
 
     const checkBinding = resolveVideoSubtitlesBinding({ thaiVideoUrl: thaiUrl, lessons: curatedLessons });
@@ -465,6 +467,7 @@ export const DualVideoSyncAlignPlayer: React.FC<DualVideoSyncAlignPlayerProps> =
       chineseUrl: pendingVideoSelection.chineseVideoUrl,
       title: pendingVideoSelection.title,
       startSeconds: pendingVideoSelection.startSeconds,
+      lineIndex: pendingVideoSelection.lineIndex,
     });
   }, [pendingVideoSelection, handleLoadCustomVideoPair]);
 

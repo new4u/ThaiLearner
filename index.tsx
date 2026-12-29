@@ -148,7 +148,7 @@ const App: React.FC = () => {
     }
   }, []);
 
-  // 首次访问引导与“明暗”聚光灯 Tour 状态（直接通过隐藏款或 #3xiaoshi 独立分享链接访问时不弹出主站引导弹窗）
+  // 首次访问引导与“明暗”聚光灯 Tour 状态（通过隐藏款或 #3xiaoshi 分享链接访问时不弹出主站引导弹窗）
   const [showOnboardingModal, setShowOnboardingModal] = useState<boolean>(() => {
     if (parseHiddenSlugFromLocation() || isThreeHourRouteLocation()) {
       return false;
@@ -298,7 +298,9 @@ const App: React.FC = () => {
         setActiveTab('dual_sync_player');
       } else if (window.location.hash === '#/mainland' || window.location.hash === '#/audio' || window.location.hash === '') {
         setActiveTab((prev) =>
-          prev === 'dual_sync_player' || prev === 'daily_three_hour' || prev === 'hidden_catalog'
+          prev === 'dual_sync_player' ||
+          prev === 'daily_three_hour' ||
+          prev === 'hidden_catalog'
             ? 'mainland_offline'
             : prev
         );
@@ -397,6 +399,7 @@ const App: React.FC = () => {
     chineseVideoUrl?: string;
     title?: string;
     startSeconds?: number;
+    lineIndex?: number;
     nonce: number;
   } | null>(null);
 

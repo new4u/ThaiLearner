@@ -88,6 +88,12 @@ import {
   AJAHN_SOMCHAI_20221005_SUBTITLES
 } from './ajahnSomchai20221005';
 import {
+  LUANGPOR_2021_1128_TALK_TITLE,
+  LUANGPOR_2021_1128_TALK_ZH_TITLE,
+  LUANGPOR_2021_1128_KEY_TERMS,
+  LUANGPOR_2021_1128_SUBTITLES
+} from './luangporTalk20211128';
+import {
   PALI_FIVE_PRECEPTS_TITLE,
   PALI_FIVE_PRECEPTS_ZH_TITLE,
   PALI_FIVE_PRECEPTS_KEY_TERMS,
@@ -556,6 +562,26 @@ export const CURATED_LESSONS_PRESETS: CuratedLesson[] = [
     tags: ['E5.8与业处在一起', '阿姜宋彩尊者', '234句全篇对齐', '朱拉隆功五调音标'],
     keyTerms: AJAHN_SOMCHAI_20221005_KEY_TERMS,
     subtitles: AJAHN_SOMCHAI_20221005_SUBTITLES
+  },
+  {
+    id: 'lesson_20211128',
+    date: '2021-11-28',
+    category: 'dhamma_talk',
+    title: LUANGPOR_2021_1128_TALK_TITLE,
+    chineseTitle: LUANGPOR_2021_1128_TALK_ZH_TITLE,
+    speaker: '隆波帕默尊者 (หลวงปู่ปราโมทย์ ปาโมชฺโช)',
+    source: 'S050 检测自心 · YouTube 原声全篇 (SaU3XnbxITA · 609句ASR勘误精校 · 朱拉隆功五调音标与逐词释义)',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=SaU3XnbxITA',
+    chineseVideoUrl: '',
+    thaiVideoId: 'SaU3XnbxITA',
+    chineseVideoId: '',
+    defaultOffsetSeconds: 0.0,
+    totalSentences: LUANGPOR_2021_1128_SUBTITLES.length,
+    curationType: 'official',
+    alignedBy: '官方精校 · 609句全篇勘误与现代中文法义对照',
+    tags: ['S050检测自心', '11月28日开示', '609句全篇精校', '高僧参学自述', '问答作业点评'],
+    keyTerms: LUANGPOR_2021_1128_KEY_TERMS,
+    subtitles: LUANGPOR_2021_1128_SUBTITLES
   },
   {
     id: 'lesson_20180507',

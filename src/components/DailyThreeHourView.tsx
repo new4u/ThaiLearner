@@ -477,7 +477,9 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-800/70 text-xs">
                 {enrichedDays.map((day) => {
-                  const morning = day.sessions.filter((s) => s.session.timeSlot === '06:20');
+                  const morning = day.sessions.filter(
+                    (s) => s.session.periodLabel === '早课' || s.session.timeSlot.startsWith('06:')
+                  );
                   const midday = day.sessions.filter((s) => s.session.timeSlot === '10:00');
                   const evening = day.sessions.filter((s) => s.session.timeSlot === '20:00');
                   const renderSlotCell = (items: typeof day.sessions) => {
@@ -502,6 +504,11 @@ export const DailyThreeHourView: React.FC<DailyThreeHourViewProps> = ({
                                   }`}
                                 />
                                 <span className="text-slate-200">
+                                  {session.periodLabel === '早课' && session.timeSlot !== '06:20' && (
+                                    <span className="mr-1 font-mono text-[10px] font-bold text-amber-300">
+                                      [{session.timeSlot}]
+                                    </span>
+                                  )}
                                   {session.sequenceNote ? `${session.sequenceNote} ` : ''}
                                   {session.rawTitle.replace(/——隆波帕默尊者$/, '')}
                                   <span className="ml-1 font-mono text-[11px] text-slate-400">

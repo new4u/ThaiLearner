@@ -13,6 +13,7 @@ import { KRUBA_MON_20260611_TALK_TITLE, KRUBA_MON_20260611_TALK_ZH_TITLE, KRUBA_
 import { LUANGPOR_NOV_28_TALK_TITLE, LUANGPOR_NOV_28_TALK_ZH_TITLE, LUANGPOR_NOV_28_SUBTITLES } from './luangporTalk28Nov';
 import { AJAHN_SOMCHAI_20180507_TALK_TITLE, AJAHN_SOMCHAI_20180507_TALK_ZH_TITLE, AJAHN_SOMCHAI_20180507_SUBTITLES } from './ajahnSomchai20180507';
 import { AJAHN_SOMCHAI_20221005_TALK_TITLE, AJAHN_SOMCHAI_20221005_TALK_ZH_TITLE, AJAHN_SOMCHAI_20221005_SUBTITLES } from './ajahnSomchai20221005';
+import { LUANGPOR_2021_1128_TALK_TITLE, LUANGPOR_2021_1128_TALK_ZH_TITLE, LUANGPOR_2021_1128_SUBTITLES } from './luangporTalk20211128';
 import { PALI_FIVE_PRECEPTS_TITLE, PALI_FIVE_PRECEPTS_ZH_TITLE, PALI_FIVE_PRECEPTS_SUBTITLES } from './paliFivePrecepts';
 import { PALI_MORNING_CHANTING_TITLE, PALI_MORNING_CHANTING_ZH_TITLE, PALI_MORNING_CHANTING_SUBTITLES } from './paliMorningChanting';
 
@@ -80,6 +81,24 @@ export const OFFICIAL_PAIRED_DISCOURSES: OfficialPairedDiscourse[] = [
     offsetSeconds: 0.0,
     subtitles: AJAHN_SOMCHAI_20180507_SUBTITLES,
     description: '阿姜宋彩尊者《T9.13 陷入还是安住》（2018年5月7日），结合 dhamma.cn 归档与 YouTube 泰中交替传译逐句对齐，经既有语料库横向比对修正 ASR 同音错译并标注朱拉隆功五调音标与逐词释义。'
+  },
+  {
+    id: 'lesson_20211128',
+    date: '2021-11-28',
+    dateDisplay: '2021年11月28日',
+    thaiVideoUrl: 'https://www.youtube.com/watch?v=SaU3XnbxITA',
+    thaiVideoId: 'SaU3XnbxITA',
+    thaiTitle: LUANGPOR_2021_1128_TALK_TITLE,
+    chineseVideoUrl: '',
+    chineseVideoId: '',
+    chineseTitle: LUANGPOR_2021_1128_TALK_ZH_TITLE,
+    combinedTitle: `${LUANGPOR_2021_1128_TALK_ZH_TITLE} ｜ ${LUANGPOR_2021_1128_TALK_TITLE}`,
+    subtitleType: 'manual_verified',
+    subtitleStatusLabel: '精校字幕与高僧参学自述 (609句全篇)',
+    sentenceCount: LUANGPOR_2021_1128_SUBTITLES.length,
+    offsetSeconds: 0.0,
+    subtitles: LUANGPOR_2021_1128_SUBTITLES,
+    description: '隆波帕默尊者《S050 检测自心》（2021年11月28日 / 佛历2564年，SaU3XnbxITA）：含全篇 609 句 ASR 勘误精校（补正诸位泰北森林大德法名与巴利法词）、朱拉隆功五调音标、逐词释义及现代流畅中文法义翻译。'
   },
   {
     id: 'lesson_20221005',
